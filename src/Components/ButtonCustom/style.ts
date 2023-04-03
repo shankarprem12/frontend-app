@@ -1,0 +1,16 @@
+import styled from 'styled-components'
+import { ButtonStyledType } from './ButtonCustom'
+
+export const ButtonStyled = styled.button < ButtonStyledType > `
+    all: unset;
+    background: var(--color-primary);
+    padding: ${({ padding }) => padding};
+    text-transform: capitalize;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: var(--font300);
+    font-size: ${({ fontSize }) => fontSize};
+    width: ${({ applyWidth }) => (applyWidth ? '100%' : 'auto')};
+    text-align: center;
+`

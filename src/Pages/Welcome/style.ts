@@ -1,0 +1,59 @@
+import styled from 'styled-components'
+
+export const WelcomeSection = styled.section`
+    width: 100%;
+
+    header {
+        text-align: center;
+
+        h2 {
+            font-size: 2rem;
+            font-weight: var(--font700);
+            margin: 3rem 0 0.5rem;
+        }
+        h3 {
+            font-size: 1rem;
+            font-weight: var(--font400);
+            margin: 0 0 2rem;
+        }
+    }
+
+    section {
+        padding: 2rem 2rem;
+        display: grid;
+        grid-template-columns: 1fr;
+
+        div {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-bottom: 3rem;
+            gap: 1rem;
+
+            button {
+                all: unset;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                font-size: 14px;
+                cursor: pointer;
+
+                img {
+                    width: 7rem;
+                    margin-bottom: 1rem;
+                    transition: 200ms ease all;
+                }
+                :hover img {
+                    filter: drop-shadow(0 0 5px gray);
+                }
+                span {
+                    border-bottom: 1.5px solid transparent;
+                    transition: 200ms ease all;
+                }
+                :hover span {
+                    border-bottom: 1.5px solid black;
+                }
+            }
+        }
+    }
+`
