@@ -1,13 +1,21 @@
-import Footer from "./Components/Footer/Footer";
-import Header from "./Components/Header/Header";
-import Home from "./Pages/Home/Home";
+import Home from "./Pages/Home";
+import Welcome from "./Pages/Welcome";
+import Navbar from "./Components/Navbar";
+import SignUpPhone from "./Pages/SignUp/SignUpPhone";
+import SignUpOtp from "./Pages/SignUp/SignUpOtp";
+import RegisterPlayer from "./Pages/Player/RegisterPlayer";
 
 function App() {
     return (
         <>
-            <Header />
-            <Home />
-            <Footer />
+            <Navbar />
+            <main>
+                <Home />
+                <Welcome />
+                <SignUpPhone />
+                <SignUpOtp />
+                <RegisterPlayer />
+            </main>
         </>
     );
 }

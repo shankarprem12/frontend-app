@@ -1,7 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     text-decoration: none;
     list-style: none;
+    font-family: var(--fontPoppins);
+}
+
+:root {
+    --background-primary: white;
+
+    --color-primary: #0095c2;
+    --color-secondary: #f9f9f9;
+    --color-third: #f8f8f8;
+    --color-input-border: #d2d2d2;
+
+    --fontPoppins: "Poppins", sans-serif;
+    --font100: 100;
+    --font200: 200;
+    --font300: 300;
+    --font400: 400;
+    --font500: 500;
+    --font600: 600;
+    --font700: 700;
+    --font800: 800;
+    --font900: 900;
+
+    --card-width: 450px;
+}
+
+.invalid_form_error {
+    color: red;
+    font-size: 10px !important;
+}
+
+/* .swiper {
+    padding: 0px 35px 0 30px;
+    margin: 0 20px;
+} */
+
+.swiper-horizontal {
+    padding-left: 1.5rem;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+    color: black;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 1rem;
+}
+
+.swiper-button-prev::after {
+    margin-right: 2rem;
+}
+
+.swiper-button-next::after {
+    margin-left: 2rem;
 }
