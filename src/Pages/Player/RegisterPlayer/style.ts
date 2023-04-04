@@ -1,13 +1,4 @@
 import styled from 'styled-components'
-import { SignUpPhoneInterface } from '../../SignUp/SignUpPhone/SignUpPhone'
-
-export const StyledInputDiv = styled.div < SignUpPhoneInterface > `
-    > input {
-        outline: ${({ error }) =>
-            error ? '1px solid red' : '1px solid var(--color-input-border)'};
-        };
-    }
-`
 
 export const RegisterPlayerForm = styled.form`
     display: grid;
@@ -42,7 +33,7 @@ export const RegisterPlayerForm = styled.form`
     }
 
     > div.id_proof_radio {
-        margin-top: -1.8rem;
+        margin-top: -1.5rem;
     }
 
     label.label_for_input,

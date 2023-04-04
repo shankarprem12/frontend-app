@@ -10,10 +10,10 @@ function App() {
         <>
             <Navbar />
             <main>
-                <Home />
+                {/* <Home />
                 <Welcome />
                 <SignUpPhone />
-                <SignUpOtp />
+                <SignUpOtp /> */}
                 <RegisterPlayer />
             </main>
         </>
