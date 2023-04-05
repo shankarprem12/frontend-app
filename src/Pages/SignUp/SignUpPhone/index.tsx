@@ -1,4 +1,7 @@
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
+import ReactPhoneInput from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
+
 import { SignUpPhoneSection } from "./style";
 import { SignUpPhoneInputType } from "./SignUpPhone";
 import { SectionWrapper } from "../../../Style/style";
@@ -14,6 +17,7 @@ function SignUpPhone() {
         register,
         handleSubmit,
         reset,
+        control,
         formState: { errors },
     } = useForm({ defaultValues });
 
@@ -27,20 +31,35 @@ function SignUpPhone() {
             <SignUpPhoneSection error={errors.telNumber?.message || ""}>
                 <form onSubmit={handleSubmit((data) => onSubmit(data))}>
                     <header>
-                        <button>
+                        <button type="button">
                             <img src={backArrow} alt="back" />
                             <span>back</span>
                         </button>
                         <h2>Enter your phone number!</h2>
-                        <input
-                            {...register("telNumber", {
-                                required: "* Your number is required !",
-                                validate: (value) =>
-                                    /^([+]\d{2})?\d{10}$/.test(
-                                        value as string
-                                    ) || "* Please enter valid number !",
-                            })}
-                            maxLength={10}
+                        <Controller
+                            control={control}
+                            name="telNumber"
+                            render={({ field: { ref, ...field } }) => (
+                                <ReactPhoneInput
+                                    {...field}
+                                    inputProps={{
+                                        // autoFocus: true,
+                                        ...register("telNumber", {
+                                            required:
+                                                "* Your number is required !",
+                                            validate: (value) =>
+                                                /\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*(\d{1,2})$/.test(
+                                                    value as string
+                                                ) ||
+                                                "* Please enter valid number !",
+                                        }),
+                                    }}
+                                    placeholder="Enter your number"
+                                    country={"in"}
+                                    onlyCountries={["in"]}
+                                    countryCodeEditable={false}
+                                />
+                            )}
                         />
                         <p className="invalid_form_error">
                             {errors.telNumber?.message}
