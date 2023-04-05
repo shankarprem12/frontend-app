@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { RegisterPlayerForm } from "./style";
 import { SectionWrapper } from "../../../Style/style";
@@ -26,13 +27,34 @@ function RegisterPlayer() {
         register,
         handleSubmit,
         reset,
-        formState: { errors },
+        formState,
+        formState: { errors, isSubmitSuccessful },
     } = useForm<RegisterPlayerDefaultValuesType>({ defaultValues });
 
     const onSubmit = async (data: any) => {
-        console.log(data);
-        reset(defaultValues);
+        try {
+            console.log("data", data);
+            const request = await fetch(
+                "https://jsonplaceholder.typicode.com/users",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(data),
+                }
+            );
+            if (!request.ok) throw Error("some error occured !");
+            const dataNew = await request.json();
+            console.log("dataNew", dataNew);
+        } catch (error) {
+            console.error("server error", error);
+        }
     };
+
+    useEffect(() => {
+        // if (isSubmitSuccessful) reset(defaultValues);
+    }, [isSubmitSuccessful, formState]);
 
     return (
         <SectionWrapper>

@@ -7,9 +7,9 @@ export const SignUpPhoneSection = styled.section < SignUpPhoneInterface > `
     padding: 30px 40px;
     transition: 200ms ease all;
 
-    :hover {
-        box-shadow: 0 0 10px gray;
-    }
+    // :hover {
+    //     box-shadow: 0 0 10px gray;
+    // }
 
     > form {
         header {
@@ -42,7 +42,7 @@ export const SignUpPhoneSection = styled.section < SignUpPhoneInterface > `
                 margin-bottom: 0.5rem;
                 border-radius: 12px;
                 -moz-appearance: textfield;
-                border: 1.5px solid transparent;
+                border: 1px solid transparent;
                 outline: 0;
 
                 ::-webkit-outer-spin-button,
@@ -53,8 +53,8 @@ export const SignUpPhoneSection = styled.section < SignUpPhoneInterface > `
                 :focus {
                     border: ${({ error }) =>
                         error
-                            ? '1.5px solid red'
-                            : '1.5px solid var(--color-primary)'};
+                            ? '1px solid red'
+                            : '1px solid var(--color-primary)'};
                 }
             }
 
@@ -65,6 +65,7 @@ export const SignUpPhoneSection = styled.section < SignUpPhoneInterface > `
 
                 &.invalid_form_error {
                     margin-bottom: 1.2rem;
+                    margin-top: 6px;
                 }
             }
         }
@@ -81,6 +82,10 @@ export const SignUpPhoneSection = styled.section < SignUpPhoneInterface > `
             p {
                 font-size: 0.75rem;
                 font-weight: var(--font400);
+
+                a:hover {
+                    text-decoration: underline;
+                }
             }
         }
     }
