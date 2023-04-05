@@ -1,5 +1,5 @@
-import { ButtonPropsType } from "./ButtonCustom";
 import { ButtonStyled } from "./style";
+import { ButtonPropsType } from "./ButtonCustom";
 
 function ButtonCustom({
     name,

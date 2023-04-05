@@ -12,8 +12,8 @@ function App() {
             <main>
                 {/* <Home /> */}
                 {/* <Welcome /> */}
-                <SignUpPhone />
-                {/* <SignUpOtp /> */}
+                {/* <SignUpPhone /> */}
+                <SignUpOtp />
                 <RegisterPlayer />
             </main>
         </>

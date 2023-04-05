@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+
 import { RegisterPlayerForm } from "./style";
-import { SectionWrapper } from "../../../Style/style";
+import { SectionWrapper, StyledInputDiv } from "../../../Style/style";
 import ButtonCustom from "../../../Components/ButtonCustom";
 import InputWithTypeRadio from "../../../Components/InputWithTypeRadio";
-import { StyledInputDiv } from "../../../Components/InputWithTypeTextAndEmail/style";
 import InputWithTypeTextAndEmail from "../../../Components/InputWithTypeTextAndEmail";
-import { RegisterPlayerDefaultValuesType } from "./RegisterPlayer";
+import { RegisterPlayerInterface } from "./RegisterPlayer";
 
-const defaultValues: RegisterPlayerDefaultValuesType = {
+const defaultValues: RegisterPlayerInterface = {
     playerFullName: "",
     playerEmail: "",
     playerAddress: "",
@@ -28,10 +28,10 @@ function RegisterPlayer() {
         handleSubmit,
         reset,
         formState,
-        formState: { errors, isSubmitSuccessful },
-    } = useForm<RegisterPlayerDefaultValuesType>({ defaultValues });
+        formState : { errors, isSubmitSuccessful },
+    } = useForm<RegisterPlayerInterface>({ defaultValues });
 
-    const onSubmit = async (data: any) => {
+    const onSubmit = async (data: RegisterPlayerInterface) => {
         try {
             console.log("data", data);
             const request = await fetch(
@@ -59,13 +59,15 @@ function RegisterPlayer() {
     return (
         <SectionWrapper>
             <RegisterPlayerForm
-                onSubmit={handleSubmit((data) => onSubmit(data))}
+                onSubmit={handleSubmit((data: RegisterPlayerInterface) =>
+                    onSubmit(data)
+                )}
             >
                 <h2>Player Registration Form</h2>
                 {/****** NAME, E-MAIL, ADDRESS ******/}
                 <InputWithTypeTextAndEmail
                     register={register}
-                    errors={errors.playerFullName?.message}
+                    errors={errors.playerFullName?.message || ""}
                     label="Full Name"
                     id="playerFullName"
                     errorMsg="* Please enter your name"
@@ -73,7 +75,7 @@ function RegisterPlayer() {
                 />
                 <InputWithTypeTextAndEmail
                     register={register}
-                    errors={errors.playerEmail?.message}
+                    errors={errors.playerEmail?.message || ""}
                     label="Email"
                     id="playerEmail"
                     errorMsg="* Please enter your email"
@@ -81,7 +83,7 @@ function RegisterPlayer() {
                 />
                 <InputWithTypeTextAndEmail
                     register={register}
-                    errors={errors.playerAddress?.message}
+                    errors={errors.playerAddress?.message || ""}
                     label="Address"
                     id="playerAddress"
                     errorMsg="* Please enter your address"
@@ -184,7 +186,7 @@ function RegisterPlayer() {
                 {/****** GOALS ******/}
                 <InputWithTypeTextAndEmail
                     register={register}
-                    errors={errors.goals?.message}
+                    errors={errors.goals?.message || ""}
                     label="Goals"
                     id="goals"
                     errorMsg="* This field is required"
