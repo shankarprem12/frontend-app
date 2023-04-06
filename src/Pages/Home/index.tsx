@@ -9,7 +9,12 @@ import Card from "../../Components/Card";
 function Home() {
     return (
         <HomeSection>
-            <header />
+            <header>
+                <div>
+                    <h1>sportzentric</h1>
+                    <p>make your mark</p>
+                </div>
+            </header>
             <article>
                 <Swiper
                     speed={1500}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import OtpInput from "react-otp-input";
 
-import { SignUpOtpSection } from "./style";
+import { SignUpOtpDiv } from "./style";
 import { SectionWrapper } from "../../../Style/style";
 import { CountDownPropsInterface } from "./SignUpOtp";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
@@ -14,54 +14,49 @@ function SignUpOtp() {
 
     return (
         <SectionWrapper>
-            <SignUpOtpSection>
-                <div>
-                    <h2>OTP Verification</h2>
-                    <p>Enter the OTP you received to</p>
-                    <p>+91 98251 XXXXX</p>
-                    <OtpInput
-                        value={otp}
-                        numInputs={4}
-                        onChange={setOtp}
-                        inputStyle={{
-                            border: "1px solid transparent",
-                            outline: error
-                                ? "1px solid red"
-                                : "1px solid var(--color-input-border)",
-                            width: "100%",
-                            padding: "20px",
-                        }}
-                        containerStyle={
-                            error ? "" : "otp-input-class-container"
-                        }
-                        renderSeparator={<span>&nbsp;&nbsp;&nbsp;</span>}
-                        renderInput={(props) => <input {...props} />}
+            <SignUpOtpDiv>
+                <h2>OTP Verification</h2>
+                <p>Enter the OTP you received to</p>
+                <p>+91 98251 XXXXX</p>
+                <OtpInput
+                    value={otp}
+                    numInputs={4}
+                    onChange={setOtp}
+                    inputStyle={{
+                        border: "1px solid transparent",
+                        outline: error
+                            ? "1px solid red"
+                            : "1px solid var(--color-input-border)",
+                        width: "100%",
+                        padding: "20px",
+                        marginBottom: "1rem",
+                    }}
+                    containerStyle={error ? "" : "otp-input-class-container"}
+                    renderSeparator={<span>&nbsp;&nbsp;&nbsp;</span>}
+                    renderInput={(props) => <input {...props} />}
+                />
+                <a
+                    href={enableResendOtpBtn ? "#" : "javascript:void(0)"}
+                    style={{
+                        color: enableResendOtpBtn
+                            ? "var(--color-primary)"
+                            : "var(--color-input-border)",
+                        cursor: enableResendOtpBtn ? "pointer" : "not-allowed",
+                    }}
+                >
+                    <CountDown
+                        setEnableResendOtpBtn={setEnableResendOtpBtn}
+                        enableResendOtpBtn={enableResendOtpBtn}
                     />
-                    <a
-                        href={enableResendOtpBtn ? "#" : "javascript:void(0)"}
+                    <img
                         style={{
-                            color: enableResendOtpBtn
-                                ? "var(--color-primary)"
-                                : "var(--color-input-border)",
-                            cursor: enableResendOtpBtn
-                                ? "pointer"
-                                : "not-allowed",
+                            display: enableResendOtpBtn ? "block" : "none",
                         }}
-                    >
-                        <CountDown
-                            setEnableResendOtpBtn={setEnableResendOtpBtn}
-                            enableResendOtpBtn={enableResendOtpBtn}
-                        />
-                        <img
-                            style={{
-                                display: enableResendOtpBtn ? "block" : "none",
-                            }}
-                            src={resendOtpArrow}
-                            alt="resend"
-                        />
-                    </a>
-                </div>
-            </SignUpOtpSection>
+                        src={resendOtpArrow}
+                        alt="resend"
+                    />
+                </a>
+            </SignUpOtpDiv>
         </SectionWrapper>
     );
 }

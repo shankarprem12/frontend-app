@@ -1,4 +1,4 @@
-export interface InputWithTypeRadioInterface {
+export interface InputRadioInterface {
     id: string;
     label: string;
     register: any;

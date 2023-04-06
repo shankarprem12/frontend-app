@@ -2,11 +2,12 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 import { RegisterPlayerForm } from "./style";
-import { SectionWrapper, StyledInputDiv } from "../../../Style/style";
-import ButtonCustom from "../../../Components/ButtonCustom";
-import InputWithTypeRadio from "../../../Components/InputWithTypeRadio";
-import InputWithTypeTextAndEmail from "../../../Components/InputWithTypeTextAndEmail";
+import { SectionWrapper } from "../../../Style/style";
 import { RegisterPlayerInterface } from "./RegisterPlayer";
+import InputFile from "../../../Components/InputFile";
+import InputRadio from "../../../Components/InputRadio";
+import ButtonCustom from "../../../Components/ButtonCustom";
+import InputTextAndEmail from "../../../Components/InputTextAndEmail";
 
 const defaultValues: RegisterPlayerInterface = {
     playerFullName: "",
@@ -28,7 +29,7 @@ function RegisterPlayer() {
         handleSubmit,
         reset,
         formState,
-        formState : { errors, isSubmitSuccessful },
+        formState: { errors, isSubmitSuccessful },
     } = useForm<RegisterPlayerInterface>({ defaultValues });
 
     const onSubmit = async (data: RegisterPlayerInterface) => {
@@ -53,7 +54,7 @@ function RegisterPlayer() {
     };
 
     useEffect(() => {
-        // if (isSubmitSuccessful) reset(defaultValues);
+        if (isSubmitSuccessful) reset(defaultValues);
     }, [isSubmitSuccessful, formState]);
 
     return (
@@ -65,7 +66,7 @@ function RegisterPlayer() {
             >
                 <h2>Player Registration Form</h2>
                 {/****** NAME, E-MAIL, ADDRESS ******/}
-                <InputWithTypeTextAndEmail
+                <InputTextAndEmail
                     register={register}
                     errors={errors.playerFullName?.message || ""}
                     label="Full Name"
@@ -73,7 +74,7 @@ function RegisterPlayer() {
                     errorMsg="* Please enter your name"
                     type="text"
                 />
-                <InputWithTypeTextAndEmail
+                <InputTextAndEmail
                     register={register}
                     errors={errors.playerEmail?.message || ""}
                     label="Email"
@@ -81,7 +82,7 @@ function RegisterPlayer() {
                     errorMsg="* Please enter your email"
                     type="email"
                 />
-                <InputWithTypeTextAndEmail
+                <InputTextAndEmail
                     register={register}
                     errors={errors.playerAddress?.message || ""}
                     label="Address"
@@ -96,21 +97,21 @@ function RegisterPlayer() {
                     ID Proof
                 </label>
                 <div className="player_form_radio id_proof_radio">
-                    <InputWithTypeRadio
+                    <InputRadio
                         register={register}
                         label="Aadhar Card"
                         id="playerPanCard"
                         registerWith="idProof.idProofName"
                         errorMsg="* Please select ID proof"
                     />
-                    <InputWithTypeRadio
+                    <InputRadio
                         register={register}
                         label="Pan Card"
                         id="playerAadharCard"
                         registerWith="idProof.idProofName"
                         errorMsg="* Please select ID proof"
                     />
-                    <InputWithTypeRadio
+                    <InputRadio
                         register={register}
                         label="DL"
                         id="playerDl"
@@ -118,19 +119,14 @@ function RegisterPlayer() {
                         errorMsg="* Please select ID proof"
                     />
                 </div>
-                <StyledInputDiv
-                    error={errors.idProof?.idProofName?.message || ""}
+                <InputFile
+                    id="idProof"
+                    errors={errors.idProof?.idProofName?.message || ""}
+                    errorMsg="* ID proof is required"
+                    register={register}
+                    registerWith="idProof.idProofFile"
                     style={{ marginTop: "-12px" }}
-                >
-                    <input
-                        type="file"
-                        id="idProof"
-                        accept=".pdf"
-                        {...register("idProof.idProofFile", {
-                            required: "* ID proof is required",
-                        })}
-                    />
-                </StyledInputDiv>
+                />
                 <p
                     style={{ display: errors.idProof ? "block" : "none" }}
                     className="invalid_form_error"
@@ -142,35 +138,27 @@ function RegisterPlayer() {
                 {/****** ID PROOF AADHAR-CARD, PAN-CARD, DRIVING-LICENSE SECTION ENDS ******/}
 
                 {/****** PAST INJURIES ******/}
-                <StyledInputDiv error={errors.pastInjuries?.message || ""}>
-                    <label className="label_for_input" htmlFor="injuries">
-                        Past Injuries
-                    </label>
-                    <input
-                        type="file"
-                        id="injuries"
-                        accept=".pdf"
-                        {...register("pastInjuries", {
-                            required: "* This field is required",
-                        })}
-                    />
-                    <p className="invalid_form_error">
-                        {errors.pastInjuries?.message}
-                    </p>
-                </StyledInputDiv>
+                <InputFile
+                    id="injuries"
+                    label="Past Injuries"
+                    errors={errors.pastInjuries?.message || ""}
+                    errorMsg="* This field is required"
+                    register={register}
+                    registerWith="pastInjuries"
+                />
                 {/****** PAST INJURIES ENDS ******/}
 
                 {/****** HEALTH ISSUES ******/}
                 <span>Health Issues</span>
                 <div className="player_form_radio">
-                    <InputWithTypeRadio
+                    <InputRadio
                         register={register}
                         label="Yes"
                         id="playerHealthIssuesYes"
                         registerWith="healthIssues"
                         errorMsg="* This field is required"
                     />
-                    <InputWithTypeRadio
+                    <InputRadio
                         register={register}
                         label="No"
                         id="playerHealthIssuesNo"
@@ -184,7 +172,7 @@ function RegisterPlayer() {
                 {/****** HEALTH ISSUES ENDS ******/}
 
                 {/****** GOALS ******/}
-                <InputWithTypeTextAndEmail
+                <InputTextAndEmail
                     register={register}
                     errors={errors.goals?.message || ""}
                     label="Goals"
@@ -195,27 +183,14 @@ function RegisterPlayer() {
                 {/****** GOALS ENDS ******/}
 
                 {/****** VACCINATION CERTIFICATE ******/}
-                <StyledInputDiv
-                    error={errors.vaccinationCertificate?.message || ""}
-                >
-                    <label
-                        className="label_for_input"
-                        htmlFor="playerVaccinationCertificate"
-                    >
-                        Vaccination Certificate
-                    </label>
-                    <input
-                        type="file"
-                        accept=".pdf"
-                        id="playerVaccinationCertificate"
-                        {...register("vaccinationCertificate", {
-                            required: "* This field is required",
-                        })}
-                    />
-                    <p className="invalid_form_error">
-                        {errors.vaccinationCertificate?.message}
-                    </p>
-                </StyledInputDiv>
+                <InputFile
+                    id="playerVaccinationCertificate"
+                    label="Vaccination Certificate"
+                    errors={errors.vaccinationCertificate?.message || ""}
+                    errorMsg="* This field is required"
+                    register={register}
+                    registerWith="vaccinationCertificate"
+                />
                 {/****** VACCINATION CERTIFICATE ENDS ******/}
 
                 <ButtonCustom

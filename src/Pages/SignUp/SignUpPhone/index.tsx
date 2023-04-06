@@ -2,13 +2,13 @@ import { Controller, useForm } from "react-hook-form";
 import ReactPhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 
-import { SignUpPhoneSection } from "./style";
-import { SignUpPhoneInputType } from "./SignUpPhone";
+import { SignUpPhoneDiv } from "./style";
+import { SignUpPhoneInputInterface } from "./SignUpPhone";
 import { SectionWrapper } from "../../../Style/style";
 import backArrow from "../../../Assets/backArrow.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
 
-const defaultValues: SignUpPhoneInputType = {
+const defaultValues: SignUpPhoneInputInterface = {
     telNumber: "",
 };
 
@@ -19,18 +19,18 @@ function SignUpPhone() {
         reset,
         control,
         formState: { errors },
-    } = useForm<SignUpPhoneInputType>({ defaultValues });
+    } = useForm<SignUpPhoneInputInterface>({ defaultValues });
 
-    const onSubmit = (data: SignUpPhoneInputType) => {
+    const onSubmit = (data: SignUpPhoneInputInterface) => {
         console.log("data", data);
         reset(defaultValues);
     };
 
     return (
         <SectionWrapper>
-            <SignUpPhoneSection error={errors.telNumber?.message || ""}>
+            <SignUpPhoneDiv error={errors.telNumber?.message || ""}>
                 <form
-                    onSubmit={handleSubmit((data: SignUpPhoneInputType) =>
+                    onSubmit={handleSubmit((data: SignUpPhoneInputInterface) =>
                         onSubmit(data)
                     )}
                 >
@@ -87,7 +87,7 @@ function SignUpPhone() {
                         </p>
                     </footer>
                 </form>
-            </SignUpPhoneSection>
+            </SignUpPhoneDiv>
         </SectionWrapper>
     );
 }

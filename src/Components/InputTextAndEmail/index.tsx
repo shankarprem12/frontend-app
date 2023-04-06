@@ -1,14 +1,14 @@
 import { StyledInputDiv } from "../../Style/style";
-import { InputWithTypeTextAndEmailInterface } from "./InputWithTypeTextAndEmail";
+import { InputTextAndEmailInterface } from "./InputTextAndEmail";
 
-function InputWithTypeTextAndEmail({
+function InputTextAndEmail({
     id,
     type,
     label,
     errors,
     register,
     errorMsg,
-}: InputWithTypeTextAndEmailInterface) {
+}: InputTextAndEmailInterface) {
     return (
         <StyledInputDiv error={errors}>
             <label className="label_for_input" htmlFor={id}>
@@ -33,4 +33,4 @@ function InputWithTypeTextAndEmail({
     );
 }
 
-export default InputWithTypeTextAndEmail;
+export default InputTextAndEmail;

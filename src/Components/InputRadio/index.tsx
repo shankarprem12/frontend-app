@@ -1,12 +1,12 @@
-import { InputWithTypeRadioInterface } from "./InputWithTypeRadio";
+import { InputRadioInterface } from "./InputRadio";
 
-function InputWithTypeRadio({
+function InputRadio({
     id,
     label,
     register,
     errorMsg,
     registerWith,
-}: InputWithTypeRadioInterface) {
+}: InputRadioInterface) {
     return (
         <div>
             <label className="label_for_radio" htmlFor={id}>
@@ -24,4 +24,4 @@ function InputWithTypeRadio({
     );
 }
 
-export default InputWithTypeRadio;
+export default InputRadio;

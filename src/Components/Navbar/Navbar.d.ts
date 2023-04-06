@@ -1,3 +1,3 @@
-export interface NavbarMainHeaderType {
+export interface NavbarHeaderInterface {
     top: boolean;
 }

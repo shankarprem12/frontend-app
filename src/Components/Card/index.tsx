@@ -1,6 +1,6 @@
+import { CardArticle } from "./style";
 import ButtonCustom from "../ButtonCustom";
 import coach from "../../Assets/coach.webp";
-import { CardArticle } from "./style";
 
 function Card() {
     return (

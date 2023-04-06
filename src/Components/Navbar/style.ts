@@ -1,8 +1,7 @@
 import styled from 'styled-components'
-import { NavbarMainHeaderType } from './Navbar'
-import searchIcon from '../../Assets/searchIcon.svg'
+import { NavbarHeaderInterface } from './Navbar'
 
-export const NavbarMainHeader = styled.header < NavbarMainHeaderType > `
+export const NavbarMainHeader = styled.header < NavbarHeaderInterface > `
     width: 100%;
     padding: 12px 60px;
     position: sticky;
@@ -16,86 +15,43 @@ export const NavbarMainHeader = styled.header < NavbarMainHeaderType > `
     z-index: 100;
 
     > nav {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
         width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
 
-        > div {
+        > img {
+            width: 3.5rem;
+            cursor: pointer;
+            object-fit: contain;
+        }
+
+        div.location-get-started {
             display: flex;
             align-items: center;
+            justify-content: flex-end;
 
-            &:nth-child(1) {
-                justify-content: flex-start;
+            div {
+                margin-right: 60px;
 
-                img:first-child {
-                    width: 2.5rem;
-                    margin-right: 3.5rem;
+                select {
+                    padding: 6px;
+                    border-radius: 8px;
+                    margin: 5px;
+                    border: 1.5px solid transparent;
                     cursor: pointer;
-                }
-
-                img:last-child {
-                    transform: translateX(-100%);
-                    padding: 9px 10px;
-                    cursor: pointer;
-                }
-
-                input[type="search"] {
-                    width: 60%;
+                    transition: 100ms ease;
                     color: var(--color-primary);
                     text-transform: capitalize;
-                    padding: 10px 10px 10px 35px;
-                    outline: none;
-                    border-radius: 8px;
-                    border: 1.5px solid transparent;
-                    background-image: url(${searchIcon});
-                    background-position: 10px center;
-                    background-repeat: no-repeat;
-                    background-color: #f8f8ff;
-                    transition: 100ms ease;
-
-                    ::placeholder {
-                        color: var(--color-primary);
-                    }
-                    :-ms-input-placeholder {
-                        color: var(--color-primary);
-                    }
-                    ::-ms-input-placeholder {
-                        color: var(--color-primary);
-                    }
-                    :focus {
-                        border: 1.5px solid var(--color-primary);
-                    }
-                    ::-webkit-search-cancel-button {
-                        margin-right: 35px;
-                    }
+                    width: 80px;
+                    text-align: center;
+                    -webkit-appearance: none;
+                    -moz-appearance: none;
+                    outline: 0;
                 }
-            }
 
-            &:nth-child(2) {
-                justify-content: flex-end;
-
-                > div {
-                    margin-right: 60px;
-
-                    select {
-                        padding: 6px;
-                        border-radius: 8px;
-                        margin: 5px;
-                        border: 1.5px solid transparent;
-                        cursor: pointer;
-                        transition: 100ms ease;
-                        color: var(--color-primary);
-                        text-transform: capitalize;
-                        width: 80px;
-                        text-align: center;
-                        -webkit-appearance: none;
-                        -moz-appearance: none;
-                        outline: 0;
-                    }
-
-                    img {
-                        vertical-align: text-bottom;
-                    }
+                img {
+                    vertical-align: text-bottom;
                 }
             }
         }

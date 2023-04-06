@@ -1,8 +1,8 @@
 //@ts-nocheck
-export interface SignUpPhoneInterface {
+export interface SignUpStyledInterface {
     error: string;
 }
 
-export interface SignUpPhoneInputType {
+export interface SignUpPhoneInputInterface {
     telNumber: string;
 }
