@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
 import ButtonCustom from "../ButtonCustom";
-
-// IMAGES
+import { NavbarMainHeader } from "./style";
 import target from "../../Assets/target.svg";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
 import searchFilter from "../../Assets/searchFilter.svg";
-import { NavbarMainHeader } from "./style";
 
 function Navbar() {
     const [top, setTop] = useState(true);

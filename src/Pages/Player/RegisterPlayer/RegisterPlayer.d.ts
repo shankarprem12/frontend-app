@@ -1,4 +1,4 @@
-export interface RegisterPlayerDefaultValuesType {
+export interface RegisterPlayerInterface {
     playerFullName: string;
     playerEmail: string;
     playerAddress: string;

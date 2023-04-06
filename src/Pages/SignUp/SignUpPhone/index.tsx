@@ -19,7 +19,7 @@ function SignUpPhone() {
         reset,
         control,
         formState: { errors },
-    } = useForm({ defaultValues });
+    } = useForm<SignUpPhoneInputType>({ defaultValues });
 
     const onSubmit = (data: SignUpPhoneInputType) => {
         console.log("data", data);
@@ -29,7 +29,11 @@ function SignUpPhone() {
     return (
         <SectionWrapper>
             <SignUpPhoneSection error={errors.telNumber?.message || ""}>
-                <form onSubmit={handleSubmit((data) => onSubmit(data))}>
+                <form
+                    onSubmit={handleSubmit((data: SignUpPhoneInputType) =>
+                        onSubmit(data)
+                    )}
+                >
                     <header>
                         <button type="button">
                             <img src={backArrow} alt="back" />

@@ -4,7 +4,7 @@
         "es2021": true
     },
     "extends": ["standard", "plugin:sonarjs/recommended"],
-    "ignorePatterns":["src/**/*.d.ts"],
+    "ignorePatterns": ["src/**/*.d.ts"],
     "overrides": [],
     "parserOptions": {
         "ecmaVersion": "latest",

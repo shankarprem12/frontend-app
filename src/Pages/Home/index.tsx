@@ -2,6 +2,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper";
 import "swiper/css/navigation";
 import "swiper/css";
+
 import { HomeSection } from "./style";
 import Card from "../../Components/Card";
 

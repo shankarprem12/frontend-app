@@ -1,9 +1,9 @@
-import ButtonCustom from "../../Components/ButtonCustom";
+import { WelcomeSection } from "./style";
 import { SectionWrapper } from "../../Style/style";
-// IMAGES
+
 import joinAsPlayer from "../../Assets/joinAsPlayer.png";
 import joinAsCoach from "../../Assets/joinAsCoach.png";
-import { WelcomeSection } from "./style";
+import ButtonCustom from "../../Components/ButtonCustom";
 
 function Welcome() {
     return (

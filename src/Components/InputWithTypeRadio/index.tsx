@@ -1,10 +1,12 @@
+import { InputWithTypeRadioInterface } from "./InputWithTypeRadio";
+
 function InputWithTypeRadio({
     id,
     label,
     register,
     errorMsg,
     registerWith,
-}: any) {
+}: InputWithTypeRadioInterface) {
     return (
         <div>
             <label className="label_for_radio" htmlFor={id}>
