@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import ButtonCustom from "../ButtonCustom";
+import SearchBar from "../SearchBar";
+
 import { NavbarMainHeader } from "./style";
 import target from "../../Assets/target.svg";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
-import searchFilter from "../../Assets/searchFilter.svg";
 
 function Navbar() {
     const [top, setTop] = useState(true);
@@ -21,12 +22,9 @@ function Navbar() {
     return (
         <NavbarMainHeader top={!top}>
             <nav>
-                <div>
-                    <img src={mainLogo} alt="logo" />
-                    <input type="search" placeholder="search for sports" />
-                    <img src={searchFilter} alt="filter" />
-                </div>
-                <div>
+                <img src={mainLogo} alt="logo" />
+                <SearchBar />
+                <div className="location-get-started">
                     <div>
                         <img src={location} alt="location" />
                         <select name="location" id="location_dropdown">

@@ -1,4 +1,4 @@
-export interface InputWithTypeTextAndEmailInterface {
+export interface InputTextAndEmailInterface {
     id: string;
     type: string;
     label: string;

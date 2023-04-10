@@ -1,15 +1,11 @@
 import styled from 'styled-components'
-import { SignUpPhoneInterface } from './SignUpPhone'
+import { SignUpStyledInterface } from './SignUpPhone'
 
-export const SignUpPhoneSection = styled.section < SignUpPhoneInterface > `
+export const SignUpPhoneDiv = styled.div < SignUpStyledInterface > `
     border-radius: 12px;
     margin: 2rem 0 0;
     padding: 30px 40px;
     transition: 200ms ease all;
-
-    // :hover {
-    //     box-shadow: 0 0 10px gray;
-    // }
 
     > form {
         header {

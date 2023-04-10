@@ -1,7 +1,7 @@
 import styled from 'styled-components'
-import { ButtonStyledType } from './ButtonCustom'
+import { ButtonStyledInterface } from './ButtonCustom'
 
-export const ButtonStyled = styled.button < ButtonStyledType > `
+export const ButtonStyled = styled.button < ButtonStyledInterface > `
     all: unset;
     background: var(--color-primary);
     padding: ${({ padding }) => padding};

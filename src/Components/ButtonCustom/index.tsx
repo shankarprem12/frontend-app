@@ -1,5 +1,5 @@
 import { ButtonStyled } from "./style";
-import { ButtonPropsType } from "./ButtonCustom";
+import { ButtonPropsInterface } from "./ButtonCustom";
 
 function ButtonCustom({
     name,
@@ -8,7 +8,7 @@ function ButtonCustom({
     padding,
     applyWidth,
     fontSize,
-}: ButtonPropsType) {
+}: ButtonPropsInterface) {
     return (
         <>
             <ButtonStyled

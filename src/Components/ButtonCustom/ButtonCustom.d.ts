@@ -1,5 +1,5 @@
 //@ts-nocheck
-export interface ButtonPropsType {
+export interface ButtonPropsInterface {
     name: string;
     disabled: boolean;
     padding: string;
@@ -9,7 +9,7 @@ export interface ButtonPropsType {
     onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-export interface ButtonStyledType {
+export interface ButtonStyledInterface {
     padding: string;
     fontSize: string;
     applyWidth: boolean;

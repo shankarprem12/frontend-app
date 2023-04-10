@@ -17,6 +17,10 @@ export const RegisterPlayerForm = styled.form`
         flex-direction: column;
     }
 
+    span {
+        margin-bottom: -0.5rem;
+    }
+
     > p.invalid_form_error {
         margin-top: -20px;
     }
@@ -46,10 +50,6 @@ export const RegisterPlayerForm = styled.form`
     .label_for_radio {
         font-size: 14px;
         margin-left: 3px;
-    }
-
-    span {
-        margin-bottom: -0.5rem;
     }
 
     button[type="submit"] {
