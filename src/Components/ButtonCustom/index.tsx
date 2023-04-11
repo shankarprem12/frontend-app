@@ -19,6 +19,7 @@ function ButtonCustom({
                 padding={padding}
                 applyWidth={applyWidth}
                 fontSize={fontSize}
+                hasImage={name === "complete your profile" ? true : false}
                 onClick={onClick}
             >
                 {name === "complete your profile" ? (

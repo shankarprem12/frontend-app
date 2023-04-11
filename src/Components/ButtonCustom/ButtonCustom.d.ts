@@ -13,4 +13,5 @@ export interface ButtonStyledInterface {
     padding: string;
     fontSize: string;
     applyWidth: boolean;
+    hasImage?: boolean;
 }
