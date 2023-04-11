@@ -1,11 +1,35 @@
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
 import { WelcomeSection } from "./style";
 import { SectionWrapper } from "../../Style/style";
-
-import joinAsPlayer from "../../Assets/joinAsPlayer.png";
 import joinAsCoach from "../../Assets/joinAsCoach.png";
+import joinAsPlayer from "../../Assets/joinAsPlayer.png";
 import ButtonCustom from "../../Components/ButtonCustom";
+import { storeWelcomeUser } from "../../Redux/Slices/AuthSlice";
 
 function Welcome() {
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const [user, setUser] = useState<string>("");
+
+    const playerStyle = {
+        borderBottom: `1.5px solid ${
+            user === "player" ? "black" : "transparent"
+        }`,
+    };
+    const coachStyle = {
+        borderBottom: `1.5px solid ${
+            user === "coach" ? "black" : "transparent"
+        }`,
+    };
+
+    const handleWelcomeClick = (user: string) => {
+        dispatch(storeWelcomeUser(user));
+        setUser(user);
+    };
+
     return (
         <WelcomeSection>
             <header>
@@ -15,13 +39,19 @@ function Welcome() {
             <SectionWrapper>
                 <section>
                     <div>
-                        <button>
+                        <button
+                            style={playerStyle}
+                            onClick={() => handleWelcomeClick("player")}
+                        >
                             <img src={joinAsPlayer} alt="player" />
-                            <span>Join as a Player</span>
+                            <span>Player</span>
                         </button>
-                        <button>
-                            <img src={joinAsCoach} alt="player" />
-                            <span>Join as a Professional</span>
+                        <button
+                            style={coachStyle}
+                            onClick={() => handleWelcomeClick("coach")}
+                        >
+                            <img src={joinAsCoach} alt="coach" />
+                            <span>Professional</span>
                         </button>
                     </div>
                     <ButtonCustom
@@ -31,6 +61,7 @@ function Welcome() {
                         disabled={false}
                         applyWidth={false}
                         fontSize="14px"
+                        onClick={() => navigate("/authentication")}
                     />
                 </section>
             </SectionWrapper>

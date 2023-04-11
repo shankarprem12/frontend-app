@@ -1,13 +1,15 @@
 import { ButtonStyled } from "./style";
 import { ButtonPropsInterface } from "./ButtonCustom";
+import completeYourProfile from "../../Assets/completeYourProfile.svg";
 
 function ButtonCustom({
     name,
     type,
-    disabled,
     padding,
-    applyWidth,
     fontSize,
+    disabled,
+    applyWidth,
+    onClick,
 }: ButtonPropsInterface) {
     return (
         <>
@@ -17,7 +19,11 @@ function ButtonCustom({
                 padding={padding}
                 applyWidth={applyWidth}
                 fontSize={fontSize}
+                onClick={onClick}
             >
+                {name === "complete your profile" ? (
+                    <img src={completeYourProfile} />
+                ) : null}
                 {name}
             </ButtonStyled>
         </>

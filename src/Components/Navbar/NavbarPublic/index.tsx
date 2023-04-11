@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
-import ButtonCustom from "../ButtonCustom";
-import SearchBar from "../SearchBar";
+import { useNavigate } from "react-router-dom";
 
+import SearchBar from "../../SearchBar";
 import { NavbarMainHeader } from "./style";
-import target from "../../Assets/target.svg";
-import location from "../../Assets/location.svg";
-import mainLogo from "../../Assets/mainLogo.webp";
+import ButtonCustom from "../../ButtonCustom";
+import target from "../../../Assets/target.svg";
+import location from "../../../Assets/location.svg";
+import mainLogo from "../../../Assets/mainLogo.webp";
 
-function Navbar() {
+function NavbarPublic() {
+    const navigate = useNavigate();
     const [top, setTop] = useState(true);
 
     // NAVBAR SHADOW
@@ -22,7 +24,7 @@ function Navbar() {
     return (
         <NavbarMainHeader top={!top}>
             <nav>
-                <img src={mainLogo} alt="logo" />
+                <img onClick={() => navigate("/")} src={mainLogo} alt="logo" />
                 <SearchBar />
                 <div className="location-get-started">
                     <div>
@@ -42,6 +44,7 @@ function Navbar() {
                         disabled={false}
                         applyWidth={false}
                         fontSize="16px"
+                        onClick={() => navigate("welcome")}
                     />
                 </div>
             </nav>
@@ -49,4 +52,4 @@ function Navbar() {
     );
 }
 
-export default Navbar;
+export default NavbarPublic;

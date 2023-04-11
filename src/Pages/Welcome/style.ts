@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled from "styled-components";
 
 export const WelcomeSection = styled.section`
     width: 100%;
@@ -50,10 +50,10 @@ export const WelcomeSection = styled.section`
                     border-bottom: 1.5px solid transparent;
                     transition: 200ms ease all;
                 }
-                :hover span {
-                    border-bottom: 1.5px solid black;
-                }
+                // :hover span {
+                //     border-bottom: 1.5px solid black;
+                // }
             }
         }
     }
-`
+`;

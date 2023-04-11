@@ -9,6 +9,11 @@
     font-family: var(--fontPoppins);
 }
 
+main {
+    padding-top: 80px;
+    position: relative;
+}
+
 :root {
     --background-primary: white;
 
@@ -16,6 +21,10 @@
     --color-secondary: #f9f9f9;
     --color-third: #f8f8f8;
     --color-input-border: #d2d2d2;
+    --color-search-input: #24ccff33;
+    --color-home-bg: #283d6f;
+    --color-profile-header: #676767;
+    --color-progress-bar: #ff9900;
 
     --fontPoppins: "Poppins", sans-serif;
     --font100: 100;
@@ -36,7 +45,12 @@
     font-size: 10px !important;
 }
 
-/* OTP INPUT */
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* OTP INPUT LIBRARY */
 .otp-input-class-container > input:focus {
     border: 1px solid var(--color-primary) !important;
 }
@@ -64,7 +78,7 @@
     margin-left: 2rem;
 }
 
-/*  FORM CONTROL  */
+/*  FORM CONTROL FLAG */
 .form-control {
     width: 100% !important;
     padding: 1.4rem !important;

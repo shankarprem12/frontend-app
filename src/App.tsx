@@ -1,20 +1,29 @@
-import Home from "./Pages/Home";
-import Welcome from "./Pages/Welcome";
-import Navbar from "./Components/Navbar";
-import SignUpPhone from "./Pages/SignUp/SignUpPhone";
-import SignUpOtp from "./Pages/SignUp/SignUpOtp";
-import RegisterPlayer from "./Pages/Player/RegisterPlayer";
+import { Suspense } from "react";
+import { useLocation } from "react-router-dom";
+
+import Loader from "./Components/Loader";
+import PublicRoutes from "./Routes/PublicRoutes";
+import NavbarAuth from "./Components/Navbar/NavbarAuth";
+import NavbarPublic from "./Components/Navbar/NavbarPublic";
 
 function App() {
+    const urlLocation = useLocation();
+    const isHomePage = urlLocation.pathname === "/";
+    const isUserLogin = urlLocation.pathname.split("-")[1] === "profile";
+
     return (
         <>
-            <Navbar />
+            {isHomePage ? (
+                <NavbarPublic />
+            ) : isUserLogin ? (
+                <NavbarPublic />
+            ) : (
+                <NavbarAuth />
+            )}
             <main>
-                <Home />
-                <Welcome />
-                <SignUpPhone />
-                <SignUpOtp />
-                <RegisterPlayer />
+                <Suspense fallback={<Loader />}>
+                    <PublicRoutes />
+                </Suspense>
             </main>
         </>
     );
