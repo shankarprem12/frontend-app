@@ -1,5 +1,5 @@
-import styled from 'styled-components'
-import { SignUpPhoneInterface } from '../Pages/SignUp/SignUpPhone/SignUpPhone'
+import styled from "styled-components";
+import { SignUpStyledInterface } from "../Pages/Auth/AuthPhone/AuthPhone";
 
 export const SectionWrapper = styled.section`
     width: var(--card-width);
@@ -22,18 +22,18 @@ export const SectionWrapper = styled.section`
         background-color: white;
         border: 1px solid transparent;
     }
-`
+`;
 
-export const StyledInputDiv = styled.div < SignUpPhoneInterface > `
+export const StyledInputDiv = styled.div<SignUpStyledInterface>`
     input {
         outline: ${({ error }) =>
-            error ? '1px solid red' : '1px solid var(--color-input-border)'};
+            error ? "1px solid red" : "1px solid var(--color-input-border)"};
 
             :focus {
                 border: ${({ error }) =>
                     error
-                        ? '1px solid transparent'
-                        : '1px solid var(--color-primary)'};
+                        ? "1px solid transparent"
+                        : "1px solid var(--color-primary)"};
             }
         };
     }
@@ -59,4 +59,4 @@ export const StyledInputDiv = styled.div < SignUpPhoneInterface > `
     input[type="file"]::-webkit-file-upload-button:hover {
         box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.08);
     }
-`
+`;

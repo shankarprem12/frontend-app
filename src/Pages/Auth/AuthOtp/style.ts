@@ -1,8 +1,8 @@
-import styled from 'styled-components'
+import styled from "styled-components";
 
 export const SignUpOtpDiv = styled.div`
     padding: 7rem 5rem;
-    margin: 1.5rem 0 1rem;
+    margin: 3rem 0 1rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -34,4 +34,5 @@ export const SignUpOtpDiv = styled.div`
         :hover img {
             transform: translateX(3px);
         }
-    }`
+    }
+`;

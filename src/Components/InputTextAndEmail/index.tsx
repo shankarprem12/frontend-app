@@ -8,6 +8,7 @@ function InputTextAndEmail({
     errors,
     register,
     errorMsg,
+    placeholder,
 }: InputTextAndEmailInterface) {
     return (
         <StyledInputDiv error={errors}>
@@ -17,6 +18,7 @@ function InputTextAndEmail({
             <input
                 type={type}
                 id={id}
+                placeholder={placeholder}
                 {...register(id, {
                     required: errorMsg,
                     validate:
@@ -25,6 +27,11 @@ function InputTextAndEmail({
                                   /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(
                                       value
                                   ) || "Please enter Valid Email !!"
+                            : placeholder === "DD/MM/YYYY"
+                            ? (value: string) =>
+                                  /^(0[1-9]|[12][0-9]|3[01])[- /.](0[1-9]|1[012])[- /.](19|20)\d\d$/.test(
+                                      value
+                                  ) || "Please enter in DD/MM/YYYY format"
                             : null,
                 })}
             />

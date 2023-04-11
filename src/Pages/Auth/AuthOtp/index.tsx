@@ -1,16 +1,33 @@
-import { useEffect, useState } from "react";
 import OtpInput from "react-otp-input";
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { SignUpOtpDiv } from "./style";
+import { CountDownPropsInterface } from "./AuthOtp";
+import { SelectorInterface } from "../../../global";
 import { SectionWrapper } from "../../../Style/style";
-import { CountDownPropsInterface } from "./SignUpOtp";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
 
 function SignUpOtp() {
+    const navigate = useNavigate();
+    const selector = useSelector((store: SelectorInterface) => store);
+    const user = selector.authSlice.welcomeUser;
+    // console.log(selector);
+
     const [otp, setOtp] = useState<string>("");
     const [error, setError] = useState<boolean>(false);
     const [enableResendOtpBtn, setEnableResendOtpBtn] =
         useState<boolean>(false);
+
+    const handleOnChange = (inputValue: string) => {
+        setOtp(inputValue);
+        inputValue.length === 4
+            ? user === "player"
+                ? navigate("/player-registration")
+                : navigate("/coach-registration")
+            : null;
+    };
 
     return (
         <SectionWrapper>
@@ -21,7 +38,8 @@ function SignUpOtp() {
                 <OtpInput
                     value={otp}
                     numInputs={4}
-                    onChange={setOtp}
+                    onChange={handleOnChange}
+                    inputType="number"
                     inputStyle={{
                         border: "1px solid transparent",
                         outline: error
@@ -69,7 +87,7 @@ function CountDown({
     enableResendOtpBtn,
 }: CountDownPropsInterface) {
     const [minutes, setMinutes] = useState<number>(0);
-    const [seconds, setSeconds] = useState<number>(15);
+    const [seconds, setSeconds] = useState<number>(59);
 
     useEffect(() => {
         const interval = setInterval(() => {

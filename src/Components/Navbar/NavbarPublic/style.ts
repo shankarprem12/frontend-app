@@ -1,16 +1,16 @@
-import styled from 'styled-components'
-import { NavbarHeaderInterface } from './Navbar'
+import styled from "styled-components";
+import { NavbarHeaderInterface } from "./NavbarPublic";
 
-export const NavbarMainHeader = styled.header < NavbarHeaderInterface > `
+export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
     width: 100%;
     padding: 12px 60px;
-    position: sticky;
+    position: fixed;
     top: 0px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--background-primary);
-    box-shadow: ${({ top }) => (top ? '0 0 20px black' : 'none')};
+    background: black;
+    box-shadow: ${({ top }) => (top ? "0 0 20px black" : "none")};
     transition: all 300ms ease;
     z-index: 100;
 
@@ -41,13 +41,14 @@ export const NavbarMainHeader = styled.header < NavbarHeaderInterface > `
                     border: 1.5px solid transparent;
                     cursor: pointer;
                     transition: 100ms ease;
-                    color: var(--color-primary);
+                    color: white;
                     text-transform: capitalize;
                     width: 80px;
                     text-align: center;
                     -webkit-appearance: none;
                     -moz-appearance: none;
                     outline: 0;
+                    background: transparent;
                 }
 
                 img {
@@ -56,4 +57,4 @@ export const NavbarMainHeader = styled.header < NavbarHeaderInterface > `
             }
         }
     }
-`
+`;

@@ -1,7 +1,7 @@
-import styled from 'styled-components'
-import { SignUpStyledInterface } from './SignUpPhone'
+import styled from "styled-components";
+import { SignUpStyledInterface } from "./AuthPhone";
 
-export const SignUpPhoneDiv = styled.div < SignUpStyledInterface > `
+export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     border-radius: 12px;
     margin: 2rem 0 0;
     padding: 30px 40px;
@@ -41,16 +41,11 @@ export const SignUpPhoneDiv = styled.div < SignUpStyledInterface > `
                 border: 1px solid transparent;
                 outline: 0;
 
-                ::-webkit-outer-spin-button,
-                ::-webkit-inner-spin-button {
-                    -webkit-appearance: none;
-                    margin: 0;
-                }
                 :focus {
                     border: ${({ error }) =>
                         error
-                            ? '1px solid red'
-                            : '1px solid var(--color-primary)'};
+                            ? "1px solid red"
+                            : "1px solid var(--color-primary)"};
                 }
             }
 
@@ -79,10 +74,19 @@ export const SignUpPhoneDiv = styled.div < SignUpStyledInterface > `
                 font-size: 0.75rem;
                 font-weight: var(--font400);
 
-                a:hover {
-                    text-decoration: underline;
+                span {
+                    cursor: pointer;
+                    color: purple;
+                    text-transform: capitalize;
+
+                    :active {
+                        color: red;
+                    }
+                    :hover {
+                        text-decoration: underline;
+                    }
                 }
             }
         }
     }
-`
+`;

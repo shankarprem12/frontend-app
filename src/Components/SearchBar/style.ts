@@ -1,5 +1,5 @@
-import styled from 'styled-components'
-import searchIcon from '../../Assets/searchIcon.svg'
+import styled from "styled-components";
+import searchIcon from "../../Assets/searchIcon.svg";
 
 export const StyledSearchBar = styled.div`
     width: 60%;
@@ -17,22 +17,26 @@ export const StyledSearchBar = styled.div`
         width: 60%;
         color: var(--color-primary);
         text-transform: capitalize;
-        padding: 10px 10px 10px 35px;
+        padding: 10px 10px 10px 45px;
         outline: none;
         margin-bottom: 0;
         border-radius: 8px;
         transition: 100ms ease;
         border: 1.5px solid transparent;
-        background: url(${searchIcon}) 10px center no-repeat #f8f8ff;
+        background: url(${searchIcon}) 10px center no-repeat
+            var(--color-search-input);
 
         ::placeholder {
-            color: var(--color-primary);
+            color: var(--color-third);
+            font-weight: var(--font300);
         }
         :-ms-input-placeholder {
-            color: var(--color-primary);
+            color: var(--color-third);
+            font-weight: var(--font300);
         }
         ::-ms-input-placeholder {
-            color: var(--color-primary);
+            color: var(--color-third);
+            font-weight: var(--font300);
         }
         :focus {
             border: 1.5px solid var(--color-primary);
@@ -41,4 +45,4 @@ export const StyledSearchBar = styled.div`
             margin-right: 35px;
         }
     }
-`
+`;

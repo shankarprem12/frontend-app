@@ -1,11 +1,14 @@
-import { Controller, useForm } from "react-hook-form";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import ReactPhoneInput from "react-phone-input-2";
+import { Controller, useForm } from "react-hook-form";
 import "react-phone-input-2/lib/style.css";
 
 import { SignUpPhoneDiv } from "./style";
-import { SignUpPhoneInputInterface } from "./SignUpPhone";
+import { SPACE_BAR } from "../../../global";
 import { SectionWrapper } from "../../../Style/style";
 import backArrow from "../../../Assets/backArrow.svg";
+import { SignUpPhoneInputInterface } from "./AuthPhone";
 import ButtonCustom from "../../../Components/ButtonCustom";
 
 const defaultValues: SignUpPhoneInputInterface = {
@@ -13,6 +16,9 @@ const defaultValues: SignUpPhoneInputInterface = {
 };
 
 function SignUpPhone() {
+    const navigate = useNavigate();
+    const [isRegistered, setIsRegistered] = useState<string>("login");
+
     const {
         register,
         handleSubmit,
@@ -23,7 +29,13 @@ function SignUpPhone() {
 
     const onSubmit = (data: SignUpPhoneInputInterface) => {
         console.log("data", data);
+        navigate("otp");
         reset(defaultValues);
+    };
+
+    const handleIsRegistered = () => {
+        if (isRegistered === "login") setIsRegistered("sign up");
+        else if (isRegistered === "sign up") setIsRegistered("login");
     };
 
     return (
@@ -35,11 +47,17 @@ function SignUpPhone() {
                     )}
                 >
                     <header>
-                        <button type="button">
+                        <button type="button" onClick={() => navigate(-1)}>
                             <img src={backArrow} alt="back" />
                             <span>back</span>
                         </button>
-                        <h2>Enter your phone number!</h2>
+                        <h2>
+                            Enter your {SPACE_BAR}
+                            {isRegistered === "login"
+                                ? null
+                                : `registered${SPACE_BAR}`}
+                            phone number!
+                        </h2>
                         <Controller
                             control={control}
                             name="telNumber"
@@ -83,7 +101,12 @@ function SignUpPhone() {
                             fontSize="14px"
                         />
                         <p>
-                            Already have an Account? <a href="#">Login</a>
+                            {isRegistered === "login" ? "Already" : "Don't"}
+                            {SPACE_BAR}
+                            have an Account?
+                            <span onClick={handleIsRegistered}>
+                                {SPACE_BAR} {isRegistered}
+                            </span>
                         </p>
                     </footer>
                 </form>
