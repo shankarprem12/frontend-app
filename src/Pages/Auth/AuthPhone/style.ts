@@ -7,6 +7,10 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     padding: 30px 40px;
     transition: 200ms ease all;
 
+    #recaptcha-container {
+        display: none;
+    }
+
     > form {
         header {
             button {

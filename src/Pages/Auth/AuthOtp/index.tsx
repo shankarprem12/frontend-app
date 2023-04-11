@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { SignUpOtpDiv } from "./style";
+import { confirmObj } from "../AuthPhone";
 import { CountDownPropsInterface } from "./AuthOtp";
 import { SelectorInterface } from "../../../global";
 import { SectionWrapper } from "../../../Style/style";
@@ -12,21 +13,28 @@ import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
 function SignUpOtp() {
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
-    const user = selector.authSlice.welcomeUser;
-    // console.log(selector);
+    const navigateUser = selector.authSlice.welcomeUser;
 
     const [otp, setOtp] = useState<string>("");
     const [error, setError] = useState<boolean>(false);
     const [enableResendOtpBtn, setEnableResendOtpBtn] =
         useState<boolean>(false);
 
-    const handleOnChange = (inputValue: string) => {
+    const handleOnChange = async (inputValue: string) => {
         setOtp(inputValue);
-        inputValue.length === 4
-            ? user === "player"
-                ? navigate("/player-registration")
-                : navigate("/coach-registration")
-            : null;
+        if (inputValue.length === 6) {
+            try {
+                const request = await confirmObj.confirm(inputValue);
+                const token = request.user.accessToken;
+                if (token) {
+                    navigateUser === "player"
+                        ? navigate("/player-registration")
+                        : navigate("/coach-registration");
+                }
+            } catch (error) {
+                console.log(error);
+            }
+        }
     };
 
     return (
@@ -37,7 +45,7 @@ function SignUpOtp() {
                 <p>+91 98251 XXXXX</p>
                 <OtpInput
                     value={otp}
-                    numInputs={4}
+                    numInputs={6}
                     onChange={handleOnChange}
                     inputType="number"
                     inputStyle={{
@@ -45,16 +53,17 @@ function SignUpOtp() {
                         outline: error
                             ? "1px solid red"
                             : "1px solid var(--color-input-border)",
-                        width: "100%",
-                        padding: "20px",
                         marginBottom: "1rem",
+                        width: "3em",
+                        height: "3em",
+                        fontSize: "1.1rem",
                     }}
                     containerStyle={error ? "" : "otp-input-class-container"}
                     renderSeparator={<span>&nbsp;&nbsp;&nbsp;</span>}
                     renderInput={(props) => <input {...props} />}
                 />
                 <a
-                    href={enableResendOtpBtn ? "#" : "javascript:void(0)"}
+                    href={enableResendOtpBtn ? "#" : ""}
                     style={{
                         color: enableResendOtpBtn
                             ? "var(--color-primary)"

@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { NavbarHeaderInterface } from "./NavbarPublic";
+import { NavbarHeaderInterface } from "./Navbar";
 
 export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
     width: 100%;

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const SignUpOtpDiv = styled.div`
-    padding: 7rem 5rem;
+    padding: 7rem 2rem;
     margin: 3rem 0 1rem;
     display: flex;
     flex-direction: column;
