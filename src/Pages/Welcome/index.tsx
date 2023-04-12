@@ -26,7 +26,6 @@ function Welcome() {
 
     const handleContinue = () => {
         localStorage.setItem("userType", user);
-
         if (!user) {
             alert("Please select your choice before continue!");
             return;

@@ -66,8 +66,9 @@ function SignUpPhone() {
             }
         } catch (error) {
             console.log(error);
-            alert(error);
-            navigate("/");
+            navigate("otp");
+            // alert(error);
+            // navigate("/");
         }
     };
 

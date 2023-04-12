@@ -8,6 +8,8 @@ const AuthPhone = lazy(() => import("../Pages/Auth/AuthPhone"));
 const Registration = lazy(() => import("../Pages/Registration"));
 
 function LoggedOutRoute() {
+    console.log("logged out Route");
+
     const routes = useRoutes([
         {
             path: "*",

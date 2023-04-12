@@ -7,16 +7,19 @@ import ButtonCustom from "../ButtonCustom";
 import target from "../../Assets/target.svg";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
-import LogoutProfileButton from "../LogoutProfileButton";
+import ProfileButton from "../ProfileButton";
+import { useSelector } from "react-redux";
 
 function Navbar() {
-    const urlLocation = useLocation();
     const navigate = useNavigate();
+    const urlLocation = useLocation();
+    const selector: any = useSelector((store) => store);
+
     const [top, setTop] = useState(true);
 
     const isHomePage = urlLocation.pathname === "/";
-    const isUserLogin = urlLocation.pathname === "profile";
-    const authToken = localStorage.getItem("authToken");
+    const isUserLogin = urlLocation.pathname === "/profile";
+    const authToken = selector.authSlice?.userToken;
 
     // NAVBAR SHADOW
     useEffect(() => {
@@ -36,7 +39,7 @@ function Navbar() {
                     <>
                         <SearchBar />
                         <div className="location-get-started">
-                            <div>
+                            <div className="location-select">
                                 <img src={location} alt="location" />
                                 <select name="location" id="location_dropdown">
                                     <option value="delhi">delhi</option>
@@ -47,7 +50,7 @@ function Navbar() {
                                 <img src={target} alt="location" />
                             </div>
                             {authToken ? (
-                                <LogoutProfileButton />
+                                <ProfileButton />
                             ) : (
                                 <ButtonCustom
                                     type="button"

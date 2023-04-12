@@ -6,6 +6,8 @@ const Profile = lazy(() => import("../Pages/Profile"));
 const Registration = lazy(() => import("../Pages/Registration"));
 
 function LoggedInRoute() {
+    console.log("logged in Route");
+
     const routes = useRoutes([
         {
             path: "*",

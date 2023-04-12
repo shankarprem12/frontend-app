@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import OtpInput from "react-otp-input";
 
 import { SignUpOtpDiv } from "./style";
@@ -8,9 +8,11 @@ import { confirmObj } from "../AuthPhone";
 import { CountDownPropsInterface } from "./AuthOtp";
 import { SectionWrapper } from "../../../Style/style";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
+import { storeLoginToken } from "../../../Redux/Slices/AuthSlice";
 
 function SignUpOtp() {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const selector = useSelector((store: any) => store);
 
     const userType = localStorage.getItem("userType");
@@ -45,22 +47,23 @@ function SignUpOtp() {
     const handleOnChange = async (inputValue: string) => {
         setOtp(inputValue);
         if (inputValue.length === 6) {
-            setIsSubmitting(true);
-            setOtpError(false);
+            // setIsSubmitting(true);
+            // setOtpError(false);
 
-            try {
-                const request = await confirmObj.confirm(inputValue);
-                const token = request.user.accessToken;
-                if (token) {
-                    setIsSubmitting(false);
-                    setOtpError(false);
-                    localStorage.setItem("authToken", "token");
-                    navigate("registration");
-                }
-            } catch (error) {
-                setOtpError(true);
-                setIsSubmitting(false);
-            }
+            // try {
+            //     const request = await confirmObj.confirm(inputValue);
+            //     const token = request.user.accessToken;
+            // if (token) {
+            // setIsSubmitting(false);
+            // setOtpError(false);
+            localStorage.setItem("authToken", "token set to localStorage");
+            dispatch(storeLoginToken("token set to localStorage"));
+            navigate("registration");
+            // }
+            // } catch (error) {
+            //     setOtpError(true);
+            //     setIsSubmitting(false);
+            // }
         }
     };
 

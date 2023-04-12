@@ -8,19 +8,20 @@ import LoggedInRoute from "./Routes/LoggedInRoute";
 
 function App() {
     const dispatch = useDispatch();
-
-    // const selector = useSelector((store: any) => store);
-    // console.log("selector", selector?.authSlice.userType);
+    const selector = useSelector((store: any) => store);
 
     const userType = localStorage.getItem("userType");
     const isUserLoggedIn = localStorage.getItem("authToken");
 
     useLayoutEffect(() => {
-        if (userType && isUserLoggedIn) {
-            dispatch(storeUserType(userType));
-            dispatch(storeLoginToken(isUserLoggedIn));
-        }
-    }, []);
+        if (userType) dispatch(storeUserType(userType));
+        else dispatch(storeLoginToken(null));
+
+        if (isUserLoggedIn) dispatch(storeLoginToken(isUserLoggedIn));
+        else dispatch(storeLoginToken(null));
+    }, [selector]);
+
+    console.log(selector.authSlice);
 
     return (
         <>

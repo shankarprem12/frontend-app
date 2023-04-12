@@ -31,7 +31,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
             align-items: center;
             justify-content: flex-end;
 
-            div {
+            > div.location-select {
                 margin-right: 60px;
 
                 select {
