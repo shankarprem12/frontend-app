@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import { WelcomeSection } from "./style";
@@ -7,11 +6,9 @@ import { SectionWrapper } from "../../Style/style";
 import joinAsCoach from "../../Assets/joinAsCoach.png";
 import joinAsPlayer from "../../Assets/joinAsPlayer.png";
 import ButtonCustom from "../../Components/ButtonCustom";
-import { storeWelcomeUser } from "../../Redux/Slices/AuthSlice";
 
 function Welcome() {
     const navigate = useNavigate();
-    const dispatch = useDispatch();
     const [user, setUser] = useState<string>("");
 
     const playerStyle = {
@@ -25,9 +22,16 @@ function Welcome() {
         }`,
     };
 
-    const handleWelcomeClick = (user: string) => {
-        dispatch(storeWelcomeUser(user));
-        setUser(user);
+    const handleWelcomeClick = (user: string) => setUser(user);
+
+    const handleContinue = () => {
+        localStorage.setItem("userType", user);
+
+        if (!user) {
+            alert("Please select your choice before continue!");
+            return;
+        }
+        navigate("/authentication");
     };
 
     return (
@@ -61,7 +65,7 @@ function Welcome() {
                         disabled={false}
                         applyWidth={false}
                         fontSize="14px"
-                        onClick={() => navigate("/authentication")}
+                        onClick={handleContinue}
                     />
                 </section>
             </SectionWrapper>

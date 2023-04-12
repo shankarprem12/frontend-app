@@ -1,19 +1,11 @@
 import CircularProgress from "@mui/material/CircularProgress";
-import Box from "@mui/material/Box";
+import { LoaderContainer } from "./style";
 
 function Loader() {
-    const loaderStyle = {
-        display: "flex",
-        position: "absolute",
-        top: "50%",
-        left: "50%",
-        transform: "translate(-50%, -50%)",
-    };
-
     return (
-        <Box sx={loaderStyle}>
+        <LoaderContainer>
             <CircularProgress />
-        </Box>
+        </LoaderContainer>
     );
 }
 

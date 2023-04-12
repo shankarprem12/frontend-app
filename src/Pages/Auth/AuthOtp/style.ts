@@ -21,6 +21,11 @@ export const SignUpOtpDiv = styled.div`
         font-weight: var(--font600);
     }
 
+    p.invalid_form_error {
+        font-size: 14px !important;
+        margin-bottom: 1rem;
+    }
+
     a {
         display: flex;
         width: max-content;
@@ -34,5 +39,10 @@ export const SignUpOtpDiv = styled.div`
         :hover img {
             transform: translateX(3px);
         }
+    }
+
+    input[type="number"]:disabled {
+        background-color: var(--color-third);
+        cursor: not-allowed;
     }
 `;

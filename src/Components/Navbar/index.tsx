@@ -7,6 +7,7 @@ import ButtonCustom from "../ButtonCustom";
 import target from "../../Assets/target.svg";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
+import LogoutProfileButton from "../LogoutProfileButton";
 
 function Navbar() {
     const urlLocation = useLocation();
@@ -15,6 +16,7 @@ function Navbar() {
 
     const isHomePage = urlLocation.pathname === "/";
     const isUserLogin = urlLocation.pathname.split("-")[1] === "profile";
+    const authToken = localStorage.getItem("authToken");
 
     // NAVBAR SHADOW
     useEffect(() => {
@@ -44,15 +46,19 @@ function Navbar() {
                                 </select>
                                 <img src={target} alt="location" />
                             </div>
-                            <ButtonCustom
-                                type="button"
-                                name="get started"
-                                padding="10px 20px"
-                                disabled={false}
-                                applyWidth={false}
-                                fontSize="16px"
-                                onClick={() => navigate("welcome")}
-                            />
+                            {authToken ? (
+                                <LogoutProfileButton />
+                            ) : (
+                                <ButtonCustom
+                                    type="button"
+                                    name="get started"
+                                    padding="10px 20px"
+                                    disabled={false}
+                                    applyWidth={false}
+                                    fontSize="16px"
+                                    onClick={() => navigate("welcome")}
+                                />
+                            )}
                         </div>
                     </>
                 )}

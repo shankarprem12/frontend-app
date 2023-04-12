@@ -3,7 +3,7 @@ import { AuthInterface } from "./Slices";
 
 const initialState: AuthInterface = {
     userToken: null,
-    welcomeUser: "",
+    userType: null,
 };
 
 const authSlice: Slice = createSlice({
@@ -14,12 +14,12 @@ const authSlice: Slice = createSlice({
         storeLoginToken: (state, action) => {
             state.userToken = action.payload;
         },
-        storeWelcomeUser: (state, action) => {
-            state.welcomeUser = action.payload;
+        storeUserType: (state, action) => {
+            state.userType = action.payload;
         },
     },
 });
 
-export const { storeWelcomeUser, storeLoginToken, logoutAction } =
+export const { storeLoginToken, logoutAction, storeUserType } =
     authSlice.actions;
 export default authSlice.reducer;
