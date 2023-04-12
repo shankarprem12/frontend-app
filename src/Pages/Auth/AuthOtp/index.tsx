@@ -48,11 +48,6 @@ function SignUpOtp() {
             setIsSubmitting(true);
             setOtpError(false);
 
-            // if (userToken) {
-            //     userType === "player"
-            //         ? navigate("/player-profile")
-            //         : navigate("/coach-profile");
-            // } else {
             try {
                 const request = await confirmObj.confirm(inputValue);
                 const token = request.user.accessToken;
@@ -60,15 +55,12 @@ function SignUpOtp() {
                     setIsSubmitting(false);
                     setOtpError(false);
                     localStorage.setItem("authToken", "token");
-                    userType === "player"
-                        ? navigate("/player-registration")
-                        : navigate("/coach-registration");
+                    navigate("registration");
                 }
             } catch (error) {
                 setOtpError(true);
                 setIsSubmitting(false);
             }
-            // }
         }
     };
 

@@ -15,7 +15,7 @@ function Navbar() {
     const [top, setTop] = useState(true);
 
     const isHomePage = urlLocation.pathname === "/";
-    const isUserLogin = urlLocation.pathname.split("-")[1] === "profile";
+    const isUserLogin = urlLocation.pathname === "profile";
     const authToken = localStorage.getItem("authToken");
 
     // NAVBAR SHADOW

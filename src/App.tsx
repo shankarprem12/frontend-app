@@ -2,8 +2,9 @@ import { Suspense, useLayoutEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Loader from "./Components/Loader";
 import Navbar from "./Components/Navbar";
-import PublicRoutes from "./Routes/PublicRoutes";
+import LoggedOutRoute from "./Routes/LoggedOutRoute";
 import { storeLoginToken, storeUserType } from "./Redux/Slices/AuthSlice";
+import LoggedInRoute from "./Routes/LoggedInRoute";
 
 function App() {
     const dispatch = useDispatch();
@@ -11,9 +12,10 @@ function App() {
     // const selector = useSelector((store: any) => store);
     // console.log("selector", selector?.authSlice.userType);
 
+    const userType = localStorage.getItem("userType");
+    const isUserLoggedIn = localStorage.getItem("authToken");
+
     useLayoutEffect(() => {
-        const userType = localStorage.getItem("userType");
-        const isUserLoggedIn = localStorage.getItem("authToken");
         if (userType && isUserLoggedIn) {
             dispatch(storeUserType(userType));
             dispatch(storeLoginToken(isUserLoggedIn));
@@ -25,7 +27,7 @@ function App() {
             <Navbar />
             <main>
                 <Suspense fallback={<Loader />}>
-                    <PublicRoutes />
+                    {isUserLoggedIn ? <LoggedInRoute /> : <LoggedOutRoute />}
                 </Suspense>
             </main>
         </>
