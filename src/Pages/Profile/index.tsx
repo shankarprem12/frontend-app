@@ -1,16 +1,12 @@
 import PlayerProfile from "../Player/ProfilePlayer";
 import CoachProfile from "../Coach/ProfileCoach";
-import { useEffect } from "react";
-import { useNavigate } from "react-router";
+import { useSelector } from "react-redux";
+import { SelectorInterface } from "../..";
 
 function Profile() {
-    const navigate = useNavigate();
-    const userType = localStorage.getItem("userType");
-    const authToken = localStorage.getItem("authToken");
+    const selector = useSelector((store: SelectorInterface) => store);
 
-    useEffect(() => {
-        if (!authToken) navigate("/");
-    }, []);
+    const userType = selector.authSlice.userType;
 
     return <>{userType === "player" ? <PlayerProfile /> : <CoachProfile />}</>;
 }

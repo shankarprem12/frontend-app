@@ -1,25 +1,29 @@
+import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import SearchBar from "../SearchBar";
+import { SelectorInterface } from "../..";
 import { NavbarMainHeader } from "./style";
 import ButtonCustom from "../ButtonCustom";
+import ProfileButton from "../ProfileButton";
 import target from "../../Assets/target.svg";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
-import ProfileButton from "../ProfileButton";
-import { useSelector } from "react-redux";
 
 function Navbar() {
     const navigate = useNavigate();
     const urlLocation = useLocation();
-    const selector: any = useSelector((store) => store);
+    const selector = useSelector((store: SelectorInterface) => store);
 
     const [top, setTop] = useState(true);
 
     const isHomePage = urlLocation.pathname === "/";
-    const isUserLogin = urlLocation.pathname === "/profile";
+    const isProfilePage = urlLocation.pathname === "/profile";
+    const isRegistrationPage = urlLocation.pathname === "/registration";
+
     const authToken = selector.authSlice?.userToken;
+    const IsRegistered = selector.authSlice?.userIsRegistered;
 
     // NAVBAR SHADOW
     useEffect(() => {
@@ -33,9 +37,17 @@ function Navbar() {
     return (
         <NavbarMainHeader top={!top}>
             <nav>
-                <img onClick={() => navigate("/")} src={mainLogo} alt="logo" />
+                <img
+                    onClick={() =>
+                        isRegistrationPage && !IsRegistered
+                            ? null
+                            : navigate("/")
+                    }
+                    src={mainLogo}
+                    alt="logo"
+                />
 
-                {(isHomePage || isUserLogin) && (
+                {(isHomePage || isProfilePage) && (
                     <>
                         <SearchBar />
                         <div className="location-get-started">
@@ -49,7 +61,7 @@ function Navbar() {
                                 </select>
                                 <img src={target} alt="location" />
                             </div>
-                            {authToken ? (
+                            {authToken && IsRegistered ? (
                                 <ProfileButton />
                             ) : (
                                 <ButtonCustom
@@ -59,7 +71,11 @@ function Navbar() {
                                     disabled={false}
                                     applyWidth={false}
                                     fontSize="16px"
-                                    onClick={() => navigate("welcome")}
+                                    onClick={() =>
+                                        authToken && !IsRegistered
+                                            ? navigate("registration")
+                                            : navigate("welcome")
+                                    }
                                 />
                             )}
                         </div>

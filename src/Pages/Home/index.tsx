@@ -1,20 +1,20 @@
+import { StyledCardImage, HomeSection } from "./style";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper";
+import Card from "../../Components/Card";
 import "swiper/css/navigation";
 import "swiper/css";
-import { StyledCardImage, HomeSection } from "./style";
-import Card from "../../Components/Card";
 
-import BasketBall from "../../Assets/SportsCategory/BasketBall.png";
-import Athletics from "../../Assets/SportsCategory/Athletics.png";
-import Badminton from "../../Assets/SportsCategory/Badminton.png";
-import Boxing from "../../Assets/SportsCategory/Boxing.png";
 import Chess from "../../Assets/SportsCategory/Chess.png";
-import Football from "../../Assets/SportsCategory/Football.png";
+import Boxing from "../../Assets/SportsCategory/Boxing.png";
 import Hockey from "../../Assets/SportsCategory/Hockey.png";
 import Karate from "../../Assets/SportsCategory/Karate.png";
 import Skating from "../../Assets/SportsCategory/Skating.png";
+import Football from "../../Assets/SportsCategory/Football.png";
+import Athletics from "../../Assets/SportsCategory/Athletics.png";
+import Badminton from "../../Assets/SportsCategory/Badminton.png";
 import Wrestling from "../../Assets/SportsCategory/Wrestling.png";
+import BasketBall from "../../Assets/SportsCategory/BasketBall.png";
 import sportsCategoryArrow from "../../Assets/SportsCategory/sportsCategoryArrow.svg";
 
 const sportsArray = [

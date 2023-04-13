@@ -1,5 +1,6 @@
-import { useEffect } from "react";
+import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 import { RegisterPlayerForm } from "./style";
 import { SectionWrapper } from "../../../Style/style";
@@ -7,34 +8,36 @@ import { RegisterPlayerInterface } from "./RegisterPlayer";
 import InputRadio from "../../../Components/InputRadio";
 import ButtonCustom from "../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../Components/InputTextAndEmail";
-import { useNavigate } from "react-router-dom";
+import InputSelectOption from "../../../Components/InputSelectOption";
+import { storeIsRegistered } from "../../../Redux/Slices/AuthSlice";
 
 const defaultValues: RegisterPlayerInterface = {
     playerFullName: "",
     playerDob: "",
     playerEmail: "",
     playerGender: "",
+    playerPreferredSports: "",
 };
 
+const sportsArray = ["Athletics", "Badminton", "Cricket", "Hockey"];
+
 function RegisterPlayer() {
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+
     const {
         register,
         handleSubmit,
         reset,
-        formState,
-        formState: { errors, isSubmitSuccessful },
+        formState: { errors },
     } = useForm<RegisterPlayerInterface>({ defaultValues });
-
-    const navigate = useNavigate();
 
     const onSubmit = async (data: RegisterPlayerInterface) => {
         console.log("data", data);
-        navigate("/player-profile");
+        reset(defaultValues);
+        dispatch(storeIsRegistered(true));
+        navigate("/profile", { replace: true });
     };
-
-    useEffect(() => {
-        if (isSubmitSuccessful) reset(defaultValues);
-    }, [isSubmitSuccessful, formState]);
 
     return (
         <SectionWrapper>
@@ -91,7 +94,7 @@ function RegisterPlayer() {
                 ) : null}
                 {/****** GENDER ENDS ******/}
 
-                {/****** E-MAIL ENDS ******/}
+                {/****** E-MAIL ******/}
                 <InputTextAndEmail
                     register={register}
                     errors={errors.playerEmail?.message || ""}
@@ -101,6 +104,17 @@ function RegisterPlayer() {
                     type="email"
                 />
                 {/****** E-MAIL ENDS ******/}
+
+                {/****** PREFERRED SPORTS ******/}
+                <InputSelectOption
+                    label="Preferred Sports"
+                    register={register}
+                    registerWith="playerPreferredSports"
+                    errorMsg="* This field is required"
+                    array={sportsArray}
+                    errors={errors.playerPreferredSports?.message || ""}
+                />
+                {/****** PREFERRED SPORTS ENDS ******/}
 
                 <ButtonCustom
                     type="submit"

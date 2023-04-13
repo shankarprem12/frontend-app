@@ -1,34 +1,60 @@
-import { Suspense, useLayoutEffect } from "react";
+import { Suspense, useEffect, useLayoutEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
+import { SelectorInterface } from ".";
 import Loader from "./Components/Loader";
 import Navbar from "./Components/Navbar";
-import LoggedOutRoute from "./Routes/LoggedOutRoute";
-import { storeLoginToken, storeUserType } from "./Redux/Slices/AuthSlice";
 import LoggedInRoute from "./Routes/LoggedInRoute";
+import LoggedOutRoute from "./Routes/LoggedOutRoute";
+import {
+    storeAuthToken,
+    storeIsRegistered,
+    storeUserType,
+} from "./Redux/Slices/AuthSlice";
 
 function App() {
     const dispatch = useDispatch();
-    const selector = useSelector((store: any) => store);
+    const selector = useSelector((store: SelectorInterface) => store);
+
+    const authToken = selector.authSlice.userToken;
+    const userIsRegistered = selector.authSlice.userIsRegistered;
 
     const userType = localStorage.getItem("userType");
     const isUserLoggedIn = localStorage.getItem("authToken");
+    const IsRegistered =
+        localStorage.getItem("userIsRegistered") &&
+        JSON.parse(localStorage.getItem("userIsRegistered") ?? "");
 
     useLayoutEffect(() => {
-        if (userType) dispatch(storeUserType(userType));
-        else dispatch(storeLoginToken(null));
+        if (userType) {
+            dispatch(storeUserType(userType));
+        } else {
+            dispatch(storeUserType(null));
+        }
 
-        if (isUserLoggedIn) dispatch(storeLoginToken(isUserLoggedIn));
-        else dispatch(storeLoginToken(null));
-    }, [selector]);
+        if (isUserLoggedIn) {
+            dispatch(storeAuthToken(isUserLoggedIn));
+        } else {
+            dispatch(storeAuthToken(null));
+        }
 
-    console.log(selector.authSlice);
+        if (IsRegistered) {
+            dispatch(storeIsRegistered(IsRegistered));
+        } else {
+            dispatch(storeIsRegistered(false));
+        }
+    }, []);
 
     return (
         <>
             <Navbar />
             <main>
                 <Suspense fallback={<Loader />}>
-                    {isUserLoggedIn ? <LoggedInRoute /> : <LoggedOutRoute />}
+                    {authToken && userIsRegistered ? (
+                        <LoggedInRoute />
+                    ) : (
+                        <LoggedOutRoute />
+                    )}
                 </Suspense>
             </main>
         </>

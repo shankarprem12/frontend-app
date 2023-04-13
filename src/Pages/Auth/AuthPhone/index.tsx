@@ -3,17 +3,18 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import ReactPhoneInput from "react-phone-input-2";
 import { Controller, useForm } from "react-hook-form";
-import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
-import "react-phone-input-2/lib/style.css";
 
+import "react-phone-input-2/lib/style.css";
 import { SignUpPhoneDiv } from "./style";
 import { SPACE_BAR } from "../../../global";
 import { auth } from "../../../Lib/firebase";
+import { SelectorInterface } from "../../..";
+import Loader from "../../../Components/Loader";
 import { SectionWrapper } from "../../../Style/style";
 import backArrow from "../../../Assets/backArrow.svg";
 import { SignUpPhoneInputInterface } from "./AuthPhone";
-import Loader from "../../../Components/Loader";
 import ButtonCustom from "../../../Components/ButtonCustom";
+import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 
 const defaultValues: SignUpPhoneInputInterface = {
     telNumber: "",
@@ -23,15 +24,15 @@ export let confirmObj: any;
 
 function SignUpPhone() {
     const navigate = useNavigate();
-    const selector = useSelector((store: any) => store);
+    const selector = useSelector((store: SelectorInterface) => store);
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [isRegistered, setIsRegistered] = useState<string>("login");
 
     useLayoutEffect(() => {
-        const navigateUser = selector.authSlice?.userType;
-        const isUserLoggedIn = selector.authSlice?.userToken;
-        if (navigateUser && isUserLoggedIn) navigate("/");
+        const userType = selector.authSlice?.userType;
+        const userToken = selector.authSlice?.userToken;
+        if (userType && userToken) navigate("/");
     }, []);
 
     const handleIsRegistered = () => {

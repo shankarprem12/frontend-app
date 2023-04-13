@@ -1,5 +1,6 @@
-import { useEffect } from "react";
+import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 import { RegisterPlayerForm } from "./style";
 import { SectionWrapper } from "../../../Style/style";
@@ -7,39 +8,38 @@ import { RegisterCoachInterface } from "./RegisterCoach";
 import InputRadio from "../../../Components/InputRadio";
 import ButtonCustom from "../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../Components/InputTextAndEmail";
-import { useNavigate } from "react-router-dom";
+import InputSelectOption from "../../../Components/InputSelectOption";
+import { storeIsRegistered } from "../../../Redux/Slices/AuthSlice";
 
 const defaultValues: RegisterCoachInterface = {
     coachFullName: "",
     coachDob: "",
-    coachEmail: "",
     coachGender: "",
-
-    // REMAINING
+    coachEmail: "",
     coachSportsExpertise: "",
-    coachAcademyDetails: "",
+    coachCity: "",
     coachLocation: "",
 };
 
+const sportsArray = ["Athletics", "Badminton", "Cricket", "Hockey"];
+
 function RegisterCoach() {
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+
     const {
         register,
         handleSubmit,
         reset,
-        formState,
-        formState: { errors, isSubmitSuccessful },
+        formState: { errors },
     } = useForm<RegisterCoachInterface>({ defaultValues });
-
-    const navigate = useNavigate();
 
     const onSubmit = async (data: RegisterCoachInterface) => {
         console.log("data", data);
-        navigate("/coach-profile");
+        reset(defaultValues);
+        dispatch(storeIsRegistered(true));
+        navigate("/profile", { replace: true });
     };
-
-    useEffect(() => {
-        if (isSubmitSuccessful) reset(defaultValues);
-    }, [isSubmitSuccessful, formState]);
 
     return (
         <SectionWrapper>
@@ -106,6 +106,39 @@ function RegisterCoach() {
                     type="email"
                 />
                 {/****** E-MAIL ENDS ******/}
+
+                {/****** SPORTS EXPERTISE ******/}
+                <InputSelectOption
+                    label="Sports Expertise"
+                    register={register}
+                    registerWith="coachSportsExpertise"
+                    errorMsg="* Please select your sport"
+                    array={sportsArray}
+                    errors={errors.coachSportsExpertise?.message || ""}
+                />
+                {/****** SPORTS EXPERTISE ENDS ******/}
+
+                {/****** CITY ******/}
+                <InputSelectOption
+                    label="City"
+                    register={register}
+                    registerWith="coachCity"
+                    errorMsg="* Please select your city"
+                    array={sportsArray}
+                    errors={errors.coachCity?.message || ""}
+                />
+                {/****** CITY ENDS ******/}
+
+                {/****** LOCATION ******/}
+                <InputSelectOption
+                    label="Location"
+                    register={register}
+                    registerWith="coachLocation"
+                    errorMsg="* Please select your location"
+                    array={sportsArray}
+                    errors={errors.coachLocation?.message || ""}
+                />
+                {/****** LOCATION ENDS ******/}
 
                 <ButtonCustom
                     type="submit"

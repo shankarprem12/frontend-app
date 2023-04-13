@@ -17,6 +17,7 @@ function ProfileButton() {
     const handleLogout = () => {
         localStorage.removeItem("userType");
         localStorage.removeItem("authToken");
+        localStorage.removeItem("userIsRegistered");
         dispatch(logoutAction(""));
         navigate("/");
     };

@@ -1,33 +1,24 @@
-import { useEffect, useLayoutEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import OtpInput from "react-otp-input";
+import { useNavigate } from "react-router-dom";
 
 import { SignUpOtpDiv } from "./style";
 import { confirmObj } from "../AuthPhone";
 import { CountDownPropsInterface } from "./AuthOtp";
 import { SectionWrapper } from "../../../Style/style";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
-import { storeLoginToken } from "../../../Redux/Slices/AuthSlice";
+import { storeAuthToken } from "../../../Redux/Slices/AuthSlice";
 
 function SignUpOtp() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const selector = useSelector((store: any) => store);
-
-    const userType = localStorage.getItem("userType");
-    const userToken = selector.authSlice?.userToken;
 
     const [otp, setOtp] = useState<string>("");
     const [otpError, setOtpError] = useState<boolean>(false);
     const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
     const [enableResendOtpBtn, setEnableResendOtpBtn] =
         useState<boolean>(false);
-
-    useLayoutEffect(() => {
-        if (userType && userToken) navigate("/");
-        history.forward();
-    }, []);
 
     useEffect(() => {
         window.addEventListener("beforeunload", handleBeforeUnload);
@@ -53,12 +44,12 @@ function SignUpOtp() {
             // try {
             //     const request = await confirmObj.confirm(inputValue);
             //     const token = request.user.accessToken;
-            // if (token) {
-            // setIsSubmitting(false);
-            // setOtpError(false);
-            localStorage.setItem("authToken", "token set to localStorage");
-            dispatch(storeLoginToken("token set to localStorage"));
-            navigate("registration");
+            //     if (token) {
+            setIsSubmitting(false);
+            setOtpError(false);
+            localStorage.setItem("authToken", "token");
+            dispatch(storeAuthToken("token"));
+            navigate("/registration", { replace: true });
             // }
             // } catch (error) {
             //     setOtpError(true);

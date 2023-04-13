@@ -4,6 +4,7 @@ import { AuthInterface } from "./Slices";
 const initialState: AuthInterface = {
     userToken: null,
     userType: null,
+    userIsRegistered: false,
 };
 
 const authSlice: Slice = createSlice({
@@ -11,15 +12,26 @@ const authSlice: Slice = createSlice({
     initialState,
     reducers: {
         logoutAction: (): AuthInterface => initialState,
-        storeLoginToken: (state, action) => {
+        storeAuthToken: (state, action: any) => {
             state.userToken = action.payload;
         },
         storeUserType: (state, action) => {
             state.userType = action.payload;
         },
+        storeIsRegistered: (state, action) => {
+            localStorage.setItem(
+                "userIsRegistered",
+                JSON.stringify(action.payload)
+            );
+            state.userIsRegistered = action.payload;
+        },
     },
 });
 
-export const { storeLoginToken, logoutAction, storeUserType } =
-    authSlice.actions;
+export const {
+    storeAuthToken,
+    logoutAction,
+    storeUserType,
+    storeIsRegistered,
+} = authSlice.actions;
 export default authSlice.reducer;

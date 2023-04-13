@@ -4,16 +4,6 @@ export interface RegisterCoachInterface {
     coachGender: string;
     coachEmail: string;
     coachSportsExpertise: string;
-    coachAcademyDetails: string;
+    coachCity: string;
     coachLocation: string;
-    
-    // coachAddress: string;
-    // idProof: {
-    //     idProofName: string;
-    //     idProofFile: File | null;
-    // };
-    // pastInjuries: File | null;
-    // healthIssues: string;
-    // goals: string;
-    // vaccinationCertificate: File | null;
 }

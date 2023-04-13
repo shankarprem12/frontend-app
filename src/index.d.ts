@@ -1,9 +1,5 @@
-import { RecaptchaVerifier } from "firebase/auth";
-export {};
+import { AuthInterface } from "./Redux/Slices/Slices";
 
-declare global {
-    interface Window {
-        recaptchaVerifier: RecaptchaVerifier;
-        confirmationResult: any;
-    }
+export interface SelectorInterface {
+    authSlice: AuthInterface;
 }

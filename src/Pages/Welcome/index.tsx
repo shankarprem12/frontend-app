@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import { WelcomeSection } from "./style";
@@ -6,9 +7,11 @@ import { SectionWrapper } from "../../Style/style";
 import joinAsCoach from "../../Assets/joinAsCoach.png";
 import joinAsPlayer from "../../Assets/joinAsPlayer.png";
 import ButtonCustom from "../../Components/ButtonCustom";
+import { storeUserType } from "../../Redux/Slices/AuthSlice";
 
 function Welcome() {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const [user, setUser] = useState<string>("");
 
     const playerStyle = {
@@ -22,10 +25,9 @@ function Welcome() {
         }`,
     };
 
-    const handleWelcomeClick = (user: string) => setUser(user);
-
     const handleContinue = () => {
         localStorage.setItem("userType", user);
+        dispatch(storeUserType(user));
         if (!user) {
             alert("Please select your choice before continue!");
             return;
@@ -44,14 +46,14 @@ function Welcome() {
                     <div>
                         <button
                             style={playerStyle}
-                            onClick={() => handleWelcomeClick("player")}
+                            onClick={() => setUser("player")}
                         >
                             <img src={joinAsPlayer} alt="player" />
                             <span>Player</span>
                         </button>
                         <button
                             style={coachStyle}
-                            onClick={() => handleWelcomeClick("coach")}
+                            onClick={() => setUser("coach")}
                         >
                             <img src={joinAsCoach} alt="coach" />
                             <span>Professional</span>
