@@ -6,7 +6,7 @@ const Profile = lazy(() => import("../Pages/Profile"));
 const Registration = lazy(() => import("../Pages/Registration"));
 
 function LoggedInRoute() {
-    console.log("logged in Route");
+    // console.log("logged in Route");
 
     const routes = useRoutes([
         {
@@ -21,10 +21,10 @@ function LoggedInRoute() {
                     path: "",
                     element: <Home />,
                 },
-                {
-                    path: "registration",
-                    element: <Registration />,
-                },
+                // {
+                //     path: "registration",
+                //     element: <Registration />,
+                // },
                 {
                     path: "profile",
                     element: <Profile />,

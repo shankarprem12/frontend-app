@@ -1,10 +1,12 @@
 import { createSlice, Slice } from "@reduxjs/toolkit";
 import { AuthInterface } from "./Slices";
+import { setUserAuthDetailsInLocalStorage } from "../../global";
 
 const initialState: AuthInterface = {
-    userToken: null,
-    userType: null,
-    userIsRegistered: false,
+    userType: "",
+    userToken: "",
+    userMobileNo: "",
+    userIsFormFilled: false,
 };
 
 const authSlice: Slice = createSlice({
@@ -12,18 +14,25 @@ const authSlice: Slice = createSlice({
     initialState,
     reducers: {
         logoutAction: (): AuthInterface => initialState,
-        storeAuthToken: (state, action: any) => {
+
+        storeAuthToken: (state, action) => {
+            setUserAuthDetailsInLocalStorage("userAuthToken", action.payload);
             state.userToken = action.payload;
         },
+
         storeUserType: (state, action) => {
+            setUserAuthDetailsInLocalStorage("userType", action.payload);
             state.userType = action.payload;
         },
-        storeIsRegistered: (state, action) => {
-            localStorage.setItem(
-                "userIsRegistered",
-                JSON.stringify(action.payload)
-            );
-            state.userIsRegistered = action.payload;
+
+        storeIsFormFilled: (state, action) => {
+            setUserAuthDetailsInLocalStorage("userIsFormFilled", action.payload);
+            state.userIsFormFilled = action.payload;
+        },
+
+        storeUserMobileNo: (state, action) => {
+            setUserAuthDetailsInLocalStorage("userMobileNo", action.payload);
+            state.userMobileNo = action.payload;
         },
     },
 });
@@ -32,6 +41,7 @@ export const {
     storeAuthToken,
     logoutAction,
     storeUserType,
-    storeIsRegistered,
+    storeIsFormFilled,
+    storeUserMobileNo,
 } = authSlice.actions;
 export default authSlice.reducer;

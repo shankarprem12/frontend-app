@@ -8,6 +8,7 @@ import joinAsCoach from "../../Assets/joinAsCoach.png";
 import joinAsPlayer from "../../Assets/joinAsPlayer.png";
 import ButtonCustom from "../../Components/ButtonCustom";
 import { storeUserType } from "../../Redux/Slices/AuthSlice";
+import { openAlert } from "../../Redux/Slices/SnackbarSlice";
 
 function Welcome() {
     const navigate = useNavigate();
@@ -26,13 +27,17 @@ function Welcome() {
     };
 
     const handleContinue = () => {
-        localStorage.setItem("userType", user);
         dispatch(storeUserType(user));
         if (!user) {
-            alert("Please select your choice before continue!");
+            dispatch(
+                openAlert({
+                    message: "Please select your choice before continue!",
+                    severity: "error",
+                })
+            );
             return;
         }
-        navigate("/authentication");
+        navigate("/authentication", { replace: true });
     };
 
     return (

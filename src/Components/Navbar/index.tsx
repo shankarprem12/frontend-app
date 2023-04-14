@@ -7,6 +7,7 @@ import { SelectorInterface } from "../..";
 import { NavbarMainHeader } from "./style";
 import ButtonCustom from "../ButtonCustom";
 import ProfileButton from "../ProfileButton";
+
 import target from "../../Assets/target.svg";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
@@ -20,10 +21,9 @@ function Navbar() {
 
     const isHomePage = urlLocation.pathname === "/";
     const isProfilePage = urlLocation.pathname === "/profile";
-    const isRegistrationPage = urlLocation.pathname === "/registration";
 
     const authToken = selector.authSlice?.userToken;
-    const IsRegistered = selector.authSlice?.userIsRegistered;
+    const isFormFilled = selector.authSlice?.userIsFormFilled;
 
     // NAVBAR SHADOW
     useEffect(() => {
@@ -37,15 +37,7 @@ function Navbar() {
     return (
         <NavbarMainHeader top={!top}>
             <nav>
-                <img
-                    onClick={() =>
-                        isRegistrationPage && !IsRegistered
-                            ? null
-                            : navigate("/")
-                    }
-                    src={mainLogo}
-                    alt="logo"
-                />
+                <img onClick={() => navigate("/")} src={mainLogo} alt="logo" />
 
                 {(isHomePage || isProfilePage) && (
                     <>
@@ -61,7 +53,7 @@ function Navbar() {
                                 </select>
                                 <img src={target} alt="location" />
                             </div>
-                            {authToken && IsRegistered ? (
+                            {authToken && isFormFilled ? (
                                 <ProfileButton />
                             ) : (
                                 <ButtonCustom
@@ -71,11 +63,7 @@ function Navbar() {
                                     disabled={false}
                                     applyWidth={false}
                                     fontSize="16px"
-                                    onClick={() =>
-                                        authToken && !IsRegistered
-                                            ? navigate("registration")
-                                            : navigate("welcome")
-                                    }
+                                    onClick={() => navigate("welcome")}
                                 />
                             )}
                         </div>

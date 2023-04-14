@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useLayoutEffect } from "react";
+import { Suspense, useLayoutEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { SelectorInterface } from ".";
@@ -8,49 +8,45 @@ import LoggedInRoute from "./Routes/LoggedInRoute";
 import LoggedOutRoute from "./Routes/LoggedOutRoute";
 import {
     storeAuthToken,
-    storeIsRegistered,
+    storeIsFormFilled,
+    storeUserMobileNo,
     storeUserType,
 } from "./Redux/Slices/AuthSlice";
+import SnackbarComponent from "./Components/SnackbarComponent";
 
 function App() {
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const authToken = selector.authSlice.userToken;
-    const userIsRegistered = selector.authSlice.userIsRegistered;
+    const userAuthToken = selector.authSlice.userToken;
+    const userIsFormFilled = selector.authSlice.userIsFormFilled;
+    const showAlert = selector.snackbarSlice.showAlert;
 
-    const userType = localStorage.getItem("userType");
-    const isUserLoggedIn = localStorage.getItem("authToken");
-    const IsRegistered =
-        localStorage.getItem("userIsRegistered") &&
-        JSON.parse(localStorage.getItem("userIsRegistered") ?? "");
+    const userAuthDetails =
+        localStorage.getItem("userAuthDetails") &&
+        JSON.parse(localStorage.getItem("userAuthDetails") ?? "");
 
     useLayoutEffect(() => {
-        if (userType) {
-            dispatch(storeUserType(userType));
+        if (userAuthDetails) {
+            dispatch(storeUserType(userAuthDetails.userType));
+            dispatch(storeAuthToken(userAuthDetails.userAuthToken));
+            dispatch(storeUserMobileNo(userAuthDetails.userMobileNo));
+            dispatch(storeIsFormFilled(userAuthDetails.userIsFormFilled));
         } else {
-            dispatch(storeUserType(null));
-        }
-
-        if (isUserLoggedIn) {
-            dispatch(storeAuthToken(isUserLoggedIn));
-        } else {
-            dispatch(storeAuthToken(null));
-        }
-
-        if (IsRegistered) {
-            dispatch(storeIsRegistered(IsRegistered));
-        } else {
-            dispatch(storeIsRegistered(false));
+            dispatch(storeUserType(""));
+            dispatch(storeAuthToken(""));
+            dispatch(storeUserMobileNo(""));
+            dispatch(storeIsFormFilled(false));
         }
     }, []);
 
     return (
         <>
             <Navbar />
+            {showAlert ? <SnackbarComponent /> : null}
             <main>
                 <Suspense fallback={<Loader />}>
-                    {authToken && userIsRegistered ? (
+                    {userAuthToken && userIsFormFilled ? (
                         <LoggedInRoute />
                     ) : (
                         <LoggedOutRoute />

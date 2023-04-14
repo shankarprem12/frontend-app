@@ -4,11 +4,11 @@ import { StyledSelectDevInterface } from "./InputSelectOption";
 export const StyledSelectDev = styled.div<StyledSelectDevInterface>`
     position: relative;
 
-    img:last-child {
+    img {
         width: 0.7rem;
         position: absolute;
         right: 10px;
-        top: 60%;
+        top: 48px;
         transition: 200ms ease all;
     }
 

@@ -1,20 +1,22 @@
-import { useLayoutEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import ReactPhoneInput from "react-phone-input-2";
 import { Controller, useForm } from "react-hook-form";
 
 import "react-phone-input-2/lib/style.css";
 import { SignUpPhoneDiv } from "./style";
-import { SPACE_BAR } from "../../../global";
-import { auth } from "../../../Lib/firebase";
-import { SelectorInterface } from "../../..";
-import Loader from "../../../Components/Loader";
 import { SectionWrapper } from "../../../Style/style";
+
+import { SPACE_BAR } from "../../../global";
+import Loader from "../../../Components/Loader";
 import backArrow from "../../../Assets/backArrow.svg";
 import { SignUpPhoneInputInterface } from "./AuthPhone";
 import ButtonCustom from "../../../Components/ButtonCustom";
+import { openAlert } from "../../../Redux/Slices/SnackbarSlice";
+import { storeUserMobileNo } from "../../../Redux/Slices/AuthSlice";
 import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
+import { auth } from "../../../Lib/firebase";
 
 const defaultValues: SignUpPhoneInputInterface = {
     telNumber: "",
@@ -24,16 +26,10 @@ export let confirmObj: any;
 
 function SignUpPhone() {
     const navigate = useNavigate();
-    const selector = useSelector((store: SelectorInterface) => store);
+    const dispatch = useDispatch();
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [isRegistered, setIsRegistered] = useState<string>("login");
-
-    useLayoutEffect(() => {
-        const userType = selector.authSlice?.userType;
-        const userToken = selector.authSlice?.userToken;
-        if (userType && userToken) navigate("/");
-    }, []);
 
     const handleIsRegistered = () => {
         if (isRegistered === "login") setIsRegistered("sign up");
@@ -56,20 +52,28 @@ function SignUpPhone() {
 
     const onSubmit = async (data: SignUpPhoneInputInterface) => {
         setIsLoading(true);
-        const mobileNumber = data.telNumber;
         try {
-            const response = await setUpRecaptcha(mobileNumber);
+            const response = await setUpRecaptcha(data.telNumber);
             confirmObj = response;
-            if (response) {
-                setIsLoading(false);
+            if (response.verificationId) {
+                dispatch(storeUserMobileNo(data.telNumber));
                 reset(defaultValues);
-                navigate("otp");
+                setIsLoading(false);
+                navigate("otp", { replace: true });
             }
         } catch (error) {
             console.log(error);
-            navigate("otp");
-            // alert(error);
-            // navigate("/");
+            dispatch(
+                openAlert({
+                    message: String(error),
+                    severity: "error",
+                })
+            );
+            navigate("/");
+
+            // BELOW CODE TO BE REPLACED
+            // navigate("otp", { replace: true });
+            // dispatch(storeUserMobileNo(data.telNumber));
         }
     };
 
@@ -117,15 +121,14 @@ function SignUpPhone() {
                                         <ReactPhoneInput
                                             {...field}
                                             inputProps={{
-                                                // autoFocus: true,
                                                 ...register("telNumber", {
                                                     required:
-                                                        "* Your number is required !",
+                                                        "* Please enter your mobile number !",
                                                     validate: (value) =>
-                                                        /\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*(\d{1,2})$/.test(
+                                                        /\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d$/.test(
                                                             value as string
                                                         ) ||
-                                                        "* Please enter valid number !",
+                                                        "* Mobile number must have 10 digits !",
                                                 }),
                                             }}
                                             placeholder="Enter your number"

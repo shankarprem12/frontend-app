@@ -1,18 +1,22 @@
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import OtpInput from "react-otp-input";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import OtpInput from "react-otp-input";
 
 import { SignUpOtpDiv } from "./style";
+import { SelectorInterface } from "../../..";
+import Loader from "../../../Components/Loader";
 import { confirmObj } from "../AuthPhone";
 import { CountDownPropsInterface } from "./AuthOtp";
 import { SectionWrapper } from "../../../Style/style";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
 import { storeAuthToken } from "../../../Redux/Slices/AuthSlice";
+import { openAlert } from "../../../Redux/Slices/SnackbarSlice";
 
 function SignUpOtp() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
+    const selector = useSelector((store: SelectorInterface) => store);
 
     const [otp, setOtp] = useState<string>("");
     const [otpError, setOtpError] = useState<boolean>(false);
@@ -20,102 +24,113 @@ function SignUpOtp() {
     const [enableResendOtpBtn, setEnableResendOtpBtn] =
         useState<boolean>(false);
 
-    useEffect(() => {
-        window.addEventListener("beforeunload", handleBeforeUnload);
-        return () => {
-            window.removeEventListener("beforeunload", handleBeforeUnload);
-        };
-    }, []);
-
-    const handleBeforeUnload = (e: any) => {
-        e.preventDefault();
-        const message =
-            "Are you sure you want to leave? All provided data will be lost.";
-        e.returnValue = message;
-        return message;
-    };
+    const userMobileNo = selector.authSlice.userMobileNo.split("-")[0];
 
     const handleOnChange = async (inputValue: string) => {
         setOtp(inputValue);
         if (inputValue.length === 6) {
-            // setIsSubmitting(true);
-            // setOtpError(false);
-
-            // try {
-            //     const request = await confirmObj.confirm(inputValue);
-            //     const token = request.user.accessToken;
-            //     if (token) {
-            setIsSubmitting(false);
+            setIsSubmitting(true);
             setOtpError(false);
-            localStorage.setItem("authToken", "token");
-            dispatch(storeAuthToken("token"));
-            navigate("/registration", { replace: true });
-            // }
-            // } catch (error) {
-            //     setOtpError(true);
-            //     setIsSubmitting(false);
-            // }
+
+            try {
+                const request = await confirmObj.confirm(inputValue);
+                const token = request.user.accessToken;
+                if (token) {
+                    dispatch(storeAuthToken(token));
+                    // dispatch(storeAuthToken("token set to localStorage"));
+                    dispatch(
+                        openAlert({
+                            message: "OTP varified successfully",
+                            severity: "success",
+                        })
+                    );
+                    setIsSubmitting(false);
+                    setOtpError(false);
+                    // console.log("token", token);
+                    navigate("/registration", { replace: true });
+                }
+            } catch (error) {
+                setOtpError(true);
+                setIsSubmitting(false);
+            }
         }
     };
 
     return (
-        <SectionWrapper>
-            <SignUpOtpDiv>
-                <h2>OTP Verification</h2>
-                {otpError ? (
-                    <p className="invalid_form_error">
-                        The entered OTP is Incorrect
-                    </p>
-                ) : (
-                    <>
+        <>
+            {isSubmitting ? (
+                <Loader />
+            ) : (
+                <SectionWrapper>
+                    <SignUpOtpDiv>
+                        <h2>OTP Verification</h2>
+                        {/* {otpError ? (
+                            <p className="invalid_form_error">
+                                The entered OTP is Incorrect
+                            </p>
+                        ) : (
+                            <> */}
                         <p>Enter the OTP you received to</p>
-                        <p>+91 98251 XXXXX</p>
-                    </>
-                )}
-                <OtpInput
-                    value={otp}
-                    numInputs={6}
-                    onChange={handleOnChange}
-                    inputType="number"
-                    inputStyle={{
-                        border: "1px solid transparent",
-                        outline: otpError
-                            ? "1px solid red"
-                            : "1px solid var(--color-input-border)",
-                        marginBottom: "1rem",
-                        width: "3em",
-                        height: "3em",
-                        fontSize: "1.1rem",
-                    }}
-                    containerStyle={otpError ? "" : "otp-input-class-container"}
-                    renderSeparator={<span>&nbsp;&nbsp;&nbsp;</span>}
-                    renderInput={(props) => (
-                        <input {...props} disabled={isSubmitting} />
-                    )}
-                />
-                <a
-                    href={enableResendOtpBtn ? "#" : ""}
-                    style={{
-                        color: enableResendOtpBtn
-                            ? "var(--color-primary)"
-                            : "var(--color-input-border)",
-                        cursor: enableResendOtpBtn ? "pointer" : "not-allowed",
-                    }}
-                >
-                    <CountDown
-                        setEnableResendOtpBtn={setEnableResendOtpBtn}
-                        enableResendOtpBtn={enableResendOtpBtn}
-                    />
-                    <img
-                        style={{
-                            display: enableResendOtpBtn ? "block" : "none",
-                        }}
-                        src={resendOtpArrow}
-                        alt="resend"
-                    />
-                </a>
-            </SignUpOtpDiv>
-        </SectionWrapper>
+                        <p>{userMobileNo}-XXXXX</p>
+                        {/* </>
+                        )} */}
+                        <OtpInput
+                            value={otp}
+                            numInputs={6}
+                            onChange={handleOnChange}
+                            inputType="number"
+                            inputStyle={{
+                                border: "1px solid transparent",
+                                outline: otpError
+                                    ? "1px solid red"
+                                    : "1px solid var(--color-input-border)",
+                                marginBottom: "1rem",
+                                width: "3em",
+                                height: "3em",
+                                fontSize: "1.1rem",
+                            }}
+                            containerStyle={
+                                otpError ? "" : "otp-input-class-container"
+                            }
+                            renderSeparator={<span>&nbsp;&nbsp;&nbsp;</span>}
+                            renderInput={(props) => (
+                                <input {...props} disabled={isSubmitting} />
+                            )}
+                        />
+                        {otpError ? (
+                            <p className="invalid_form_error">
+                                * Please enter valid OTP
+                            </p>
+                        ) : null}
+                        <a
+                            href={enableResendOtpBtn ? "#" : ""}
+                            style={{
+                                color: enableResendOtpBtn
+                                    ? "var(--color-primary)"
+                                    : "var(--color-input-border)",
+                                cursor: enableResendOtpBtn
+                                    ? "pointer"
+                                    : "not-allowed",
+                            }}
+                        >
+                            <CountDown
+                                setEnableResendOtpBtn={setEnableResendOtpBtn}
+                                enableResendOtpBtn={enableResendOtpBtn}
+                            />
+                            <img
+                                style={{
+                                    display: enableResendOtpBtn
+                                        ? "block"
+                                        : "none",
+                                }}
+                                src={resendOtpArrow}
+                                alt="resend"
+                            />
+                        </a>
+                    </SignUpOtpDiv>
+                </SectionWrapper>
+            )}
+        </>
     );
 }
 

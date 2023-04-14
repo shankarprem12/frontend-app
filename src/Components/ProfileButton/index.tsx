@@ -1,25 +1,54 @@
 import { useState } from "react";
-import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
 
 import { ProfileIconsContainer } from "./style";
 import { logoutAction } from "../../Redux/Slices/AuthSlice";
+import { useUserLogOutMutation } from "../../Redux/Api/api";
+
 import userProfile from "../../Assets/userProfile.webp";
 import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
 import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
+import { openAlert } from "../../Redux/Slices/SnackbarSlice";
 
 function ProfileButton() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const [userLogOut] = useUserLogOutMutation();
+    const selector = useSelector((store: any) => store);
+
+    const token = selector.authSlice.userToken;
 
     const [show, setShow] = useState(false);
 
-    const handleLogout = () => {
-        localStorage.removeItem("userType");
-        localStorage.removeItem("authToken");
-        localStorage.removeItem("userIsRegistered");
-        dispatch(logoutAction(""));
-        navigate("/");
+    const handleLogout = async () => {
+        const reqObject = {
+            url: "auth/logout",
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        };
+        try {
+            const response: any = await userLogOut(reqObject).unwrap();
+            if (!response.success && response.status != 200) return;
+            dispatch(
+                openAlert({
+                    message: "Logged out successfully",
+                    severity: "success",
+                })
+            );
+            localStorage.removeItem("userAuthDetails");
+            dispatch(logoutAction(""));
+            navigate("/");
+        } catch (error) {
+            console.log(error);
+            dispatch(
+                openAlert({
+                    message: String(error),
+                    severity: "error",
+                })
+            );
+        }
     };
 
     return (

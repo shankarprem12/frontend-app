@@ -4,6 +4,8 @@ import { apiRoot, baseQuery } from "../../global";
 export const api = createApi({
     reducerPath: "api",
     baseQuery: baseQuery,
+    tagTypes: [],
+
     endpoints: (builder) => ({
         userLogin: builder.mutation<any, any>({
             query: (data: any) => ({
@@ -12,5 +14,15 @@ export const api = createApi({
                 body: data.body,
             }),
         }),
+
+        userLogOut: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+            }),
+        }),
     }),
 });
+
+export const { useUserLoginMutation, useUserLogOutMutation } = api;
