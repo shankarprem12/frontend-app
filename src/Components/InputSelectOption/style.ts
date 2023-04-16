@@ -1,27 +1,17 @@
 import styled from "styled-components";
 import { StyledSelectDevInterface } from "./InputSelectOption";
+import selectArrowDown from "../../Assets/selectArrowDown.svg";
 
-export const StyledSelectDev = styled.div<StyledSelectDevInterface>`
+export const StyledSelectDiv = styled.div<StyledSelectDevInterface>`
     position: relative;
-
-    img {
-        width: 0.7rem;
-        position: absolute;
-        right: 10px;
-        top: 48px;
-        transition: 200ms ease all;
-    }
-
-    label {
-        margin-bottom: 0.5rem;
-        font-weight: var(--font500);
-    }
 
     select {
         -moz-appearance: none;
         -webkit-appearance: none;
         appearance: none;
-
+        background: white url(${selectArrowDown}) no-repeat calc(100% - 10px)
+            60%;
+        background-size: 10px 10px;
         width: 100%;
         border-radius: 12px;
         padding: 0.6rem;

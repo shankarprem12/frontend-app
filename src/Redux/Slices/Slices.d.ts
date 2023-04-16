@@ -3,6 +3,7 @@ export interface AuthInterface {
     userToken: string;
     userMobileNo: string;
     userIsFormFilled: boolean;
+    isUserRegistered: boolean;
 }
 
 export interface SnackbarInterface {

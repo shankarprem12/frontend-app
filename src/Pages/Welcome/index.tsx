@@ -2,13 +2,17 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
+import { SPACE_BAR } from "../../global";
 import { WelcomeSection } from "./style";
 import { SectionWrapper } from "../../Style/style";
 import joinAsCoach from "../../Assets/joinAsCoach.png";
 import joinAsPlayer from "../../Assets/joinAsPlayer.png";
 import ButtonCustom from "../../Components/ButtonCustom";
-import { storeUserType } from "../../Redux/Slices/AuthSlice";
-import { openAlert } from "../../Redux/Slices/SnackbarSlice";
+import { closeAlert, openAlert } from "../../Redux/Slices/SnackbarSlice";
+import {
+    storeUserRegistered,
+    storeUserType,
+} from "../../Redux/Slices/AuthSlice";
 
 function Welcome() {
     const navigate = useNavigate();
@@ -26,6 +30,11 @@ function Welcome() {
         }`,
     };
 
+    const handleIsRegistered = () => {
+        dispatch(storeUserRegistered(true));
+        navigate("/authentication");
+    };
+
     const handleContinue = () => {
         dispatch(storeUserType(user));
         if (!user) {
@@ -37,6 +46,7 @@ function Welcome() {
             );
             return;
         }
+        dispatch(closeAlert(false));
         navigate("/authentication", { replace: true });
     };
 
@@ -74,6 +84,10 @@ function Welcome() {
                         onClick={handleContinue}
                     />
                 </section>
+                <p className="have_an_account">
+                    Already have an Account?
+                    <span onClick={handleIsRegistered}>{SPACE_BAR}Login</span>
+                </p>
             </SectionWrapper>
         </WelcomeSection>
     );

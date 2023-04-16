@@ -1,6 +1,5 @@
 import { SelectOptionInterface } from "./InputSelectOption";
-import selectArrowDown from "../../Assets/selectArrowDown.svg";
-import { StyledSelectDev } from "./style";
+import { StyledSelectDiv } from "./style";
 
 function InputSelectOption({
     array,
@@ -11,7 +10,7 @@ function InputSelectOption({
     registerWith,
 }: SelectOptionInterface) {
     return (
-        <StyledSelectDev error={errors}>
+        <StyledSelectDiv error={errors}>
             <label>{label}</label>
             <select
                 {...register(registerWith, {
@@ -24,9 +23,8 @@ function InputSelectOption({
                     </option>
                 ))}
             </select>
-            <img src={selectArrowDown} alt="arrow" />
             {errors && <p className="invalid_form_error">{errorMsg}</p>}
-        </StyledSelectDev>
+        </StyledSelectDiv>
     );
 }
 

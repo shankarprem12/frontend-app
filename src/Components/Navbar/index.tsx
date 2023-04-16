@@ -19,8 +19,10 @@ function Navbar() {
 
     const [top, setTop] = useState(true);
 
-    const isHomePage = urlLocation.pathname === "/";
-    const isProfilePage = urlLocation.pathname === "/profile";
+    const welcomePage = urlLocation.pathname === "/welcome";
+    const otpPage = urlLocation.pathname === "/authentication/otp";
+    const registrationPage = urlLocation.pathname === "/registration";
+    const authenticationPage = urlLocation.pathname === "/authentication";
 
     const authToken = selector.authSlice?.userToken;
     const isFormFilled = selector.authSlice?.userIsFormFilled;
@@ -39,7 +41,10 @@ function Navbar() {
             <nav>
                 <img onClick={() => navigate("/")} src={mainLogo} alt="logo" />
 
-                {(isHomePage || isProfilePage) && (
+                {!welcomePage &&
+                !otpPage &&
+                !registrationPage &&
+                !authenticationPage ? (
                     <>
                         <SearchBar />
                         <div className="location-get-started">
@@ -68,7 +73,7 @@ function Navbar() {
                             )}
                         </div>
                     </>
-                )}
+                ) : null}
             </nav>
         </NavbarMainHeader>
     );

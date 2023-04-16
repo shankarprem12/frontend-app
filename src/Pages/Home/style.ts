@@ -15,7 +15,6 @@ export const HomeSection = styled.section`
         align-items: center;
 
         div {
-            // border: 1px solid white;
             display: inline-block;
 
             h1 {
@@ -67,18 +66,19 @@ export const HomeSection = styled.section`
                     color: white;
                     font-size: 1.5rem;
                     font-weight: var(--font300);
+                    text-transform: capitalize;
                 }
 
                 img {
                     margin-left: 7px;
                     width: 1rem;
-                    transition: 200ms ease;
+                    transition: 200ms ease all;
                 }
             }
 
-            // :hover div:nth-child(1) > div {
-            //     transform: scale(1.05);
-            // }
+            :hover div:nth-child(1) > div {
+                transform: scale(1.05);
+            }
 
             :hover div:nth-child(2) {
                 img {

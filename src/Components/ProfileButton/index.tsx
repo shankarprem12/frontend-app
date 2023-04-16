@@ -40,8 +40,17 @@ function ProfileButton() {
             localStorage.removeItem("userAuthDetails");
             dispatch(logoutAction(""));
             navigate("/");
-        } catch (error) {
+        } catch (error: any) {
             console.log(error);
+            if (error.status === 401) {
+                dispatch(
+                    openAlert({
+                        message: String(error.data.message),
+                        severity: "error",
+                    })
+                );
+                return;
+            }
             dispatch(
                 openAlert({
                     message: String(error),

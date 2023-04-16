@@ -1,6 +1,6 @@
-import styled from 'styled-components'
+import styled from "styled-components";
 
-export const RegisterPlayerForm = styled.form`
+export const RegisterUserForm = styled.form`
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -56,4 +56,4 @@ export const RegisterPlayerForm = styled.form`
         margin-top: 2rem;
         text-transform: uppercase;
     }
-`
+`;

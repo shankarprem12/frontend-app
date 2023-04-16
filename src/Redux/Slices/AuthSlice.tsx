@@ -7,6 +7,8 @@ const initialState: AuthInterface = {
     userToken: "",
     userMobileNo: "",
     userIsFormFilled: false,
+
+    isUserRegistered: false,
 };
 
 const authSlice: Slice = createSlice({
@@ -26,13 +28,20 @@ const authSlice: Slice = createSlice({
         },
 
         storeIsFormFilled: (state, action) => {
-            setUserAuthDetailsInLocalStorage("userIsFormFilled", action.payload);
+            setUserAuthDetailsInLocalStorage(
+                "userIsFormFilled",
+                action.payload
+            );
             state.userIsFormFilled = action.payload;
         },
 
         storeUserMobileNo: (state, action) => {
             setUserAuthDetailsInLocalStorage("userMobileNo", action.payload);
             state.userMobileNo = action.payload;
+        },
+
+        storeUserRegistered: (state, action) => {
+            state.isUserRegistered = action.payload;
         },
     },
 });
@@ -43,5 +52,6 @@ export const {
     storeUserType,
     storeIsFormFilled,
     storeUserMobileNo,
+    storeUserRegistered,
 } = authSlice.actions;
 export default authSlice.reducer;

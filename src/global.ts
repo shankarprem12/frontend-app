@@ -7,6 +7,8 @@ export const SPACE_BAR = " ";
 export const apiRoot = "http://localhost:3000/api/v1/";
 // export const apiRoot = "https://apis-sportz.qkkalabs.com/api/v1/";
 
+export const scrollToTop = () => window.scrollTo(0, 0);
+
 export const baseQuery = fetchBaseQuery({
     baseUrl: apiRoot,
     prepareHeaders: (headers, { getState }) => {

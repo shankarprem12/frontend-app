@@ -8,15 +8,18 @@ import "react-phone-input-2/lib/style.css";
 import { SignUpPhoneDiv } from "./style";
 import { SectionWrapper } from "../../../Style/style";
 
-import { SPACE_BAR } from "../../../global";
 import Loader from "../../../Components/Loader";
 import backArrow from "../../../Assets/backArrow.svg";
 import { SignUpPhoneInputInterface } from "./AuthPhone";
 import ButtonCustom from "../../../Components/ButtonCustom";
 import { openAlert } from "../../../Redux/Slices/SnackbarSlice";
-import { storeUserMobileNo } from "../../../Redux/Slices/AuthSlice";
+import {
+    storeUserMobileNo,
+    storeUserRegistered,
+} from "../../../Redux/Slices/AuthSlice";
 import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 import { auth } from "../../../Lib/firebase";
+import { SPACE_BAR } from "../../../global";
 
 const defaultValues: SignUpPhoneInputInterface = {
     telNumber: "",
@@ -29,14 +32,13 @@ function SignUpPhone() {
     const dispatch = useDispatch();
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
-    const [isRegistered, setIsRegistered] = useState<string>("login");
 
     const handleIsRegistered = () => {
-        if (isRegistered === "login") setIsRegistered("sign up");
-        else if (isRegistered === "sign up") setIsRegistered("login");
+        dispatch(storeUserRegistered(false));
+        navigate("/welcome");
     };
 
-    const setUpRecaptcha = (number: any) => {
+    const setUpRecaptcha = (number: string) => {
         const recaptchaVerifier = new RecaptchaVerifier(
             "recaptcha-container",
             {
@@ -57,6 +59,12 @@ function SignUpPhone() {
             confirmObj = response;
             if (response.verificationId) {
                 dispatch(storeUserMobileNo(data.telNumber));
+                dispatch(
+                    openAlert({
+                        message: "OTP sent to your device",
+                        severity: "info",
+                    })
+                );
                 reset(defaultValues);
                 setIsLoading(false);
                 navigate("otp", { replace: true });
@@ -100,20 +108,14 @@ function SignUpPhone() {
                             )}
                         >
                             <header>
-                                <button
+                                {/* <button
                                     type="button"
                                     onClick={() => navigate(-1)}
                                 >
                                     <img src={backArrow} alt="back" />
                                     <span>back</span>
-                                </button>
-                                <h2>
-                                    Enter your {SPACE_BAR}
-                                    {isRegistered === "login"
-                                        ? null
-                                        : `registered${SPACE_BAR}`}
-                                    phone number!
-                                </h2>
+                                </button> */}
+                                <h2>Enter your phone number!</h2>
                                 <Controller
                                     control={control}
                                     name="telNumber"
@@ -156,13 +158,9 @@ function SignUpPhone() {
                                     fontSize="14px"
                                 />
                                 <p>
-                                    {isRegistered === "login"
-                                        ? "Already"
-                                        : "Don't"}
-                                    {SPACE_BAR}
-                                    have an Account?
+                                    Dont have an Account?
                                     <span onClick={handleIsRegistered}>
-                                        {SPACE_BAR} {isRegistered}
+                                        {SPACE_BAR}sign up
                                     </span>
                                 </p>
                             </footer>

@@ -1,90 +1,51 @@
-import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 
-import { RegisterPlayerForm } from "./style";
-import { SectionWrapper } from "../../../Style/style";
+import { SelectorInterface } from "../../..";
 import { RegisterCoachInterface } from "./RegisterCoach";
+import { useUserLoginMutation } from "../../../Redux/Api/api";
+import { SectionWrapper } from "../../../Style/style";
+import { RegisterUserForm } from "../../Registration/style";
+import { UserFormSubmitPropInterface } from "../../Registration/Registration";
 
 import Loader from "../../../Components/Loader";
 import InputRadio from "../../../Components/InputRadio";
 import ButtonCustom from "../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../Components/InputTextAndEmail";
 import InputSelectOption from "../../../Components/InputSelectOption";
-import {
-    storeAuthToken,
-    storeIsFormFilled,
-} from "../../../Redux/Slices/AuthSlice";
-import { SelectorInterface } from "../../..";
-import { useUserLoginMutation } from "../../../Redux/Api/api";
-import { setUserAuthDetailsInLocalStorage } from "../../../global";
-import { openAlert } from "../../../Redux/Slices/SnackbarSlice";
 
 const defaultValues: RegisterCoachInterface = {
-    coachFullName: "",
     coachDob: "",
-    coachGender: "",
-    coachEmail: "",
-    coachSportsExpertise: "",
     coachCity: "",
+    coachEmail: "",
+    coachGender: "",
     coachLocation: "",
+    coachFullName: "",
+    coachSportsExpertise: "",
 };
 
 const sportsArray = ["Athletics", "Badminton", "Cricket", "Hockey"];
 
-function RegisterCoach() {
-    const navigate = useNavigate();
-    const dispatch = useDispatch();
+function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
     const [userLogin, { isLoading }] = useUserLoginMutation();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const token = selector.authSlice.userToken;
-
     const {
+        reset,
         register,
         handleSubmit,
-        reset,
         formState: { errors },
     } = useForm<RegisterCoachInterface>({ defaultValues });
 
     const onSubmit = async (data: RegisterCoachInterface) => {
-        const reqObject = {
-            url: "auth",
-            body: {
-                firebaseToken: token,
-                role: "coach",
-                isSignup: true,
-            },
-        };
-
-        try {
-            const response: any = await userLogin(reqObject).unwrap();
-            if (response.data.accessToken) {
-                setUserAuthDetailsInLocalStorage(
-                    "userRefreshToken",
-                    response.data.refreshToken
-                );
-                dispatch(storeAuthToken(response.data.accessToken));
-                dispatch(storeIsFormFilled(true));
-                dispatch(
-                    openAlert({
-                        message: "Login successful",
-                        severity: "success",
-                    })
-                );
-                reset(defaultValues);
-                navigate("/profile", { replace: true });
-            }
-        } catch (error: any) {
-            console.log(error);
-            dispatch(
-                openAlert({
-                    message: String(error.data.message),
-                    severity: "error",
-                })
-            );
-            navigate("/");
-        }
+        userFormSubmit({
+            role: "coach",
+            reset,
+            userLogin,
+            defaultValues,
+            token: selector.authSlice.userToken,
+        });
+        console.log(data);
     };
 
     return (
@@ -93,7 +54,7 @@ function RegisterCoach() {
                 <Loader />
             ) : (
                 <SectionWrapper>
-                    <RegisterPlayerForm
+                    <RegisterUserForm
                         onSubmit={handleSubmit((data: RegisterCoachInterface) =>
                             onSubmit(data)
                         )}
@@ -198,7 +159,7 @@ function RegisterCoach() {
                             applyWidth={false}
                             fontSize="14px"
                         />
-                    </RegisterPlayerForm>
+                    </RegisterUserForm>
                 </SectionWrapper>
             )}
         </>

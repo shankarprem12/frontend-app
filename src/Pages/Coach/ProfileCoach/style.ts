@@ -1,21 +1,19 @@
 import styled from "styled-components";
-import userAbout from "../../../Assets/userAbout.svg";
-import userAward from "../../../Assets/userAward.svg";
 
-export const ProfileCoachSection = styled.section`
+export const ProfileCoachDiv = styled.div`
     header {
         padding: 0 60px;
         width: 100%;
         height: 50vh;
         display: grid;
         grid-template-columns: 1fr 3fr 1fr;
-        background: linear-gradient(
-            to bottom,
-            var(--color-profile-header),
-            black
-        );
+        // background: linear-gradient(
+        //     to bottom,
+        //     var(--color-profile-header),
+        //     black
+        // );
         align-items: end;
-        color: white;
+        // color: white;
 
         > div:first-child {
             position: relative;
@@ -43,54 +41,17 @@ export const ProfileCoachSection = styled.section`
         > div:nth-child(2) {
             padding: 0 20px 10px;
             display: flex;
-            align-items: end;
+            flex-direction: column;
 
-            > button {
-                margin-bottom: 3px;
+            h1 {
+                font-size: 1.5rem;
+                font-weight: var(--font600);
             }
 
-            div.user-brief-info {
-                margin-right: 30px;
-
-                h1 {
-                    font-size: 1.5rem;
-                    font-weight: var(--font600);
-                }
-                > p {
-                    font-size: 1rem;
-                    font-weight: var(--font500);
-                    margin-bottom: 0.5rem;
-                }
-
-                > div.profile-progress {
-                    position: relative;
-
-                    p {
-                        position: absolute;
-                        font-size: 12px;
-                        right: 0;
-                        bottom: 80%;
-                    }
-
-                    progress {
-                        border-radius: 10px;
-                        width: 100%;
-                        height: 5px;
-
-                        ::-webkit-progress-bar {
-                            background-color: white;
-                            border-radius: 10px;
-                        }
-                        ::-webkit-progress-value {
-                            background-color: var(--color-progress-bar);
-                            border-radius: 10px;
-                        }
-                        ::-moz-progress-bar {
-                            background-color: white;
-                            border-radius: 10px;
-                        }
-                    }
-                }
+            > p {
+                font-size: 1rem;
+                font-weight: var(--font500);
+                margin-bottom: 0.5rem;
             }
         }
 
@@ -115,41 +76,55 @@ export const ProfileCoachSection = styled.section`
     }
 `;
 
-export const ProfileSection = styled.section`
-    padding: 7rem 10rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
+export const ProfileProgressDiv = styled.div`
+    display: flex;
+    gap: 1.5rem;
 
-    div {
+    div.profile-progress-value {
         position: relative;
-        h2 {
-            font-weight: var(--font500);
-            font-size: 2rem;
-        }
+        width: 40%;
 
         p {
-            font-weight: var(--font400);
-            font-size: 14px;
+            position: absolute;
+            font-size: 12px;
+            right: 0;
+            bottom: 80%;
+        }
+
+        progress {
+            border-radius: 10px;
+            width: 100%;
+            height: 5px;
+
+            ::-webkit-progress-bar {
+                background-color: white;
+                border-radius: 10px;
+            }
+            ::-webkit-progress-value {
+                background-color: var(--color-progress-bar);
+                border-radius: 10px;
+            }
+            ::-moz-progress-bar {
+                background-color: white;
+                border-radius: 10px;
+            }
         }
     }
+`;
 
-    div::before {
-        content: "";
-        position: absolute;
-        height: 40px;
-        width: 40px;
-        left: -60px;
-        top: 2px;
-    }
+export const CompleteProfileDiv = styled.div`
+    display: flex;
+    justify-content: space-evenly;
+    text-transform: capitalize;
 
-    div:nth-child(1)::before {
-        background: url(${userAbout}) no-repeat center;
-    }
-    div:nth-child(2)::before {
-        background: url(${userAward}) no-repeat center;
-    }
-    div:nth-child(3)::before {
-        background: url(${userAbout}) no-repeat center;
+    a {
+        color: black;
+        border-bottom: 1.5px solid transparent;
+        padding: 0 15px 5px;
+
+        &.active {
+            color: var(--color-primary);
+            border-bottom: 1.5px solid var(--color-primary);
+        }
     }
 `;

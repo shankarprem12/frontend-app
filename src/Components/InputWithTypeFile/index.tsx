@@ -1,21 +1,21 @@
 import { StyledInputDiv } from "../../Style/style";
 import { InputFileInterface } from "./InputWithTypeFile";
+import { FileInput } from "./style";
 
 function InputWithTypeFile({
     id,
     label,
-    style,
     errors,
     errorMsg,
     register,
     registerWith,
 }: InputFileInterface) {
     return (
-        <StyledInputDiv error={errors} style={id === "idProof" ? style : {}}>
+        <StyledInputDiv error={errors}>
             <label className="label_for_input" htmlFor={id}>
                 {label}
             </label>
-            <input
+            <FileInput
                 id={id}
                 type="file"
                 accept=".pdf"

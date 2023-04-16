@@ -50,9 +50,26 @@ export const WelcomeSection = styled.section`
                     border-bottom: 1.5px solid transparent;
                     transition: 200ms ease all;
                 }
-                // :hover span {
-                //     border-bottom: 1.5px solid black;
-                // }
+            }
+        }
+    }
+
+    p.have_an_account {
+        font-size: 0.75rem;
+        font-weight: var(--font400);
+        text-align: center;
+        margin-top: -20px;
+
+        span {
+            cursor: pointer;
+            color: var(--color-primary);
+            text-transform: capitalize;
+
+            :active {
+                color: red;
+            }
+            :hover {
+                text-decoration: underline;
             }
         }
     }

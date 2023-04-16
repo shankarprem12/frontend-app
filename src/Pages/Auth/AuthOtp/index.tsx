@@ -31,13 +31,11 @@ function SignUpOtp() {
         if (inputValue.length === 6) {
             setIsSubmitting(true);
             setOtpError(false);
-
             try {
                 const request = await confirmObj.confirm(inputValue);
                 const token = request.user.accessToken;
                 if (token) {
                     dispatch(storeAuthToken(token));
-                    // dispatch(storeAuthToken("token set to localStorage"));
                     dispatch(
                         openAlert({
                             message: "OTP varified successfully",
@@ -46,7 +44,6 @@ function SignUpOtp() {
                     );
                     setIsSubmitting(false);
                     setOtpError(false);
-                    // console.log("token", token);
                     navigate("/registration", { replace: true });
                 }
             } catch (error) {

@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { Navigate, Outlet, useRoutes } from "react-router-dom";
 
 const Home = lazy(() => import("../Pages/Home"));
+const Sports = lazy(() => import("../Pages/Sports"));
 const Welcome = lazy(() => import("../Pages/Welcome"));
 const AuthOtp = lazy(() => import("../Pages/Auth/AuthOtp"));
 const AuthPhone = lazy(() => import("../Pages/Auth/AuthPhone"));
@@ -20,7 +21,7 @@ function LoggedOutRoute() {
             element: <Outlet />,
             children: [
                 {
-                    path: "",
+                    index: true,
                     element: <Home />,
                 },
                 {
@@ -32,7 +33,7 @@ function LoggedOutRoute() {
                     element: <Outlet />,
                     children: [
                         {
-                            path: "",
+                            index: true,
                             element: <AuthPhone />,
                         },
                         {
@@ -45,6 +46,30 @@ function LoggedOutRoute() {
                     path: "registration",
                     element: <Registration />,
                 },
+                {
+                    path: ":sports",
+                    element: <Sports />,
+                },
+            ],
+        },
+
+        // BELOW ROUTES TO BE REMOVED
+        {
+            path: "profile",
+            element: <Profile />,
+            children: [
+                {
+                    index: true,
+                    element: <Details />,
+                },
+                {
+                    path: "personal-details",
+                    element: <PersonalDetails />,
+                },
+                {
+                    path: "kyc-details",
+                    element: <KycDetails />,
+                },
             ],
         },
     ]);
@@ -53,3 +78,8 @@ function LoggedOutRoute() {
 }
 
 export default LoggedOutRoute;
+
+const Profile = lazy(() => import("../Pages/Profile"));
+const Details = lazy(() => import("../Pages/Details"));
+const KycDetails = lazy(() => import("../Pages/Details/KycDetails"));
+const PersonalDetails = lazy(() => import("../Pages/Details/PersonalDetails"));

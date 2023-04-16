@@ -21,11 +21,6 @@ export const SignUpOtpDiv = styled.div`
         font-weight: var(--font600);
     }
 
-    // p.invalid_form_error {
-    //     font-size: 14px !important;
-    //     margin-bottom: 1rem;
-    // }
-
     p.invalid_form_error {
         font-size: 12px !important;
         margin-bottom: 0.8rem;

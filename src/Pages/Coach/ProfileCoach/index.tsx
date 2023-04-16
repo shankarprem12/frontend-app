@@ -1,13 +1,25 @@
-import { ProfileCoachSection, ProfileSection } from "./style";
+import { Suspense } from "react";
+import { NavLink } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router";
+import {
+    CompleteProfileDiv,
+    ProfileCoachDiv,
+    ProfileProgressDiv,
+} from "./style";
+import Loader from "../../../Components/Loader";
 import ButtonCustom from "../../../Components/ButtonCustom";
 import coachProfilePic from "../../../Assets/coachProfilePic.png";
 import profileEditIcon from "../../../Assets/profileEditIcon.svg";
 
 function ProfileCoach() {
+    const navigate = useNavigate();
+    const urlLocation = useLocation();
+
     const progressValue = 60;
+    const path = urlLocation.pathname === "/profile";
 
     return (
-        <ProfileCoachSection>
+        <ProfileCoachDiv>
             <header>
                 <div>
                     <img src={coachProfilePic} alt="coach" />
@@ -15,28 +27,42 @@ function ProfileCoach() {
                         <img src={profileEditIcon} alt="edit" />
                     </button>
                 </div>
+
                 <div>
-                    <div className="user-brief-info">
-                        <h1>Dharmendra Singh</h1>
-                        <p>Football Coach</p>
-                        <div className="profile-progress">
-                            <p>{progressValue}%</p>
-                            <progress
-                                id="file"
-                                value={progressValue}
-                                max="100"
+                    <h1>Dharmendra Singh</h1>
+                    <p>Football Coach</p>
+                    {path ? (
+                        <ProfileProgressDiv>
+                            <div className="profile-progress-value">
+                                <p>{progressValue}%</p>
+                                <progress
+                                    id="file"
+                                    value={progressValue}
+                                    max="100"
+                                />
+                            </div>
+                            <ButtonCustom
+                                type="button"
+                                name="complete your profile"
+                                padding="6px 12px 6px 8px"
+                                disabled={false}
+                                applyWidth={false}
+                                fontSize="12px"
+                                onClick={() => navigate("personal-details")}
                             />
-                        </div>
-                    </div>
-                    <ButtonCustom
-                        type="button"
-                        name="complete your profile"
-                        padding="6px 12px 6px 8px"
-                        disabled={false}
-                        applyWidth={false}
-                        fontSize="12px"
-                    />
+                        </ProfileProgressDiv>
+                    ) : (
+                        <CompleteProfileDiv>
+                            <NavLink replace to="personal-details">
+                                personal details
+                            </NavLink>
+                            <NavLink replace to="kyc-details">
+                                KYC details
+                            </NavLink>
+                        </CompleteProfileDiv>
+                    )}
                 </div>
+
                 <div>
                     <button>
                         <img src={profileEditIcon} alt="edit" />
@@ -44,29 +70,10 @@ function ProfileCoach() {
                 </div>
             </header>
 
-            <ProfileSection>
-                <div>
-                    <h2>About Dharmendra</h2>
-                    <p>
-                        Dharmendra believes it does not matter how slowly you
-                        go, as long as you don’t stop. “The right habits play
-                        the most crucial role in one’s health and wellness
-                        journey”, according to Dharmendra, AS a Football Coach,
-                        He intends to inculate these qualities in his clients
-                        lives and help them towards their fitness goal.
-                    </p>
-                </div>
-                <div>
-                    <h2>Sport Specialization</h2>
-                    <p>&#x2022; Football</p>
-                </div>
-                <div>
-                    <h2>Location</h2>
-                    <p>&#x2022; Noida Stadium</p>
-                    <p>&#x2022; Jawaharlal Nehru Stadium</p>
-                </div>
-            </ProfileSection>
-        </ProfileCoachSection>
+            <Suspense fallback={<Loader />}>
+                <Outlet />
+            </Suspense>
+        </ProfileCoachDiv>
     );
 }
 

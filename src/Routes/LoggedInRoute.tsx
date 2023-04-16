@@ -2,8 +2,11 @@ import { lazy } from "react";
 import { Navigate, Outlet, useRoutes } from "react-router-dom";
 
 const Home = lazy(() => import("../Pages/Home"));
+const Sports = lazy(() => import("../Pages/Sports"));
 const Profile = lazy(() => import("../Pages/Profile"));
-const Registration = lazy(() => import("../Pages/Registration"));
+const Details = lazy(() => import("../Pages/Details"));
+const KycDetails = lazy(() => import("../Pages/Details/KycDetails"));
+const PersonalDetails = lazy(() => import("../Pages/Details/PersonalDetails"));
 
 function LoggedInRoute() {
     // console.log("logged in Route");
@@ -18,16 +21,30 @@ function LoggedInRoute() {
             element: <Outlet />,
             children: [
                 {
-                    path: "",
+                    index: true,
                     element: <Home />,
                 },
-                // {
-                //     path: "registration",
-                //     element: <Registration />,
-                // },
+                {
+                    path: ":sports",
+                    element: <Sports />,
+                },
                 {
                     path: "profile",
                     element: <Profile />,
+                    children: [
+                        {
+                            index: true,
+                            element: <Details />,
+                        },
+                        {
+                            path: "personal-details",
+                            element: <PersonalDetails />,
+                        },
+                        {
+                            path: "kyc-details",
+                            element: <KycDetails />,
+                        },
+                    ],
                 },
             ],
         },

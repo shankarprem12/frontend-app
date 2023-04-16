@@ -7,30 +7,32 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     padding: 30px 40px;
     transition: 200ms ease all;
 
-    #recaptcha-container {
+    div#recaptcha-container {
         display: none;
     }
 
     > form {
-        header {
-            button {
-                all: unset;
-                cursor: pointer;
-                text-transform: uppercase;
-                margin-bottom: 4rem;
-                font-size: 14px;
-                font-weight: var(--font500);
-                color: var(--color-primary);
-                display: flex;
+        padding-top: 3rem;
 
-                img {
-                    margin-right: 8px;
-                    transition: 200ms ease;
-                }
-                :hover img {
-                    transform: translateX(-3px);
-                }
-            }
+        header {
+            // button {
+            //     all: unset;
+            //     cursor: pointer;
+            //     text-transform: uppercase;
+            //     margin-bottom: 4rem;
+            //     font-size: 14px;
+            //     font-weight: var(--font500);
+            //     color: var(--color-primary);
+            //     display: flex;
+
+            //     img {
+            //         margin-right: 8px;
+            //         transition: 200ms ease;
+            //     }
+            //     :hover img {
+            //         transform: translateX(-3px);
+            //     }
+            // }
 
             h2 {
                 margin-bottom: 1rem;
@@ -80,7 +82,7 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
 
                 span {
                     cursor: pointer;
-                    color: purple;
+                    color: var(--color-primary);
                     text-transform: capitalize;
 
                     :active {
