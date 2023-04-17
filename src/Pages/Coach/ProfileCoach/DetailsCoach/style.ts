@@ -1,0 +1,42 @@
+import styled from "styled-components";
+import userAbout from "../../../../Assets/userAbout.svg";
+import userAward from "../../../../Assets/userAward.svg";
+
+export const DetailsSection = styled.section`
+    padding: 7rem 10rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+
+    article {
+        position: relative;
+        h2 {
+            font-weight: var(--font500);
+            font-size: 2rem;
+        }
+
+        p {
+            font-weight: var(--font400);
+            font-size: 14px;
+        }
+    }
+
+    article::before {
+        content: "";
+        position: absolute;
+        height: 40px;
+        width: 40px;
+        left: -60px;
+        top: 2px;
+    }
+
+    article:nth-child(1)::before {
+        background: url(${userAbout}) no-repeat center;
+    }
+    article:nth-child(2)::before {
+        background: url(${userAward}) no-repeat center;
+    }
+    article:nth-child(3)::before {
+        background: url(${userAbout}) no-repeat center;
+    }
+`;

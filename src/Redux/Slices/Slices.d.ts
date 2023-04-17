@@ -1,4 +1,13 @@
 export interface AuthInterface {
-    userToken: null | string;
-    welcomeUser: string;
+    userType: string;
+    userToken: string;
+    userMobileNo: string;
+    userIsFormFilled: boolean;
+    isUserRegistered: boolean;
+}
+
+export interface SnackbarInterface {
+    showAlert: boolean;
+    message: string;
+    severity: string;
 }

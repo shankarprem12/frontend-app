@@ -1,36 +1,40 @@
+import { Link } from "react-router-dom";
+import { StyledCardImage, HomeSection } from "./style";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper";
+import Card from "../../Components/Card";
 import "swiper/css/navigation";
 import "swiper/css";
-import { StyledCardImage, HomeSection } from "./style";
-import Card from "../../Components/Card";
 
-import BasketBall from "../../Assets/SportsCategory/BasketBall.png";
-import Athletics from "../../Assets/SportsCategory/Athletics.png";
-import Badminton from "../../Assets/SportsCategory/Badminton.png";
-import Boxing from "../../Assets/SportsCategory/Boxing.png";
+import { scrollToTop } from "../../global";
 import Chess from "../../Assets/SportsCategory/Chess.png";
-import Football from "../../Assets/SportsCategory/Football.png";
+import Boxing from "../../Assets/SportsCategory/Boxing.png";
 import Hockey from "../../Assets/SportsCategory/Hockey.png";
 import Karate from "../../Assets/SportsCategory/Karate.png";
 import Skating from "../../Assets/SportsCategory/Skating.png";
+import Football from "../../Assets/SportsCategory/Football.png";
+import Athletics from "../../Assets/SportsCategory/Athletics.png";
+import Badminton from "../../Assets/SportsCategory/Badminton.png";
 import Wrestling from "../../Assets/SportsCategory/Wrestling.png";
+import BasketBall from "../../Assets/SportsCategory/BasketBall.png";
 import sportsCategoryArrow from "../../Assets/SportsCategory/sportsCategoryArrow.svg";
 
 const sportsArray = [
-    BasketBall,
-    Athletics,
-    Badminton,
-    Boxing,
-    Chess,
-    Football,
-    Hockey,
-    Karate,
-    Skating,
-    Wrestling,
+    { name: "basketBall", img: BasketBall },
+    { name: "athletics", img: Athletics },
+    { name: "badminton", img: Badminton },
+    { name: "boxing", img: Boxing },
+    { name: "chess", img: Chess },
+    { name: "football", img: Football },
+    { name: "hockey", img: Hockey },
+    { name: "karate", img: Karate },
+    { name: "skating", img: Skating },
+    { name: "wrestling", img: Wrestling },
 ];
 
 function Home() {
+    scrollToTop();
+
     return (
         <HomeSection>
             <header>
@@ -62,16 +66,16 @@ function Home() {
                 </Swiper>
             </article> */}
             <section>
-                {sportsArray.map((item, index) => (
-                    <a href="#" key={index}>
+                {sportsArray.map(({ name, img }) => (
+                    <Link to={name} key={name}>
                         <div>
-                            <StyledCardImage image={item} />
+                            <StyledCardImage image={img} />
                         </div>
                         <div>
-                            <span>Basketball</span>
+                            <span>{name}</span>
                             <img src={sportsCategoryArrow} alt="arrow" />
                         </div>
-                    </a>
+                    </Link>
                 ))}
             </section>
         </HomeSection>

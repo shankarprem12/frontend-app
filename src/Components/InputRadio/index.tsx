@@ -1,4 +1,5 @@
 import { InputRadioInterface } from "./InputRadio";
+import { InputRadioDiv } from "./style";
 
 function InputRadio({
     id,
@@ -8,7 +9,7 @@ function InputRadio({
     registerWith,
 }: InputRadioInterface) {
     return (
-        <div>
+        <InputRadioDiv>
             <label className="label_for_radio" htmlFor={id}>
                 {label}
             </label>
@@ -20,7 +21,7 @@ function InputRadio({
                     required: errorMsg,
                 })}
             />
-        </div>
+        </InputRadioDiv>
     );
 }
 

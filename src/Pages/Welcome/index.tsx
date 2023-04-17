@@ -2,12 +2,17 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
+import { SPACE_BAR } from "../../global";
 import { WelcomeSection } from "./style";
 import { SectionWrapper } from "../../Style/style";
 import joinAsCoach from "../../Assets/joinAsCoach.png";
 import joinAsPlayer from "../../Assets/joinAsPlayer.png";
 import ButtonCustom from "../../Components/ButtonCustom";
-import { storeWelcomeUser } from "../../Redux/Slices/AuthSlice";
+import { closeAlert, openAlert } from "../../Redux/Slices/SnackbarSlice";
+import {
+    storeUserRegistered,
+    storeUserType,
+} from "../../Redux/Slices/AuthSlice";
 
 function Welcome() {
     const navigate = useNavigate();
@@ -25,9 +30,24 @@ function Welcome() {
         }`,
     };
 
-    const handleWelcomeClick = (user: string) => {
-        dispatch(storeWelcomeUser(user));
-        setUser(user);
+    const handleIsRegistered = () => {
+        dispatch(storeUserRegistered(true));
+        navigate("/authentication");
+    };
+
+    const handleContinue = () => {
+        dispatch(storeUserType(user));
+        if (!user) {
+            dispatch(
+                openAlert({
+                    message: "Please select your choice before continue!",
+                    severity: "error",
+                })
+            );
+            return;
+        }
+        dispatch(closeAlert(false));
+        navigate("/authentication", { replace: true });
     };
 
     return (
@@ -41,14 +61,14 @@ function Welcome() {
                     <div>
                         <button
                             style={playerStyle}
-                            onClick={() => handleWelcomeClick("player")}
+                            onClick={() => setUser("player")}
                         >
                             <img src={joinAsPlayer} alt="player" />
                             <span>Player</span>
                         </button>
                         <button
                             style={coachStyle}
-                            onClick={() => handleWelcomeClick("coach")}
+                            onClick={() => setUser("coach")}
                         >
                             <img src={joinAsCoach} alt="coach" />
                             <span>Professional</span>
@@ -61,9 +81,13 @@ function Welcome() {
                         disabled={false}
                         applyWidth={false}
                         fontSize="14px"
-                        onClick={() => navigate("/authentication")}
+                        onClick={handleContinue}
                     />
                 </section>
+                <p className="have_an_account">
+                    Already have an Account?
+                    <span onClick={handleIsRegistered}>{SPACE_BAR}Login</span>
+                </p>
             </SectionWrapper>
         </WelcomeSection>
     );

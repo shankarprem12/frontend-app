@@ -1,9 +1,4 @@
-import { RecaptchaVerifier } from "firebase/auth";
-export {};
-
-declare global {
-    interface Window {
-        recaptchaVerifier: RecaptchaVerifier;
-        confirmationResult: any;
-    }
+export interface SelectorInterface {
+    authSlice: AuthInterface;
+    snackbarSlice: SnackbarInterface;
 }
