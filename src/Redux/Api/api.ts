@@ -1,7 +1,7 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { apiRoot, baseQuery } from "../../global";
 
-export const api = createApi({
+export const api: any = createApi({
     reducerPath: "api",
     baseQuery: baseQuery,
     tagTypes: [],
