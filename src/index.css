@@ -10,7 +10,7 @@
 }
 
 main {
-    padding-top: 80px;
+    /* padding-top: 80px; */
     position: relative;
 }
 
@@ -20,12 +20,14 @@ main {
     --color-primary: #0095c2;
     --color-secondary: #f9f9f9;
     --color-third: #f8f8f8;
-    --color-input-border: #d2d2d2;
-    --color-search-input: #24ccff33;
-    --color-home-bg: #283d6f;
-    --color-profile-header: #676767;
-    --color-progress-bar: #ff9900;
+
     --color-para: #565656;
+    --color-home-bg: #283d6f;
+    --color-bg-light: #92b7ff33;
+    --color-input-border: #d2d2d2;
+    --color-progress-bar: #ff9900;
+    --color-search-input: #24ccff33;
+    --color-profile-header: #676767;
 
     --fontPoppins: "Poppins", sans-serif;
     --font100: 100;
@@ -49,17 +51,6 @@ main {
 input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
-}
-
-input:not([type="radio"]) {
-    width: 100%;
-    padding: 0.5rem;
-    margin-bottom: 0.5rem;
-    border-radius: 12px;
-    appearance: textfield;
-    -moz-appearance: textfield;
-    background-color: white;
-    border: 1px solid transparent;
 }
 
 label {

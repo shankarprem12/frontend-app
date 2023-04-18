@@ -9,9 +9,9 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
     display: flex;
     align-items: center;
     justify-content: center;
-    background: black;
+    background: ${({ top }) => (top ? "black" : "transparent")};
     box-shadow: ${({ top }) => (top ? "0 0 20px black" : "none")};
-    transition: all 300ms ease;
+    transition: 400ms ease all;
     z-index: 100;
 
     > nav {

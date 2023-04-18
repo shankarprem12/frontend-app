@@ -5,7 +5,7 @@ import { SelectorInterface } from "../../..";
 import { SectionWrapper } from "../../../Style/style";
 import { RegisterPlayerInterface } from "./RegisterPlayer";
 import { RegisterUserForm } from "../../Registration/style";
-import { useUserLoginMutation } from "../../../Redux/Api/api";
+import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
 import { UserFormSubmitPropInterface } from "../../Registration/Registration";
 
 import Loader from "../../../Components/Loader";
@@ -25,7 +25,7 @@ const defaultValues: RegisterPlayerInterface = {
 const sportsArray = ["Athletics", "Badminton", "Cricket", "Hockey"];
 
 function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
-    const [userLogin, { isLoading }] = useUserLoginMutation();
+    const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
     const selector = useSelector((store: SelectorInterface) => store);
 
     const {
@@ -39,9 +39,9 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
         userFormSubmit({
             role: "player",
             reset,
-            userLogin,
+            userSignUpAndLogin,
             defaultValues,
-            token: selector.authSlice.userToken,
+            firebaseToken: selector.authSlice.userFirebaseToken,
         });
         console.log(data);
     };

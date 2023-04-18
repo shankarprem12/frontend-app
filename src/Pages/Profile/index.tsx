@@ -6,9 +6,9 @@ import { SelectorInterface } from "../..";
 function Profile() {
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const userType = selector.authSlice.userType;
+    const isCoach = selector.authSlice.userType === "coach";
 
-    return <>{userType === "player" ? <PlayerProfile /> : <CoachProfile />}</>;
+    return <>{isCoach ? <CoachProfile /> : <PlayerProfile />}</>;
 }
 
 export default Profile;

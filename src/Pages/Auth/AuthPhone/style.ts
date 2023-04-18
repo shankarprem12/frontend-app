@@ -3,7 +3,7 @@ import { SignUpStyledInterface } from "./AuthPhone";
 
 export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     border-radius: 12px;
-    margin: 2rem 0 0;
+    margin: 110px 0 0;
     padding: 30px 40px;
     transition: 200ms ease all;
 
@@ -15,25 +15,6 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
         padding-top: 3rem;
 
         header {
-            // button {
-            //     all: unset;
-            //     cursor: pointer;
-            //     text-transform: uppercase;
-            //     margin-bottom: 4rem;
-            //     font-size: 14px;
-            //     font-weight: var(--font500);
-            //     color: var(--color-primary);
-            //     display: flex;
-
-            //     img {
-            //         margin-right: 8px;
-            //         transition: 200ms ease;
-            //     }
-            //     :hover img {
-            //         transform: translateX(-3px);
-            //     }
-            // }
-
             h2 {
                 margin-bottom: 1rem;
             }

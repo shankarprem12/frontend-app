@@ -4,10 +4,9 @@ import { setUserAuthDetailsInLocalStorage } from "../../global";
 
 const initialState: AuthInterface = {
     userType: "",
-    userToken: "",
     userMobileNo: "",
-    userIsFormFilled: false,
-
+    userAccessToken: "",
+    userFirebaseToken: "",
     isUserRegistered: false,
 };
 
@@ -17,9 +16,17 @@ const authSlice: Slice = createSlice({
     reducers: {
         logoutAction: (): AuthInterface => initialState,
 
-        storeAuthToken: (state, action) => {
-            setUserAuthDetailsInLocalStorage("userAuthToken", action.payload);
-            state.userToken = action.payload;
+        storeUserFirebaseToken: (state, action) => {
+            setUserAuthDetailsInLocalStorage(
+                "userFirebaseToken",
+                action.payload
+            );
+            state.userFirebaseToken = action.payload;
+        },
+
+        storeUserAccessToken: (state, action) => {
+            setUserAuthDetailsInLocalStorage("userAccessToken", action.payload);
+            state.userAccessToken = action.payload;
         },
 
         storeUserType: (state, action) => {
@@ -27,31 +34,23 @@ const authSlice: Slice = createSlice({
             state.userType = action.payload;
         },
 
-        storeIsFormFilled: (state, action) => {
-            setUserAuthDetailsInLocalStorage(
-                "userIsFormFilled",
-                action.payload
-            );
-            state.userIsFormFilled = action.payload;
-        },
-
         storeUserMobileNo: (state, action) => {
             setUserAuthDetailsInLocalStorage("userMobileNo", action.payload);
             state.userMobileNo = action.payload;
         },
 
-        storeUserRegistered: (state, action) => {
+        storeIsUserRegistered: (state, action) => {
             state.isUserRegistered = action.payload;
         },
     },
 });
 
 export const {
-    storeAuthToken,
-    logoutAction,
     storeUserType,
-    storeIsFormFilled,
     storeUserMobileNo,
-    storeUserRegistered,
+    storeUserFirebaseToken,
+    storeUserAccessToken,
+    storeIsUserRegistered,
+    logoutAction,
 } = authSlice.actions;
 export default authSlice.reducer;

@@ -1,17 +1,80 @@
 import { lazy } from "react";
+import { useSelector } from "react-redux";
 import { Navigate, Outlet, useRoutes } from "react-router-dom";
+
+import Paths from "../utils/Paths";
+import { SelectorInterface } from "..";
 
 const Home = lazy(() => import("../Pages/Home"));
 const Sports = lazy(() => import("../Pages/Sports"));
 const Profile = lazy(() => import("../Pages/Profile"));
 const Details = lazy(() => import("../Pages/Details"));
 const KycDetails = lazy(() => import("../Pages/Details/KycDetails"));
+const DetailsHome = lazy(() => import("../Pages/Details/DetailsHome"));
+const Batches = lazy(() => import("../Pages/Coach/ProfileCoach/Batches"));
 const PersonalDetails = lazy(() => import("../Pages/Details/PersonalDetails"));
+const CreateBatch = lazy(
+    () => import("../Pages/Coach/ProfileCoach/Batches/CreateBatch")
+);
 
 function LoggedInRoute() {
-    // console.log("logged in Route");
+    const selector = useSelector((store: SelectorInterface) => store);
+    const isCoach = selector.authSlice.userType === "coach";
 
-    const routes = useRoutes([
+    return isCoach ? <CoachRoutes /> : <PlayerRoutes />;
+}
+export default LoggedInRoute;
+
+const CoachRoutes = () => {
+    const CoachRoutes = useRoutes([
+        {
+            path: "*",
+            element: <Navigate replace to={Paths.PROFILE} />,
+        },
+        {
+            path: Paths.PROFILE,
+            element: <Profile />,
+            children: [
+                {
+                    path: "",
+                    element: <Details />,
+                    children: [
+                        {
+                            index: true,
+                            element: <DetailsHome />,
+                        },
+                        {
+                            path: Paths.PERSONAL_DETAILS,
+                            element: <PersonalDetails />,
+                        },
+                        {
+                            path: Paths.KYC_DETAILS,
+                            element: <KycDetails />,
+                        },
+                    ],
+                },
+                {
+                    path: Paths.BATCHES,
+                    element: <Outlet />,
+                    children: [
+                        {
+                            index: true,
+                            element: <Batches />,
+                        },
+                        {
+                            path: Paths.CREATE_BATCH,
+                            element: <CreateBatch />,
+                        },
+                    ],
+                },
+            ],
+        },
+    ]);
+    return CoachRoutes;
+};
+
+const PlayerRoutes = () => {
+    const PlayerRoutes = useRoutes([
         {
             path: "*",
             element: <Navigate replace to="/" />,
@@ -21,36 +84,39 @@ function LoggedInRoute() {
             element: <Outlet />,
             children: [
                 {
-                    index: true,
+                    path: "",
                     element: <Home />,
                 },
                 {
-                    path: ":sports",
+                    path: Paths.SPORTS_COACHES,
                     element: <Sports />,
                 },
                 {
-                    path: "profile",
+                    path: Paths.PROFILE,
                     element: <Profile />,
                     children: [
                         {
-                            index: true,
+                            path: "",
                             element: <Details />,
-                        },
-                        {
-                            path: "personal-details",
-                            element: <PersonalDetails />,
-                        },
-                        {
-                            path: "kyc-details",
-                            element: <KycDetails />,
+                            children: [
+                                {
+                                    index: true,
+                                    element: <DetailsHome />,
+                                },
+                                {
+                                    path: Paths.PERSONAL_DETAILS,
+                                    element: <PersonalDetails />,
+                                },
+                                {
+                                    path: Paths.KYC_DETAILS,
+                                    element: <KycDetails />,
+                                },
+                            ],
                         },
                     ],
                 },
             ],
         },
     ]);
-
-    return routes;
-}
-
-export default LoggedInRoute;
+    return PlayerRoutes;
+};

@@ -4,19 +4,29 @@ import { useDispatch, useSelector } from "react-redux";
 import OtpInput from "react-otp-input";
 
 import { SignUpOtpDiv } from "./style";
+import Paths from "../../../utils/Paths";
 import { SelectorInterface } from "../../..";
 import Loader from "../../../Components/Loader";
+import { SectionWrapper } from "../../../Style/style";
+import {
+    openSnackbarFunction,
+    setUserAuthDetailsInLocalStorage,
+} from "../../../global";
+import {
+    storeUserAccessToken,
+    storeUserFirebaseToken,
+    storeUserType,
+} from "../../../Redux/Slices/AuthSlice";
 import { confirmObj } from "../AuthPhone";
 import { CountDownPropsInterface } from "./AuthOtp";
-import { SectionWrapper } from "../../../Style/style";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
-import { storeAuthToken } from "../../../Redux/Slices/AuthSlice";
-import { openAlert } from "../../../Redux/Slices/SnackbarSlice";
+import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
 
 function SignUpOtp() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
+    const [userSignUpAndLogin] = useUserSignUpAndLoginMutation();
 
     const [otp, setOtp] = useState<string>("");
     const [otpError, setOtpError] = useState<boolean>(false);
@@ -25,6 +35,7 @@ function SignUpOtp() {
         useState<boolean>(false);
 
     const userMobileNo = selector.authSlice.userMobileNo.split("-")[0];
+    const isUserRegistered = selector.authSlice.isUserRegistered;
 
     const handleOnChange = async (inputValue: string) => {
         setOtp(inputValue);
@@ -33,20 +44,76 @@ function SignUpOtp() {
             setOtpError(false);
             try {
                 const request = await confirmObj.confirm(inputValue);
-                const token = request.user.accessToken;
-                if (token) {
-                    dispatch(storeAuthToken(token));
-                    dispatch(
-                        openAlert({
-                            message: "OTP varified successfully",
-                            severity: "success",
-                        })
-                    );
-                    setIsSubmitting(false);
-                    setOtpError(false);
-                    navigate("/registration", { replace: true });
+                const firebaseToken = request.user.accessToken;
+                if (firebaseToken) {
+                    // WHEN USER IS SIGNING-UP, 'isUserRegistered' IS FALSE
+                    if (!isUserRegistered) {
+                        dispatch(storeUserFirebaseToken(firebaseToken));
+                        openSnackbarFunction(
+                            dispatch,
+                            "OTP varified successfully",
+                            "success"
+                        );
+                        setIsSubmitting(false);
+                        setOtpError(false);
+                        navigate(Paths.REGISTRATION, { replace: true });
+                    } else {
+                        // WHEN USER IS LOGGING-IN, 'isUserRegistered' IS TRUE
+                        const reqObject = {
+                            url: "auth",
+                            body: {
+                                firebaseToken: firebaseToken,
+                                isSignup: false,
+                            },
+                        };
+                        try {
+                            const response: any = await userSignUpAndLogin(
+                                reqObject
+                            ).unwrap();
+                            if (response.data.accessToken) {
+                                setUserAuthDetailsInLocalStorage(
+                                    "userRefreshToken",
+                                    response.data.refreshToken
+                                );
+                                dispatch(
+                                    storeUserAccessToken(
+                                        response.data.accessToken
+                                    )
+                                );
+                                dispatch(storeUserType(response.data.role));
+                                openSnackbarFunction(
+                                    dispatch,
+                                    "Login successful",
+                                    "success"
+                                );
+                                navigate("/", { replace: true });
+                            }
+                        } catch (error: any) {
+                            console.log(error);
+                            if (error.status === 400) {
+                                openSnackbarFunction(
+                                    dispatch,
+                                    error.data.message.concat(
+                                        ", Please try Signing up"
+                                    ),
+                                    "error"
+                                );
+                                navigate(Paths.WELCOME);
+                            } else if (error.status === 422) {
+                                openSnackbarFunction(
+                                    dispatch,
+                                    error.data.message,
+                                    "error"
+                                );
+                                navigate(Paths.WELCOME);
+                            }
+                        }
+                        return;
+                    }
                 }
-            } catch (error) {
+            } catch (error: any) {
+                console.log(error);
+                openSnackbarFunction(dispatch, String(error), "error");
                 setOtpError(true);
                 setIsSubmitting(false);
             }
@@ -55,78 +122,67 @@ function SignUpOtp() {
 
     return (
         <>
-            {isSubmitting ? (
-                <Loader />
-            ) : (
-                <SectionWrapper>
-                    <SignUpOtpDiv>
-                        <h2>OTP Verification</h2>
-                        {/* {otpError ? (
-                            <p className="invalid_form_error">
-                                The entered OTP is Incorrect
-                            </p>
-                        ) : (
-                            <> */}
-                        <p>Enter the OTP you received to</p>
-                        <p>{userMobileNo}-XXXXX</p>
-                        {/* </>
-                        )} */}
-                        <OtpInput
-                            value={otp}
-                            numInputs={6}
-                            onChange={handleOnChange}
-                            inputType="number"
-                            inputStyle={{
-                                border: "1px solid transparent",
-                                outline: otpError
-                                    ? "1px solid red"
-                                    : "1px solid var(--color-input-border)",
-                                marginBottom: "1rem",
-                                width: "3em",
-                                height: "3em",
-                                fontSize: "1.1rem",
-                            }}
-                            containerStyle={
-                                otpError ? "" : "otp-input-class-container"
-                            }
-                            renderSeparator={<span>&nbsp;&nbsp;&nbsp;</span>}
-                            renderInput={(props) => (
-                                <input {...props} disabled={isSubmitting} />
-                            )}
+            <SectionWrapper>
+                <SignUpOtpDiv>
+                    <h2>OTP Verification</h2>
+                    <p>Enter the OTP you received to</p>
+                    <p>{userMobileNo}-XXXXX</p>
+                    <OtpInput
+                        value={otp}
+                        numInputs={6}
+                        onChange={handleOnChange}
+                        inputType="number"
+                        inputStyle={{
+                            border: "1px solid transparent",
+                            outline: otpError
+                                ? "1px solid red"
+                                : "1px solid var(--color-input-border)",
+                            marginBottom: "1rem",
+                            width: "3em",
+                            height: "3em",
+                            fontSize: "1.1rem",
+                        }}
+                        containerStyle={
+                            otpError ? "" : "otp-input-class-container"
+                        }
+                        renderSeparator={<span>&nbsp;&nbsp;&nbsp;</span>}
+                        renderInput={(props) => (
+                            <input {...props} disabled={isSubmitting} />
+                        )}
+                    />
+                    {otpError ? (
+                        <p className="invalid_form_error">
+                            * Please enter valid OTP
+                        </p>
+                    ) : null}
+                    <a
+                        href={enableResendOtpBtn ? "#" : ""}
+                        style={{
+                            color: enableResendOtpBtn
+                                ? "var(--color-primary)"
+                                : "var(--color-input-border)",
+                            cursor: enableResendOtpBtn
+                                ? "pointer"
+                                : "not-allowed",
+                        }}
+                    >
+                        <CountDown
+                            setEnableResendOtpBtn={setEnableResendOtpBtn}
+                            enableResendOtpBtn={enableResendOtpBtn}
                         />
-                        {otpError ? (
-                            <p className="invalid_form_error">
-                                * Please enter valid OTP
-                            </p>
-                        ) : null}
-                        <a
-                            href={enableResendOtpBtn ? "#" : ""}
+                        <img
                             style={{
-                                color: enableResendOtpBtn
-                                    ? "var(--color-primary)"
-                                    : "var(--color-input-border)",
-                                cursor: enableResendOtpBtn
-                                    ? "pointer"
-                                    : "not-allowed",
+                                display: enableResendOtpBtn ? "block" : "none",
                             }}
-                        >
-                            <CountDown
-                                setEnableResendOtpBtn={setEnableResendOtpBtn}
-                                enableResendOtpBtn={enableResendOtpBtn}
-                            />
-                            <img
-                                style={{
-                                    display: enableResendOtpBtn
-                                        ? "block"
-                                        : "none",
-                                }}
-                                src={resendOtpArrow}
-                                alt="resend"
-                            />
-                        </a>
-                    </SignUpOtpDiv>
-                </SectionWrapper>
-            )}
+                            src={resendOtpArrow}
+                            alt="resend"
+                        />
+                        {isSubmitting ? (
+                            <Loader small={true} minHeight="15px" />
+                        ) : null}
+                    </a>
+                </SignUpOtpDiv>
+            </SectionWrapper>
         </>
     );
 }

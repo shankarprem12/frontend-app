@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
 export const SportsSection = styled.section`
+    padding: 80px 0 0;
     > header {
         padding: 30px 60px;
 

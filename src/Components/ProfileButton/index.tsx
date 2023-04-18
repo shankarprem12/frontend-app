@@ -10,6 +10,7 @@ import userProfile from "../../Assets/userProfile.webp";
 import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
 import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
 import { openAlert } from "../../Redux/Slices/SnackbarSlice";
+import Paths from "../../utils/Paths";
 
 function ProfileButton() {
     const dispatch = useDispatch();
@@ -17,7 +18,8 @@ function ProfileButton() {
     const [userLogOut] = useUserLogOutMutation();
     const selector = useSelector((store: any) => store);
 
-    const token = selector.authSlice.userToken;
+    const userAccessToken = selector.authSlice.userAccessToken;
+    const user = selector.authSlice.userType;
 
     const [show, setShow] = useState(false);
 
@@ -25,7 +27,7 @@ function ProfileButton() {
         const reqObject = {
             url: "auth/logout",
             headers: {
-                Authorization: `Bearer ${token}`,
+                Authorization: `Bearer ${userAccessToken}`,
             },
         };
         try {
@@ -64,17 +66,23 @@ function ProfileButton() {
         <ProfileIconsContainer>
             <img src={ProfileButtonBell} alt="notification" />
             <img
-                onClick={() => navigate("profile")}
+                onClick={() => navigate(Paths.PROFILE)}
                 id="userDp"
                 src={userProfile}
                 alt="userProfile"
             />
-            <button
-                style={{ display: show ? "block" : "none" }}
-                onClick={handleLogout}
+            <div
+                style={{
+                    display: show ? "flex" : "none",
+                }}
             >
-                Logout
-            </button>
+                <button onClick={handleLogout}>Logout</button>
+                {user === "coach" ? (
+                    <button onClick={() => navigate("profile/batches")}>
+                        Batches
+                    </button>
+                ) : null}
+            </div>
             <img
                 onClick={() => setShow(!show)}
                 src={ProfileButtonDownArrow}

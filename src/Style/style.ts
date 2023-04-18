@@ -24,6 +24,12 @@ export const SectionWrapper = styled.section`
 `;
 
 export const StyledInputDiv = styled.div<SignUpStyledInterface>`
+    input:not([type="radio"]) {
+        margin-bottom: 0.5rem;
+        appearance: textfield;
+        -moz-appearance: textfield;
+    }
+
     input {
         outline: ${({ error }) =>
             error ? "1px solid red" : "1px solid var(--color-input-border)"};

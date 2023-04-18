@@ -2,11 +2,11 @@ import { useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 
 import { SelectorInterface } from "../../..";
-import { RegisterCoachInterface } from "./RegisterCoach";
-import { useUserLoginMutation } from "../../../Redux/Api/api";
 import { SectionWrapper } from "../../../Style/style";
+import { RegisterCoachInterface } from "./RegisterCoach";
 import { RegisterUserForm } from "../../Registration/style";
 import { UserFormSubmitPropInterface } from "../../Registration/Registration";
+import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
 
 import Loader from "../../../Components/Loader";
 import InputRadio from "../../../Components/InputRadio";
@@ -27,7 +27,7 @@ const defaultValues: RegisterCoachInterface = {
 const sportsArray = ["Athletics", "Badminton", "Cricket", "Hockey"];
 
 function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
-    const [userLogin, { isLoading }] = useUserLoginMutation();
+    const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
     const selector = useSelector((store: SelectorInterface) => store);
 
     const {
@@ -41,9 +41,9 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
         userFormSubmit({
             role: "coach",
             reset,
-            userLogin,
+            userSignUpAndLogin,
             defaultValues,
-            token: selector.authSlice.userToken,
+            firebaseToken: selector.authSlice.userFirebaseToken,
         });
         console.log(data);
     };

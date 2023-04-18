@@ -2,6 +2,7 @@ import styled from "styled-components";
 
 export const WelcomeSection = styled.section`
     width: 100%;
+    padding-top: 35px;
 
     header {
         text-align: center;

@@ -5,81 +5,78 @@ import { SelectorInterface } from "../..";
 import RegisterCoach from "../Coach/RegisterCoach";
 import RegisterPlayer from "../Player/RegisterPlayer";
 import { FormSubmitArgumentsInterface } from "./Registration";
+import { storeUserAccessToken } from "../../Redux/Slices/AuthSlice";
 import {
-    storeAuthToken,
-    storeIsFormFilled,
-} from "../../Redux/Slices/AuthSlice";
-import { openAlert } from "../../Redux/Slices/SnackbarSlice";
-import { setUserAuthDetailsInLocalStorage } from "../../global";
+    openSnackbarFunction,
+    setUserAuthDetailsInLocalStorage,
+} from "../../global";
+import Paths from "../../utils/Paths";
 
 function Registration() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const userType = selector.authSlice.userType;
+    const isCoach = selector.authSlice.userType === "coach";
 
     const userFormSubmit = async ({
         role,
-        token,
         reset,
-        userLogin,
+        userSignUpAndLogin,
+        firebaseToken,
         defaultValues,
     }: FormSubmitArgumentsInterface) => {
         const reqObject = {
             url: "auth",
             body: {
-                firebaseToken: token,
+                firebaseToken: firebaseToken,
                 role: role,
                 isSignup: true,
             },
         };
         try {
-            const response: any = await userLogin(reqObject).unwrap();
+            const response: any = await userSignUpAndLogin(reqObject).unwrap();
             if (response.data.accessToken) {
                 setUserAuthDetailsInLocalStorage(
                     "userRefreshToken",
                     response.data.refreshToken
                 );
-                dispatch(storeAuthToken(response.data.accessToken));
-                dispatch(storeIsFormFilled(true));
-                dispatch(
-                    openAlert({
-                        message: "Signup successful",
-                        severity: "success",
-                    })
-                );
+                dispatch(storeUserAccessToken(response.data.accessToken));
+                openSnackbarFunction(dispatch, "Signup successful", "success");
                 reset(defaultValues);
-                navigate("/profile", { replace: true });
+                navigate("/", { replace: true });
             }
         } catch (error: any) {
             console.log(error);
             if (error.status === 401) {
-                dispatch(
-                    openAlert({
-                        message: String(error.data.message).concat(
-                            ", Please try logging in"
-                        ),
-                        severity: "error",
-                    })
+                openSnackbarFunction(
+                    dispatch,
+                    String(error.data.message).concat(
+                        ", Please try logging in"
+                    ),
+                    "error"
                 );
-                return;
+                navigate(Paths.WELCOME);
+            } else if (error.status === 422) {
+                openSnackbarFunction(
+                    dispatch,
+                    String(error.data.message).concat(
+                        ", Please provide valid credentials"
+                    ),
+                    "error"
+                );
+            } else {
+                openSnackbarFunction(dispatch, String(error.error), "error");
             }
-            dispatch(
-                openAlert({
-                    message: String(error.error),
-                    severity: "error",
-                })
-            );
         }
     };
 
     return (
         <>
-            {userType === "player" ? (
-                <RegisterPlayer userFormSubmit={userFormSubmit} />
-            ) : (
+            {isCoach ? (
                 <RegisterCoach userFormSubmit={userFormSubmit} />
+            ) : (
+                <RegisterPlayer userFormSubmit={userFormSubmit} />
             )}
         </>
     );
