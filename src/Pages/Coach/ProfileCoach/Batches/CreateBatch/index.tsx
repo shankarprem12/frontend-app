@@ -1,25 +1,32 @@
-import { CreateBatchStyledSection } from "./style";
+import { SyntheticEvent } from "react";
 import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
 
+import { BatchDayButtonDivStyled, CreateBatchStyledSection } from "./style";
+
 function CreateBatch() {
-    const handleCreateBatchFormSubmit = () => {};
+    const createBatchFormSubmit = (e: SyntheticEvent<EventTarget>) => {
+        e.preventDefault();
+    };
 
     return (
         <CreateBatchStyledSection>
-            <BackButton />
-            <h1>Create Batch</h1>
-            <h2>Create Batches with unique time slots.</h2>
+            <header>
+                <BackButton />
+                <h1>Create Batch</h1>
+                <h2>Create Batches with unique time slots.</h2>
+            </header>
+
             <hr />
 
-            <form action="">
+            <form>
                 <div>
                     <label htmlFor="coachBatchName">batch name</label>
                     <input id="coachBatchName" type="text" />
                 </div>
 
-                <div>
+                <div className="batch_age_gender">
                     <div>
                         <label htmlFor="coachBatchGender">gender</label>
                         <select id="coachBatchGender">
@@ -28,7 +35,12 @@ function CreateBatch() {
                         </select>
                     </div>
                     <div>
-                        <label htmlFor="coachBatchAge">age</label>
+                        <label
+                            className="coach_batch_age"
+                            htmlFor="coachBatchAge"
+                        >
+                            age
+                        </label>
                         <select id="coachBatchAge">
                             <option value="10-20">10-20</option>
                             <option value="20-30">20-30</option>
@@ -48,15 +60,15 @@ function CreateBatch() {
                     </select>
                 </div>
 
-                <div>
+                <div className="batch_days">
                     <label>select time slots</label>
-                    <AddBatchDayButton day="monday" />
-                    <AddBatchDayButton day="tuesday" />
-                    <AddBatchDayButton day="wednesday" />
-                    <AddBatchDayButton day="thursday" />
-                    <AddBatchDayButton day="friday" />
-                    <AddBatchDayButton day="saturday" />
-                    <AddBatchDayButton day="sunday" />
+                    <BatchDayButton day="monday" />
+                    <BatchDayButton day="tuesday" />
+                    <BatchDayButton day="wednesday" />
+                    <BatchDayButton day="thursday" />
+                    <BatchDayButton day="friday" />
+                    <BatchDayButton day="saturday" />
+                    <BatchDayButton day="sunday" />
                 </div>
 
                 <div>
@@ -64,7 +76,7 @@ function CreateBatch() {
                     <input type="text" id="coachBatchVenue" />
                 </div>
 
-                <div className="coachBatchFeesContainer">
+                <div className="coach_batch_fees">
                     <label>Fees</label>
                     <div>
                         <span>monthly</span>
@@ -82,8 +94,8 @@ function CreateBatch() {
 
                 <hr />
 
-                <div>
-                    <button>cancel</button>
+                <footer>
+                    <button type="button">cancel</button>
                     <ButtonCustom
                         type="submit"
                         name="continue"
@@ -91,9 +103,9 @@ function CreateBatch() {
                         disabled={false}
                         applyWidth={false}
                         fontSize="14px"
-                        onClick={handleCreateBatchFormSubmit}
+                        onClick={createBatchFormSubmit}
                     />
-                </div>
+                </footer>
             </form>
         </CreateBatchStyledSection>
     );
@@ -101,42 +113,11 @@ function CreateBatch() {
 
 export default CreateBatch;
 
-const AddBatchDayButton = ({ day }: any) => {
+const BatchDayButton = ({ day }: any) => {
     return (
-        <div>
-            <button>{day}</button>
+        <BatchDayButtonDivStyled>
+            <button type="button">{day}</button>
             <img src={addBatchDays} alt="add" />
-        </div>
+        </BatchDayButtonDivStyled>
     );
 };
-
-/*
-    <div>
-        <button>monday</button>
-        <img src={addBatchDays} alt="add" />
-    </div>
-    <div>
-        <button>tuesday</button>
-        <img src={addBatchDays} alt="add" />
-    </div>
-    <div>
-        <button>wednesday</button>
-        <img src={addBatchDays} alt="add" />
-    </div>
-    <div>
-        <button>thursday</button>
-        <img src={addBatchDays} alt="add" />
-    </div>
-    <div>
-        <button>friday</button>
-        <img src={addBatchDays} alt="add" />
-    </div>
-    <div>
-        <button>saturday</button>
-        <img src={addBatchDays} alt="add" />
-    </div>
-    <div>
-        <button>sunday</button>
-        <img src={addBatchDays} alt="add" />
-    </div>
- */

@@ -72,7 +72,7 @@ function DetailsCoach() {
                 </div>
             </header>
 
-            <Suspense fallback={<Loader />}>
+            <Suspense fallback={<Loader minHeight="45vh" />}>
                 <Outlet />
             </Suspense>
         </ProfileCoachDiv>

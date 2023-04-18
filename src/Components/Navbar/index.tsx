@@ -11,6 +11,7 @@ import ProfileButton from "../ProfileButton";
 import target from "../../Assets/target.svg";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
+import Paths from "../../utils/Paths";
 
 function Navbar() {
     const navigate = useNavigate();
@@ -69,7 +70,7 @@ function Navbar() {
                                     disabled={false}
                                     applyWidth={false}
                                     fontSize="16px"
-                                    onClick={() => navigate("welcome")}
+                                    onClick={() => navigate(Paths.WELCOME)}
                                 />
                             )}
                         </div>

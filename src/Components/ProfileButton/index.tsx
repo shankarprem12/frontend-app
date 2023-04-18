@@ -2,15 +2,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
+import Paths from "../../utils/Paths";
 import { ProfileIconsContainer } from "./style";
+import { openSnackbarFunction } from "../../global";
 import { logoutAction } from "../../Redux/Slices/AuthSlice";
 import { useUserLogOutMutation } from "../../Redux/Api/api";
 
 import userProfile from "../../Assets/userProfile.webp";
 import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
 import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
-import { openAlert } from "../../Redux/Slices/SnackbarSlice";
-import Paths from "../../utils/Paths";
 
 function ProfileButton() {
     const dispatch = useDispatch();
@@ -19,7 +19,7 @@ function ProfileButton() {
     const selector = useSelector((store: any) => store);
 
     const userAccessToken = selector.authSlice.userAccessToken;
-    const user = selector.authSlice.userType;
+    const isCoach = selector.authSlice.userType === "coach";
 
     const [show, setShow] = useState(false);
 
@@ -33,11 +33,10 @@ function ProfileButton() {
         try {
             const response: any = await userLogOut(reqObject).unwrap();
             if (!response.success && response.status != 200) return;
-            dispatch(
-                openAlert({
-                    message: "Logged out successfully",
-                    severity: "success",
-                })
+            openSnackbarFunction(
+                dispatch,
+                "Logged out successfully",
+                "success"
             );
             localStorage.removeItem("userAuthDetails");
             dispatch(logoutAction(""));
@@ -45,28 +44,28 @@ function ProfileButton() {
         } catch (error: any) {
             console.log(error);
             if (error.status === 401) {
-                dispatch(
-                    openAlert({
-                        message: String(error.data.message),
-                        severity: "error",
-                    })
+                openSnackbarFunction(
+                    dispatch,
+                    String(error.data.message),
+                    "error"
                 );
                 return;
             }
-            dispatch(
-                openAlert({
-                    message: String(error),
-                    severity: "error",
-                })
-            );
+            openSnackbarFunction(dispatch, String(error), "error");
         }
+    };
+
+    const handleProfileClick = () => {
+        isCoach
+            ? navigate(Paths.PROFILE + "/" + Paths.BATCHES)
+            : navigate(Paths.PROFILE);
     };
 
     return (
         <ProfileIconsContainer>
             <img src={ProfileButtonBell} alt="notification" />
             <img
-                onClick={() => navigate(Paths.PROFILE)}
+                onClick={handleProfileClick}
                 id="userDp"
                 src={userProfile}
                 alt="userProfile"
@@ -77,11 +76,6 @@ function ProfileButton() {
                 }}
             >
                 <button onClick={handleLogout}>Logout</button>
-                {user === "coach" ? (
-                    <button onClick={() => navigate("profile/batches")}>
-                        Batches
-                    </button>
-                ) : null}
             </div>
             <img
                 onClick={() => setShow(!show)}
