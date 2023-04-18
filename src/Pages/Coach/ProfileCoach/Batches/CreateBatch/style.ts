@@ -25,6 +25,7 @@ export const CreateBatchStyledSection = styled.section`
         display: flex;
         flex-direction: column;
         gap: 30px;
+        width: 100%;
 
         label {
             text-transform: capitalize;
@@ -37,6 +38,7 @@ export const CreateBatchStyledSection = styled.section`
             outline: 1px solid var(--color-input-border);
             padding: 5px;
             border-radius: 5px;
+            text-transform: capitalize;
         }
 
         select {
@@ -46,10 +48,22 @@ export const CreateBatchStyledSection = styled.section`
             border-radius: 5px;
         }
 
+        > div:first-child {
+            input {
+                width: 35%;
+            }
+        }
+
+        div.batch_venue {
+            input {
+                width: 35%;
+            }
+        }
+
         div.batch_age_gender {
             display: flex;
             align-items: center;
-            gap: 20%;
+            gap: 18.5%;
 
             > div {
                 display: flex;
@@ -88,7 +102,7 @@ export const CreateBatchStyledSection = styled.section`
         footer {
             display: flex;
             justify-content: flex-end;
-            gap: 10px;
+            gap: 20px;
 
             button[type="button"] {
                 all: unset;

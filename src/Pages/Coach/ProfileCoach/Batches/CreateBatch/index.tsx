@@ -39,7 +39,7 @@ function CreateBatch() {
                             className="coach_batch_age"
                             htmlFor="coachBatchAge"
                         >
-                            age
+                            age group
                         </label>
                         <select id="coachBatchAge">
                             <option value="10-20">10-20</option>
@@ -71,7 +71,7 @@ function CreateBatch() {
                     <BatchDayButton day="sunday" />
                 </div>
 
-                <div>
+                <div className="batch_venue">
                     <label htmlFor="coachBatchVenue">Venue</label>
                     <input type="text" id="coachBatchVenue" />
                 </div>
