@@ -8,18 +8,17 @@ import "react-phone-input-2/lib/style.css";
 import { SignUpPhoneDiv } from "./style";
 import { SectionWrapper } from "../../../Style/style";
 
+import Paths from "../../../utils/Paths";
 import Loader from "../../../Components/Loader";
-import backArrow from "../../../Assets/backArrow.svg";
 import { SignUpPhoneInputInterface } from "./AuthPhone";
 import ButtonCustom from "../../../Components/ButtonCustom";
-import { openAlert } from "../../../Redux/Slices/SnackbarSlice";
+import { SPACE_BAR, openSnackbarFunction } from "../../../global";
 import {
     storeUserMobileNo,
-    storeUserRegistered,
+    storeIsUserRegistered,
 } from "../../../Redux/Slices/AuthSlice";
-import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 import { auth } from "../../../Lib/firebase";
-import { SPACE_BAR } from "../../../global";
+import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 
 const defaultValues: SignUpPhoneInputInterface = {
     telNumber: "",
@@ -30,12 +29,11 @@ export let confirmObj: any;
 function SignUpPhone() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-
     const [isLoading, setIsLoading] = useState<boolean>(false);
 
     const handleIsRegistered = () => {
-        dispatch(storeUserRegistered(false));
-        navigate("/welcome");
+        dispatch(storeIsUserRegistered(false));
+        navigate(Paths.WELCOME);
     };
 
     const setUpRecaptcha = (number: string) => {
@@ -59,29 +57,23 @@ function SignUpPhone() {
             confirmObj = response;
             if (response.verificationId) {
                 dispatch(storeUserMobileNo(data.telNumber));
-                dispatch(
-                    openAlert({
-                        message: "OTP sent to your device",
-                        severity: "info",
-                    })
+                openSnackbarFunction(
+                    dispatch,
+                    "OTP sent to your device",
+                    "info"
                 );
                 reset(defaultValues);
                 setIsLoading(false);
-                navigate("otp", { replace: true });
+                navigate(Paths.OTP, { replace: true });
             }
         } catch (error) {
             console.log(error);
-            dispatch(
-                openAlert({
-                    message: String(error),
-                    severity: "error",
-                })
-            );
-            navigate("/");
+            openSnackbarFunction(dispatch, String(error), "error");
+            // navigate("/");
 
             // BELOW CODE TO BE REPLACED
-            // navigate("otp", { replace: true });
-            // dispatch(storeUserMobileNo(data.telNumber));
+            navigate(Paths.OTP, { replace: true });
+            dispatch(storeUserMobileNo(data.telNumber));
         }
     };
 
@@ -108,13 +100,6 @@ function SignUpPhone() {
                             )}
                         >
                             <header>
-                                {/* <button
-                                    type="button"
-                                    onClick={() => navigate(-1)}
-                                >
-                                    <img src={backArrow} alt="back" />
-                                    <span>back</span>
-                                </button> */}
                                 <h2>Enter your phone number!</h2>
                                 <Controller
                                     control={control}

@@ -1,11 +1,12 @@
 import styled from "styled-components";
 
 export const SignUpOtpDiv = styled.div`
-    padding: 7rem 2rem;
-    margin: 3rem 0 1rem;
+    padding: 5rem 2rem;
+    margin: 110px 0 1rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    position: relative;
 
     h2 {
         margin-bottom: 1.3rem;
@@ -39,6 +40,10 @@ export const SignUpOtpDiv = styled.div`
 
         :hover img {
             transform: translateX(3px);
+        }
+
+        .hrsMPD {
+            margin-left: 0.8rem;
         }
     }
 

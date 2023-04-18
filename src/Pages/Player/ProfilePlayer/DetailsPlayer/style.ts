@@ -1,0 +1,129 @@
+import styled from "styled-components";
+
+export const ProfilePlayerDiv = styled.div`
+    header {
+        padding: 160px 60px 0;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 3fr 1fr;
+        // background: linear-gradient(
+        //     to bottom,
+        //     var(--color-profile-header),
+        //     black
+        // );
+        align-items: end;
+        // color: white;
+
+        > div:first-child {
+            position: relative;
+
+            > img {
+                width: 10rem;
+                float: right;
+            }
+            button {
+                all: unset;
+                cursor: pointer;
+                width: 2rem;
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                display: flex;
+                border-radius: 100%;
+
+                img {
+                    width: 100%;
+                }
+            }
+        }
+
+        > div:nth-child(2) {
+            padding: 0 20px 10px;
+            display: flex;
+            flex-direction: column;
+
+            h1 {
+                font-size: 1.5rem;
+                font-weight: var(--font600);
+            }
+
+            > p {
+                font-size: 1rem;
+                font-weight: var(--font500);
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        > div:last-child {
+            position: relative;
+
+            button {
+                all: unset;
+                cursor: pointer;
+                position: absolute;
+                bottom: 10px;
+                right: 5px;
+                width: 3rem;
+                display: flex;
+                border-radius: 100%;
+
+                img {
+                    width: 100%;
+                }
+            }
+        }
+    }
+`;
+
+export const ProfileProgressDiv = styled.div`
+    display: flex;
+    gap: 1.5rem;
+
+    div.profile-progress-value {
+        position: relative;
+        width: 40%;
+
+        p {
+            position: absolute;
+            font-size: 12px;
+            right: 0;
+            bottom: 80%;
+        }
+
+        progress {
+            border-radius: 10px;
+            width: 100%;
+            height: 5px;
+
+            ::-webkit-progress-bar {
+                background-color: white;
+                border-radius: 10px;
+            }
+            ::-webkit-progress-value {
+                background-color: var(--color-progress-bar);
+                border-radius: 10px;
+            }
+            ::-moz-progress-bar {
+                background-color: white;
+                border-radius: 10px;
+            }
+        }
+    }
+`;
+
+export const CompleteProfileDiv = styled.div`
+    display: flex;
+    justify-content: space-evenly;
+    text-transform: capitalize;
+
+    a {
+        color: black;
+        border-bottom: 1.5px solid transparent;
+        padding: 0 15px 5px;
+
+        &.active {
+            color: var(--color-primary);
+            border-bottom: 1.5px solid var(--color-primary);
+        }
+    }
+`;

@@ -6,16 +6,10 @@ import PersonalDetailsPlayer from "../../Player/ProfilePlayer/DetailsPlayer/Pers
 
 function PersonalDetails() {
     const selector = useSelector((store: SelectorInterface) => store);
+    const isCoach = selector.authSlice.userType === "coach";
 
-    const userType = selector.authSlice.userType;
     return (
-        <>
-            {userType === "player" ? (
-                <PersonalDetailsPlayer />
-            ) : (
-                <PersonalDetailsCoach />
-            )}
-        </>
+        <>{isCoach ? <PersonalDetailsCoach /> : <PersonalDetailsPlayer />}</>
     );
 }
 

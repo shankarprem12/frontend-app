@@ -1,15 +1,21 @@
-import { useNavigate, useParams } from "react-router-dom";
-import ButtonCustom from "../../Components/ButtonCustom";
-import { CoachCardArticle, SportsSection } from "./style";
+import { useMemo } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { scrollToTop } from "../../global";
+import { CoachCardArticle, SportsSection } from "./style";
+import ButtonCustom from "../../Components/ButtonCustom";
 
 import mapPin from "../../Assets/mapPin.svg";
 import coach from "../../Assets/coach.png";
 import experienceBriefcase from "../../Assets/experienceBriefcase.svg";
 
 function Sports() {
-    const sportName = useParams();
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+
+    const sportsName = useMemo(() => {
+        return searchParams.get("sports");
+    }, [searchParams]);
+
     scrollToTop();
 
     return (
@@ -18,10 +24,10 @@ function Sports() {
                 <p>
                     <span onClick={() => navigate(-1)}>Home</span>
                     <span>&gt;</span>
-                    <span>{sportName.sports} coaches</span>
+                    <span>{sportsName} coaches</span>
                 </p>
-                <h1>{sportName.sports} coaches</h1>
-                <h2>Results for 238 {sportName.sports} coaches</h2>
+                <h1>{sportsName} coaches</h1>
+                <h2>Results for 238 {sportsName} coaches</h2>
             </header>
 
             <section>

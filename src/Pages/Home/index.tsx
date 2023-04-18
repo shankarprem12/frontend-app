@@ -18,6 +18,7 @@ import Badminton from "../../Assets/SportsCategory/Badminton.png";
 import Wrestling from "../../Assets/SportsCategory/Wrestling.png";
 import BasketBall from "../../Assets/SportsCategory/BasketBall.png";
 import sportsCategoryArrow from "../../Assets/SportsCategory/sportsCategoryArrow.svg";
+import Paths from "../../utils/Paths";
 
 const sportsArray = [
     { name: "basketBall", img: BasketBall },
@@ -67,7 +68,7 @@ function Home() {
             </article> */}
             <section>
                 {sportsArray.map(({ name, img }) => (
-                    <Link to={name} key={name}>
+                    <Link to={`${Paths.SPORTS_COACHES}?sports=${name}`} key={name}>
                         <div>
                             <StyledCardImage image={img} />
                         </div>

@@ -7,7 +7,7 @@ export const api = createApi({
     tagTypes: [],
 
     endpoints: (builder) => ({
-        userLogin: builder.mutation<any, any>({
+        userSignUpAndLogin: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
                 method: "POST",
@@ -25,4 +25,4 @@ export const api = createApi({
     }),
 });
 
-export const { useUserLoginMutation, useUserLogOutMutation } = api;
+export const { useUserLogOutMutation, useUserSignUpAndLoginMutation } = api;

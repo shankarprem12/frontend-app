@@ -1,8 +1,8 @@
 export interface AuthInterface {
     userType: string;
-    userToken: string;
     userMobileNo: string;
-    userIsFormFilled: boolean;
+    userAccessToken: string;
+    userFirebaseToken: string;
     isUserRegistered: boolean;
 }
 

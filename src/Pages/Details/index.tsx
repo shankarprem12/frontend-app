@@ -5,10 +5,9 @@ import DetailsCoach from "../Coach/ProfileCoach/DetailsCoach";
 
 function Details() {
     const selector = useSelector((store: SelectorInterface) => store);
+    const isCoach = selector.authSlice.userType === "coach";
 
-    const userType = selector.authSlice.userType;
-
-    return <>{userType === "player" ? <DetailsPlayer /> : <DetailsCoach />}</>;
+    return <>{isCoach ? <DetailsCoach /> : <DetailsPlayer />}</>;
 }
 
 export default Details;

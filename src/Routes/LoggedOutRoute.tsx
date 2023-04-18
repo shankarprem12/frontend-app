@@ -1,5 +1,6 @@
 import { lazy } from "react";
 import { Navigate, Outlet, useRoutes } from "react-router-dom";
+import Paths from "../utils/Paths";
 
 const Home = lazy(() => import("../Pages/Home"));
 const Sports = lazy(() => import("../Pages/Sports"));
@@ -9,8 +10,6 @@ const AuthPhone = lazy(() => import("../Pages/Auth/AuthPhone"));
 const Registration = lazy(() => import("../Pages/Registration"));
 
 function LoggedOutRoute() {
-    // console.log("logged out Route");
-
     const routes = useRoutes([
         {
             path: "*",
@@ -25,11 +24,11 @@ function LoggedOutRoute() {
                     element: <Home />,
                 },
                 {
-                    path: "welcome",
+                    path: Paths.WELCOME,
                     element: <Welcome />,
                 },
                 {
-                    path: "authentication",
+                    path: Paths.AUTHENTICATION,
                     element: <Outlet />,
                     children: [
                         {
@@ -37,49 +36,23 @@ function LoggedOutRoute() {
                             element: <AuthPhone />,
                         },
                         {
-                            path: "otp",
+                            path: Paths.OTP,
                             element: <AuthOtp />,
                         },
                     ],
                 },
                 {
-                    path: "registration",
+                    path: Paths.REGISTRATION,
                     element: <Registration />,
                 },
                 {
-                    path: ":sports",
+                    path: Paths.SPORTS_COACHES,
                     element: <Sports />,
                 },
             ],
         },
-
-        // BELOW ROUTES TO BE REMOVED
-        {
-            path: "profile",
-            element: <Profile />,
-            children: [
-                {
-                    index: true,
-                    element: <Details />,
-                },
-                {
-                    path: "personal-details",
-                    element: <PersonalDetails />,
-                },
-                {
-                    path: "kyc-details",
-                    element: <KycDetails />,
-                },
-            ],
-        },
     ]);
-
     return routes;
 }
 
 export default LoggedOutRoute;
-
-const Profile = lazy(() => import("../Pages/Profile"));
-const Details = lazy(() => import("../Pages/Details"));
-const KycDetails = lazy(() => import("../Pages/Details/KycDetails"));
-const PersonalDetails = lazy(() => import("../Pages/Details/PersonalDetails"));

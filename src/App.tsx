@@ -7,10 +7,10 @@ import Navbar from "./Components/Navbar";
 import LoggedInRoute from "./Routes/LoggedInRoute";
 import LoggedOutRoute from "./Routes/LoggedOutRoute";
 import {
-    storeAuthToken,
-    storeIsFormFilled,
-    storeUserMobileNo,
     storeUserType,
+    storeUserMobileNo,
+    storeUserAccessToken,
+    storeUserFirebaseToken,
 } from "./Redux/Slices/AuthSlice";
 import SnackbarComponent from "./Components/SnackbarComponent";
 
@@ -18,8 +18,7 @@ function App() {
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const userAuthToken = selector.authSlice.userToken;
-    const userIsFormFilled = selector.authSlice.userIsFormFilled;
+    const userAccessToken = selector.authSlice.userAccessToken;
     const showAlert = selector.snackbarSlice.showAlert;
 
     const userAuthDetails =
@@ -29,14 +28,14 @@ function App() {
     useLayoutEffect(() => {
         if (userAuthDetails) {
             dispatch(storeUserType(userAuthDetails.userType));
-            dispatch(storeAuthToken(userAuthDetails.userAuthToken));
             dispatch(storeUserMobileNo(userAuthDetails.userMobileNo));
-            dispatch(storeIsFormFilled(userAuthDetails.userIsFormFilled));
+            dispatch(storeUserAccessToken(userAuthDetails.userAccessToken));
+            dispatch(storeUserFirebaseToken(userAuthDetails.userFirebaseToken));
         } else {
             dispatch(storeUserType(""));
-            dispatch(storeAuthToken(""));
             dispatch(storeUserMobileNo(""));
-            dispatch(storeIsFormFilled(false));
+            dispatch(storeUserAccessToken(""));
+            dispatch(storeUserFirebaseToken(""));
         }
     }, []);
 
@@ -46,11 +45,7 @@ function App() {
             {showAlert ? <SnackbarComponent /> : null}
             <main>
                 <Suspense fallback={<Loader />}>
-                    {userAuthToken && userIsFormFilled ? (
-                        <LoggedInRoute />
-                    ) : (
-                        <LoggedOutRoute />
-                    )}
+                    {userAccessToken ? <LoggedInRoute /> : <LoggedOutRoute />}
                 </Suspense>
             </main>
         </>

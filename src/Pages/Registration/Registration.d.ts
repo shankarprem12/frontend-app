@@ -1,8 +1,8 @@
 export interface FormSubmitArgumentsInterface {
     role: string;
-    token: string;
     reset: any;
-    userLogin: any;
+    userSignUpAndLogin: any;
+    firebaseToken: string;
     defaultValues: RegisterPlayerInterface | RegisterCoachInterface;
 }
 

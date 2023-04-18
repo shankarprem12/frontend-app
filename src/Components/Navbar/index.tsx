@@ -11,6 +11,7 @@ import ProfileButton from "../ProfileButton";
 import target from "../../Assets/target.svg";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
+import Paths from "../../utils/Paths";
 
 function Navbar() {
     const navigate = useNavigate();
@@ -24,17 +25,18 @@ function Navbar() {
     const registrationPage = urlLocation.pathname === "/registration";
     const authenticationPage = urlLocation.pathname === "/authentication";
 
-    const authToken = selector.authSlice?.userToken;
-    const isFormFilled = selector.authSlice?.userIsFormFilled;
+    const userAccessToken = selector.authSlice.userAccessToken;
 
     // NAVBAR SHADOW
     useEffect(() => {
         const scrollHandler = () => {
-            window.pageYOffset > 30 ? setTop(false) : setTop(true);
+            window.pageYOffset > 30 && !registrationPage
+                ? setTop(false)
+                : setTop(true);
         };
         window.addEventListener("scroll", scrollHandler);
         return () => window.removeEventListener("scroll", scrollHandler);
-    }, [top]);
+    }, [top, selector]);
 
     return (
         <NavbarMainHeader top={!top}>
@@ -58,7 +60,7 @@ function Navbar() {
                                 </select>
                                 <img src={target} alt="location" />
                             </div>
-                            {authToken && isFormFilled ? (
+                            {userAccessToken ? (
                                 <ProfileButton />
                             ) : (
                                 <ButtonCustom
@@ -68,7 +70,7 @@ function Navbar() {
                                     disabled={false}
                                     applyWidth={false}
                                     fontSize="16px"
-                                    onClick={() => navigate("welcome")}
+                                    onClick={() => navigate(Paths.WELCOME)}
                                 />
                             )}
                         </div>

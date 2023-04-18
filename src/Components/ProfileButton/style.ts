@@ -1,7 +1,6 @@
 import styled from "styled-components";
 
 export const ProfileIconsContainer = styled.div`
-    // border: 1px solid white;
     display: flex;
     align-items: center;
     justify-content: space-evenly;
@@ -24,7 +23,8 @@ export const ProfileIconsContainer = styled.div`
         }
     }
 
-    button {
+    > div {
+        flex-direction: column;
         position: absolute;
         top: 110%;
         right: 0;

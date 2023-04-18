@@ -5,7 +5,7 @@ export const RegisterUserForm = styled.form`
     grid-template-columns: 1fr;
     gap: 1.5rem;
     padding: 1.5rem 2rem;
-    margin: 2rem 0;
+    margin: 80px 0 2rem;
 
     h2 {
         text-align: center;

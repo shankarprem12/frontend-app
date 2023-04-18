@@ -1,18 +1,31 @@
 import { fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { RootState } from "./Redux/Store/Store";
+import { openAlert } from "./Redux/Slices/SnackbarSlice";
 
 export const SPACE_BAR = " ";
 
-// export const apiRoot = import.meta.env.REACT_APP_API_ROOT;
-export const apiRoot = "http://localhost:3000/api/v1/";
-// export const apiRoot = "https://apis-sportz.qkkalabs.com/api/v1/";
+export const apiRoot = import.meta.env.VITE_API_ROOT;
+// export const apiRoot = "http://localhost:3000/api/v1/";
 
 export const scrollToTop = () => window.scrollTo(0, 0);
+
+export const openSnackbarFunction = (
+    dispatch: any,
+    errorMsg: string,
+    severity: string
+) => {
+    dispatch(
+        openAlert({
+            message: errorMsg,
+            severity: severity,
+        })
+    );
+};
 
 export const baseQuery = fetchBaseQuery({
     baseUrl: apiRoot,
     prepareHeaders: (headers, { getState }) => {
-        const token = (getState() as RootState).authSlice.userToken;
+        const token = (getState() as RootState).authSlice.userFirebaseToken;
         if (token) {
             headers.set("AuthorizationToken", token);
         }

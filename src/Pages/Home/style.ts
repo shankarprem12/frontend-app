@@ -4,12 +4,11 @@ import { CardImageInterface } from "./Home";
 
 export const HomeSection = styled.section`
     > header {
-        height: 50vh;
         // background: url(${homeHero}) center center no-repeat;
         background: black;
         color: white;
         text-transform: capitalize;
-        padding: 60px;
+        padding: 140px 60px 60px;
         display: flex;
         justify-content: flex-start;
         align-items: center;

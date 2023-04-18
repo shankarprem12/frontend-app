@@ -19,5 +19,15 @@ export const KycDetailsSection = styled.section`
             gap: 20px;
             margin-bottom: 10px;
         }
+
+        input:not([type="radio"]) {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 12px;
+            appearance: textfield;
+            -moz-appearance: textfield;
+            background-color: white;
+            border: 1px solid transparent;
+        }
     }
 `;
