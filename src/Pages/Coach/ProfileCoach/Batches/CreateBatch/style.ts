@@ -31,31 +31,30 @@ export const CreateBatchStyledSection = styled.section`
             text-transform: capitalize;
             width: 200px;
             margin-bottom: 0;
+            font-size: 18px;
         }
 
         input {
-            border: 0;
-            outline: 1px solid var(--color-input-border);
+            border: 1px solid transparent;
             padding: 5px;
             border-radius: 5px;
             text-transform: capitalize;
         }
 
         select {
-            border: 1px solid var(--color-input-border);
             text-transform: capitalize;
             padding: 5px;
             border-radius: 5px;
         }
 
         > div:first-child {
-            input {
-                width: 35%;
-            }
-        }
+            display: flex;
+            align-items: center;
 
-        div.batch_venue {
-            input {
+            div {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
                 width: 35%;
             }
         }
@@ -63,15 +62,26 @@ export const CreateBatchStyledSection = styled.section`
         div.batch_age_gender {
             display: flex;
             align-items: center;
-            gap: 18.5%;
+            gap: 20%;
 
             > div {
                 display: flex;
                 align-items: center;
-                justify-content: flex-end;
 
-                label.coach_batch_age {
-                    width: 150px;
+                select {
+                    width: 120px;
+                }
+            }
+        }
+
+        div.batch_sports {
+            div {
+                display: flex;
+
+                div {
+                    display: flex;
+                    flex-direction: column;
+                    width: 120px;
                 }
             }
         }
@@ -80,21 +90,38 @@ export const CreateBatchStyledSection = styled.section`
             display: flex;
             flex-direction: column;
             gap: 12px;
+
+            label {
+                margin-bottom: 6px;
+            }
+        }
+
+        div.batch_venue {
+            div {
+                display: flex;
+
+                div {
+                    display: flex;
+                    flex-direction: column;
+                    width: 35%;
+                }
+            }
         }
 
         div.coach_batch_fees {
-            label {
+            > label {
                 margin-bottom: 12px;
             }
 
-            div {
+            > div {
                 margin-bottom: 12px;
-                span {
-                    display: inline-block;
-                    width: 200px;
-                    text-transform: capitalize;
+                display: flex;
+                align-items: center;
+
+                label {
                     font-size: 14px;
                     font-weight: var(--font400);
+                    color: black;
                 }
             }
         }
@@ -119,7 +146,7 @@ export const BatchDayButtonDivStyled = styled.div`
     width: max-content;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 20px;
 
     button {
         all: unset;

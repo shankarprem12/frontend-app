@@ -1,98 +1,89 @@
 import styled from "styled-components";
-import homeHero from "../../Assets/homeHero.webp";
-import { CardImageInterface } from "./Home";
+import cardArrow from "../../Assets/cardArrow.svg";
 
 export const HomeSection = styled.section`
     > header {
-        // background: url(${homeHero}) center center no-repeat;
         background: black;
         color: white;
         text-transform: capitalize;
         padding: 140px 60px 60px;
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
+        text-align: center;
 
-        div {
-            display: inline-block;
-
-            h1 {
-                color: var(--color-primary);
-                font-size: 3rem;
-            }
-            p {
-                font-style: italic;
-                font-size: 1.5rem;
-                float: right;
-            }
+        h1 {
+            color: var(--color-primary);
+            font-size: 3rem;
         }
-    }
-
-    > article {
-        transform: translateY(-15%);
-        padding: 0 50px;
+        p:nth-child(2) {
+            font-style: italic;
+            font-size: 1rem;
+            margin-top: -10px;
+            margin-bottom: 1.5rem;
+        }
+        p:last-child {
+            font-weight: var(--font600);
+            font-size: 1rem;
+        }
     }
 
     > section {
         padding: 60px;
-        display: grid;
-        row-gap: 2rem;
         place-content: center;
-        background: var(--color-home-bg);
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        background-color: var(--color-third);
 
-        a {
-            width: 90%;
-            margin: auto;
+        > div {
+            display: grid;
+            row-gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 
-            > div:nth-child(1) {
-                overflow: hidden;
-                border-radius: 24px;
-                margin-bottom: 1rem;
-
-                > div {
-                    transition: 200ms ease all;
-                }
-            }
-
-            > div:nth-child(2) {
+            article {
+                margin: auto;
+                width: 90%;
                 display: flex;
                 align-items: center;
-                justify-content: center;
-                margin-bottom: 1rem;
+                flex-direction: column;
+                cursor: pointer;
 
-                span {
-                    color: white;
-                    font-size: 1.5rem;
-                    font-weight: var(--font300);
-                    text-transform: capitalize;
-                }
-
-                img {
-                    margin-left: 7px;
-                    width: 1rem;
+                > img {
+                    width: 100%;
+                    box-shadow: 0 0 16px rgba(0, 0, 0, 0.25);
+                    margin-bottom: 1rem;
                     transition: 200ms ease all;
                 }
-            }
 
-            :hover div:nth-child(1) > div {
-                transform: scale(1.05);
-            }
+                div {
+                    display: flex;
+                    align-items: center;
 
-            :hover div:nth-child(2) {
-                img {
-                    transform: translateX(10px);
+                    span {
+                        color: black;
+                        font-size: 1.5rem;
+                        font-weight: var(--font600);
+                        text-transform: capitalize;
+                        transition: 200ms ease all;
+                    }
+
+                    img {
+                        margin-left: 7px;
+                        width: 1rem;
+                        transition: 200ms ease all;
+                        filter: invert(100%);
+                    }
+                }
+
+                :hover {
+                    div {
+                        span {
+                            color: var(--color-primary);
+                        }
+                        img {
+                            transform: translateX(10px);
+                        }
+                    }
+                    img {
+                        transform: scale(1.03);
+                    }
                 }
             }
         }
     }
-`;
-
-export const StyledCardImage = styled.div<CardImageInterface>`
-    background-image: ${({ image }) =>
-        `linear-gradient(to bottom, #0F0F0F00, #04102C), url(${image})`};
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    height: 450px;
 `;

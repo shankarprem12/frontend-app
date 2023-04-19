@@ -22,14 +22,13 @@ function Registration() {
     const userFormSubmit = async ({
         role,
         reset,
-        userSignUpAndLogin,
-        firebaseToken,
         defaultValues,
+        userSignUpAndLogin,
     }: FormSubmitArgumentsInterface) => {
         const reqObject = {
             url: "auth",
             body: {
-                firebaseToken: firebaseToken,
+                firebaseToken: selector.authSlice.userFirebaseToken,
                 role: role,
                 isSignup: true,
             },

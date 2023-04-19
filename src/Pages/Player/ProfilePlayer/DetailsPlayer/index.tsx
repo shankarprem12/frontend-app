@@ -1,15 +1,15 @@
-import ButtonCustom from "../../../../Components/ButtonCustom";
-import coachProfilePic from "../../../../Assets/coachProfilePic.png";
-import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
-import Loader from "../../../../Components/Loader";
-import { Outlet, useLocation, useNavigate } from "react-router";
-import { NavLink } from "react-router-dom";
 import { Suspense } from "react";
+import { NavLink } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router";
 import {
     CompleteProfileDiv,
     ProfilePlayerDiv,
     ProfileProgressDiv,
 } from "./style";
+import Loader from "../../../../Components/Loader";
+import ButtonCustom from "../../../../Components/ButtonCustom";
+import coachProfilePic from "../../../../Assets/coachProfilePic.png";
+import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
 
 function DetailsPlayer() {
     const navigate = useNavigate();

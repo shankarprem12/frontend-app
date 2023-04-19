@@ -10,7 +10,6 @@
 }
 
 main {
-    /* padding-top: 80px; */
     position: relative;
 }
 
@@ -62,29 +61,6 @@ label {
 /* OTP INPUT LIBRARY */
 .otp-input-class-container > input:focus {
     border: 1px solid var(--color-primary) !important;
-}
-
-/*  SWIPER JS LIBRARY  */
-.swiper-horizontal {
-    padding-left: 1.5rem;
-}
-
-.swiper-button-prev,
-.swiper-button-next {
-    color: black;
-}
-
-.swiper-button-prev::after,
-.swiper-button-next::after {
-    font-size: 1rem;
-}
-
-.swiper-button-prev::after {
-    margin-right: 2rem;
-}
-
-.swiper-button-next::after {
-    margin-left: 2rem;
 }
 
 /*  FORM CONTROL FLAG */

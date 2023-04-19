@@ -35,15 +35,15 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
         formState: { errors },
     } = useForm<RegisterPlayerInterface>({ defaultValues });
 
-    const onSubmit = async (data: RegisterPlayerInterface) => {
+    const onSubmit = async (data: RegisterPlayerInterface, e: any) => {
+        e.stopPropagation();
         userFormSubmit({
             role: "player",
             reset,
-            userSignUpAndLogin,
             defaultValues,
-            firebaseToken: selector.authSlice.userFirebaseToken,
+            userSignUpAndLogin,
         });
-        console.log(data);
+        // console.log(data);
     };
 
     return (
@@ -54,7 +54,8 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                 <SectionWrapper>
                     <RegisterUserForm
                         onSubmit={handleSubmit(
-                            (data: RegisterPlayerInterface) => onSubmit(data)
+                            (data: RegisterPlayerInterface, e) =>
+                                onSubmit(data, e)
                         )}
                     >
                         <h2>Player Registration Form</h2>

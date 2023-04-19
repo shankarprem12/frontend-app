@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+
 import { scrollToTop } from "../../global";
 import { CoachCardArticle, SportsSection } from "./style";
 import ButtonCustom from "../../Components/ButtonCustom";
