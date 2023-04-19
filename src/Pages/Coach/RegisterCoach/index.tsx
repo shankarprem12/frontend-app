@@ -37,15 +37,15 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
         formState: { errors },
     } = useForm<RegisterCoachInterface>({ defaultValues });
 
-    const onSubmit = async (data: RegisterCoachInterface) => {
+    const onSubmit = async (data: RegisterCoachInterface, e: any) => {
+        e.stopPropagation();
         userFormSubmit({
             role: "coach",
             reset,
-            userSignUpAndLogin,
             defaultValues,
-            firebaseToken: selector.authSlice.userFirebaseToken,
+            userSignUpAndLogin,
         });
-        console.log(data);
+        // console.log(data);
     };
 
     return (
@@ -55,8 +55,9 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
             ) : (
                 <SectionWrapper>
                     <RegisterUserForm
-                        onSubmit={handleSubmit((data: RegisterCoachInterface) =>
-                            onSubmit(data)
+                        onSubmit={handleSubmit(
+                            (data: RegisterCoachInterface, e) =>
+                                onSubmit(data, e)
                         )}
                     >
                         <h2>Coach Registration Form</h2>

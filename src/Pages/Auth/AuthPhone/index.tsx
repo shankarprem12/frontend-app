@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import ReactPhoneInput from "react-phone-input-2";
 import { Controller, useForm } from "react-hook-form";
+import RPI from "react-phone-input-2";
 
 import "react-phone-input-2/lib/style.css";
 import { SignUpPhoneDiv } from "./style";
@@ -25,6 +25,10 @@ const defaultValues: SignUpPhoneInputInterface = {
 };
 
 export let confirmObj: any;
+
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
+const ReactPhoneInput = RPI.default ? RPI.default : RPI;
 
 function SignUpPhone() {
     const navigate = useNavigate();
