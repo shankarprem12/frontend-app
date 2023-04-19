@@ -1,7 +1,7 @@
 import styled from "styled-components";
-import cardArrow from "../../Assets/cardArrow.svg";
+import sportsArrowBlue from "../../Assets/sportsArrowBlue.svg";
 
-export const HomeSection = styled.section`
+export const HomeSection = styled.section<any>`
     > header {
         background: black;
         color: white;
@@ -66,7 +66,6 @@ export const HomeSection = styled.section`
                         margin-left: 7px;
                         width: 1rem;
                         transition: 200ms ease all;
-                        filter: invert(100%);
                     }
                 }
 
@@ -77,6 +76,9 @@ export const HomeSection = styled.section`
                         }
                         img {
                             transform: translateX(10px);
+                            filter: invert(44%) sepia(97%) saturate(629%)
+                                hue-rotate(153deg) brightness(86%)
+                                contrast(102%);
                         }
                     }
                     img {
