@@ -7,6 +7,7 @@ enum Paths {
 
     OTP = "otp",
     BATCHES = "batches",
+    STUDENTS = "my-students",
     KYC_DETAILS = "kyc-details",
     CREATE_BATCH = "create-batch",
     PERSONAL_DETAILS = "personal-details",

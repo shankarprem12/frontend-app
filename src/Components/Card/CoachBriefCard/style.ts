@@ -1,0 +1,54 @@
+import styled from "styled-components";
+
+export const CoachCardArticle = styled.article`
+    background-color: white;
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+    gap: 1rem;
+    border-radius: 12px;
+    transition: 200ms ease;
+
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        > img {
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            margin-bottom: 2px;
+            font-weight: var(--font700);
+            font-size: 1.2rem;
+        }
+
+        p {
+            color: var(--color-para);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 6px;
+        }
+
+        h4 {
+            font-size: 0.875rem;
+            font-weight: var(--font400);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    }
+
+    footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    :hover {
+        transform: scale(1.05);
+    }
+`;

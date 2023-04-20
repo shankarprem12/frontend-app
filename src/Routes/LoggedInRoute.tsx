@@ -13,6 +13,12 @@ const KycDetails = lazy(() => import("../Pages/Details/KycDetails"));
 const DetailsHome = lazy(() => import("../Pages/Details/DetailsHome"));
 const Batches = lazy(() => import("../Pages/Coach/ProfileCoach/Batches"));
 const PersonalDetails = lazy(() => import("../Pages/Details/PersonalDetails"));
+const MyStudents = lazy(
+    () => import("../Pages/Coach/ProfileCoach/Batches/MyStudents")
+);
+const MyBatches = lazy(
+    () => import("../Pages/Coach/ProfileCoach/Batches/MyBatch")
+);
 const CreateBatch = lazy(
     () => import("../Pages/Coach/ProfileCoach/Batches/CreateBatch")
 );
@@ -58,8 +64,18 @@ const CoachRoutes = () => {
                     element: <Outlet />,
                     children: [
                         {
-                            index: true,
+                            path: "",
                             element: <Batches />,
+                            children: [
+                                {
+                                    index: true,
+                                    element: <MyBatches />,
+                                },
+                                {
+                                    path: Paths.STUDENTS,
+                                    element: <MyStudents />,
+                                },
+                            ],
                         },
                         {
                             path: Paths.CREATE_BATCH,

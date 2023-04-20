@@ -8,7 +8,7 @@ export const LoaderContainer = styled.div<LoaderPropsInterface>`
     min-height: ${({ minHeight }) => (minHeight ? minHeight : "95vh")};
     width: "100%";
     background-color: transparent;
-    z-index: 9999;
+    z-index: 9998;
 
     .MuiCircularProgress-indeterminate {
         width: ${({ small }) => (small ? "1rem !important" : "40px")};

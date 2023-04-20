@@ -1,5 +1,5 @@
 function PersonalDetailsCoach() {
-    return <div>Personal Details Coach</div>;
+    return <section>Personal Details Coach</section>;
 }
 
 export default PersonalDetailsCoach;

@@ -45,7 +45,7 @@ export const HomeSection = styled.section<any>`
 
                 > img {
                     width: 100%;
-                    box-shadow: 0 0 16px rgba(0, 0, 0, 0.25);
+                    box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
                     margin-bottom: 1rem;
                     transition: 200ms ease all;
                 }
@@ -83,6 +83,7 @@ export const HomeSection = styled.section<any>`
                     }
                     img {
                         transform: scale(1.03);
+                        box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
                     }
                 }
             }

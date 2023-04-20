@@ -7,6 +7,7 @@ import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
+import { scrollToTop } from "../../../../../global";
 
 const defaultValues: CreateBatchInterface = {
     batchName: "",
@@ -15,13 +16,15 @@ const defaultValues: CreateBatchInterface = {
     sports: "",
     venue: "",
     fees: {
-        monthly: "Rs. ",
-        quarterly: "Rs. ",
-        halfYearly: "Rs. ",
+        monthly: "",
+        quarterly: "",
+        halfYearly: "",
     },
 };
 
 function CreateBatch() {
+    scrollToTop();
+
     const {
         reset,
         register,

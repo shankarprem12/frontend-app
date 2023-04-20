@@ -21,7 +21,7 @@ function DetailsCoach() {
     const pathIsProfile = urlLocation.pathname === "/profile";
 
     return (
-        <ProfileCoachDiv>
+        <ProfileCoachDiv addPadding={pathIsProfile}>
             <header>
                 <div>
                     <img src={coachProfilePic} alt="coach" />

@@ -29,10 +29,12 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
         div.location-get-started {
             display: flex;
             align-items: center;
-            justify-content: flex-end;
-
+            justify-content: space-between;
+            width: 30%;
+            
             > div.location-select {
-                margin-right: 60px;
+                display: flex;
+                margin-right: 20px;
 
                 select {
                     padding: 6px;
@@ -53,6 +55,10 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
 
                 img {
                     vertical-align: text-bottom;
+                }
+
+                @media only screen and (max-width: 768px) {
+                    display: none;
                 }
             }
         }

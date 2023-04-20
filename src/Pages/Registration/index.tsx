@@ -41,6 +41,7 @@ function Registration() {
                     response.data.refreshToken
                 );
                 dispatch(storeUserAccessToken(response.data.accessToken));
+                // console.log(response.data.accessToken);                
                 openSnackbarFunction(dispatch, "Signup successful", "success");
                 reset(defaultValues);
                 navigate("/", { replace: true });

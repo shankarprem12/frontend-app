@@ -45,7 +45,6 @@ function Welcome() {
             );
             return;
         }
-        console.log("clicked");
         dispatch(storeUserType(user));
         dispatch(closeAlert(false));
         navigate(Paths.AUTHENTICATION);
