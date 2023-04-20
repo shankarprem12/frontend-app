@@ -32,9 +32,9 @@ function App() {
             dispatch(storeUserAccessToken(userAuthDetails.userAccessToken));
             dispatch(storeUserFirebaseToken(userAuthDetails.userFirebaseToken));
         } else {
-            dispatch(storeUserType("coach"));
+            dispatch(storeUserType(""));
             dispatch(storeUserMobileNo(""));
-            dispatch(storeUserAccessToken("coach"));
+            dispatch(storeUserAccessToken(""));
             dispatch(storeUserFirebaseToken(""));
         }
     }, []);

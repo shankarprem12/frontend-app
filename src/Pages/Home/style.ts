@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import sportsArrowBlue from "../../Assets/sportsArrowBlue.svg";
 
 export const HomeSection = styled.section<any>`
     > header {
