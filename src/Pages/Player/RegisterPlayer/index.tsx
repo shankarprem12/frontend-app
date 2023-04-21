@@ -1,32 +1,40 @@
-import { useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
 
+import {
+    useGetAllSportsQuery,
+    useUserSignUpAndLoginMutation,
+} from "../../../Redux/Api/api";
 import { SelectorInterface } from "../../..";
+import { openSnackbarFunction } from "../../../global";
 import { SectionWrapper } from "../../../Style/style";
 import { RegisterPlayerInterface } from "./RegisterPlayer";
 import { RegisterUserForm } from "../../Registration/style";
-import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
+import { storeSelectOptionValue } from "../../../Redux/Slices/SelectOption";
 import { UserFormSubmitPropInterface } from "../../Registration/Registration";
 
 import Loader from "../../../Components/Loader";
 import InputRadio from "../../../Components/InputRadio";
 import ButtonCustom from "../../../Components/ButtonCustom";
+import ChipsContainer from "../../../Components/ChipsContainer";
 import InputTextAndEmail from "../../../Components/InputTextAndEmail";
-import InputSelectOption from "../../../Components/InputSelectOption";
+import { StyledSelectDiv } from "../../../Components/InputSelectOption/style";
 
 const defaultValues: RegisterPlayerInterface = {
     playerFullName: "",
     playerDob: "",
     playerEmail: "",
     playerGender: "",
-    playerPreferredSports: "",
+    playerPreferredSports: [],
 };
 
-const sportsArray = ["Athletics", "Badminton", "Cricket", "Hockey"];
-
 function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
+    const { data } = useGetAllSportsQuery({ url: "sports/getSports" });
     const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
+
+    const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
+    const chipsArray = selector.selectOptionSlice.array;
 
     const {
         reset,
@@ -37,13 +45,26 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
 
     const onSubmit = async (data: RegisterPlayerInterface, e: any) => {
         e.stopPropagation();
+        const submitData = { ...data, playerPreferredSports: chipsArray };
+        // console.log("submitData", submitData);
         userFormSubmit({
             role: "player",
             reset,
             defaultValues,
             userSignUpAndLogin,
         });
-        // console.log(data);
+    };
+
+    const handleSelect = (e: any) => {
+        const id = e.target[e.target.selectedIndex].id;
+        const name = e.target[e.target.selectedIndex].value;
+        const itemExists = chipsArray.find((item: any) => item.id === id);
+        if (itemExists) {
+            openSnackbarFunction(dispatch, "Sport selected already !", "error");
+            return;
+        }
+        const obj = { id, name };
+        dispatch(storeSelectOptionValue(obj));
     };
 
     return (
@@ -118,14 +139,37 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                         {/****** E-MAIL ENDS ******/}
 
                         {/****** PREFERRED SPORTS ******/}
-                        <InputSelectOption
-                            label="Preferred Sports"
-                            register={register}
-                            registerWith="playerPreferredSports"
-                            errorMsg="* This field is required"
-                            array={sportsArray}
-                            errors={errors.playerPreferredSports?.message || ""}
-                        />
+                        <StyledSelectDiv
+                            error={errors?.playerPreferredSports ? "yes" : ""}
+                        >
+                            <label>Preferred Sports</label>
+                            <ChipsContainer />
+                            <div>
+                                <select
+                                    {...register("playerPreferredSports", {
+                                        required: "* This field is required",
+                                        onChange: (e) => handleSelect(e),
+                                    })}
+                                >
+                                    <option></option>
+                                    {data &&
+                                        data?.data.map((item: any) => (
+                                            <option
+                                                key={item._id}
+                                                id={item._id}
+                                                value={item.name}
+                                            >
+                                                {item.name}
+                                            </option>
+                                        ))}
+                                </select>
+                                {errors && (
+                                    <p className="invalid_form_error">
+                                        {errors?.playerPreferredSports?.message}
+                                    </p>
+                                )}
+                            </div>
+                        </StyledSelectDiv>
                         {/****** PREFERRED SPORTS ENDS ******/}
 
                         <ButtonCustom

@@ -54,10 +54,10 @@ function Home() {
                             }
                         >
                             <img src={img} alt={name} />
-                            <div>
+                            <footer>
                                 <span>{name}</span>
                                 <img src={sportsArrow} alt="arrow" />
-                            </div>
+                            </footer>
                         </article>
                     ))}
                 </Container>

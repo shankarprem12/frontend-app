@@ -49,7 +49,7 @@ export const HomeSection = styled.section<any>`
                     transition: 200ms ease all;
                 }
 
-                div {
+                footer {
                     display: flex;
                     align-items: center;
 
@@ -69,7 +69,7 @@ export const HomeSection = styled.section<any>`
                 }
 
                 :hover {
-                    div {
+                    footer {
                         span {
                             color: var(--color-primary);
                         }

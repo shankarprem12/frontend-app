@@ -1,16 +1,21 @@
 import { fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
+import { auth } from "./Lib/firebase";
 import { RootState } from "./Redux/Store/Store";
 import { openAlert } from "./Redux/Slices/SnackbarSlice";
 
+// SINGLE SPACE
 export const SPACE_BAR = " ";
 
+// API ROOT
 export const apiRoot = import.meta.env.PROD
     ? "https://apis-sportz.qkkalabs.com/api/v1/"
     : import.meta.env.VITE_API_ROOT;
-// export const apiRoot = "http://localhost:3000/api/v1/";
 
+// FUNCTION TO SCROOL TO TOP
 export const scrollToTop = () => window.scrollTo(0, 0);
 
+// OPEN SNACKBAR FUNCTION
 export const openSnackbarFunction = (
     dispatch: any,
     errorMsg: string,
@@ -24,6 +29,19 @@ export const openSnackbarFunction = (
     );
 };
 
+// RECAPTCHA AND SIGN-IN-WITH-PHONE-NUMNER FUNCTION
+export const setUpRecaptcha = (recaptchaContainer: string, number: string) => {
+    window.recaptchaVerifier = new RecaptchaVerifier(
+        recaptchaContainer,
+        {
+            size: "invisible",
+        },
+        auth
+    );
+    return signInWithPhoneNumber(auth, number, window.recaptchaVerifier);
+};
+
+// BASE-QUERY FUNCTION FOR REDUX API
 export const baseQuery = fetchBaseQuery({
     baseUrl: apiRoot,
     prepareHeaders: (headers, { getState }) => {
@@ -35,9 +53,10 @@ export const baseQuery = fetchBaseQuery({
     },
 });
 
+// FUNCTION TO SET DATA TO LOCAL-STORAGE
 export const setUserAuthDetailsInLocalStorage = (
     key: string,
-    value: string | boolean
+    value: string
 ) => {
     const obj: any =
         localStorage.getItem("userAuthDetails") &&

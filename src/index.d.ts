@@ -1,6 +1,7 @@
 export interface SelectorInterface {
     authSlice: AuthInterface;
     snackbarSlice: SnackbarInterface;
+    selectOptionSlice: SelectOptionInterface;
 }
 
 export interface OpenSnackbarFunctionInterface {

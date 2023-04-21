@@ -8,10 +8,10 @@ import { NavbarMainHeader } from "./style";
 import ButtonCustom from "../ButtonCustom";
 import ProfileButton from "../ProfileButton";
 
+import Paths from "../../utils/Paths";
 import target from "../../Assets/target.svg";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
-import Paths from "../../utils/Paths";
 
 function Navbar() {
     const navigate = useNavigate();
@@ -27,7 +27,7 @@ function Navbar() {
 
     const userAccessToken = selector.authSlice.userAccessToken;
 
-    // NAVBAR SHADOW
+    // NAVBAR SHADOW AND COLOR CHANGE
     useEffect(() => {
         const scrollHandler = () => {
             window.pageYOffset > 30 && !registrationPage

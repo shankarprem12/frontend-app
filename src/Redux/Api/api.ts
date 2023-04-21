@@ -22,7 +22,18 @@ export const api: any = createApi({
                 headers: data.headers,
             }),
         }),
+
+        getAllSports: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+            }),
+        }),
     }),
 });
 
-export const { useUserLogOutMutation, useUserSignUpAndLoginMutation } = api;
+export const {
+    useUserLogOutMutation,
+    useUserSignUpAndLoginMutation,
+    useGetAllSportsQuery,
+} = api;

@@ -56,9 +56,6 @@ function DetailsPlayer() {
                             <NavLink replace to="personal-details">
                                 personal details
                             </NavLink>
-                            <NavLink replace to="kyc-details">
-                                KYC details
-                            </NavLink>
                         </CompleteProfileDiv>
                     )}
                 </div>
