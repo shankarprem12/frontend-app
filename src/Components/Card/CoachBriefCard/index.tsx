@@ -28,7 +28,6 @@ const CoachBriefCard = () => {
                     disabled={false}
                     applyWidth={false}
                     fontSize="14px"
-                    onClick={() => null}
                 />
             </footer>
         </CoachCardArticle>
