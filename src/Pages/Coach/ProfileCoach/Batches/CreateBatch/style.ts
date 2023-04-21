@@ -123,6 +123,23 @@ export const CreateBatchStyledSection = styled.section`
                     font-weight: var(--font400);
                     color: black;
                 }
+
+                input {
+                    padding-left: 32px;
+                    width: 150px;
+                }
+
+                div {
+                    position: relative;
+
+                    &::before {
+                        content: "Rs. ";
+                        position: absolute;
+                        top: 4px;
+                        left: 6px;
+                        color: black;
+                    }
+                }
             }
         }
 

@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const ProfileCoachDiv = styled.div`
+export const ProfileCoachDiv = styled.div<any>`
     header {
         padding: 160px 60px 0;
         width: 100%;
@@ -38,7 +38,8 @@ export const ProfileCoachDiv = styled.div`
         }
 
         > div:nth-child(2) {
-            padding: 0 20px 10px;
+            padding: ${({ addPadding }) =>
+                addPadding ? "0 20px 10px" : "0 20px 0"};
             display: flex;
             flex-direction: column;
 

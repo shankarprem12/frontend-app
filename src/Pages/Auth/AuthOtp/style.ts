@@ -28,7 +28,8 @@ export const SignUpOtpDiv = styled.div`
         margin-top: -8px;
     }
 
-    a {
+    button {
+        all: unset;
         display: flex;
         width: max-content;
         gap: 8px;

@@ -1,21 +1,45 @@
-import { Link } from "react-router-dom";
-import { StyledBatchSection } from "./style";
-import createBatchButton from "../../../../Assets/createBatchButton.svg";
+import { Suspense } from "react";
+import { Link, Outlet, useLocation } from "react-router-dom";
+
 import Paths from "../../../../utils/Paths";
+import { StyledBatchSection } from "./style";
+import { scrollToTop } from "../../../../global";
+import Loader from "../../../../Components/Loader";
 
 function Batches() {
+    scrollToTop();
+
+    const url = useLocation();
+    const isMyBatchesPage = url.pathname === "/profile/batches";
+    const isMyStudentsPage = url.pathname === "/profile/batches/my-students";
+
     return (
         <StyledBatchSection>
             <header>
                 <h1>
                     <span>Hello</span> Dharmendra
                 </h1>
+                <div>
+                    <Link
+                        className={isMyBatchesPage ? "active" : ""}
+                        to={Paths.PROFILE + "/" + Paths.BATCHES}
+                        replace
+                    >
+                        my batches
+                    </Link>
+                    <Link
+                        className={isMyStudentsPage ? "active" : ""}
+                        to={Paths.STUDENTS}
+                        replace
+                    >
+                        my students
+                    </Link>
+                </div>
             </header>
             <section>
-                <Link className="create_batch_large" to={Paths.CREATE_BATCH}>
-                    Create a Batch
-                    <img src={createBatchButton} alt="add-batch" />
-                </Link>
+                <Suspense fallback={<Loader minHeight="40vh" />}>
+                    <Outlet />
+                </Suspense>
             </section>
         </StyledBatchSection>
     );

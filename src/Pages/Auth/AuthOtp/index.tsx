@@ -17,8 +17,8 @@ import {
     storeUserFirebaseToken,
     storeUserType,
 } from "../../../Redux/Slices/AuthSlice";
-import { confirmObj } from "../AuthPhone";
 import { CountDownPropsInterface } from "./AuthOtp";
+import { confirmObj, setUpRecaptcha } from "../AuthPhone";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
 import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
 
@@ -34,7 +34,7 @@ function SignUpOtp() {
     const [enableResendOtpBtn, setEnableResendOtpBtn] =
         useState<boolean>(false);
 
-    const userMobileNo = selector.authSlice.userMobileNo.split("-")[0];
+    const userMobileNo = selector.authSlice.userMobileNo;
     const isUserRegistered = selector.authSlice.isUserRegistered;
 
     const handleOnChange = async (inputValue: string) => {
@@ -98,15 +98,14 @@ function SignUpOtp() {
                                     ),
                                     "error"
                                 );
-                                navigate(Paths.WELCOME);
                             } else if (error.status === 422) {
                                 openSnackbarFunction(
                                     dispatch,
                                     error.data.message,
                                     "error"
                                 );
-                                navigate(Paths.WELCOME);
                             }
+                            navigate(Paths.WELCOME);
                         }
                         return;
                     }
@@ -120,13 +119,31 @@ function SignUpOtp() {
         }
     };
 
+    const handleReSendOtp = async () => {
+        try {
+            const response = await setUpRecaptcha(
+                "recaptcha-container-resend",
+                userMobileNo
+            );
+            if (response?.verificationId) {
+                openSnackbarFunction(dispatch, "OTP Resent", "info");
+                grecaptcha.reset();
+            }
+        } catch (error) {
+            console.log(error);
+            openSnackbarFunction(dispatch, String(error), "error");
+            navigate(Paths.WELCOME);
+        }
+    };
+
     return (
         <>
+            <div id="recaptcha-container-resend" />
             <SectionWrapper>
                 <SignUpOtpDiv>
                     <h2>OTP Verification</h2>
                     <p>Enter the OTP you received to</p>
-                    <p>{userMobileNo}-XXXXX</p>
+                    <p>{userMobileNo.split("-")[0]}-XXXXX</p>
                     <OtpInput
                         value={otp}
                         numInputs={6}
@@ -155,8 +172,9 @@ function SignUpOtp() {
                             * Please enter valid OTP
                         </p>
                     ) : null}
-                    <a
-                        href={enableResendOtpBtn ? "#" : ""}
+                    <button
+                        type="button"
+                        onClick={handleReSendOtp}
                         style={{
                             color: enableResendOtpBtn
                                 ? "var(--color-primary)"
@@ -180,7 +198,7 @@ function SignUpOtp() {
                         {isSubmitting ? (
                             <Loader small={true} minHeight="15px" />
                         ) : null}
-                    </a>
+                    </button>
                 </SignUpOtpDiv>
             </SectionWrapper>
         </>
@@ -203,7 +221,7 @@ function CountDown({
             if (seconds === 0) {
                 if (minutes === 0) clearInterval(interval);
                 else {
-                    setSeconds(59);
+                    setSeconds(45);
                     setMinutes((prev) => prev - 1);
                 }
             }

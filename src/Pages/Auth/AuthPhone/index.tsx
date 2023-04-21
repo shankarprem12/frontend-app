@@ -29,6 +29,18 @@ export let confirmObj: any;
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 const ReactPhoneInput = RPI.default ? RPI.default : RPI;
+let recaptchaVerifier = window.recaptchaVerifier;
+
+export const setUpRecaptcha = (recaptchaContainer: string, number: string) => {
+    recaptchaVerifier = new RecaptchaVerifier(
+        recaptchaContainer,
+        {
+            size: "invisible",
+        },
+        auth
+    );
+    return signInWithPhoneNumber(auth, number, recaptchaVerifier);
+};
 
 function SignUpPhone() {
     const navigate = useNavigate();
@@ -40,24 +52,13 @@ function SignUpPhone() {
         navigate(Paths.WELCOME);
     };
 
-    const setUpRecaptcha = (number: string) => {
-        const recaptchaVerifier = new RecaptchaVerifier(
-            "recaptcha-container",
-            {
-                size: "invisible",
-                callback: () => {
-                    signInWithPhoneNumber(auth, number, recaptchaVerifier);
-                },
-            },
-            auth
-        );
-        return signInWithPhoneNumber(auth, number, recaptchaVerifier);
-    };
-
     const onSubmit = async (data: SignUpPhoneInputInterface) => {
         setIsLoading(true);
         try {
-            const response = await setUpRecaptcha(data.telNumber);
+            const response = await setUpRecaptcha(
+                "recaptcha-container",
+                data.telNumber
+            );
             confirmObj = response;
             if (response.verificationId) {
                 dispatch(storeUserMobileNo(data.telNumber));
@@ -68,16 +69,25 @@ function SignUpPhone() {
                 );
                 reset(defaultValues);
                 setIsLoading(false);
+                grecaptcha.reset();
                 navigate(Paths.OTP, { replace: true });
             }
-        } catch (error) {
-            console.log(error);
-            openSnackbarFunction(dispatch, String(error), "error");
-            // navigate("/");
+        } catch (error: any) {
+            console.log(error.code);
+            if (error.code === "auth/quota-exceeded") {
+                openSnackbarFunction(
+                    dispatch,
+                    String("auth/quota-exceeded, Please try after some time."),
+                    "error"
+                );
+                navigate(Paths.WELCOME);
+            } else {
+                openSnackbarFunction(dispatch, String(error), "error");
+            }
 
             // BELOW CODE TO BE REPLACED
-            navigate(Paths.OTP, { replace: true });
-            dispatch(storeUserMobileNo(data.telNumber));
+            // navigate(Paths.OTP, { replace: true });
+            // dispatch(storeUserMobileNo(data.telNumber));
         }
     };
 

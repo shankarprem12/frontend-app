@@ -9,3 +9,13 @@ export interface OpenSnackbarFunctionInterface {
     dispatch: (value: any) => void;
     alertType: ({ message: string, severity: string }) => void;
 }
+
+export {};
+
+declare global {
+    interface Window {
+        recaptchaVerifier: any;
+        recaptchaWidgetId: any;
+        grecaptcha: any;
+    }
+}

@@ -2,10 +2,43 @@ import styled from "styled-components";
 import batchesHero from "../../../../Assets/batchesHero.webp";
 
 export const StyledBatchSection = styled.section`
-    header {
+    > header {
         height: 60vh;
-        padding: 140px 60px 60px;
+        padding: 140px 60px 0;
         background: url(${batchesHero}) center no-repeat black;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        > div {
+            display: flex;
+            z-index: 2;
+            margin-bottom: -2px;
+
+            a {
+                color: var(--color-dull);
+                text-transform: capitalize;
+                font-size: 18px;
+                border: 2px solid transparent;
+                border-bottom: 2px solid white;
+                padding: 7px 30px;
+                border-top-left-radius: 1.5rem;
+                border-top-right-radius: 1.5rem;
+                background: var(--color-batch-unactive-link);
+
+                :first-child {
+                    margin-right: -12px;
+                }
+
+                &.active {
+                    z-index: 1;
+                    color: white;
+                    border: 2px solid white;
+                    background: var(--color-home-bg);
+                    border-bottom: 2px solid var(--color-home-bg);
+                }
+            }
+        }
 
         h1 {
             font-size: 3rem;
@@ -21,30 +54,8 @@ export const StyledBatchSection = styled.section`
         min-height: 40vh;
         background: var(--color-home-bg);
         padding: 60px;
-
-        a.create_batch_large {
-            all: unset;
-            color: white;
-            width: max-content;
-            padding: 1rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.5rem;
-            background: var(--color-bg-light);
-            border: 1px solid white;
-            border-radius: 12px;
-            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5);
-            cursor: pointer;
-            transition: 200ms ease all;
-
-            :hover {
-                box-shadow: 0 0 0 rgba(0, 0, 0, 0.5);
-            }
-
-            img {
-                width: 2rem;
-            }
-        }
+        border-top: 2px solid white;
+        z-index: 1;
+        position: relative;
     }
 `;
