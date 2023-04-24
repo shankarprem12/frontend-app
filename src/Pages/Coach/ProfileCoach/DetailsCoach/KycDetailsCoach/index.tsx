@@ -130,7 +130,7 @@ function KycDetailsCoach() {
                         label="Account Number"
                         id="coachAccountNumber"
                         errorMsg="* Please enter your Account Number"
-                        type="text"
+                        type="number"
                     />
                     {/****** ACCOUNT NUMBER ENDS ******/}
 

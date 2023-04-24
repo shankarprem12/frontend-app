@@ -16,7 +16,7 @@ export const ChipsStyledDiv = styled.div`
         padding: 5px 15px;
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 12px;
         background-color: white;
 
         img {

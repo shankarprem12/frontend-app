@@ -15,13 +15,12 @@ import InputTextAndEmail from "../../../Components/InputTextAndEmail";
 import InputSelectOption from "../../../Components/InputSelectOption";
 
 const defaultValues: RegisterCoachInterface = {
-    coachDob: "",
-    coachCity: "",
-    coachEmail: "",
-    coachGender: "",
-    coachLocation: "",
     coachFullName: "",
+    coachDob: "",
+    coachGender: "",
+    coachEmail: "",
     coachSportsExpertise: "",
+    coachPinCode: "",
 };
 
 const sportsArray = ["Athletics", "Badminton", "Cricket", "Hockey"];
@@ -130,27 +129,16 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
                         />
                         {/****** SPORTS EXPERTISE ENDS ******/}
 
-                        {/****** CITY ******/}
-                        <InputSelectOption
-                            label="City"
+                        {/****** PIN CODE ******/}
+                        <InputTextAndEmail
                             register={register}
-                            registerWith="coachCity"
-                            errorMsg="* Please select your city"
-                            array={sportsArray}
-                            errors={errors.coachCity?.message || ""}
+                            errors={errors.coachPinCode?.message || ""}
+                            label="Pin Code"
+                            id="coachPinCode"
+                            errorMsg="* Please enter your Pin Code"
+                            type="number"
                         />
-                        {/****** CITY ENDS ******/}
-
-                        {/****** LOCATION ******/}
-                        <InputSelectOption
-                            label="Location"
-                            register={register}
-                            registerWith="coachLocation"
-                            errorMsg="* Please select your location"
-                            array={sportsArray}
-                            errors={errors.coachLocation?.message || ""}
-                        />
-                        {/****** LOCATION ENDS ******/}
+                        {/****** PIN CODE ENDS ******/}
 
                         <ButtonCustom
                             type="submit"

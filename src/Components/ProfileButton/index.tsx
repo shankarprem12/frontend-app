@@ -63,13 +63,13 @@ function ProfileButton() {
 
     return (
         <ProfileIconsContainer>
-            <img src={ProfileButtonBell} alt="notification" />
             <img
                 onClick={handleProfileClick}
                 id="userDp"
                 src={userProfile}
                 alt="userProfile"
             />
+            <img src={ProfileButtonBell} alt="notification" />
             <div
                 style={{
                     display: show ? "flex" : "none",

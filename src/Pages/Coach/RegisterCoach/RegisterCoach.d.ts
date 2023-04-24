@@ -4,6 +4,5 @@ export interface RegisterCoachInterface {
     coachGender: string;
     coachEmail: string;
     coachSportsExpertise: string;
-    coachCity: string;
-    coachLocation: string;
+    coachPinCode: string;
 }

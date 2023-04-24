@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -10,7 +11,10 @@ import { openSnackbarFunction } from "../../../global";
 import { SectionWrapper } from "../../../Style/style";
 import { RegisterPlayerInterface } from "./RegisterPlayer";
 import { RegisterUserForm } from "../../Registration/style";
-import { storeSelectOptionValue } from "../../../Redux/Slices/SelectOption";
+import {
+    storeDeleteSelectItem,
+    storeSelectOptionValue,
+} from "../../../Redux/Slices/SelectOption";
 import { UserFormSubmitPropInterface } from "../../Registration/Registration";
 
 import Loader from "../../../Components/Loader";
@@ -36,6 +40,10 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
     const selector = useSelector((store: SelectorInterface) => store);
     const chipsArray = selector.selectOptionSlice.array;
 
+    useEffect(() => {
+        dispatch(storeDeleteSelectItem([]));
+    }, []);
+
     const {
         reset,
         register,
@@ -45,26 +53,41 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
 
     const onSubmit = async (data: RegisterPlayerInterface, e: any) => {
         e.stopPropagation();
-        const submitData = { ...data, playerPreferredSports: chipsArray };
-        // console.log("submitData", submitData);
-        userFormSubmit({
-            role: "player",
-            reset,
-            defaultValues,
-            userSignUpAndLogin,
-        });
+        if (!chipsArray.length) {
+            openSnackbarFunction(
+                dispatch,
+                "Please select atlease ONE sport",
+                "error"
+            );
+        } else {
+            const submitData = { ...data, playerPreferredSports: chipsArray };
+            userFormSubmit({
+                role: "player",
+                reset,
+                defaultValues,
+                userSignUpAndLogin,
+            });
+            // console.log("submitData", submitData);
+        }
     };
 
     const handleSelect = (e: any) => {
         const id = e.target[e.target.selectedIndex].id;
         const name = e.target[e.target.selectedIndex].value;
-        const itemExists = chipsArray.find((item: any) => item.id === id);
-        if (itemExists) {
-            openSnackbarFunction(dispatch, "Sport selected already !", "error");
-            return;
+        if (!id || !name) return;
+        else {
+            const itemExists = chipsArray.find((item: any) => item.id === id);
+            if (itemExists) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Sport selected already !",
+                    "error"
+                );
+                return;
+            }
+            const obj = { id, name };
+            dispatch(storeSelectOptionValue(obj));
         }
-        const obj = { id, name };
-        dispatch(storeSelectOptionValue(obj));
     };
 
     return (
@@ -152,7 +175,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                                     })}
                                 >
                                     <option></option>
-                                    {data &&
+                                    {data ? (
                                         data?.data.map((item: any) => (
                                             <option
                                                 key={item._id}
@@ -161,7 +184,10 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                                             >
                                                 {item.name}
                                             </option>
-                                        ))}
+                                        ))
+                                    ) : (
+                                        <option>Loading...</option>
+                                    )}
                                 </select>
                                 {errors && (
                                     <p className="invalid_form_error">
