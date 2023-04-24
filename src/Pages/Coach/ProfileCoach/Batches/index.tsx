@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 
 import Paths from "../../../../utils/Paths";
@@ -7,7 +7,9 @@ import { scrollToTop } from "../../../../global";
 import Loader from "../../../../Components/Loader";
 
 function Batches() {
-    scrollToTop();
+    useEffect(() => {
+        scrollToTop();
+    }, []);
 
     const url = useLocation();
     const isMyBatchesPage = url.pathname === "/profile/batches";

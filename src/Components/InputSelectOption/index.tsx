@@ -1,12 +1,12 @@
-import { SelectOptionInterface } from "./InputSelectOption";
 import { StyledSelectDiv } from "./style";
+import { SelectOptionInterface } from "./InputSelectOption";
 
 function InputSelectOption({
     array,
-    errors,
     label,
-    register,
+    errors,
     errorMsg,
+    register,
     registerWith,
 }: SelectOptionInterface) {
     return (

@@ -23,16 +23,36 @@ function InputTextAndEmail({
                     {...register(id, {
                         required: errorMsg,
                         validate:
-                            type === "email"
+                            label === "Pin Code"
+                                ? (value: string) =>
+                                      /^[\w\W]{6}$/.test(value) ||
+                                      "* Pin Code must have 6 digits"
+                                : label === "monthly" ||
+                                  label === "quarterly" ||
+                                  label === "half yearly"
+                                ? null
+                                : label === "Account Number"
+                                ? (value: string) =>
+                                      /^[\w\W]{5,}$/.test(value) ||
+                                      "* Account Number must have 5 digits"
+                                : label === "IFSC Code"
+                                ? (value: string) =>
+                                      /^[\w\W]{11}$/.test(value) ||
+                                      "* IFSC Code must have 11 digits"
+                                : type === "text"
+                                ? (value: string) =>
+                                      /^[\w\W]{8,}$/.test(value) ||
+                                      "* This field must have 8 letters"
+                                : type === "email"
                                 ? (value: string) =>
                                       /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(
                                           value
-                                      ) || "Please enter Valid Email !!"
+                                      ) || "* Please enter Valid Email !!"
                                 : placeholder === "DD/MM/YYYY"
                                 ? (value: string) =>
                                       /^(0[1-9]|[12][0-9]|3[01])[- /.](0[1-9]|1[012])[- /.](19|20)\d\d$/.test(
                                           value
-                                      ) || "Please enter in DD/MM/YYYY format"
+                                      ) || "* Please enter in DD/MM/YYYY format"
                                 : null,
                     })}
                 />

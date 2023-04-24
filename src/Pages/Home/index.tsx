@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useNavigate } from "react-router";
 
 import Paths from "../../utils/Paths";
@@ -27,7 +28,10 @@ const sportsArray = [
 ];
 
 function Home() {
-    scrollToTop();
+    useEffect(() => {
+        scrollToTop();
+    }, []);
+
     const navigate = useNavigate();
 
     return (
@@ -54,10 +58,10 @@ function Home() {
                             }
                         >
                             <img src={img} alt={name} />
-                            <div>
+                            <footer>
                                 <span>{name}</span>
                                 <img src={sportsArrow} alt="arrow" />
-                            </div>
+                            </footer>
                         </article>
                     ))}
                 </Container>

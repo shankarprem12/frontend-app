@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { scrollToTop } from "../../global";
@@ -6,7 +6,10 @@ import { SportsSection } from "./style";
 import CoachBriefCard from "../../Components/Card/CoachBriefCard";
 
 function Sports() {
-    scrollToTop();
+    useEffect(() => {
+        scrollToTop();
+    }, []);
+
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
 

@@ -10,6 +10,7 @@ import Loader from "../../../Components/Loader";
 import { SectionWrapper } from "../../../Style/style";
 import {
     openSnackbarFunction,
+    setUpRecaptcha,
     setUserAuthDetailsInLocalStorage,
 } from "../../../global";
 import {
@@ -17,8 +18,8 @@ import {
     storeUserFirebaseToken,
     storeUserType,
 } from "../../../Redux/Slices/AuthSlice";
+import { confirmObj } from "../AuthPhone";
 import { CountDownPropsInterface } from "./AuthOtp";
-import { confirmObj, setUpRecaptcha } from "../AuthPhone";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
 import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
 
@@ -46,7 +47,7 @@ function SignUpOtp() {
                 const request = await confirmObj.confirm(inputValue);
                 const firebaseToken = request.user.accessToken;
                 if (firebaseToken) {
-                    // WHEN USER IS SIGNING-UP, 'isUserRegistered' IS FALSE
+                    // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
                     if (!isUserRegistered) {
                         dispatch(storeUserFirebaseToken(firebaseToken));
                         openSnackbarFunction(
@@ -58,7 +59,7 @@ function SignUpOtp() {
                         setOtpError(false);
                         navigate(Paths.REGISTRATION, { replace: true });
                     } else {
-                        // WHEN USER IS LOGGING-IN, 'isUserRegistered' IS TRUE
+                        // WHILE LOGGING-IN, 'isUserRegistered' IS TRUE
                         const reqObject = {
                             url: "auth",
                             body: {
@@ -112,7 +113,15 @@ function SignUpOtp() {
                 }
             } catch (error: any) {
                 console.log(error);
-                openSnackbarFunction(dispatch, String(error), "error");
+                if (error.code === "auth/invalid-verification-code") {
+                    openSnackbarFunction(
+                        dispatch,
+                        "Entered OTP is incorrect",
+                        "error"
+                    );
+                } else {
+                    openSnackbarFunction(dispatch, String(error), "error");
+                }
                 setOtpError(true);
                 setIsSubmitting(false);
             }

@@ -3,5 +3,5 @@ export interface RegisterPlayerInterface {
     playerDob: string;
     playerEmail: string;
     playerGender: string;
-    playerPreferredSports: string;
+    playerPreferredSports: object[];
 }

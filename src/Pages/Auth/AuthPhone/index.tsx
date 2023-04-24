@@ -7,18 +7,19 @@ import RPI from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { SignUpPhoneDiv } from "./style";
 import { SectionWrapper } from "../../../Style/style";
-
-import Paths from "../../../utils/Paths";
-import Loader from "../../../Components/Loader";
-import { SignUpPhoneInputInterface } from "./AuthPhone";
-import ButtonCustom from "../../../Components/ButtonCustom";
-import { SPACE_BAR, openSnackbarFunction } from "../../../global";
+import {
+    SPACE_BAR,
+    openSnackbarFunction,
+    setUpRecaptcha,
+} from "../../../global";
 import {
     storeUserMobileNo,
     storeIsUserRegistered,
 } from "../../../Redux/Slices/AuthSlice";
-import { auth } from "../../../Lib/firebase";
-import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
+import Paths from "../../../utils/Paths";
+import Loader from "../../../Components/Loader";
+import { SignUpPhoneInputInterface } from "./AuthPhone";
+import ButtonCustom from "../../../Components/ButtonCustom";
 
 const defaultValues: SignUpPhoneInputInterface = {
     telNumber: "",
@@ -29,18 +30,6 @@ export let confirmObj: any;
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 const ReactPhoneInput = RPI.default ? RPI.default : RPI;
-let recaptchaVerifier = window.recaptchaVerifier;
-
-export const setUpRecaptcha = (recaptchaContainer: string, number: string) => {
-    recaptchaVerifier = new RecaptchaVerifier(
-        recaptchaContainer,
-        {
-            size: "invisible",
-        },
-        auth
-    );
-    return signInWithPhoneNumber(auth, number, recaptchaVerifier);
-};
 
 function SignUpPhone() {
     const navigate = useNavigate();

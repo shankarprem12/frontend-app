@@ -1,4 +1,7 @@
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+
+import { scrollToTop } from "../../../../../global";
 import { CreateBatchInterface } from "./CreateBatch";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
 import { BatchDayButtonDivStyled, CreateBatchStyledSection } from "./style";
@@ -7,7 +10,6 @@ import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
-import { scrollToTop } from "../../../../../global";
 
 const defaultValues: CreateBatchInterface = {
     batchName: "",
@@ -23,7 +25,9 @@ const defaultValues: CreateBatchInterface = {
 };
 
 function CreateBatch() {
-    scrollToTop();
+    useEffect(() => {
+        scrollToTop();
+    }, []);
 
     const {
         reset,
@@ -129,7 +133,7 @@ function CreateBatch() {
                         label="monthly"
                         id="fees.monthly"
                         errorMsg="* Please provide monthly fees"
-                        type="text"
+                        type="number"
                     />
                     <InputTextAndEmail
                         register={register}
@@ -137,7 +141,7 @@ function CreateBatch() {
                         label="quarterly"
                         id="fees.quarterly"
                         errorMsg="* Please provide quarterly fees"
-                        type="text"
+                        type="number"
                     />
                     <InputTextAndEmail
                         register={register}
@@ -145,7 +149,7 @@ function CreateBatch() {
                         label="half yearly"
                         id="fees.halfYearly"
                         errorMsg="* Please provide half yearly fees"
-                        type="text"
+                        type="number"
                     />
                 </div>
                 {/******* FEES ENDS *******/}
