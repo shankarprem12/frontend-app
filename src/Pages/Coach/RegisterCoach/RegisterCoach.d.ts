@@ -1,8 +1,8 @@
 export interface RegisterCoachInterface {
-    coachFullName: string;
-    coachDob: string;
-    coachGender: string;
-    coachEmail: string;
-    coachSportsExpertise: string;
-    coachPinCode: string;
+    fullName: string;
+    dob: string;
+    gender: string;
+    email: string;
+    sportsExperties: string;
+    location: string;
 }

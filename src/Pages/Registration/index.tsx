@@ -11,10 +11,13 @@ import {
     setUserAuthDetailsInLocalStorage,
 } from "../../global";
 import Paths from "../../utils/Paths";
+import { useRegisterPlayerMutation } from "../../Redux/Api/api";
+import Loader from "../../Components/Loader";
 
 function Registration() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
+    const [registerPlayer, { isLoading }] = useRegisterPlayerMutation();
     const selector = useSelector((store: SelectorInterface) => store);
 
     const isCoach = selector.authSlice.userType === "coach";
@@ -22,6 +25,7 @@ function Registration() {
     const userFormSubmit = async ({
         role,
         reset,
+        bodyData,
         defaultValues,
         userSignUpAndLogin,
     }: FormSubmitArgumentsInterface) => {
@@ -36,6 +40,29 @@ function Registration() {
         try {
             const response: any = await userSignUpAndLogin(reqObject).unwrap();
             if (response.data.accessToken) {
+                if (role === "player") {
+                    const registerFormData = {
+                        url: "players/register",
+                        body: bodyData,
+                        headers: {
+                            Authorization: `Bearer ${response.data.accessToken}`,
+                        },
+                    };
+                    const registerResponse: any = await registerPlayer(
+                        registerFormData
+                    ).unwrap();
+                    if (!registerResponse.success) {
+                        openSnackbarFunction(
+                            dispatch,
+                            "Something went wrong !",
+                            "error"
+                        );
+                        return;
+                    }
+                } else if (role === "coach") {
+                    // PENDING
+                }
+
                 setUserAuthDetailsInLocalStorage(
                     "userRefreshToken",
                     response.data.refreshToken
@@ -72,7 +99,9 @@ function Registration() {
 
     return (
         <>
-            {isCoach ? (
+            {isLoading ? (
+                <Loader />
+            ) : isCoach ? (
                 <RegisterCoach userFormSubmit={userFormSubmit} />
             ) : (
                 <RegisterPlayer userFormSubmit={userFormSubmit} />

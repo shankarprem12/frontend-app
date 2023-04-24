@@ -25,11 +25,11 @@ import InputTextAndEmail from "../../../Components/InputTextAndEmail";
 import { StyledSelectDiv } from "../../../Components/InputSelectOption/style";
 
 const defaultValues: RegisterPlayerInterface = {
-    playerFullName: "",
-    playerDob: "",
-    playerEmail: "",
-    playerGender: "",
-    playerPreferredSports: [],
+    fullName: "",
+    dob: "",
+    email: "",
+    gender: "",
+    preferredSports: [],
 };
 
 function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
@@ -60,14 +60,18 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                 "error"
             );
         } else {
-            const submitData = { ...data, playerPreferredSports: chipsArray };
+            const sportsIdArray: string[] = chipsArray.map((item: any) => item.id);
+            const submitData: RegisterPlayerInterface = {
+                ...data,
+                preferredSports: sportsIdArray,
+            };
             userFormSubmit({
                 role: "player",
                 reset,
+                bodyData: submitData,
                 defaultValues,
                 userSignUpAndLogin,
             });
-            // console.log("submitData", submitData);
         }
     };
 
@@ -106,17 +110,17 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                         {/****** NAME, DOB ******/}
                         <InputTextAndEmail
                             register={register}
-                            errors={errors.playerFullName?.message || ""}
+                            errors={errors.fullName?.message || ""}
                             label="Full Name"
-                            id="playerFullName"
+                            id="fullName"
                             errorMsg="* Please enter your name"
                             type="text"
                         />
                         <InputTextAndEmail
                             register={register}
-                            errors={errors.playerDob?.message || ""}
+                            errors={errors.dob?.message || ""}
                             label="DOB"
-                            id="playerDob"
+                            id="dob"
                             errorMsg="* Please enter your DOB"
                             type="text"
                             placeholder="DD/MM/YYYY"
@@ -130,22 +134,22 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                         <div className="player_form_radio id_proof_radio">
                             <InputRadio
                                 register={register}
-                                label="Male"
+                                label="male"
                                 id="playerMale"
-                                registerWith="playerGender"
+                                registerWith="gender"
                                 errorMsg="* Please select your gender"
                             />
                             <InputRadio
                                 register={register}
-                                label="Female"
+                                label="female"
                                 id="playerFemale"
-                                registerWith="playerGender"
+                                registerWith="gender"
                                 errorMsg="* Please select your gender"
                             />
                         </div>
-                        {errors.playerGender?.message ? (
+                        {errors.gender?.message ? (
                             <p className="invalid_form_error">
-                                {errors.playerGender?.message}
+                                {errors.gender?.message}
                             </p>
                         ) : null}
                         {/****** GENDER ENDS ******/}
@@ -153,9 +157,9 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                         {/****** E-MAIL ******/}
                         <InputTextAndEmail
                             register={register}
-                            errors={errors.playerEmail?.message || ""}
+                            errors={errors.email?.message || ""}
                             label="Email"
-                            id="playerEmail"
+                            id="email"
                             errorMsg="* Please enter your email"
                             type="email"
                         />
@@ -163,13 +167,13 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
 
                         {/****** PREFERRED SPORTS ******/}
                         <StyledSelectDiv
-                            error={errors?.playerPreferredSports ? "yes" : ""}
+                            error={errors?.preferredSports ? "yes" : ""}
                         >
                             <label>Preferred Sports</label>
                             <ChipsContainer />
                             <div>
                                 <select
-                                    {...register("playerPreferredSports", {
+                                    {...register("preferredSports", {
                                         required: "* This field is required",
                                         onChange: (e) => handleSelect(e),
                                     })}
@@ -191,7 +195,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                                 </select>
                                 {errors && (
                                     <p className="invalid_form_error">
-                                        {errors?.playerPreferredSports?.message}
+                                        {errors?.preferredSports?.message}
                                     </p>
                                 )}
                             </div>

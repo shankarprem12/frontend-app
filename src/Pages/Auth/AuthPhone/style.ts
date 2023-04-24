@@ -57,9 +57,11 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
                 text-transform: uppercase;
                 margin-bottom: 0.8rem;
             }
-            p {
+
+            p:nth-child(2) {
                 font-size: 0.75rem;
                 font-weight: var(--font400);
+                margin-bottom: 6px;
 
                 span {
                     cursor: pointer;
@@ -69,6 +71,19 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
                     :active {
                         color: red;
                     }
+                    :hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+
+            p:last-child {
+                font-size: 10px;
+                font-weight: var(--font400);
+
+                a {
+                    color: var(--color-primary);
+
                     :hover {
                         text-decoration: underline;
                     }

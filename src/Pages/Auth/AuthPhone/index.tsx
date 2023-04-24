@@ -132,7 +132,7 @@ function SignUpPhone() {
                                     {errors.telNumber?.message}
                                 </p>
                                 <p>
-                                    A 4 digit OTP will be sent via SMS to verify
+                                    A 6 digit OTP will be sent via SMS to verify
                                     your mobile number!
                                 </p>
                             </header>
@@ -150,6 +150,11 @@ function SignUpPhone() {
                                     <span onClick={handleIsRegistered}>
                                         {SPACE_BAR}sign up
                                     </span>
+                                </p>
+                                <p>
+                                    By clicking on Activate Now, you are
+                                    agreeing to our {SPACE_BAR}
+                                    <a href="#">Terms & Conditions</a>
                                 </p>
                             </footer>
                         </form>

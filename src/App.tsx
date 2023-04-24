@@ -13,6 +13,8 @@ import {
     storeUserFirebaseToken,
 } from "./Redux/Slices/AuthSlice";
 import SnackbarComponent from "./Components/SnackbarComponent";
+import RegisterPlayer from "./Pages/Player/RegisterPlayer";
+import RegisterCoach from "./Pages/Coach/RegisterCoach";
 
 function App() {
     const dispatch = useDispatch();
@@ -40,15 +42,16 @@ function App() {
     }, []);
 
     return (
-        <>
-            <Navbar />
-            {showAlert ? <SnackbarComponent /> : null}
-            <main>
-                <Suspense fallback={<Loader />}>
-                    {userAccessToken ? <LoggedInRoute /> : <LoggedOutRoute />}
-                </Suspense>
-            </main>
-        </>
+        // <>
+        //     <Navbar />
+        //     {showAlert ? <SnackbarComponent /> : null}
+        //     <main>
+        //         <Suspense fallback={<Loader />}>
+        //             {userAccessToken ? <LoggedInRoute /> : <LoggedOutRoute />}
+        //         </Suspense>
+        //     </main>
+        // </>
+        <RegisterCoach />
     );
 }
 
