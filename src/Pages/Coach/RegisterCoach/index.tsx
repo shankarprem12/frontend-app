@@ -1,33 +1,53 @@
-import { useSelector } from "react-redux";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
+import { StandaloneSearchBox, LoadScript } from "@react-google-maps/api";
 
 import { SelectorInterface } from "../../..";
-import { SectionWrapper } from "../../../Style/style";
+import { openSnackbarFunction } from "../../../global";
 import { RegisterCoachInterface } from "./RegisterCoach";
 import { RegisterUserForm } from "../../Registration/style";
 import { UserFormSubmitPropInterface } from "../../Registration/Registration";
-import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
+import {
+    storeDeleteSelectItem,
+    storeSelectOptionValue,
+} from "../../../Redux/Slices/SelectOption";
+import { SectionWrapper, StyledInputDiv } from "../../../Style/style";
+import {
+    useGetAllSportsQuery,
+    useUserSignUpAndLoginMutation,
+} from "../../../Redux/Api/api";
 
 import Loader from "../../../Components/Loader";
 import InputRadio from "../../../Components/InputRadio";
 import ButtonCustom from "../../../Components/ButtonCustom";
+import ChipsContainer from "../../../Components/ChipsContainer";
 import InputTextAndEmail from "../../../Components/InputTextAndEmail";
-import InputSelectOption from "../../../Components/InputSelectOption";
+import { StyledSelectDiv } from "../../../Components/InputSelectOption/style";
 
 const defaultValues: RegisterCoachInterface = {
-    coachFullName: "",
-    coachDob: "",
-    coachGender: "",
-    coachEmail: "",
-    coachSportsExpertise: "",
-    coachPinCode: "",
+    fullName: "",
+    dob: "",
+    gender: "",
+    email: "",
+    sportsExperties: "",
+    location: "",
 };
 
-const sportsArray = ["Athletics", "Badminton", "Cricket", "Hockey"];
-
 function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
-    const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
+    const dispatch = useDispatch();
+    const inputRef = useRef<HTMLInputElement>();
     const selector = useSelector((store: SelectorInterface) => store);
+    const [locationObj, setLocationObj] = useState<object>({});
+
+    const { data } = useGetAllSportsQuery({ url: "sports/getSports" });
+    const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
+
+    const chipsArray = selector.selectOptionSlice.array;
+
+    useEffect(() => {
+        dispatch(storeDeleteSelectItem([]));
+    }, []);
 
     const {
         reset,
@@ -38,13 +58,63 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
 
     const onSubmit = async (data: RegisterCoachInterface, e: any) => {
         e.stopPropagation();
-        userFormSubmit({
-            role: "coach",
-            reset,
-            defaultValues,
-            userSignUpAndLogin,
-        });
-        // console.log(data);
+        if (!chipsArray.length) {
+            openSnackbarFunction(
+                dispatch,
+                "Please select atlease ONE sport",
+                "error"
+            );
+        } else {
+            const newData = data.dob.split("/");
+            const sportsIdArray: string[] = chipsArray.map(
+                (item: any) => item.id
+            );
+            const submitData = {
+                ...data,
+                location: locationObj,
+                sportsExperties: sportsIdArray,
+                dob: newData[2] + "-" + newData[1] + "-" + newData[0],
+            };
+            userFormSubmit({
+                role: "coach",
+                reset,
+                defaultValues,
+                bodyData: submitData,
+                userSignUpAndLogin,
+            });
+        }
+    };
+
+    const handlePlaceChanged = () => {
+        // @ts-ignore
+        const [place] = inputRef.current.getPlaces();
+        if (place) {
+            const locationObj = {
+                formattedAddress: place.formatted_address,
+                lat: String(place.geometry.location.lat()),
+                long: String(place.geometry.location.lng()),
+            };
+            setLocationObj(locationObj);
+        }
+    };
+
+    const handleSelect = (e: any) => {
+        const id = e.target[e.target.selectedIndex].id;
+        const name = e.target[e.target.selectedIndex].value;
+        if (!id || !name) return;
+        else {
+            const itemExists = chipsArray.find((item: any) => item.id === id);
+            if (itemExists) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Sport selected already !",
+                    "error"
+                );
+                return;
+            }
+            const obj = { id, name };
+            dispatch(storeSelectOptionValue(obj));
+        }
     };
 
     return (
@@ -63,17 +133,17 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
                         {/****** NAME, DOB ******/}
                         <InputTextAndEmail
                             register={register}
-                            errors={errors.coachFullName?.message || ""}
+                            errors={errors.fullName?.message || ""}
                             label="Full Name"
-                            id="coachFullName"
+                            id="fullName"
                             errorMsg="* Please enter your name"
                             type="text"
                         />
                         <InputTextAndEmail
                             register={register}
-                            errors={errors.coachDob?.message || ""}
+                            errors={errors.dob?.message || ""}
                             label="DOB"
-                            id="coachDob"
+                            id="dob"
                             errorMsg="* Please enter your DOB"
                             type="text"
                             placeholder="DD/MM/YYYY"
@@ -87,22 +157,22 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
                         <div className="player_form_radio id_proof_radio">
                             <InputRadio
                                 register={register}
-                                label="Male"
+                                label="male"
                                 id="coachMale"
-                                registerWith="coachGender"
+                                registerWith="gender"
                                 errorMsg="* Please select your gender"
                             />
                             <InputRadio
                                 register={register}
-                                label="Female"
+                                label="female"
                                 id="coachFemale"
-                                registerWith="coachGender"
+                                registerWith="gender"
                                 errorMsg="* Please select your gender"
                             />
                         </div>
-                        {errors.coachGender?.message ? (
+                        {errors.gender?.message ? (
                             <p className="invalid_form_error">
-                                {errors.coachGender?.message}
+                                {errors.gender?.message}
                             </p>
                         ) : null}
                         {/****** GENDER ENDS ******/}
@@ -110,35 +180,86 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
                         {/****** E-MAIL ******/}
                         <InputTextAndEmail
                             register={register}
-                            errors={errors.coachEmail?.message || ""}
+                            errors={errors.email?.message || ""}
                             label="Email"
-                            id="coachEmail"
+                            id="email"
                             errorMsg="* Please enter your Email"
                             type="email"
                         />
                         {/****** E-MAIL ENDS ******/}
 
                         {/****** SPORTS EXPERTISE ******/}
-                        <InputSelectOption
-                            label="Sports Expertise"
-                            register={register}
-                            registerWith="coachSportsExpertise"
-                            errorMsg="* Please select your sport"
-                            array={sportsArray}
-                            errors={errors.coachSportsExpertise?.message || ""}
-                        />
+                        <StyledSelectDiv
+                            error={errors?.sportsExperties ? "yes" : ""}
+                        >
+                            <label>Sports Expertise</label>
+                            <ChipsContainer />
+                            <div>
+                                <select
+                                    {...register("sportsExperties", {
+                                        required: "* This field is required",
+                                        onChange: (e) => handleSelect(e),
+                                    })}
+                                >
+                                    <option></option>
+                                    {data ? (
+                                        data?.data.map((item: any) => (
+                                            <option
+                                                key={item._id}
+                                                id={item._id}
+                                                value={item.name}
+                                            >
+                                                {item.name}
+                                            </option>
+                                        ))
+                                    ) : (
+                                        <option>Loading...</option>
+                                    )}
+                                </select>
+                                {errors && (
+                                    <p className="invalid_form_error">
+                                        {errors?.sportsExperties?.message}
+                                    </p>
+                                )}
+                            </div>
+                        </StyledSelectDiv>
                         {/****** SPORTS EXPERTISE ENDS ******/}
 
-                        {/****** PIN CODE ******/}
-                        <InputTextAndEmail
-                            register={register}
-                            errors={errors.coachPinCode?.message || ""}
-                            label="Pin Code"
-                            id="coachPinCode"
-                            errorMsg="* Please enter your Pin Code"
-                            type="number"
-                        />
-                        {/****** PIN CODE ENDS ******/}
+                        {/****** LOCATION ******/}
+                        <StyledInputDiv error={errors.location?.message || ""}>
+                            <div className="location-div">
+                                <label>Location</label>
+                                <LoadScript
+                                    googleMapsApiKey={
+                                        "*******************************"
+                                    }
+                                    libraries={["places"]}
+                                >
+                                    <StandaloneSearchBox
+                                        onLoad={(ref) =>
+                                            (inputRef.current = ref)
+                                        }
+                                        onPlacesChanged={handlePlaceChanged}
+                                    >
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            placeholder=""
+                                            {...register("location", {
+                                                required:
+                                                    "* Location is required",
+                                            })}
+                                        />
+                                    </StandaloneSearchBox>
+                                </LoadScript>
+                            </div>
+                            {errors && (
+                                <p className="invalid_form_error">
+                                    {errors.location?.message}
+                                </p>
+                            )}
+                        </StyledInputDiv>
+                        {/****** LOCATION ENDS ******/}
 
                         <ButtonCustom
                             type="submit"

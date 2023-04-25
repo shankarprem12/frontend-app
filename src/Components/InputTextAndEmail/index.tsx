@@ -23,13 +23,14 @@ function InputTextAndEmail({
                     {...register(id, {
                         required: errorMsg,
                         validate:
-                            label === "Pin Code"
-                                ? (value: string) =>
-                                      /^[\w\W]{6}$/.test(value) ||
-                                      "* Pin Code must have 6 digits"
-                                : label === "monthly" ||
-                                  label === "quarterly" ||
-                                  label === "half yearly"
+                            // label === "Pin Code"
+                            //     ? (value: string) =>
+                            //           /^[\w\W]{6}$/.test(value) ||
+                            //           "* Pin Code must have 6 digits"
+                            //     :
+                            label === "monthly" ||
+                            label === "quarterly" ||
+                            label === "half yearly"
                                 ? null
                                 : label === "Account Number"
                                 ? (value: string) =>
@@ -39,11 +40,17 @@ function InputTextAndEmail({
                                 ? (value: string) =>
                                       /^[\w\W]{11}$/.test(value) ||
                                       "* IFSC Code must have 11 digits"
-                                : type === "text"
+                                : // type === "text"
+                                // ? (value: string) =>
+                                //       /^[\w\W]{8,}$/.test(value) ||
+                                //       "* This field must have 8 letters"
+                                // :
+                                label === "Full Name"
                                 ? (value: string) =>
                                       /^[\w\W]{8,}$/.test(value) ||
-                                      "* This field must have 8 letters"
-                                : type === "email"
+                                      "* Name must have atleast 8 letters"
+                                :
+                                type === "email"
                                 ? (value: string) =>
                                       /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(
                                           value

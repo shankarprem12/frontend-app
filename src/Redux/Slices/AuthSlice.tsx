@@ -2,11 +2,15 @@ import { createSlice, Slice } from "@reduxjs/toolkit";
 import { AuthInterface } from "./Slices";
 import { setUserAuthDetailsInLocalStorage } from "../../global";
 
+const userAuthDetails =
+    localStorage.getItem("userAuthDetails") &&
+    JSON.parse(localStorage.getItem("userAuthDetails") ?? "");
+
 const initialState: AuthInterface = {
-    userType: "",
-    userMobileNo: "",
-    userAccessToken: "",
-    userFirebaseToken: "",
+    userType: userAuthDetails?.userType || "",
+    userMobileNo: userAuthDetails?.userMobileNo || "",
+    userAccessToken: userAuthDetails?.userAccessToken || "",
+    userFirebaseToken: userAuthDetails?.userFirebaseToken || "",
     isUserRegistered: false,
 };
 

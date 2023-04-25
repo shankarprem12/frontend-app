@@ -12,6 +12,11 @@ export interface SnackbarInterface {
     severity: string;
 }
 
+export interface SelectOptionArrayInterface {
+    id: string;
+    name: string;
+}
+
 export interface SelectOptionInterface {
-    array: any[];
+    array: SelectOptionArrayInterface[];
 }
