@@ -1,12 +1,22 @@
 import styled from "styled-components";
+import homeHero from "../../Assets/homeHero.webp";
 
 export const HomeSection = styled.section<any>`
     > header {
-        background: black;
+        background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0) 30.44%,
+                rgba(0, 0, 0, 0.47) 55.59%,
+                #000000 95.4%
+            ),
+            url(${homeHero});
+        background-size: cover;
+        background-position: center center;
         color: white;
         text-transform: capitalize;
         padding: 140px 60px 60px;
         text-align: center;
+        height: var(--all-hero-height);
 
         h1 {
             color: var(--color-primary);

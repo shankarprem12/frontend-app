@@ -39,7 +39,7 @@ function InputTextAndEmail({
                                 ? (value: string) =>
                                       /^[\w\W]{11}$/.test(value) ||
                                       "* IFSC Code must have 11 digits"
-                                : type === "text"
+                                : type === "text" && label != "DOB"
                                 ? (value: string) =>
                                       /^[\w\W]{8,}$/.test(value) ||
                                       "* This field must have 8 letters"
@@ -48,7 +48,8 @@ function InputTextAndEmail({
                                       /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(
                                           value
                                       ) || "* Please enter Valid Email !!"
-                                : placeholder === "DD/MM/YYYY"
+                                : placeholder === "DD/MM/YYYY" ||
+                                  label === "DOB"
                                 ? (value: string) =>
                                       /^(0[1-9]|[12][0-9]|3[01])[- /.](0[1-9]|1[012])[- /.](19|20)\d\d$/.test(
                                           value

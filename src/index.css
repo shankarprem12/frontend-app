@@ -31,7 +31,7 @@ main {
     --color-profile-header: #676767;
     --color-batch-unactive-link: #303030;
     --color-dull: #b5b5b5;
-    --color-congrats: #D9D9D9;
+    --color-congrats: #d9d9d9;
 
     --color-payment-paid: green;
     --color-payment-unpaid: #da8a13;
@@ -48,6 +48,7 @@ main {
     --font900: 900;
 
     --card-width: 450px;
+    --all-hero-height: 65vh;
 }
 
 .invalid_form_error {

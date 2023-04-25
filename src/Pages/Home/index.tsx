@@ -6,6 +6,13 @@ import { HomeSection } from "./style";
 import { scrollToTop } from "../../global";
 import { Container } from "../../Style/style";
 
+import football from "../../Assets/SportsCategory/football.svg";
+import cricket from "../../Assets/SportsCategory/cricket.svg";
+import chess from "../../Assets/SportsCategory/chess.svg";
+import skating from "../../Assets/SportsCategory/skating.svg";
+import swimming from "../../Assets/SportsCategory/swimming.svg";
+import taekwondo from "../../Assets/SportsCategory/taekwondo.svg";
+
 import Boxing from "../../Assets/SportsCategory/Boxing.png";
 import Hockey from "../../Assets/SportsCategory/Hockey.png";
 import Athletics from "../../Assets/SportsCategory/Athletics.png";
@@ -16,15 +23,17 @@ import sportsArrow from "../../Assets/SportsCategory/sportsArrow.svg";
 
 const sportsArray = [
     { name: "basketBall", img: BasketBall },
+    { name: "football", img: football },
+    { name: "boxing", img: Boxing },
+    { name: "cricket", img: cricket },
     { name: "athletics", img: Athletics },
     { name: "badminton", img: Badminton },
-    { name: "boxing", img: Boxing },
     { name: "chess", img: Boxing },
-    { name: "football", img: BasketBall },
-    { name: "hockey", img: Hockey },
-    { name: "karate", img: Athletics },
-    { name: "skating", img: BasketBall },
+    { name: "skating", img: skating },
+    { name: "swimming", img: swimming },
+    { name: "taekwondo", img: taekwondo },
     { name: "wrestling", img: Wrestling },
+    { name: "hockey", img: Hockey },
 ];
 
 function Home() {
