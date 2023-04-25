@@ -92,7 +92,7 @@ function ProfileButton() {
                         Create Batch
                     </button>
                 ) : null}
-                <button onClick={handleLogout}>Edit Profile</button>
+                <button>Edit Profile</button>
             </div>
             <img
                 onClick={() => setShow(!show)}
