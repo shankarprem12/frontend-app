@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import playerHeroDefault from "../../../../Assets/playerHeroDefault.webp";
 
-export const ProfilePlayerDiv = styled.div`
+export const ProfilePlayerDiv = styled.div<any>`
     header {
         padding: 160px 60px 0;
         width: 100%;
@@ -13,7 +13,8 @@ export const ProfilePlayerDiv = styled.div`
                 rgba(0, 0, 0, 0.47) 55.59%,
                 #000000 95.4%
             ),
-            url(${playerHeroDefault});
+            url(${playerHeroDefault}) no-repeat center center;
+        background-size: cover;
         height: var(--all-hero-height);
         align-items: end;
         color: white;
@@ -50,7 +51,8 @@ export const ProfilePlayerDiv = styled.div`
         }
 
         > div:nth-child(2) {
-            padding: 0 20px 10px;
+            padding: ${({ addPadding }) =>
+                addPadding ? "0 20px 10px" : "0 20px 0"};
             display: flex;
             flex-direction: column;
 

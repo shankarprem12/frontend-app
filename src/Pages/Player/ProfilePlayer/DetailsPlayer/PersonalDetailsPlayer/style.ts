@@ -38,8 +38,17 @@ export const PersonalDetailSection = styled.section`
             }
         }
 
-        div.radio_toggle {
-            border: 1px solid black;
+        div.injury-health-container {
+            // border: 1px solid black;
+            position: relative;
+
+            span {
+                position: absolute;
+                top: 140px;
+                right: 10px;
+                color: var(--color-dull);
+                font-size: 14px;
+            }
         }
 
         input:not([type="radio"]) {
@@ -50,6 +59,16 @@ export const PersonalDetailSection = styled.section`
             -moz-appearance: textfield;
             background-color: white;
             border: 1px solid transparent;
+        }
+
+        textarea {
+            width: 100%;
+            resize: none;
+            background-color: white;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            padding: 0.5rem;
+            position: relative;
         }
 
         p._error {

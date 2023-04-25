@@ -105,29 +105,14 @@ label {
     background: transparent !important;
 }
 
-/* REACT DATA TABLE CSS */
-.rdt_Table,
-.rdt_TableRow,
-.rdt_TableHeadRow {
-    background-color: transparent !important;
+/* Google auto complete */
+.css-13cymwt-control {
+    flex-direction: row !important;
+    border-radius: 12px !important;
+    /*  height: 35px !important; */
 }
-.rdt_TableHead {
-    color: var(--color-batch-text) !important;
-}
-.rdt_TableRow {
-    color: white !important;
-}
-.rdt_TableCell {
-    padding: 20px 16px !important;
-}
-.rdt_TableCell:nth-child(2),
-.rdt_TableCol:nth-child(2) {
-    border: 1px solid white !important;
-    padding: 0 0 !important;
-    flex: 0.2 0 0px !important;
-}
-.rdt_TableCell:nth-child(1),
-.rdt_TableCol:nth-child(1) {
-    margin-right: -45px !important;
-    z-index: 1;
-}
+/*
+.css-t3ipsp-control {
+    border-radius: 12px !important;
+    height: 35px !important;
+} */

@@ -40,6 +40,12 @@ export const RegisterUserForm = styled.form`
         margin-top: -1.5rem;
     }
 
+    div.location-div {
+        input {
+            padding: 0.5rem !important;
+        }
+    }
+
     label.label_for_input,
     span {
         font-weight: var(--font500);

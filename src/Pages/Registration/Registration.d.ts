@@ -2,6 +2,7 @@ export interface FormSubmitArgumentsInterface {
     role: string;
     reset: any;
     userSignUpAndLogin: any;
+    bodyData: RegisterPlayerInterface | RegisterCoachInterface;
     defaultValues: RegisterPlayerInterface | RegisterCoachInterface;
 }
 

@@ -18,10 +18,10 @@ function DetailsPlayer() {
     const urlLocation = useLocation();
 
     const progressValue = 60;
-    const path = urlLocation.pathname === Paths.PROFILE;
+    const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
 
     return (
-        <ProfilePlayerDiv>
+        <ProfilePlayerDiv addPadding={pathIsProfile}>
             <header>
                 <div>
                     <div>
@@ -35,7 +35,7 @@ function DetailsPlayer() {
                 <div>
                     <h1>Rahul</h1>
                     <p>Football Player</p>
-                    {path ? (
+                    {pathIsProfile ? (
                         <ProfileProgressDiv>
                             <div className="profile-progress-value">
                                 <p>{progressValue}%</p>
@@ -71,7 +71,7 @@ function DetailsPlayer() {
                 </div>
             </header>
 
-            <Suspense fallback={<Loader />}>
+            <Suspense fallback={<Loader minHeight="45vh" />}>
                 <Outlet />
             </Suspense>
         </ProfilePlayerDiv>

@@ -35,6 +35,7 @@ const defaultValues: PlayerPersonalDetailsInterface = {
 function PersonalDetailsPlayer() {
     const {
         reset,
+        watch,
         register,
         handleSubmit,
         formState: { errors },
@@ -43,6 +44,12 @@ function PersonalDetailsPlayer() {
     const onSubmit = (data: PlayerPersonalDetailsInterface) => {
         console.log("data", data);
     };
+
+    const pastInjuries = watch("pastInjuries");
+    const pastHealthIssues = watch("pastHealthIssues");
+    const pastInjuriesDescription = watch("pastInjuries.description");
+    const pastHealthIssuesDescription = watch("pastHealthIssues.description");
+    // console.log(errors);
 
     return (
         <PersonalDetailSection>
@@ -143,7 +150,7 @@ function PersonalDetailsPlayer() {
                             errors={errors.idProof?.name?.message || ""}
                             errorMsg="* ID proof is required"
                             register={register}
-                            registerWith="idProof.idProofFile"
+                            registerWith="idProof.file"
                         />
                         {errors.idProof && (
                             <p className="invalid_form_error">
@@ -167,7 +174,9 @@ function PersonalDetailsPlayer() {
                     {/****** GOALS ENDS ******/}
 
                     {/****** PAST INJURIES ******/}
-                    <label className="label_for_input">PAST INJURIES</label>
+                    <label className="label_for_input">
+                        Past Injury / Injuries
+                    </label>
                     <div className="id_proof_radio radio_toggle">
                         <RadioButtonDiv>
                             <label
@@ -180,7 +189,7 @@ function PersonalDetailsPlayer() {
                                 type="radio"
                                 id="pastInjuriesYes"
                                 value="yes"
-                                {...register("pastInjuries", {
+                                {...register("pastInjuries.answer", {
                                     required: "* This field is required",
                                 })}
                             />
@@ -196,7 +205,7 @@ function PersonalDetailsPlayer() {
                                 type="radio"
                                 id="pastInjuriesNo"
                                 value="no"
-                                {...register("pastInjuries", {
+                                {...register("pastInjuries.answer", {
                                     required: "* This field is required",
                                 })}
                             />
@@ -211,23 +220,39 @@ function PersonalDetailsPlayer() {
                             <input
                                 type="radio"
                                 id="pastInjuriesDon_t"
-                                value="no"
-                                {...register("pastInjuries", {
+                                value="Don't want to disclose"
+                                {...register("pastInjuries.answer", {
                                     required: "* This field is required",
                                 })}
                             />
                         </RadioButtonDiv>
                     </div>
-                    {errors.pastInjuries?.message ? (
+                    {errors.pastInjuries?.answer?.message ? (
                         <p className="invalid_form_error _error">
-                            {errors.pastInjuries?.message}
+                            {errors.pastInjuries?.answer?.message}
                         </p>
+                    ) : null}
+
+                    {pastInjuries.answer === "yes" ? (
+                        <InputTextAndEmail
+                            register={register}
+                            errors={
+                                errors.pastInjuries?.description?.message || ""
+                            }
+                            label="What are your Past Injury / Injuries?"
+                            id="pastInjuries.description"
+                            errorMsg="* Please enter description"
+                            type="text"
+                            placeholder="Write in detail about your past injury"
+                            className="injury-health-container"
+                            textLength={pastInjuriesDescription.length}
+                        />
                     ) : null}
                     {/****** PAST INJURIES ENDS ******/}
 
                     {/****** PAST HEALTH ISSUES ******/}
                     <label className="label_for_input">
-                        PAST HEALTH ISSUES
+                        Past Health issues
                     </label>
                     <div className="id_proof_radio radio_toggle">
                         <RadioButtonDiv>
@@ -240,8 +265,8 @@ function PersonalDetailsPlayer() {
                             <input
                                 type="radio"
                                 id="pastHealthIssuesYes"
-                                value="no"
-                                {...register("pastHealthIssues", {
+                                value="yes"
+                                {...register("pastHealthIssues.answer", {
                                     required: "* This field is required",
                                 })}
                             />
@@ -257,7 +282,7 @@ function PersonalDetailsPlayer() {
                                 type="radio"
                                 id="pastHealthIssuesNo"
                                 value="no"
-                                {...register("pastHealthIssues", {
+                                {...register("pastHealthIssues.answer", {
                                     required: "* This field is required",
                                 })}
                             />
@@ -272,17 +297,34 @@ function PersonalDetailsPlayer() {
                             <input
                                 type="radio"
                                 id="pastHealthIssuesDon_t"
-                                value="no"
-                                {...register("pastHealthIssues", {
+                                value="Don't want to disclose"
+                                {...register("pastHealthIssues.answer", {
                                     required: "* This field is required",
                                 })}
                             />
                         </RadioButtonDiv>
                     </div>
-                    {errors.pastHealthIssues?.message ? (
+                    {errors.pastHealthIssues?.answer?.message ? (
                         <p className="invalid_form_error _error">
-                            {errors.pastHealthIssues?.message}
+                            {errors.pastHealthIssues?.answer?.message}
                         </p>
+                    ) : null}
+
+                    {pastHealthIssues.answer === "yes" ? (
+                        <InputTextAndEmail
+                            register={register}
+                            errors={
+                                errors.pastHealthIssues?.description?.message ||
+                                ""
+                            }
+                            label="Briefly describe your health issues"
+                            id="pastHealthIssues.description"
+                            errorMsg="* Please enter description"
+                            type="textarea"
+                            placeholder="Descirbe your health issues"
+                            className="injury-health-container"
+                            textLength={pastHealthIssuesDescription.length}
+                        />
                     ) : null}
                     {/****** PAST HEALTH ISSUES ENDS ******/}
 

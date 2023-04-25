@@ -29,6 +29,15 @@ export const api: any = createApi({
                 method: "GET",
             }),
         }),
+
+        registerPlayer: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+        }),
     }),
 });
 
@@ -36,4 +45,5 @@ export const {
     useUserLogOutMutation,
     useUserSignUpAndLoginMutation,
     useGetAllSportsQuery,
+    useRegisterPlayerMutation,
 } = api;

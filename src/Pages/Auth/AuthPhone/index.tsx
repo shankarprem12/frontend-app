@@ -151,6 +151,11 @@ function SignUpPhone() {
                                         {SPACE_BAR}sign up
                                     </span>
                                 </p>
+                                <p>
+                                    By clicking on Activate Now, you are
+                                    agreeing to our {SPACE_BAR}
+                                    <a href="#">Terms & Conditions</a>
+                                </p>
                             </footer>
                         </form>
                     </SignUpPhoneDiv>

@@ -18,7 +18,7 @@ function DetailsCoach() {
     const urlLocation = useLocation();
 
     const progressValue = 60;
-    const pathIsProfile = urlLocation.pathname === "/profile";
+    const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
 
     return (
         <ProfileCoachDiv addPadding={pathIsProfile}>

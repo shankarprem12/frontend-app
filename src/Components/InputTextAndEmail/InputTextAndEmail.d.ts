@@ -5,5 +5,7 @@ export interface InputTextAndEmailInterface {
     register: any;
     errors: string;
     errorMsg: string;
+    className?: string;
+    textLength?: number;
     placeholder?: string;
 }

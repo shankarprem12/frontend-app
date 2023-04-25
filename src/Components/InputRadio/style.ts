@@ -8,5 +8,6 @@ export const InputRadioDiv = styled.div`
     label {
         font-weight: var(--font400);
         margin-bottom: 0;
+        text-transform: capitalize;
     }
 `;
