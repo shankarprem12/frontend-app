@@ -1,21 +1,29 @@
-import React, { useState } from "react";
-import { useSelector } from "react-redux";
-import { Controller, useForm } from "react-hook-form";
-import GooglePlacesAutocomplete from "react-google-places-autocomplete";
-import { geocodeByAddress, getLatLng } from "react-google-places-autocomplete";
+import { useEffect, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
+import { StandaloneSearchBox, LoadScript } from "@react-google-maps/api";
 
 import { SelectorInterface } from "../../..";
-import { SectionWrapper } from "../../../Style/style";
+import { openSnackbarFunction } from "../../../global";
 import { RegisterCoachInterface } from "./RegisterCoach";
 import { RegisterUserForm } from "../../Registration/style";
 import { UserFormSubmitPropInterface } from "../../Registration/Registration";
-import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
+import {
+    storeDeleteSelectItem,
+    storeSelectOptionValue,
+} from "../../../Redux/Slices/SelectOption";
+import { SectionWrapper, StyledInputDiv } from "../../../Style/style";
+import {
+    useGetAllSportsQuery,
+    useUserSignUpAndLoginMutation,
+} from "../../../Redux/Api/api";
 
 import Loader from "../../../Components/Loader";
 import InputRadio from "../../../Components/InputRadio";
 import ButtonCustom from "../../../Components/ButtonCustom";
+import ChipsContainer from "../../../Components/ChipsContainer";
 import InputTextAndEmail from "../../../Components/InputTextAndEmail";
-import InputSelectOption from "../../../Components/InputSelectOption";
+import { StyledSelectDiv } from "../../../Components/InputSelectOption/style";
 
 const defaultValues: RegisterCoachInterface = {
     fullName: "",
@@ -26,18 +34,23 @@ const defaultValues: RegisterCoachInterface = {
     location: "",
 };
 
-const sportsArray = ["Athletics", "Badminton", "Cricket", "Hockey"];
-
 function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
-    const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
+    const dispatch = useDispatch();
+    const inputRef = useRef<HTMLInputElement>();
     const selector = useSelector((store: SelectorInterface) => store);
+    const [locationObj, setLocationObj] = useState<object>({});
 
-    const [value, setValue] = useState(null);
-    const ref = React.createRef();
+    const { data } = useGetAllSportsQuery({ url: "sports/getSports" });
+    const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
+
+    const chipsArray = selector.selectOptionSlice.array;
+
+    useEffect(() => {
+        dispatch(storeDeleteSelectItem([]));
+    }, []);
 
     const {
         reset,
-        control,
         register,
         handleSubmit,
         formState: { errors },
@@ -45,27 +58,63 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
 
     const onSubmit = async (data: RegisterCoachInterface, e: any) => {
         e.stopPropagation();
-        const submitData = "";
-        // userFormSubmit({
-        //     role: "coach",
-        //     reset,
-        //     defaultValues,
-        //     bodyData: submitData,
-        //     userSignUpAndLogin,
-        // });
-        console.log(data);
+        if (!chipsArray.length) {
+            openSnackbarFunction(
+                dispatch,
+                "Please select atlease ONE sport",
+                "error"
+            );
+        } else {
+            const newData = data.dob.split("/");
+            const sportsIdArray: string[] = chipsArray.map(
+                (item: any) => item.id
+            );
+            const submitData = {
+                ...data,
+                location: locationObj,
+                sportsExperties: sportsIdArray,
+                dob: newData[2] + "-" + newData[1] + "-" + newData[0],
+            };
+            userFormSubmit({
+                role: "coach",
+                reset,
+                defaultValues,
+                bodyData: submitData,
+                userSignUpAndLogin,
+            });
+        }
     };
 
-    const handleAddress = ({ description }: any) => {
-        geocodeByAddress(description)
-            .then((results) => getLatLng(results[0]))
-            .then(({ lat, lng }) =>
-                console.log("Successfully got latitude and longitude", {
-                    lat,
-                    lng,
-                })
-            )
-            .catch((error) => console.error(error));
+    const handlePlaceChanged = () => {
+        // @ts-ignore
+        const [place] = inputRef.current.getPlaces();
+        if (place) {
+            const locationObj = {
+                formattedAddress: place.formatted_address,
+                lat: String(place.geometry.location.lat()),
+                long: String(place.geometry.location.lng()),
+            };
+            setLocationObj(locationObj);
+        }
+    };
+
+    const handleSelect = (e: any) => {
+        const id = e.target[e.target.selectedIndex].id;
+        const name = e.target[e.target.selectedIndex].value;
+        if (!id || !name) return;
+        else {
+            const itemExists = chipsArray.find((item: any) => item.id === id);
+            if (itemExists) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Sport selected already !",
+                    "error"
+                );
+                return;
+            }
+            const obj = { id, name };
+            dispatch(storeSelectOptionValue(obj));
+        }
     };
 
     return (
@@ -108,14 +157,14 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
                         <div className="player_form_radio id_proof_radio">
                             <InputRadio
                                 register={register}
-                                label="Male"
+                                label="male"
                                 id="coachMale"
                                 registerWith="gender"
                                 errorMsg="* Please select your gender"
                             />
                             <InputRadio
                                 register={register}
-                                label="Female"
+                                label="female"
                                 id="coachFemale"
                                 registerWith="gender"
                                 errorMsg="* Please select your gender"
@@ -140,68 +189,76 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
                         {/****** E-MAIL ENDS ******/}
 
                         {/****** SPORTS EXPERTISE ******/}
-                        <InputSelectOption
-                            label="Sports Expertise"
-                            register={register}
-                            registerWith="sportsExperties"
-                            errorMsg="* Please select your sport"
-                            array={sportsArray}
-                            errors={errors.sportsExperties?.message || ""}
-                        />
+                        <StyledSelectDiv
+                            error={errors?.sportsExperties ? "yes" : ""}
+                        >
+                            <label>Sports Expertise</label>
+                            <ChipsContainer />
+                            <div>
+                                <select
+                                    {...register("sportsExperties", {
+                                        required: "* This field is required",
+                                        onChange: (e) => handleSelect(e),
+                                    })}
+                                >
+                                    <option></option>
+                                    {data ? (
+                                        data?.data.map((item: any) => (
+                                            <option
+                                                key={item._id}
+                                                id={item._id}
+                                                value={item.name}
+                                            >
+                                                {item.name}
+                                            </option>
+                                        ))
+                                    ) : (
+                                        <option>Loading...</option>
+                                    )}
+                                </select>
+                                {errors && (
+                                    <p className="invalid_form_error">
+                                        {errors?.sportsExperties?.message}
+                                    </p>
+                                )}
+                            </div>
+                        </StyledSelectDiv>
                         {/****** SPORTS EXPERTISE ENDS ******/}
 
                         {/****** LOCATION ******/}
-                        <label style={{ marginBottom: "-15px" }}>
-                            Location
-                        </label>
-                        <Controller
-                            name="location"
-                            control={control}
-                            render={({ field: { ref, ...field } }: any) => (
-                                <GooglePlacesAutocomplete
-                                    {...field}
-                                    apiKey="AIzaSyBw27PjTaOR58wpkfYh8qzYf9FaB_3uOOs"
-                                    selectProps={{
-                                        ...register("location", {
-                                            required:
-                                                "* Location is required !",
-                                        }),
-                                    }}
-                                />
+                        <StyledInputDiv error={errors.location?.message || ""}>
+                            <div className="location-div">
+                                <label>Location</label>
+                                <LoadScript
+                                    googleMapsApiKey={
+                                        "*******************************"
+                                    }
+                                    libraries={["places"]}
+                                >
+                                    <StandaloneSearchBox
+                                        onLoad={(ref) =>
+                                            (inputRef.current = ref)
+                                        }
+                                        onPlacesChanged={handlePlaceChanged}
+                                    >
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            placeholder=""
+                                            {...register("location", {
+                                                required:
+                                                    "* Location is required",
+                                            })}
+                                        />
+                                    </StandaloneSearchBox>
+                                </LoadScript>
+                            </div>
+                            {errors && (
+                                <p className="invalid_form_error">
+                                    {errors.location?.message}
+                                </p>
                             )}
-                        />
-                        {errors && (
-                            <p className="invalid_form_error">
-                                {errors.location?.message}
-                            </p>
-                        )}
-                        {/* <GooglePlacesAutocomplete
-                            debounce={800}
-                            apiKey="AIzaSyBw27PjTaOR58wpkfYh8qzYf9FaB_3uOOs"
-                            // @ts-ignore
-                            onSelect={handleAddress}
-                            renderSuggestions={(
-                                active: any,
-                                suggestions: any,
-                                onSelectSuggestion: any
-                            ) => (
-                                <div className="suggestions-container">
-                                    {suggestions.map((suggestion: any) => (
-                                        <div
-                                            className="suggestion"
-                                            onClick={(event) =>
-                                                onSelectSuggestion(
-                                                    suggestion,
-                                                    event
-                                                )
-                                            }
-                                        >
-                                            {suggestion.description}
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        /> */}
+                        </StyledInputDiv>
                         {/****** LOCATION ENDS ******/}
 
                         <ButtonCustom
@@ -219,26 +276,3 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
     );
 }
 export default RegisterCoach;
-
-// const GooglePlacesAutocompleteComponent = ({ error, ...field }: any) => {
-//     return (
-//         <div>
-//             <GooglePlacesAutocomplete
-//                 apiKey="AIzaSyBw27PjTaOR58wpkfYh8qzYf9FaB_3uOOs"
-//                 selectProps={{ ...field, isClearable: true }}
-//             />
-//             {error && <p className="invalid_form_error">{error.message}</p>}
-//         </div>
-//     );
-// };
-
-// export const GooglePlacesComponent = React.forwardRef(
-//     ({ error, ...field }: any) => {
-//         return (
-//             <div>
-//                 <GooglePlacesAutocomplete />
-//                 {error && <p className="invalid_form_error">{error.message}</p>}
-//             </div>
-//         );
-//     }
-// );

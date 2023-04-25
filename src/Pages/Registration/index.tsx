@@ -1,18 +1,18 @@
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
-import { SelectorInterface } from "../..";
-import RegisterCoach from "../Coach/RegisterCoach";
-import RegisterPlayer from "../Player/RegisterPlayer";
-import { FormSubmitArgumentsInterface } from "./Registration";
-import { storeUserAccessToken } from "../../Redux/Slices/AuthSlice";
 import {
     openSnackbarFunction,
     setUserAuthDetailsInLocalStorage,
 } from "../../global";
 import Paths from "../../utils/Paths";
-import { useRegisterPlayerMutation } from "../../Redux/Api/api";
+import { SelectorInterface } from "../..";
 import Loader from "../../Components/Loader";
+import RegisterCoach from "../Coach/RegisterCoach";
+import RegisterPlayer from "../Player/RegisterPlayer";
+import { FormSubmitArgumentsInterface } from "./Registration";
+import { useRegisterPlayerMutation } from "../../Redux/Api/api";
+import { storeUserAccessToken } from "../../Redux/Slices/AuthSlice";
 
 function Registration() {
     const navigate = useNavigate();
@@ -40,28 +40,20 @@ function Registration() {
         try {
             const response: any = await userSignUpAndLogin(reqObject).unwrap();
             if (response.data.accessToken) {
-                if (role === "player") {
-                    const registerFormData = {
-                        url: "players/register",
-                        body: bodyData,
-                        headers: {
-                            Authorization: `Bearer ${response.data.accessToken}`,
-                        },
-                    };
-                    const registerResponse: any = await registerPlayer(
-                        registerFormData
-                    ).unwrap();
-                    if (!registerResponse.success) {
-                        openSnackbarFunction(
-                            dispatch,
-                            "Something went wrong !",
-                            "error"
-                        );
-                        return;
-                    }
-                } else if (role === "coach") {
-                    // PENDING
-                }
+                const registerFormData = {
+                    url:
+                        role === "player"
+                            ? "players/register"
+                            : "coaches/register",
+                    body: bodyData,
+                    headers: {
+                        Authorization: `Bearer ${response.data.accessToken}`,
+                    },
+                };
+                const registerResponse: any = await registerPlayer(
+                    registerFormData
+                ).unwrap();
+                if (!registerResponse.success) return;
 
                 setUserAuthDetailsInLocalStorage(
                     "userRefreshToken",
