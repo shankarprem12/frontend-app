@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
+import Loader from "../Loader";
 import Paths from "../../utils/Paths";
 import { ProfileIconsContainer } from "./style";
 import { openSnackbarFunction } from "../../global";
@@ -11,7 +12,6 @@ import { useUserLogOutMutation } from "../../Redux/Api/api";
 import userProfile from "../../Assets/userProfile.webp";
 import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
 import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
-import Loader from "../Loader";
 
 function ProfileButton() {
     const dispatch = useDispatch();
@@ -53,10 +53,10 @@ function ProfileButton() {
                     String(error.data.message),
                     "error"
                 );
-                setLoading(false);
-                return;
+            } else {
+                openSnackbarFunction(dispatch, String(error), "error");
             }
-            openSnackbarFunction(dispatch, String(error), "error");
+            setLoading(false);
         }
     };
 

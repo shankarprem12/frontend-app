@@ -9,10 +9,13 @@ const Home = lazy(() => import("../Pages/Home"));
 const Sports = lazy(() => import("../Pages/Sports"));
 const Profile = lazy(() => import("../Pages/Profile"));
 const Details = lazy(() => import("../Pages/Details"));
+const PlayerToCoach = lazy(() => import("../Pages/PlayerToCoach"));
 const KycDetails = lazy(() => import("../Pages/Details/KycDetails"));
 const DetailsHome = lazy(() => import("../Pages/Details/DetailsHome"));
 const Batches = lazy(() => import("../Pages/Coach/ProfileCoach/Batches"));
+const AboutCoach = lazy(() => import("../Pages/PlayerToCoach/AboutCoach"));
 const PersonalDetails = lazy(() => import("../Pages/Details/PersonalDetails"));
+const CoachBatches = lazy(() => import("../Pages/PlayerToCoach/CoachBatches"));
 const MyBatches = lazy(
     () => import("../Pages/Coach/ProfileCoach/Batches/MyBatch")
 );
@@ -108,7 +111,27 @@ const PlayerRoutes = () => {
                 },
                 {
                     path: Paths.SPORTS_COACHES,
-                    element: <Sports />,
+                    element: <Outlet />,
+                    children: [
+                        {
+                            path: "",
+                            element: <Sports />,
+                        },
+                        {
+                            path: Paths.COACH_PROFILE,
+                            element: <PlayerToCoach />,
+                            children: [
+                                {
+                                    index: true,
+                                    element: <AboutCoach />,
+                                },
+                                {
+                                    path: Paths.COACH_BATCHES,
+                                    element: <CoachBatches />,
+                                },
+                            ],
+                        },
+                    ],
                 },
                 {
                     path: Paths.PROFILE,

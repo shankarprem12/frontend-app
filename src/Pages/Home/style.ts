@@ -13,7 +13,6 @@ export const HomeSection = styled.section<any>`
         background-size: cover;
         background-position: center center;
         color: white;
-        text-transform: capitalize;
         padding: 140px 60px 60px;
         text-align: center;
         height: var(--all-hero-height);
@@ -21,16 +20,18 @@ export const HomeSection = styled.section<any>`
         h1 {
             color: var(--color-primary);
             font-size: 3rem;
+            text-transform: capitalize;
         }
         p:nth-child(2) {
             font-style: italic;
-            font-size: 1rem;
+            font-size: 1.1rem;
             margin-top: -10px;
             margin-bottom: 1.5rem;
+            text-transform: capitalize;
         }
         p:last-child {
             font-weight: var(--font600);
-            font-size: 1rem;
+            font-size: 1.1rem;
         }
     }
 

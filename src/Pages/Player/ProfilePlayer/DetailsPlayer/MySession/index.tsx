@@ -7,6 +7,7 @@ function MySession() {
             <PlayerMyBatch />
             <PlayerMyBatch />
             <PlayerMyBatch />
+            <PlayerMyBatch />
         </MySessionSection>
     );
 }

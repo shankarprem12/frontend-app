@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const ProfileCoachDiv = styled.div<any>`
-    header {
+    > header {
         padding: 160px 60px 0;
         width: 100%;
         display: grid;

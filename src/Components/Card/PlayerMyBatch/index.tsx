@@ -1,16 +1,25 @@
 import { PlayerBatchArticle } from "./style";
 
+import SportsChip from "../../SportsChip";
+import LocationChip from "../../LocationChip";
+import { PlayerMyBatchPropInterface } from "./PlayerMyBatch";
+
 import footballIcon from "../../../Assets/footballIcon.svg";
 import batchCardBall from "../../../Assets/batchCardBall.svg";
 import batchCardPlayer from "../../../Assets/batchCardPlayer.svg";
 import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon.svg";
-import SportsChip from "../../SportsChip";
-import LocationChip from "../../LocationChip";
+import ButtonCustom from "../../ButtonCustom";
 
-function PlayerMyBatch() {
+function PlayerMyBatch({
+    bgColor,
+    showMoreDetails,
+}: PlayerMyBatchPropInterface) {
     return (
-        <PlayerBatchArticle>
+        <PlayerBatchArticle bgColor={bgColor} showMoreDetails>
             <header>
+                <h3 style={{ display: showMoreDetails ? "block" : "none" }}>
+                    Batch 1
+                </h3>
                 <SportsChip
                     image={footballIcon}
                     alt="football"
@@ -22,7 +31,12 @@ function PlayerMyBatch() {
                     location="noida stadium"
                     padding="0"
                 />
+                <p style={{ display: showMoreDetails ? "block" : "none" }}>
+                    male
+                </p>
             </header>
+            <img src={batchCardPlayer} alt="bg-player" />
+            <img src={batchCardBall} alt="bg-ball" />
             <footer>
                 <p>07:00 AM - 08:00 AM</p>
                 <div>
@@ -30,8 +44,15 @@ function PlayerMyBatch() {
                     <span>W</span>
                     <span>F</span>
                 </div>
-                <img src={batchCardPlayer} alt="bg-player" />
-                <img src={batchCardBall} alt="bg-ball" />
+                <ButtonCustom
+                    type="button"
+                    name="join batch"
+                    padding="10px 20px"
+                    disabled={false}
+                    applyWidth={false}
+                    fontSize="16px"
+                    onClick={() => null}
+                />
             </footer>
         </PlayerBatchArticle>
     );

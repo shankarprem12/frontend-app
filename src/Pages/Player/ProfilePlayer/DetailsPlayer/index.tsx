@@ -12,6 +12,7 @@ import Loader from "../../../../Components/Loader";
 import ButtonCustom from "../../../../Components/ButtonCustom";
 import playerProfile from "../../../../Assets/playerProfile.webp";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
+import ProfileTabination from "../../../../Components/ProfileTabination";
 
 function DetailsPlayer() {
     const navigate = useNavigate();
@@ -73,20 +74,14 @@ function DetailsPlayer() {
                 </div>
             </header>
 
-            <div className="session-profile-tabs">
-                <Link
-                    className={pathIsProfile ? "active" : ""}
-                    to={Paths.PROFILE}
-                >
-                    profile
-                </Link>
-                <Link
-                    className={pathIsMySession ? "active" : ""}
-                    to={Paths.MY_SESSION}
-                >
-                    my session
-                </Link>
-            </div>
+            <ProfileTabination
+                path1={Paths.PROFILE}
+                path2={Paths.MY_SESSION}
+                link1="profile"
+                link2="my session"
+                addActive1={pathIsProfile}
+                addActive2={pathIsMySession}
+            />
 
             <Suspense fallback={<Loader minHeight="45vh" />}>
                 <Outlet />

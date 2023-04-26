@@ -11,6 +11,8 @@ enum Paths {
     MY_SESSION = "my-session",
     KYC_DETAILS = "kyc-details",
     CREATE_BATCH = "create-batch",
+    COACH_BATCHES = "coach-batches",
+    COACH_PROFILE = "coach-profile",
     PERSONAL_DETAILS = "personal-details",
 }
 

@@ -22,6 +22,8 @@ function CoachMyBatch() {
                 </div>
                 <p>M</p>
             </header>
+            <img src={batchCardPlayer} alt="bg-player" />
+            <img src={batchCardBall} alt="bg-ball" />
             <footer>
                 <p>07:00 AM - 08:00 AM</p>
                 <div>
@@ -37,8 +39,6 @@ function CoachMyBatch() {
                     color="var(--color-home-bg)"
                 />
             </footer>
-            <img src={batchCardPlayer} alt="bg-player" />
-            <img src={batchCardBall} alt="bg-ball" />
         </MyBatchesArticle>
     );
 }

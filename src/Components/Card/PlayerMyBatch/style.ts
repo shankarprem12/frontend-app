@@ -1,6 +1,7 @@
 import styled from "styled-components";
+import { PlayerMyBatchPropInterface } from "./PlayerMyBatch";
 
-export const PlayerBatchArticle = styled.article`
+export const PlayerBatchArticle = styled.article<PlayerMyBatchPropInterface>`
     border-radius: 12px;
     padding: 1rem 1.5rem;
     position: relative;
@@ -8,6 +9,7 @@ export const PlayerBatchArticle = styled.article`
     transition: 200ms ease all;
     cursor: default;
     overflow: hidden;
+    background-color: ${({ bgColor }) => (bgColor ? bgColor : "white")};
 
     :hover {
         box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
@@ -20,19 +22,54 @@ export const PlayerBatchArticle = styled.article`
         gap: 1rem;
         margin-bottom: 2rem;
 
+        h3 {
+            color: white;
+        }
+
         p {
+            &:nth-child(2) {
+                color: ${({ bgColor }) => (bgColor ? "white" : "black")};
+                border: 1.5px solid
+                    ${({ bgColor }) => (bgColor ? "white" : "black")};
+            }
+            &:nth-child(3) {
+                color: ${({ bgColor }) => (bgColor ? "white" : "black")};
+                background: ${({ bgColor }) =>
+                    bgColor ? "transparent" : "white"};
+            }
+            &:last-child {
+                color: white;
+                text-transform: capitalize;
+            }
+
             img[alt="football"] {
-                filter: invert(100%);
+                filter: ${({ bgColor }) => (bgColor ? "" : "invert(100%)")};
                 width: 1rem;
             }
             img[alt="location"] {
+                filter: ${({ bgColor }) => (bgColor ? "invert(100%)" : "")};
                 width: 1.1rem;
             }
         }
     }
 
+    > img {
+        position: absolute;
+
+        &[alt="bg-player"] {
+            top: 10%;
+            left: 0;
+        }
+
+        &[alt="bg-ball"] {
+            top: 25%;
+            right: 30px;
+        }
+    }
+
     footer {
         > p {
+            color: ${({ bgColor }) => (bgColor ? "white" : "black")};
             font-size: 14px;
             font-weight: var(--font400);
             margin-bottom: 10px;
@@ -47,7 +84,9 @@ export const PlayerBatchArticle = styled.article`
 
             span {
                 padding: 6px 10px;
-                border: 1.5px solid black;
+                border: 1.5px solid
+                    ${({ bgColor }) => (bgColor ? "white" : "black")};
+                color: ${({ bgColor }) => (bgColor ? "white" : "black")};
                 border-radius: 100%;
                 font-size: 14px;
 
@@ -57,18 +96,15 @@ export const PlayerBatchArticle = styled.article`
             }
         }
 
-        img {
-            position: absolute;
-
-            &[alt="bg-player"] {
-                top: 10%;
-                left: 0;
-            }
-
-            &[alt="bg-ball"] {
-                top: 25%;
-                right: 30px;
-            }
+        > button {
+            position: relative;
+            background: white;
+            color: var(--color-primary);
+            cursor: pointer;
+            z-index: 1;
+            width: calc(100% - 3rem);
+            margin: 1rem auto 0.5rem;
+            font-weight: var(--font400);
         }
     }
 `;

@@ -7,9 +7,9 @@ const userAuthDetails =
     JSON.parse(localStorage.getItem("userAuthDetails") ?? "");
 
 const initialState: AuthInterface = {
-    userType: userAuthDetails?.userType || "",
+    userType: userAuthDetails?.userType || "player",
     userMobileNo: userAuthDetails?.userMobileNo || "",
-    userAccessToken: userAuthDetails?.userAccessToken || "",
+    userAccessToken: userAuthDetails?.userAccessToken || "player",
     userFirebaseToken: userAuthDetails?.userFirebaseToken || "",
     isUserRegistered: false,
 };
