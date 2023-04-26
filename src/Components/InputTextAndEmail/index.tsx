@@ -64,12 +64,7 @@ function InputTextAndEmail({
                                     ? (value: string) =>
                                           /^[\w\W]{11}$/.test(value) ||
                                           "* IFSC Code must have 11 digits"
-                                    : // type === "text"
-                                    // ? (value: string) =>
-                                    //       /^[\w\W]{8,}$/.test(value) ||
-                                    //       "* This field must have 8 letters"
-                                    // :
-                                    label === "Full Name"
+                                    : label === "Full Name"
                                     ? (value: string) =>
                                           /^[\w\W]{8,}$/.test(value) ||
                                           "* Name must have atleast 8 letters"
@@ -85,6 +80,11 @@ function InputTextAndEmail({
                                               value
                                           ) ||
                                           "* Please enter in DD/MM/YYYY format"
+                                    : label === "Batch Name" ||
+                                      label === "venue"
+                                    ? (value: string) =>
+                                          /^[\w\W]{4,}$/.test(value) ||
+                                          "* This field must have atleast 4 letters"
                                     : null,
                         })}
                     />

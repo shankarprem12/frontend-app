@@ -30,8 +30,10 @@ main {
     --color-search-input: #24ccff33;
     --color-profile-header: #676767;
     --color-batch-unactive-link: #303030;
+    --color-dark-dull: #858585;
     --color-dull: #b5b5b5;
     --color-congrats: #d9d9d9;
+    --color-file-button-bg: #f4f9fa;
 
     --color-payment-paid: green;
     --color-payment-unpaid: #da8a13;
@@ -104,15 +106,3 @@ label {
 .flag-dropdown.open .selected-flag {
     background: transparent !important;
 }
-
-/* Google auto complete */
-.css-13cymwt-control {
-    flex-direction: row !important;
-    border-radius: 12px !important;
-    /*  height: 35px !important; */
-}
-/*
-.css-t3ipsp-control {
-    border-radius: 12px !important;
-    height: 35px !important;
-} */

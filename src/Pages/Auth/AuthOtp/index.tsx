@@ -121,6 +121,13 @@ function SignUpOtp() {
                         "Entered OTP is incorrect",
                         "error"
                     );
+                } else if (error.code === "auth/invalid-app-credential") {
+                    openSnackbarFunction(
+                        dispatch,
+                        "Something went wrong, Please try again",
+                        "error"
+                    );
+                    navigate(Paths.WELCOME);
                 } else {
                     openSnackbarFunction(dispatch, String(error), "error");
                 }

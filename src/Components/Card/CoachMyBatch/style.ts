@@ -31,27 +31,12 @@ export const MyBatchesArticle = styled.article`
         justify-content: space-between;
         z-index: 1;
 
-        div:first-child {
-            h3 {
-                font-size: 1.5rem;
-                margin-bottom: 5px;
-            }
-
-            p {
-                border: 1.5px solid white;
-                border-radius: 10px;
-                padding: 4px 12px;
-                display: flex;
-                align-items: center;
-                gap: 5px;
-
-                img {
-                    width: 1rem;
-                }
-            }
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
         }
 
-        > p {
+        > p:last-child {
             background: white;
             color: var(--color-home-bg);
             padding: 10px 15px;
@@ -63,7 +48,7 @@ export const MyBatchesArticle = styled.article`
     footer {
         z-index: 1;
 
-        p:first-child {
+        > p {
             font-size: 16px;
             font-weight: var(--font400);
             margin-bottom: 10px;
@@ -85,22 +70,6 @@ export const MyBatchesArticle = styled.article`
                 :last-child {
                     padding: 6px 13px;
                 }
-            }
-        }
-
-        p:last-child {
-            text-transform: capitalize;
-            background: white;
-            color: var(--color-home-bg);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            width: max-content;
-            padding: 5px 10px;
-            border-radius: 12px;
-
-            img {
-                width: 1rem;
             }
         }
     }

@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
+import Loader from "../Loader";
 import Paths from "../../utils/Paths";
 import { ProfileIconsContainer } from "./style";
 import { openSnackbarFunction } from "../../global";
@@ -21,9 +22,11 @@ function ProfileButton() {
     const userAccessToken = selector.authSlice.userAccessToken;
     const isCoach = selector.authSlice.userType === "coach";
 
-    const [show, setShow] = useState(false);
+    const [show, setShow] = useState<boolean>(false);
+    const [loading, setLoading] = useState<boolean>(false);
 
     const handleLogout = async () => {
+        setLoading(true);
         const reqObject = {
             url: "auth/logout",
             headers: {
@@ -38,6 +41,7 @@ function ProfileButton() {
                 "Logged out successfully",
                 "success"
             );
+            setLoading(false);
             localStorage.removeItem("userAuthDetails");
             dispatch(logoutAction(""));
             navigate("/");
@@ -49,9 +53,10 @@ function ProfileButton() {
                     String(error.data.message),
                     "error"
                 );
-                return;
+            } else {
+                openSnackbarFunction(dispatch, String(error), "error");
             }
-            openSnackbarFunction(dispatch, String(error), "error");
+            setLoading(false);
         }
     };
 
@@ -75,7 +80,13 @@ function ProfileButton() {
                     display: show ? "flex" : "none",
                 }}
             >
-                <button onClick={handleLogout}>Logout</button>
+                <button onClick={handleLogout}>
+                    {loading ? (
+                        <Loader color="inherit" small minHeight="20.5px" />
+                    ) : (
+                        "Logout"
+                    )}
+                </button>
                 {isCoach ? (
                     <button
                         id="coach-create-batch-button"

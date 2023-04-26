@@ -2,7 +2,7 @@ import styled from "styled-components";
 import playerHeroDefault from "../../../../Assets/playerHeroDefault.webp";
 
 export const ProfilePlayerDiv = styled.div<any>`
-    header {
+    > header {
         padding: 160px 60px 0;
         width: 100%;
         display: grid;

@@ -3,7 +3,7 @@ import userAbout from "../../../../../Assets/userAbout.svg";
 import userAward from "../../../../../Assets/userAward.svg";
 
 export const DetailsSection = styled.section`
-    padding: 7rem 10rem;
+    padding: 4rem 10rem;
     display: grid;
     grid-template-columns: 1fr;
     gap: 3rem;

@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { MyBatchDiv } from "./style";
 import createBatchButton from "../../../../../Assets/createBatchButton.svg";
 import Paths from "../../../../../utils/Paths";
-import UserMyBatch from "../../../../../Components/Card/UserMyBatch";
+import CoachMyBatch from "../../../../../Components/Card/CoachMyBatch";
 
 const MyBatches = () => {
     const navigate = useNavigate();
@@ -15,7 +15,7 @@ const MyBatches = () => {
                 Create a Batch
                 <img src={createBatchButton} alt="add-batch" />
             </Link> */}
-            <UserMyBatch />
+            <CoachMyBatch />
             <button type="button" onClick={() => navigate(Paths.CREATE_BATCH)}>
                 +
             </button>

@@ -1,21 +1,29 @@
 import { MyBatchesArticle } from "./style";
+import SportsChip from "../../SportsChip";
+import LocationChip from "../../LocationChip";
+
 import footballIcon from "../../../Assets/footballIcon.svg";
 import batchLocation from "../../../Assets/batchLocation.svg";
 import batchCardBall from "../../../Assets/batchCardBall.svg";
 import batchCardPlayer from "../../../Assets/batchCardPlayer.svg";
 
-function UserMyBatch() {
+function CoachMyBatch() {
     return (
         <MyBatchesArticle>
             <header>
                 <div>
                     <h3>Batch 1</h3>
-                    <p>
-                        Football <img src={footballIcon} alt="football" />
-                    </p>
+                    <SportsChip
+                        image={footballIcon}
+                        alt="football"
+                        title="football"
+                        borderColor="white"
+                    />
                 </div>
                 <p>M</p>
             </header>
+            <img src={batchCardPlayer} alt="bg-player" />
+            <img src={batchCardBall} alt="bg-ball" />
             <footer>
                 <p>07:00 AM - 08:00 AM</p>
                 <div>
@@ -23,15 +31,16 @@ function UserMyBatch() {
                     <span>W</span>
                     <span>F</span>
                 </div>
-                <p>
-                    <img src={batchLocation} alt="location" />
-                    noida stadium
-                </p>
+                <LocationChip
+                    image={batchLocation}
+                    alt="location"
+                    location="noida stadium"
+                    padding="5px 10px"
+                    color="var(--color-home-bg)"
+                />
             </footer>
-            <img src={batchCardPlayer} alt="bg-player" />
-            <img src={batchCardBall} alt="bg-ball" />
         </MyBatchesArticle>
     );
 }
 
-export default UserMyBatch;
+export default CoachMyBatch;
