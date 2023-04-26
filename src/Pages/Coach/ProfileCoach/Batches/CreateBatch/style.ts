@@ -8,7 +8,6 @@ export const CreateBatchStyledSection = styled.section`
             font-size: 2rem;
             font-weight: var(--font500);
         }
-
         h2 {
             font-size: 1rem;
             font-weight: var(--font400);
@@ -159,26 +158,72 @@ export const CreateBatchStyledSection = styled.section`
     }
 `;
 
-export const BatchDayButtonDivStyled = styled.div`
+export const BatchDayDivStyled = styled.div<any>`
     width: max-content;
     display: flex;
     align-items: center;
     gap: 20px;
 
-    button {
-        all: unset;
+    > div.days {
         border: 1px solid black;
         width: 120px;
         padding: 5px;
         text-align: center;
         text-transform: capitalize;
         border-radius: 8px;
-        cursor: pointer;
         font-size: 14px;
+        cursor: default;
     }
 
     img {
         cursor: pointer;
         width: 1.3rem;
+    }
+
+    span.right-arrow {
+        border: 1px solid var(--color-input-border);
+        display: inline-block;
+        padding: 0 5px;
+    }
+
+    input[type="time"] {
+        color: black;
+        margin-bottom: 0 !important;
+        width: 75px;
+        position: relative;
+        padding: 4px;
+
+        &::-webkit-calendar-picker-indicator {
+            background: none;
+            display: none;
+        }
+
+        :first-child {
+            &::after {
+                content: "${({ am }) => am}";
+                position: absolute;
+                color: black;
+                height: 20px;
+                width: 20px;
+                right: 5px;
+                bottom: 4px;
+                font-size: 12px;
+                pointer-events: all;
+            }
+        }
+
+        :last-child {
+            &::after {
+                content: "${({ pm }) => pm}";
+                position: absolute;
+                color: black;
+                height: 20px;
+                width: 20px;
+                right: 5px;
+                bottom: 4px;
+                font-size: 12px;
+                pointer-events: all;
+            }
+        }
     }
 `;

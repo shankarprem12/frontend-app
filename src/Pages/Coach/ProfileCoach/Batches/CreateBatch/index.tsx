@@ -1,15 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { scrollToTop } from "../../../../../global";
 import { CreateBatchInterface } from "./CreateBatch";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
-import { BatchDayButtonDivStyled, CreateBatchStyledSection } from "./style";
+import { BatchDayDivStyled, CreateBatchStyledSection } from "./style";
 
 import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
+import { useNavigate } from "react-router";
+import { StyledInputDiv } from "../../../../../Style/style";
 
 const defaultValues: CreateBatchInterface = {
     batchName: "",
@@ -24,10 +26,22 @@ const defaultValues: CreateBatchInterface = {
     },
 };
 
+const days = [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+];
+
 function CreateBatch() {
     useEffect(() => {
         scrollToTop();
     }, []);
+
+    const navigate = useNavigate();
 
     const {
         reset,
@@ -102,13 +116,9 @@ function CreateBatch() {
 
                 <div className="batch_days">
                     <label>select time slots</label>
-                    <BatchDayButton day="monday" />
-                    <BatchDayButton day="tuesday" />
-                    <BatchDayButton day="wednesday" />
-                    <BatchDayButton day="thursday" />
-                    <BatchDayButton day="friday" />
-                    <BatchDayButton day="saturday" />
-                    <BatchDayButton day="sunday" />
+                    {days.map((item) => (
+                        <BatchDay day={item} key={item} />
+                    ))}
                 </div>
 
                 {/******* VENUE ***** div.batch_venue *******/}
@@ -157,7 +167,9 @@ function CreateBatch() {
                 <hr />
 
                 <footer>
-                    <button type="button">cancel</button>
+                    <button type="button" onClick={() => navigate(-1)}>
+                        cancel
+                    </button>
                     <ButtonCustom
                         type="submit"
                         name="continue"
@@ -174,11 +186,48 @@ function CreateBatch() {
 
 export default CreateBatch;
 
-const BatchDayButton = ({ day }: any) => {
+const BatchDay = ({ day }: any) => {
+    const [batchStartTime, setBatchStartTime] = useState<string>("07:00");
+    const [batchEndTime, setBatchEndTime] = useState<string>("08:00");
+    const [am, setAm] = useState<string>("AM");
+    const [pm, setPm] = useState<string>("PM");
+    const [showTime, setShowTime] = useState<boolean>(false);
+
     return (
-        <BatchDayButtonDivStyled>
-            <button type="button">{day}</button>
-            <img src={addBatchDays} alt="add" />
-        </BatchDayButtonDivStyled>
+        <StyledInputDiv error="">
+            <BatchDayDivStyled am={am} pm={pm}>
+                <div className="days">{day}</div>
+                {showTime ? (
+                    <div>
+                        <input
+                            type="time"
+                            value={batchStartTime}
+                            onChange={(e) => setBatchStartTime(e.target.value)}
+                            onClick={() =>
+                                am === "AM" ? setAm("PM") : setAm("AM")
+                            }
+                            min="00:00"
+                            max="12:00"
+                        />
+                        <span className="right-arrow">&rarr;</span>
+                        <input
+                            type="time"
+                            value={batchEndTime}
+                            onChange={(e) => setBatchEndTime(e.target.value)}
+                            onClick={() =>
+                                pm === "PM" ? setPm("AM") : setPm("PM")
+                            }
+                            min="00:00"
+                            max="12:00"
+                        />
+                    </div>
+                ) : null}
+                <img
+                    src={addBatchDays}
+                    alt="add"
+                    onClick={() => setShowTime(!showTime)}
+                />
+            </BatchDayDivStyled>
+        </StyledInputDiv>
     );
 };
