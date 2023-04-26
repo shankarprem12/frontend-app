@@ -1,26 +1,39 @@
 import styled from "styled-components";
+import playerHeroDefault from "../../../../Assets/playerHeroDefault.webp";
 
-export const ProfilePlayerDiv = styled.div`
+export const ProfilePlayerDiv = styled.div<any>`
     header {
         padding: 160px 60px 0;
         width: 100%;
         display: grid;
         grid-template-columns: 1fr 3fr 1fr;
-        // background: linear-gradient(
-        //     to bottom,
-        //     var(--color-profile-header),
-        //     black
-        // );
+        background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0) 30.44%,
+                rgba(0, 0, 0, 0.47) 55.59%,
+                #000000 95.4%
+            ),
+            url(${playerHeroDefault}) no-repeat center center;
+        background-size: cover;
+        height: var(--all-hero-height);
         align-items: end;
-        // color: white;
+        color: white;
 
         > div:first-child {
             position: relative;
 
-            > img {
-                width: 10rem;
-                float: right;
+            > div {
+                background: black;
+
+                img {
+                    width: 10rem;
+                    float: right;
+                    background: #c9c9c9;
+                    border-top-left-radius: 20px;
+                    border-top-right-radius: 20px;
+                }
             }
+
             button {
                 all: unset;
                 cursor: pointer;
@@ -38,7 +51,8 @@ export const ProfilePlayerDiv = styled.div`
         }
 
         > div:nth-child(2) {
-            padding: 0 20px 10px;
+            padding: ${({ addPadding }) =>
+                addPadding ? "0 20px 10px" : "0 20px 0"};
             display: flex;
             flex-direction: column;
 

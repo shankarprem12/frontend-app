@@ -25,9 +25,38 @@ export const ProfileIconsContainer = styled.div`
     }
 
     > div {
+        // width: 140px;
+        display: flex;
         flex-direction: column;
+        justify-content: center;
         position: absolute;
         top: 110%;
-        right: 0;
+        right: -20%;
+        background: black;
+        border-radius: 14px;
+        overflow: hidden;
+
+        button {
+            all: unset;
+            color: white;
+            font-weight: var(--font400);
+            font-size: 14px;
+            text-align: center;
+            cursor: pointer;
+            padding: 8px 10px;
+            // width: 70%;
+            // margin: auto;
+
+            :nth-child(1) {
+                border-bottom: 0.5px solid #6f6f6f;
+            }
+            &#coach-create-batch-button {
+                border-bottom: 0.5px solid #6f6f6f;
+            }
+
+            :hover {
+                background: #4c4c4c;
+            }
+        }
     }
 `;

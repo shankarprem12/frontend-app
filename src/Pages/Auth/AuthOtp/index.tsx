@@ -47,6 +47,8 @@ function SignUpOtp() {
                 const request = await confirmObj.confirm(inputValue);
                 const firebaseToken = request.user.accessToken;
                 if (firebaseToken) {
+                    // console.log("firebaseToken", firebaseToken);
+
                     // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
                     if (!isUserRegistered) {
                         dispatch(storeUserFirebaseToken(firebaseToken));

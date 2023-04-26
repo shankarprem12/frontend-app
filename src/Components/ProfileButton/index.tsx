@@ -76,6 +76,23 @@ function ProfileButton() {
                 }}
             >
                 <button onClick={handleLogout}>Logout</button>
+                {isCoach ? (
+                    <button
+                        id="coach-create-batch-button"
+                        onClick={() =>
+                            navigate(
+                                Paths.PROFILE +
+                                    "/" +
+                                    Paths.BATCHES +
+                                    "/" +
+                                    Paths.CREATE_BATCH
+                            )
+                        }
+                    >
+                        Create Batch
+                    </button>
+                ) : null}
+                <button>Edit Profile</button>
             </div>
             <img
                 onClick={() => setShow(!show)}

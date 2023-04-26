@@ -31,7 +31,8 @@ export const StyledInputDiv = styled.div<SignUpStyledInterface>`
         -moz-appearance: textfield;
     }
 
-    input {
+    input,
+    textarea {
         outline: ${({ error }) =>
             error ? "1px solid red" : "1px solid var(--color-input-border)"};
 

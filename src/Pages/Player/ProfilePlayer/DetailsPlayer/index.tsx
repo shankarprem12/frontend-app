@@ -1,14 +1,16 @@
 import { Suspense } from "react";
 import { NavLink } from "react-router-dom";
 import { Outlet, useLocation, useNavigate } from "react-router";
+
 import {
     CompleteProfileDiv,
     ProfilePlayerDiv,
     ProfileProgressDiv,
 } from "./style";
+import Paths from "../../../../utils/Paths";
 import Loader from "../../../../Components/Loader";
 import ButtonCustom from "../../../../Components/ButtonCustom";
-import coachProfilePic from "../../../../Assets/coachProfilePic.png";
+import playerProfile from "../../../../Assets/playerProfile.webp";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
 
 function DetailsPlayer() {
@@ -16,22 +18,24 @@ function DetailsPlayer() {
     const urlLocation = useLocation();
 
     const progressValue = 60;
-    const path = urlLocation.pathname === "/profile";
+    const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
 
     return (
-        <ProfilePlayerDiv>
+        <ProfilePlayerDiv addPadding={pathIsProfile}>
             <header>
                 <div>
-                    <img src={coachProfilePic} alt="coach" />
+                    <div>
+                        <img src={playerProfile} alt="player" />
+                    </div>
                     <button type="button">
                         <img src={profileEditIcon} alt="edit" />
                     </button>
                 </div>
 
                 <div>
-                    <h1>Dharmendra Singh</h1>
-                    <p>Football Coach</p>
-                    {path ? (
+                    <h1>Rahul</h1>
+                    <p>Football Player</p>
+                    {pathIsProfile ? (
                         <ProfileProgressDiv>
                             <div className="profile-progress-value">
                                 <p>{progressValue}%</p>
@@ -48,12 +52,12 @@ function DetailsPlayer() {
                                 disabled={false}
                                 applyWidth={false}
                                 fontSize="12px"
-                                onClick={() => navigate("personal-details")}
+                                onClick={() => navigate(Paths.PERSONAL_DETAILS)}
                             />
                         </ProfileProgressDiv>
                     ) : (
                         <CompleteProfileDiv>
-                            <NavLink replace to="personal-details">
+                            <NavLink replace to={Paths.PERSONAL_DETAILS}>
                                 personal details
                             </NavLink>
                         </CompleteProfileDiv>
@@ -67,7 +71,7 @@ function DetailsPlayer() {
                 </div>
             </header>
 
-            <Suspense fallback={<Loader />}>
+            <Suspense fallback={<Loader minHeight="45vh" />}>
                 <Outlet />
             </Suspense>
         </ProfilePlayerDiv>
