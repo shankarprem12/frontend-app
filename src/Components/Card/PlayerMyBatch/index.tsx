@@ -44,15 +44,17 @@ function PlayerMyBatch({
                     <span>W</span>
                     <span>F</span>
                 </div>
-                <ButtonCustom
-                    type="button"
-                    name="join batch"
-                    padding="10px 20px"
-                    disabled={false}
-                    applyWidth={false}
-                    fontSize="16px"
-                    onClick={() => null}
-                />
+                {showMoreDetails ? (
+                    <ButtonCustom
+                        type="button"
+                        name="join batch"
+                        padding="10px 20px"
+                        disabled={false}
+                        applyWidth={false}
+                        fontSize="16px"
+                        onClick={() => null}
+                    />
+                ) : null}
             </footer>
         </PlayerBatchArticle>
     );
