@@ -13,14 +13,17 @@ const KycDetails = lazy(() => import("../Pages/Details/KycDetails"));
 const DetailsHome = lazy(() => import("../Pages/Details/DetailsHome"));
 const Batches = lazy(() => import("../Pages/Coach/ProfileCoach/Batches"));
 const PersonalDetails = lazy(() => import("../Pages/Details/PersonalDetails"));
-const MyStudents = lazy(
-    () => import("../Pages/Coach/ProfileCoach/Batches/MyStudents")
-);
 const MyBatches = lazy(
     () => import("../Pages/Coach/ProfileCoach/Batches/MyBatch")
 );
+const MyStudents = lazy(
+    () => import("../Pages/Coach/ProfileCoach/Batches/MyStudents")
+);
 const CreateBatch = lazy(
     () => import("../Pages/Coach/ProfileCoach/Batches/CreateBatch")
+);
+const MySession = lazy(
+    () => import("../Pages/Player/ProfilePlayer/DetailsPlayer/MySession")
 );
 
 function LoggedInRoute() {
@@ -126,6 +129,10 @@ const PlayerRoutes = () => {
                                 {
                                     path: Paths.KYC_DETAILS,
                                     element: <KycDetails />,
+                                },
+                                {
+                                    path: Paths.MY_SESSION,
+                                    element: <MySession />,
                                 },
                             ],
                         },

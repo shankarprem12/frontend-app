@@ -11,6 +11,7 @@ import { useUserLogOutMutation } from "../../Redux/Api/api";
 import userProfile from "../../Assets/userProfile.webp";
 import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
 import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
+import Loader from "../Loader";
 
 function ProfileButton() {
     const dispatch = useDispatch();
@@ -21,9 +22,11 @@ function ProfileButton() {
     const userAccessToken = selector.authSlice.userAccessToken;
     const isCoach = selector.authSlice.userType === "coach";
 
-    const [show, setShow] = useState(false);
+    const [show, setShow] = useState<boolean>(false);
+    const [loading, setLoading] = useState<boolean>(false);
 
     const handleLogout = async () => {
+        setLoading(true);
         const reqObject = {
             url: "auth/logout",
             headers: {
@@ -38,6 +41,7 @@ function ProfileButton() {
                 "Logged out successfully",
                 "success"
             );
+            setLoading(false);
             localStorage.removeItem("userAuthDetails");
             dispatch(logoutAction(""));
             navigate("/");
@@ -49,6 +53,7 @@ function ProfileButton() {
                     String(error.data.message),
                     "error"
                 );
+                setLoading(false);
                 return;
             }
             openSnackbarFunction(dispatch, String(error), "error");
@@ -75,7 +80,13 @@ function ProfileButton() {
                     display: show ? "flex" : "none",
                 }}
             >
-                <button onClick={handleLogout}>Logout</button>
+                <button onClick={handleLogout}>
+                    {loading ? (
+                        <Loader color="inherit" small minHeight="20.5px" />
+                    ) : (
+                        "Logout"
+                    )}
+                </button>
                 {isCoach ? (
                     <button
                         id="coach-create-batch-button"

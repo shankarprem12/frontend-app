@@ -2,7 +2,7 @@ import styled from "styled-components";
 import playerHeroDefault from "../../../../Assets/playerHeroDefault.webp";
 
 export const ProfilePlayerDiv = styled.div<any>`
-    header {
+    > header {
         padding: 160px 60px 0;
         width: 100%;
         display: grid;
@@ -84,6 +84,24 @@ export const ProfilePlayerDiv = styled.div<any>`
                 img {
                     width: 100%;
                 }
+            }
+        }
+    }
+
+    div.session-profile-tabs {
+        border: 1px solid var(--color-input-border);
+        display: flex;
+        padding: 0 60px 0;
+        gap: 20px;
+
+        a {
+            text-transform: capitalize;
+            color: var(--color-dark-dull);
+            padding: 20px 10px 10px;
+
+            &.active {
+                border-bottom: 1.5px solid black;
+                color: black;
             }
         }
     }

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Outlet, useLocation, useNavigate } from "react-router";
 
 import {
@@ -19,6 +19,8 @@ function DetailsPlayer() {
 
     const progressValue = 60;
     const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
+    const pathIsMySession =
+        urlLocation.pathname === Paths.PROFILE + "/" + Paths.MY_SESSION;
 
     return (
         <ProfilePlayerDiv addPadding={pathIsProfile}>
@@ -70,6 +72,21 @@ function DetailsPlayer() {
                     </button>
                 </div>
             </header>
+
+            <div className="session-profile-tabs">
+                <Link
+                    className={pathIsProfile ? "active" : ""}
+                    to={Paths.PROFILE}
+                >
+                    profile
+                </Link>
+                <Link
+                    className={pathIsMySession ? "active" : ""}
+                    to={Paths.MY_SESSION}
+                >
+                    my session
+                </Link>
+            </div>
 
             <Suspense fallback={<Loader minHeight="45vh" />}>
                 <Outlet />
