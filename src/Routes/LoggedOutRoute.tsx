@@ -8,6 +8,9 @@ const Welcome = lazy(() => import("../Pages/Welcome"));
 const AuthOtp = lazy(() => import("../Pages/Auth/AuthOtp"));
 const AuthPhone = lazy(() => import("../Pages/Auth/AuthPhone"));
 const Registration = lazy(() => import("../Pages/Registration"));
+const PlayerToCoach = lazy(() => import("../Pages/PlayerToCoach"));
+const AboutCoach = lazy(() => import("../Pages/PlayerToCoach/AboutCoach"));
+const CoachBatches = lazy(() => import("../Pages/PlayerToCoach/CoachBatches"));
 
 function LoggedOutRoute() {
     const routes = useRoutes([
@@ -47,7 +50,27 @@ function LoggedOutRoute() {
                 },
                 {
                     path: Paths.SPORTS_COACHES,
-                    element: <Sports />,
+                    element: <Outlet />,
+                    children: [
+                        {
+                            path: "",
+                            element: <Sports />,
+                        },
+                        {
+                            path: Paths.COACH_PROFILE,
+                            element: <PlayerToCoach />,
+                            children: [
+                                {
+                                    index: true,
+                                    element: <AboutCoach />,
+                                },
+                                {
+                                    path: Paths.COACH_BATCHES,
+                                    element: <CoachBatches />,
+                                },
+                            ],
+                        },
+                    ],
                 },
             ],
         },
