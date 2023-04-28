@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
@@ -35,6 +35,10 @@ function Welcome() {
         dispatch(storeIsUserRegistered(true));
         navigate(Paths.AUTHENTICATION);
     };
+
+    useEffect(() => {
+        dispatch(storeIsUserRegistered(false));
+    }, []);
 
     const handleContinue = () => {
         if (!user) {

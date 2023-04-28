@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import RPI from "react-phone-input-2";
@@ -17,6 +17,7 @@ import {
     storeIsUserRegistered,
 } from "../../../Redux/Slices/AuthSlice";
 import Paths from "../../../utils/Paths";
+import { SelectorInterface } from "../../..";
 import Loader from "../../../Components/Loader";
 import { SignUpPhoneInputInterface } from "./AuthPhone";
 import ButtonCustom from "../../../Components/ButtonCustom";
@@ -35,10 +36,17 @@ function SignUpPhone() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [isLoading, setIsLoading] = useState<boolean>(false);
+    const selector = useSelector((store: SelectorInterface) => store);
+
+    const isUserRegistered = selector.authSlice.isUserRegistered;
 
     const handleIsRegistered = () => {
-        dispatch(storeIsUserRegistered(false));
-        navigate(Paths.WELCOME);
+        if (!isUserRegistered) {
+            dispatch(storeIsUserRegistered(true));
+        } else {
+            dispatch(storeIsUserRegistered(false));
+            navigate(Paths.WELCOME);
+        }
     };
 
     const onSubmit = async (data: SignUpPhoneInputInterface) => {
@@ -69,14 +77,10 @@ function SignUpPhone() {
                     String("auth/quota-exceeded, Please try after some time."),
                     "error"
                 );
-                navigate(Paths.WELCOME);
             } else {
                 openSnackbarFunction(dispatch, String(error), "error");
             }
-
-            // BELOW CODE TO BE REPLACED
-            // navigate(Paths.OTP, { replace: true });
-            // dispatch(storeUserMobileNo(data.telNumber));
+            navigate(Paths.WELCOME);
         }
     };
 
@@ -145,12 +149,21 @@ function SignUpPhone() {
                                     applyWidth={false}
                                     fontSize="14px"
                                 />
-                                <p>
-                                    Dont have an Account?
-                                    <span onClick={handleIsRegistered}>
-                                        {SPACE_BAR}sign up
-                                    </span>
-                                </p>
+                                {isUserRegistered ? (
+                                    <p>
+                                        Dont have an Account?
+                                        <span onClick={handleIsRegistered}>
+                                            {SPACE_BAR}sign up
+                                        </span>
+                                    </p>
+                                ) : (
+                                    <p className="have_an_account">
+                                        Already have an Account?
+                                        <span onClick={handleIsRegistered}>
+                                            {SPACE_BAR}Login
+                                        </span>
+                                    </p>
+                                )}
                                 <p>
                                     By clicking on Activate Now, you are
                                     agreeing to our {SPACE_BAR}

@@ -30,6 +30,8 @@ function SignUpOtp() {
     const [userSignUpAndLogin] = useUserSignUpAndLoginMutation();
 
     const [otp, setOtp] = useState<string>("");
+    const [minutes, setMinutes] = useState<number>(0);
+    const [seconds, setSeconds] = useState<number>(45);
     const [otpError, setOtpError] = useState<boolean>(false);
     const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
     const [enableResendOtpBtn, setEnableResendOtpBtn] =
@@ -138,6 +140,8 @@ function SignUpOtp() {
     };
 
     const handleReSendOtp = async () => {
+        setMinutes(0);
+        setSeconds(45);
         try {
             const response = await setUpRecaptcha(
                 "recaptcha-container-resend",
@@ -182,7 +186,11 @@ function SignUpOtp() {
                         }
                         renderSeparator={<span>&nbsp;&nbsp;&nbsp;</span>}
                         renderInput={(props) => (
-                            <input {...props} disabled={isSubmitting} />
+                            <input
+                                {...props}
+                                type="text"
+                                disabled={isSubmitting}
+                            />
                         )}
                     />
                     {otpError ? (
@@ -205,6 +213,10 @@ function SignUpOtp() {
                         <CountDown
                             setEnableResendOtpBtn={setEnableResendOtpBtn}
                             enableResendOtpBtn={enableResendOtpBtn}
+                            minutes={minutes}
+                            setMinutes={setMinutes}
+                            seconds={seconds}
+                            setSeconds={setSeconds}
                         />
                         <img
                             style={{
@@ -229,18 +241,19 @@ export default SignUpOtp;
 function CountDown({
     setEnableResendOtpBtn,
     enableResendOtpBtn,
+    minutes,
+    setMinutes,
+    seconds,
+    setSeconds,
 }: CountDownPropsInterface) {
-    const [minutes, setMinutes] = useState<number>(0);
-    const [seconds, setSeconds] = useState<number>(45);
-
     useEffect(() => {
         const interval = setInterval(() => {
-            if (seconds > 0) setSeconds((prev) => prev - 1);
+            if (seconds > 0) setSeconds((prev: number) => prev - 1);
             if (seconds === 0) {
                 if (minutes === 0) clearInterval(interval);
                 else {
                     setSeconds(45);
-                    setMinutes((prev) => prev - 1);
+                    setMinutes((prev: number) => prev - 1);
                 }
             }
         }, 1000);
