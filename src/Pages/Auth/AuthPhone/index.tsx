@@ -51,8 +51,6 @@ function SignUpPhone() {
         }
     };
 
-    console.log(isUserRegistered);
-
     const onSubmit = async (data: SignUpPhoneInputInterface) => {
         setIsLoading(true);
         try {
@@ -60,18 +58,6 @@ function SignUpPhone() {
                 "recaptcha-container",
                 data.telNumber
             );
-            // window.recaptchaVerifier = new RecaptchaVerifier(
-            //     "recaptcha-container",
-            //     { size: "invisible" },
-            //     auth
-            // )
-            //     .verify()
-            //     .then((res: any) => console.log("useEffect : ", res));
-            // const response = await signInWithPhoneNumber(
-            //     auth,
-            //     data.telNumber,
-            //     window.recaptchaVerifier
-            // );
             confirmObj = response;
             if (response.verificationId) {
                 dispatch(storeUserMobileNo(data.telNumber));
@@ -97,10 +83,6 @@ function SignUpPhone() {
                 openSnackbarFunction(dispatch, String(error), "error");
             }
             navigate(Paths.WELCOME);
-
-            // BELOW CODE TO BE REPLACED
-            // navigate(Paths.OTP, { replace: true });
-            // dispatch(storeUserMobileNo(data.telNumber));
         }
     };
 
