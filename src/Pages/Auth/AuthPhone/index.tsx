@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import RPI from "react-phone-input-2";
 import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
-import RPI from "react-phone-input-2";
+import { useDispatch, useSelector } from "react-redux";
 
 import "react-phone-input-2/lib/style.css";
 import { SignUpPhoneDiv } from "./style";
@@ -57,7 +57,7 @@ function SignUpPhone() {
                 data.telNumber
             );
             confirmObj = response;
-            if (response.verificationId) {
+            if (response?.verificationId) {
                 dispatch(storeUserMobileNo(data.telNumber));
                 openSnackbarFunction(
                     dispatch,
