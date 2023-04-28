@@ -142,6 +142,8 @@ function SignUpOtp() {
     const handleReSendOtp = async () => {
         setMinutes(0);
         setSeconds(45);
+        setOtp("");
+        setOtpError(false);
         try {
             const response = await setUpRecaptcha(
                 "recaptcha-container-resend",
