@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
@@ -17,12 +17,10 @@ import {
     storeIsUserRegistered,
 } from "../../../Redux/Slices/AuthSlice";
 import Paths from "../../../utils/Paths";
+import { SelectorInterface } from "../../..";
 import Loader from "../../../Components/Loader";
 import { SignUpPhoneInputInterface } from "./AuthPhone";
 import ButtonCustom from "../../../Components/ButtonCustom";
-import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
-import { auth } from "../../../Lib/firebase";
-import { SelectorInterface } from "../../..";
 
 const defaultValues: SignUpPhoneInputInterface = {
     telNumber: "",
