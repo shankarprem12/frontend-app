@@ -35,6 +35,15 @@ export const setUpRecaptcha = (recaptchaContainer: string, number: string) => {
         recaptchaContainer,
         {
             size: "invisible",
+            callback: () => {
+                new RecaptchaVerifier(
+                    "recaptcha-container",
+                    { size: "invisible" },
+                    auth
+                )
+                    .verify()
+                    .then((res) => console.log("useEffect : ", res));
+            },
         },
         auth
     );

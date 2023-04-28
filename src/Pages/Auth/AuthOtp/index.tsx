@@ -22,6 +22,8 @@ import { confirmObj } from "../AuthPhone";
 import { CountDownPropsInterface } from "./AuthOtp";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
 import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
+import { RecaptchaVerifier } from "firebase/auth";
+import { auth } from "../../../Lib/firebase";
 
 function SignUpOtp() {
     const navigate = useNavigate();
@@ -40,6 +42,16 @@ function SignUpOtp() {
     const userMobileNo = selector.authSlice.userMobileNo;
     const isUserRegistered = selector.authSlice.isUserRegistered;
 
+    useEffect(() => {
+        new RecaptchaVerifier(
+            "recaptcha-container",
+            { size: "invisible" },
+            auth
+        )
+            .verify()
+            .then((res) => console.log("useEffect : ", res));
+    }, []);
+
     const handleOnChange = async (inputValue: string) => {
         setOtp(inputValue);
         if (inputValue.length === 6) {
@@ -49,7 +61,7 @@ function SignUpOtp() {
                 const request = await confirmObj.confirm(inputValue);
                 const firebaseToken = request.user.accessToken;
                 if (firebaseToken) {
-                    // console.log("firebaseToken", firebaseToken);
+                    console.log("firebaseToken", firebaseToken);
 
                     // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
                     if (!isUserRegistered) {
