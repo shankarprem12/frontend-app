@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const ProfileCoachDiv = styled.div<any>`
     > header {
-        padding: 160px 60px 0;
+        padding: var(--padding-top) 60px 0;
         width: 100%;
         display: grid;
         grid-template-columns: 1fr 3fr 1fr;

@@ -53,13 +53,14 @@ export const HomeSection = styled.section<any>`
                 align-items: center;
                 flex-direction: column;
                 cursor: pointer;
-
+                
                 > header {
                     width: 100%;
                     background: white;
                     display: flex;
                     justify-content: center;
                     margin-bottom: 1rem;
+                    border-radius: 12px;
                     transition: 200ms ease all;
 
                     img {

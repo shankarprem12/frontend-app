@@ -34,7 +34,7 @@ function Batches() {
                         to={Paths.STUDENTS}
                         replace
                     >
-                        my students
+                        my players
                     </Link>
                 </div>
             </header>

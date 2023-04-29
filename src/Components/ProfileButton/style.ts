@@ -10,6 +10,12 @@ export const ProfileIconsContainer = styled.div`
     img {
         width: 1rem;
         cursor: pointer;
+
+        :last-child {
+            width: 1.5rem;
+            padding: 10px;
+            padding-left: 0;
+        }
     }
 
     img#userDp {
@@ -25,37 +31,33 @@ export const ProfileIconsContainer = styled.div`
     }
 
     > div {
-        // width: 140px;
+        border: 1px solid var(--profile-button-hover);
         display: flex;
         flex-direction: column;
         justify-content: center;
         position: absolute;
         top: 110%;
         right: -20%;
-        background: black;
+        background: white;
         border-radius: 14px;
         overflow: hidden;
 
         button {
             all: unset;
-            color: white;
-            font-weight: var(--font400);
+            color: black;
+            font-weight: var(--font500);
             font-size: 14px;
             text-align: center;
             cursor: pointer;
             padding: 8px 10px;
-            // width: 70%;
-            // margin: auto;
-
-            :nth-child(1) {
-                border-bottom: 0.5px solid #6f6f6f;
-            }
-            &#coach-create-batch-button {
-                border-bottom: 0.5px solid #6f6f6f;
+            border-bottom: 0.5px solid var(--color-batch-text);
+            
+            &:last-child{
+                border-bottom: 0.5px solid transparent;
             }
 
             :hover {
-                background: #4c4c4c;
+                background: var(--profile-button-hover);
             }
         }
     }

@@ -1,13 +1,12 @@
 import styled from "styled-components";
 
 export const MyBatchesArticle = styled.article`
-    width: 290px;
     height: 370px;
     position: relative;
     padding: 1rem 1.5rem;
     color: white;
     border-radius: 20px;
-    background: var(--color-bg-light);
+    background: var(--color-primary);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -19,7 +18,7 @@ export const MyBatchesArticle = styled.article`
         left: 0;
         width: 180px;
 
-        :last-child {
+        &[alt="bg-ball"] {
             width: 70px;
             left: 70%;
             top: 30%;
@@ -33,12 +32,13 @@ export const MyBatchesArticle = styled.article`
 
         h3 {
             font-size: 1.5rem;
+            font-weight: var(--font600);
             margin-bottom: 5px;
         }
 
         > p:last-child {
             background: white;
-            color: var(--color-home-bg);
+            color: var(--color-primary);
             padding: 10px 15px;
             border-radius: 100%;
             height: max-content;
