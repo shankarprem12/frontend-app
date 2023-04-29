@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const CreateBatchStyledSection = styled.section`
-    padding: 140px 60px 60px;
+    padding: var(--padding-top) 60px 60px;
 
     header {
         h1 {

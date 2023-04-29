@@ -4,7 +4,7 @@ import batchesHero from "../../../../Assets/batchesHero.webp";
 export const StyledBatchSection = styled.section`
     > header {
         height: 60vh;
-        padding: 140px 60px 0;
+        padding: var(--padding-top) 60px 0;
         background: url(${batchesHero}) center no-repeat black;
         display: flex;
         flex-direction: column;
