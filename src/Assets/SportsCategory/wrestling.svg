@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-2 {
+        fill: #07afeb;
+      }
+
+      .cls-3 {
+        fill: url(#linear-gradient-6);
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient-5);
+      }
+
+      .cls-5 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-6 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-7 {
+        fill: url(#linear-gradient-4);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="447.93" y1="-492.98" x2="474.94" y2="-492.98" gradientTransform="translate(-541.16 575.57) rotate(9.74) scale(1.24 1.17) skewX(-1.02)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3a3871"/>
+      <stop offset="1" stop-color="#2958a5"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="-111.19" y1="18.17" x2="-84.18" y2="18.17" gradientTransform="translate(412.45 107.59) rotate(9.64) scale(1.27 1.19) skewX(-1.21)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-3" x1="141.27" y1="287.2" x2="43.73" y2="234.29" gradientTransform="matrix(1, 0, 0, 1, 0, 0)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-4" x1="232.59" y1="265.7" x2="391.37" y2="265.7" gradientTransform="matrix(1, 0, 0, 1, 0, 0)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-5" x1="181.12" y1="171.39" x2="326.73" y2="171.39" gradientTransform="matrix(1, 0, 0, 1, 0, 0)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-6" x1="57.31" y1="161.8" x2="177.34" y2="161.8" gradientTransform="matrix(1, 0, 0, 1, 0, 0)" xlink:href="#linear-gradient"/>
+  </defs>
+  <ellipse class="cls-6" cx="129.37" cy="102.91" rx="16.34" ry="24.07" transform="translate(-24.19 41.7) rotate(-16.77)"/>
+  <ellipse class="cls-1" cx="286.36" cy="108.16" rx="16.76" ry="24.43" transform="translate(-8.45 190.54) rotate(-36.3)"/>
+  <path class="cls-5" d="m8.63,304.63s73.44-95.68,123.8-88.13c27.7,5.04-11.75,75.54-11.75,75.54,0,0,70.92-54.66,41.97-79.79-28.96-25.13-93.3-56.04-154.02,92.38Z"/>
+  <path class="cls-7" d="m280.16,309.25s-60.85-49.94-44.9-72.18c15.95-22.24,53.72-40.29,86.87-18.47,33.15,21.82,62.11,80.16,69.24,104.08-15.95-20.14-81.41-96.1-123.38-87.71-22.66,5.46,12.17,74.28,12.17,74.28Z"/>
+  <path class="cls-4" d="m181.12,179.57s125.06,25.18,116.67-36.93c27.28,15.11,38.61,35.79,19.3,48.53-19.3,12.74-92.33,14.42-135.97-11.6Z"/>
+  <path class="cls-3" d="m177.34,177.47s-85.05,2.24-82.53-16.51c2.52-12.59,36.93-20.42,36.93-20.42h-48.4s-26.02,11.62-26.02,30.85,113.31,9.72,120.02,6.08Z"/>
+  <path class="cls-2" d="m140.59,138.58s10.5,7.1,11,24.81c0,0,74-26.63,51.34-77.82-1.26,20.56-2.14,46.44-62.34,53.02Z"/>
+  <path class="cls-2" d="m208.67,80.95s7.83,57.07,59.03,88.13c12.59-2.24,17.35-9.51,17.35-20.14-16.79-.84-53.44-20.42-76.38-67.99Z"/>
+</svg>

@@ -38,7 +38,7 @@ export const HomeSection = styled.section<any>`
     > section {
         padding: 60px;
         place-content: center;
-        background-color: var(--color-third);
+        background-color: var(--color-four);
 
         > div {
             display: grid;
@@ -53,11 +53,18 @@ export const HomeSection = styled.section<any>`
                 flex-direction: column;
                 cursor: pointer;
 
-                > img {
+                > header {
                     width: 100%;
-                    box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+                    background: white;
+                    display: flex;
+                    justify-content: center;
                     margin-bottom: 1rem;
                     transition: 200ms ease all;
+
+                    img {
+                        width: 70%;
+                        margin: 1rem auto;
+                    }
                 }
 
                 footer {
@@ -91,9 +98,9 @@ export const HomeSection = styled.section<any>`
                                 contrast(102%);
                         }
                     }
-                    img {
+                    > header {
                         transform: scale(1.03);
-                        box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+                        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
                     }
                 }
             }

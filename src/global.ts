@@ -30,7 +30,10 @@ export const openSnackbarFunction = (
 };
 
 // RECAPTCHA AND SIGN-IN-WITH-PHONE-NUMNER FUNCTION
-export const setUpRecaptcha = (recaptchaContainer: string, number: string) => {
+export const setUpRecaptcha = async (
+    recaptchaContainer: string,
+    number: string
+) => {
     window.recaptchaVerifier = new RecaptchaVerifier(
         recaptchaContainer,
         {
@@ -38,7 +41,10 @@ export const setUpRecaptcha = (recaptchaContainer: string, number: string) => {
         },
         auth
     );
-    return signInWithPhoneNumber(auth, number, window.recaptchaVerifier);
+    const verificationToken = await window.recaptchaVerifier.verify();
+    if (verificationToken) {
+        return signInWithPhoneNumber(auth, number, window.recaptchaVerifier);
+    }
 };
 
 // BASE-QUERY FUNCTION FOR REDUX API

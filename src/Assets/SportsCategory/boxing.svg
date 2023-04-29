@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-2 {
+        fill: #07afeb;
+      }
+
+      .cls-3 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="-1622.68" y1="-2183.56" x2="-1589.67" y2="-2183.56" gradientTransform="translate(-2833.83 1647.81) rotate(99.73) scale(1.31 1.25) skewX(-1.03)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3a3871"/>
+      <stop offset="1" stop-color="#2958a5"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="33.13" y1="292.73" x2="257.96" y2="292.73" gradientTransform="matrix(1, 0, 0, 1, 0, 0)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-3" x1="129.95" y1="139.18" x2="318.45" y2="139.18" gradientTransform="matrix(1, 0, 0, 1, 0, 0)" xlink:href="#linear-gradient"/>
+  </defs>
+  <ellipse class="cls-4" cx="204.22" cy="78.71" rx="31.3" ry="21.26" transform="translate(4.16 167.45) rotate(-45)"/>
+  <path class="cls-1" d="m33.13,373.54s63.85-196.72,178.66-156.09c114.81,40.63-20.64,130.93-20.64,130.93,0,0,49.66-83.85,14.19-101.26-35.47-17.41-130.93,66.43-172.21,126.42Z"/>
+  <path class="cls-3" d="m141,124.09s-27.68,71.11,4.54,75.95c32.22,4.84,121.71-69.66,129.77-84.82,3.98-7.85,6.56-.11,6.56,5.91s13.11,9.46,21.93,0c8.81-9.46,21.71-19.78,9.89-35.47-11.82-15.69-30.53-3.22-35.69,3.65s-10.1,23-24.29,29.45c-14.19,6.45-90.19,60.95-112.71,5.32Z"/>
+  <path class="cls-2" d="m172.02,142.64l30.1-32.68s2.26,18.49,5.16,23.65c-10.96,7.95-28.59,9.89-35.26,9.03Z"/>
+  <path class="cls-2" d="m192.12,190.69s32.89-12.25,46.44-29.99c25.8,3.22,65.79,3.22,84.17-1.61,14.51-19.91,38.7-20.96,48.7-11.61,10,9.35,17.09,37.41-23.54,39.02-23.86.64-17.2-14.62-15.26-16.34,1.93-1.72-.43-4.83-3.44-3.92-3.01.91-74.39,25.42-137.06,24.45Z"/>
+</svg>

@@ -6,34 +6,33 @@ import { HomeSection } from "./style";
 import { scrollToTop } from "../../global";
 import { Container } from "../../Style/style";
 
-import football from "../../Assets/SportsCategory/football.svg";
-import cricket from "../../Assets/SportsCategory/cricket.svg";
 import chess from "../../Assets/SportsCategory/chess.svg";
+import hockey from "../../Assets/SportsCategory/hockey.svg";
+import boxing from "../../Assets/SportsCategory/boxing.svg";
 import skating from "../../Assets/SportsCategory/skating.svg";
+import cricket from "../../Assets/SportsCategory/cricket.svg";
 import swimming from "../../Assets/SportsCategory/swimming.svg";
+import football from "../../Assets/SportsCategory/football.svg";
+import athletics from "../../Assets/SportsCategory/athletics.svg";
+import wrestling from "../../Assets/SportsCategory/wrestling.svg";
+import badminton from "../../Assets/SportsCategory/badminton.svg";
 import taekwondo from "../../Assets/SportsCategory/taekwondo.svg";
-
-import Boxing from "../../Assets/SportsCategory/Boxing.png";
-import Hockey from "../../Assets/SportsCategory/Hockey.png";
-import Athletics from "../../Assets/SportsCategory/Athletics.png";
-import Badminton from "../../Assets/SportsCategory/Badminton.png";
-import Wrestling from "../../Assets/SportsCategory/Wrestling.png";
-import BasketBall from "../../Assets/SportsCategory/BasketBall.png";
+import basketball from "../../Assets/SportsCategory/basketball.svg";
 import sportsArrow from "../../Assets/SportsCategory/sportsArrow.svg";
 
 const sportsArray = [
-    { name: "basketBall", img: BasketBall },
+    { name: "basketBall", img: basketball },
     { name: "football", img: football },
-    { name: "boxing", img: Boxing },
+    { name: "boxing", img: boxing },
     { name: "cricket", img: cricket },
-    { name: "athletics", img: Athletics },
-    { name: "badminton", img: Badminton },
-    { name: "chess", img: Boxing },
+    { name: "athletics", img: athletics },
+    { name: "badminton", img: badminton },
+    { name: "chess", img: chess },
     { name: "skating", img: skating },
     { name: "swimming", img: swimming },
     { name: "taekwondo", img: taekwondo },
-    { name: "wrestling", img: Wrestling },
-    { name: "hockey", img: Hockey },
+    { name: "wrestling", img: wrestling },
+    { name: "hockey", img: hockey },
 ];
 
 function Home() {
@@ -66,7 +65,9 @@ function Home() {
                                 )
                             }
                         >
-                            <img src={img} alt={name} />
+                            <header>
+                                <img src={img} alt={name} />
+                            </header>
                             <footer>
                                 <span>{name}</span>
                                 <img src={sportsArrow} alt="arrow" />
