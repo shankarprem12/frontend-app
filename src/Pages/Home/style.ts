@@ -10,7 +10,8 @@ export const HomeSection = styled.section<any>`
                 #000000 95.4%
             ),
             url(${homeHero});
-        background-size: 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
         background-position: center center;
         color: white;
         padding: var(--padding-top) 60px 60px;
