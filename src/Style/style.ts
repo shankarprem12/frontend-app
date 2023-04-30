@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import { SignUpStyledInterface } from "../Pages/Auth/AuthPhone/AuthPhone";
 import BreakPoints from "../utils/MediaBreakPoints";
+import { SignUpStyledInterface } from "../Pages/Auth/AuthPhone/AuthPhone";
 
 export const SectionWrapper = styled.section`
     width: var(--card-width);

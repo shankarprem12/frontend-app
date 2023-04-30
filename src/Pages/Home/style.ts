@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import homeHero from "../../Assets/homeHero.webp";
 
-export const HomeSection = styled.section<any>`
+export const HomeSection = styled.section`
     > header {
         background: linear-gradient(
                 to bottom,
@@ -53,7 +53,7 @@ export const HomeSection = styled.section<any>`
                 align-items: center;
                 flex-direction: column;
                 cursor: pointer;
-                
+
                 > header {
                     width: 100%;
                     background: white;

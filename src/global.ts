@@ -3,6 +3,7 @@ import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 import { auth } from "./Lib/firebase";
 import { RootState } from "./Redux/Store/Store";
 import { openAlert } from "./Redux/Slices/SnackbarSlice";
+import { AuthInterface } from "./Redux/Slices/Slices";
 
 // SINGLE SPACE
 export const SPACE_BAR = " ";
@@ -64,7 +65,7 @@ export const setUserAuthDetailsInLocalStorage = (
     key: string,
     value: string
 ) => {
-    const obj: any =
+    const obj: AuthInterface =
         localStorage.getItem("userAuthDetails") &&
         JSON.parse(localStorage.getItem("userAuthDetails") ?? "");
     localStorage.setItem(

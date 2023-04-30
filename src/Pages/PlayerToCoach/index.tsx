@@ -21,7 +21,7 @@ function PlayerToCoach() {
     const pathIsCoachProfile = location.pathname === "/coaches/coach-profile";
 
     return (
-        <ProfileCoachDiv addPadding="">
+        <ProfileCoachDiv addPadding={false}>
             <header>
                 <div>
                     <img src={coachProfilePic} alt="coach" />

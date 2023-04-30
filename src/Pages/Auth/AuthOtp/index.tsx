@@ -22,6 +22,7 @@ import { confirmObj } from "../AuthPhone";
 import { CountDownPropsInterface } from "./AuthOtp";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
 import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
+import Urls from "../../../utils/Urls";
 
 const recaptchaResendContainerId = [
     "recaptcha-container-resend-1",
@@ -74,7 +75,7 @@ function SignUpOtp() {
                     } else {
                         // WHILE LOGGING-IN, 'isUserRegistered' IS TRUE
                         const reqObject = {
-                            url: "auth",
+                            url: Urls.AUTH,
                             body: {
                                 firebaseToken: firebaseToken,
                                 isSignup: false,
@@ -121,7 +122,7 @@ function SignUpOtp() {
                             } else {
                                 openSnackbarFunction(
                                     dispatch,
-                                    String(error),
+                                    String(error.status),
                                     "error"
                                 );
                             }
@@ -226,18 +227,21 @@ function SignUpOtp() {
                         type="button"
                         onClick={handleReSendOtp}
                         style={{
-                            color: enableResendOtpBtn
-                                ? "var(--color-primary)"
-                                : "var(--color-input-border)",
-                            cursor: enableResendOtpBtn
-                                ? "pointer"
-                                : "not-allowed",
+                            color:
+                                enableResendOtpBtn && !isSubmitting
+                                    ? "var(--color-primary)"
+                                    : "var(--color-input-border)",
+                            cursor:
+                                enableResendOtpBtn && !isSubmitting
+                                    ? "pointer"
+                                    : "not-allowed",
                         }}
-                        disabled={!enableResendOtpBtn}
+                        disabled={isSubmitting || !enableResendOtpBtn}
                     >
                         <CountDown
                             setEnableResendOtpBtn={setEnableResendOtpBtn}
                             enableResendOtpBtn={enableResendOtpBtn}
+                            isSubmitting={isSubmitting}
                             minutes={minutes}
                             setMinutes={setMinutes}
                             seconds={seconds}
@@ -245,7 +249,10 @@ function SignUpOtp() {
                         />
                         <img
                             style={{
-                                display: enableResendOtpBtn ? "block" : "none",
+                                display:
+                                    enableResendOtpBtn && !isSubmitting
+                                        ? "block"
+                                        : "none",
                             }}
                             src={resendOtpArrow}
                             alt="resend"
@@ -266,6 +273,7 @@ export default SignUpOtp;
 function CountDown({
     setEnableResendOtpBtn,
     enableResendOtpBtn,
+    isSubmitting,
     minutes,
     setMinutes,
     seconds,
@@ -294,7 +302,7 @@ function CountDown({
 
     return (
         <>
-            {enableResendOtpBtn ? (
+            {enableResendOtpBtn && !isSubmitting ? (
                 "RESEND OTP"
             ) : (
                 <>

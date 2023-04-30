@@ -4,7 +4,7 @@ import { api } from "../Api/api";
 
 export const store = configureStore({
     reducer: rootReducer,
-    middleware: (getDefaultMiddleware: any): any =>
+    middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware().concat(api.middleware),
 });
 export default store;

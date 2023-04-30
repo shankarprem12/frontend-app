@@ -1,3 +1,4 @@
+import { ChangeEvent } from "react";
 import { StyledInputDiv } from "../../Style/style";
 import { InputTextAndEmailInterface } from "./InputTextAndEmail";
 
@@ -30,7 +31,9 @@ function InputTextAndEmail({
                                 validate: (value: string) =>
                                     /^[\w\W]{8,40}$/.test(value) ||
                                     "* Minimum limit 8 letters and Maximum limit 40 letters",
-                                onChange: (e: any) => {
+                                onChange: (
+                                    e: ChangeEvent<HTMLInputElement>
+                                ) => {
                                     e.target.value =
                                         e.target.value.charAt(0).toUpperCase() +
                                         e.target.value.slice(1);

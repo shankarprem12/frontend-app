@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { BaseSyntheticEvent, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { StandaloneSearchBox, LoadScript } from "@react-google-maps/api";
@@ -24,6 +24,9 @@ import ButtonCustom from "../../../Components/ButtonCustom";
 import ChipsContainer from "../../../Components/ChipsContainer";
 import InputTextAndEmail from "../../../Components/InputTextAndEmail";
 import { StyledSelectDiv } from "../../../Components/InputSelectOption/style";
+import { SelectOptionArrayInterface } from "../../../Redux/Slices/Slices";
+import { SelectOptionChipsInterface } from "../../../Components/ChipsContainer/ChipsContainer";
+import Urls from "../../../utils/Urls";
 
 const defaultValues: RegisterCoachInterface = {
     fullName: "",
@@ -40,7 +43,7 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
     const selector = useSelector((store: SelectorInterface) => store);
     const [locationObj, setLocationObj] = useState<object>({});
 
-    const { data } = useGetAllSportsQuery({ url: "sports/getSports" });
+    const { data } = useGetAllSportsQuery({ url: Urls.GET_SPORTS });
     const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
 
     const chipsArray = selector.selectOptionSlice.array;
@@ -67,7 +70,7 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
         } else {
             const newData = data.dob.split("/");
             const sportsIdArray: string[] = chipsArray.map(
-                (item: any) => item.id
+                (item: SelectOptionArrayInterface) => item.id
             );
             const submitData = {
                 ...data,
@@ -98,12 +101,14 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
         }
     };
 
-    const handleSelect = (e: any) => {
+    const handleSelect = (e: BaseSyntheticEvent<HTMLSelectElement>) => {
         const id = e.target[e.target.selectedIndex].id;
         const name = e.target[e.target.selectedIndex].value;
         if (!id || !name) return;
         else {
-            const itemExists = chipsArray.find((item: any) => item.id === id);
+            const itemExists = chipsArray.find(
+                (item: SelectOptionChipsInterface) => item.id === id
+            );
             if (itemExists) {
                 openSnackbarFunction(
                     dispatch,

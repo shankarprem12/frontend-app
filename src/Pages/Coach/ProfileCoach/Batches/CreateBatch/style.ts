@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import rupeeSymbol from "../../../../../Assets/rupeeSymbol.svg";
+import { BatchTimeDivStyledInterface } from "./CreateBatch";
 
 export const CreateBatchStyledSection = styled.section`
     padding: var(--padding-top) 60px 60px;
@@ -190,7 +191,7 @@ export const BatchDayDivStyled = styled.div`
     }
 `;
 
-export const BatchTimeDiv = styled.div<any>`
+export const BatchTimeDiv = styled.div<BatchTimeDivStyledInterface>`
     display: flex;
     align-items: center;
 

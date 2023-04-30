@@ -5,6 +5,7 @@ import { SelectorInterface } from "../..";
 import chipsCross from "../../Assets/chipsCross.svg";
 import { SelectOptionChipsInterface } from "./ChipsContainer";
 import { storeDeleteSelectItem } from "../../Redux/Slices/SelectOption";
+import { SelectOptionArrayInterface } from "../../Redux/Slices/Slices";
 
 const ChipsContainer = () => {
     const dispatch = useDispatch();
@@ -12,7 +13,9 @@ const ChipsContainer = () => {
     const chipsArray = selector.selectOptionSlice.array;
 
     const handleChipsDelete = (id: string) => {
-        const index = chipsArray.findIndex((item: any) => item.id === id);
+        const index = chipsArray.findIndex(
+            (item: SelectOptionArrayInterface) => item.id === id
+        );
         const arr = [...chipsArray];
         arr.splice(index, 1);
         dispatch(storeDeleteSelectItem(arr));

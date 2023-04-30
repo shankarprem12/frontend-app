@@ -1,5 +1,13 @@
 export interface LoaderPropsInterface {
     minHeight?: string;
     small?: boolean;
-    color?: any;
+    color?:
+        | "primary"
+        | "secondary"
+        | "error"
+        | "info"
+        | "success"
+        | "warning"
+        | "inherit"
+        | undefined;
 }

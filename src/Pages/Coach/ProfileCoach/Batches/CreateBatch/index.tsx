@@ -7,7 +7,12 @@ import { StyledInputDiv } from "../../../../../Style/style";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
 import deleteBatchDays from "../../../../../Assets/deleteBatchDays.svg";
 import { useGetAllSportsQuery } from "../../../../../Redux/Api/api";
-import { BatchDayAndTimeInterface, CreateBatchInterface } from "./CreateBatch";
+import {
+    BatchDayAndTimeInterface,
+    BatchDayInterface,
+    BatchTimeInterface,
+    CreateBatchInterface,
+} from "./CreateBatch";
 import {
     BatchDayDivStyled,
     BatchTimeDiv,
@@ -18,6 +23,7 @@ import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
+import Urls from "../../../../../utils/Urls";
 
 const defaultValues: CreateBatchInterface = {
     batchName: "",
@@ -58,7 +64,7 @@ function CreateBatch() {
     }, []);
 
     const navigate = useNavigate();
-    const { data } = useGetAllSportsQuery({ url: "sports/getSports" });
+    const { data } = useGetAllSportsQuery({ url: Urls.GET_SPORTS });
     const [batchDayAndTime, setBatchDayAndTime] =
         useState<BatchDayAndTimeInterface>(initialBatchDayAndTime);
 
@@ -211,7 +217,11 @@ function CreateBatch() {
 
 export default CreateBatch;
 
-const BatchDay = ({ day, batchDayAndTime, setBatchDayAndTime }: any) => {
+const BatchDay = ({
+    day,
+    batchDayAndTime,
+    setBatchDayAndTime,
+}: BatchDayInterface) => {
     const [integer, setInteger] = useState<number>(0);
     const [timeSlotsArray, setTimeSlotsArray] = useState<string[]>([]);
 
@@ -262,7 +272,7 @@ const BatchTime = ({
     batchDayAndTime,
     setBatchDayAndTime,
     handleDeleteTimeSlot,
-}: any) => {
+}: BatchTimeInterface) => {
     const [am, setAm] = useState<string>("AM");
     const [pm, setPm] = useState<string>("PM");
     const [batchStartTime, setBatchStartTime] = useState<string>("00:00");

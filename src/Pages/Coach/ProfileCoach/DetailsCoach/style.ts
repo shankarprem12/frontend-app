@@ -1,6 +1,7 @@
 import styled from "styled-components";
+import { ProfileCoachDivInterface } from "./DetailsCoach";
 
-export const ProfileCoachDiv = styled.div<any>`
+export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
     > header {
         padding: var(--padding-top) 60px 0;
         width: 100%;

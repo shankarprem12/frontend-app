@@ -41,7 +41,7 @@ function SnackbarComponent() {
         >
             <Alert
                 onClose={handleClose}
-                severity={severity as any}
+                severity={severity}
                 sx={{ width: "100%" }}
             >
                 {alertMessage}

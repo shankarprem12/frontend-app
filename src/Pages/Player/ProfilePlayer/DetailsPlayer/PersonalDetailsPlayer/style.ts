@@ -39,7 +39,6 @@ export const PersonalDetailSection = styled.section`
         }
 
         div.injury-health-container {
-            // border: 1px solid black;
             position: relative;
 
             span {

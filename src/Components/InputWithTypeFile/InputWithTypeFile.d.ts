@@ -4,5 +4,5 @@ export interface InputFileInterface {
     errors: string;
     register: any;
     errorMsg: string;
-    registerWith: any;
+    registerWith: string;
 }

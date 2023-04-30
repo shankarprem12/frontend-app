@@ -4,3 +4,7 @@ export interface SportsChipPropInterface {
     title: string;
     borderColor?: string;
 }
+
+export interface SportsChipParaInterface {
+    borderColor?: string;
+}
