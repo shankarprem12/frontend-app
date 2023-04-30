@@ -201,7 +201,7 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
                                         onChange: (e) => handleSelect(e),
                                     })}
                                 >
-                                    <option></option>
+                                    <option disabled></option>
                                     {data ? (
                                         data?.data.map((item: any) => (
                                             <option

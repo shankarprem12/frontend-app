@@ -10,3 +10,13 @@ export interface CreateBatchInterface {
         halfYearly: string;
     };
 }
+
+export interface BatchDayAndTimeInterface {
+    monday: string[];
+    tuesday: string[];
+    wednesday: string[];
+    thursday: string[];
+    friday: string[];
+    saturday: string[];
+    sunday: string[];
+}

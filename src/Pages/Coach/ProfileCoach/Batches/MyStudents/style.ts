@@ -57,7 +57,7 @@ export const MyStudentsDiv = styled.div`
                 }
 
                 :hover {
-                    background: #f5f5f5;
+                    background: rgb(240, 240, 240);
                 }
             }
         }

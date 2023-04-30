@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import rupeeSymbol from "../../../../../Assets/rupeeSymbol.svg";
 
 export const CreateBatchStyledSection = styled.section`
     padding: var(--padding-top) 60px 60px;
@@ -132,11 +133,13 @@ export const CreateBatchStyledSection = styled.section`
                     position: relative;
 
                     &::before {
-                        content: "Rs. ";
+                        content: "";
+                        background: url(${rupeeSymbol}) no-repeat center;
                         position: absolute;
-                        top: 4px;
+                        top: 8px;
                         left: 6px;
-                        color: black;
+                        width: 11px;
+                        height: 14px;
                     }
                 }
             }
@@ -158,14 +161,14 @@ export const CreateBatchStyledSection = styled.section`
     }
 `;
 
-export const BatchDayDivStyled = styled.div<any>`
+export const BatchDayDivStyled = styled.div`
     width: max-content;
     display: flex;
     align-items: center;
     gap: 20px;
 
     > div.days {
-        border: 1px solid black;
+        border: 1.5px solid black;
         width: 120px;
         padding: 5px;
         text-align: center;
@@ -185,6 +188,16 @@ export const BatchDayDivStyled = styled.div<any>`
         display: inline-block;
         padding: 0 5px;
     }
+`;
+
+export const BatchTimeDiv = styled.div<any>`
+    display: flex;
+    align-items: center;
+
+    img[alt="delete"] {
+        margin-left: 10px;
+        margin-right: -10px;
+    }
 
     input[type="time"] {
         color: black;
@@ -198,31 +211,26 @@ export const BatchDayDivStyled = styled.div<any>`
             display: none;
         }
 
+        &::after {
+            position: absolute;
+            color: black;
+            height: 20px;
+            width: 20px;
+            right: 5px;
+            bottom: 4px;
+            font-size: 12px;
+            pointer-events: all;
+        }
+
         :first-child {
             &::after {
                 content: "${({ am }) => am}";
-                position: absolute;
-                color: black;
-                height: 20px;
-                width: 20px;
-                right: 5px;
-                bottom: 4px;
-                font-size: 12px;
-                pointer-events: all;
             }
         }
 
-        :last-child {
+        :nth-child(3) {
             &::after {
                 content: "${({ pm }) => pm}";
-                position: absolute;
-                color: black;
-                height: 20px;
-                width: 20px;
-                right: 5px;
-                bottom: 4px;
-                font-size: 12px;
-                pointer-events: all;
             }
         }
     }

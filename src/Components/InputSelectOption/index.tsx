@@ -18,11 +18,28 @@ function InputSelectOption({
                         required: errorMsg,
                     })}
                 >
-                    {array.map((item: string) => (
-                        <option key={item} value={item}>
-                            {item}
-                        </option>
-                    ))}
+                    <option disabled></option>
+                    {label === "sports" ? (
+                        array ? (
+                            array.map((item: any) => (
+                                <option
+                                    key={item._id}
+                                    id={item._id}
+                                    value={item.name}
+                                >
+                                    {item.name}
+                                </option>
+                            ))
+                        ) : (
+                            <option>Loading...</option>
+                        )
+                    ) : (
+                        array?.map((item: string) => (
+                            <option key={item} value={item}>
+                                {item}
+                            </option>
+                        ))
+                    )}
                 </select>
                 {errors && <p className="invalid_form_error">{errorMsg}</p>}
             </div>
