@@ -72,3 +72,16 @@ export const setUserAuthDetailsInLocalStorage = (
         JSON.stringify({ ...obj, [key]: value })
     );
 };
+
+// FUNCTION FOR LOOPING THROUGH AN OBJECT AND RETURN TRUE
+export const loopThroughObject = (object: any) => {
+    const arr = [];
+    for (const key in object) {
+        if (object.hasOwnProperty(key)) {
+            if (object[key].length > 0) {
+                arr.push(key);
+            }
+        }
+    }
+    return arr;
+};
