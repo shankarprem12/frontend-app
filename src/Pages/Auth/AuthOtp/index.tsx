@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import OtpInput from "react-otp-input";
 
+import Urls from "../../../utils/Urls";
 import { SignUpOtpDiv } from "./style";
 import Paths from "../../../utils/Paths";
 import { SelectorInterface } from "../../..";
@@ -22,7 +23,6 @@ import { confirmObj } from "../AuthPhone";
 import { CountDownPropsInterface } from "./AuthOtp";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
 import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
-import Urls from "../../../utils/Urls";
 
 const recaptchaResendContainerId = [
     "recaptcha-container-resend-1",
@@ -32,7 +32,7 @@ const recaptchaResendContainerId = [
     "recaptcha-container-resend-5",
 ];
 
-function SignUpOtp() {
+function SignUpOtp({ setIsNumberEntered }: any) {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
@@ -47,20 +47,19 @@ function SignUpOtp() {
     const [enableResendOtpBtn, setEnableResendOtpBtn] =
         useState<boolean>(false);
 
+    const inputValueLength = 6;
     const userMobileNo = selector.authSlice.userMobileNo;
     const isUserRegistered = selector.authSlice.isUserRegistered;
 
     const handleOnChange = async (inputValue: string) => {
         setOtp(inputValue);
-        if (inputValue.length === 6) {
+        if (inputValue.length === inputValueLength) {
             setIsSubmitting(true);
             setOtpError(false);
             try {
                 const request = await confirmObj.confirm(inputValue);
                 const firebaseToken = request.user.accessToken;
                 if (firebaseToken) {
-                    // console.log("firebaseToken", firebaseToken);
-
                     // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
                     if (!isUserRegistered) {
                         dispatch(storeUserFirebaseToken(firebaseToken));
@@ -71,6 +70,7 @@ function SignUpOtp() {
                         );
                         setIsSubmitting(false);
                         setOtpError(false);
+                        setIsNumberEntered(false);
                         navigate(Paths.REGISTRATION, { replace: true });
                     } else {
                         // WHILE LOGGING-IN, 'isUserRegistered' IS TRUE
@@ -101,6 +101,7 @@ function SignUpOtp() {
                                     "Login successful",
                                     "success"
                                 );
+                                setIsNumberEntered(false);
                                 navigate("/", { replace: true });
                             }
                         } catch (error: any) {

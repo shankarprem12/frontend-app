@@ -32,7 +32,7 @@ export let confirmObj: any;
 // @ts-ignore
 const ReactPhoneInput = RPI.default ? RPI.default : RPI;
 
-function SignUpPhone() {
+function SignUpPhone({ setIsNumberEntered }: any) {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -67,7 +67,7 @@ function SignUpPhone() {
                 reset(defaultValues);
                 setIsLoading(false);
                 grecaptcha.reset();
-                navigate(Paths.OTP, { replace: true });
+                setIsNumberEntered(true);
             }
         } catch (error: any) {
             console.log(error.code);
@@ -80,6 +80,7 @@ function SignUpPhone() {
             } else {
                 openSnackbarFunction(dispatch, String(error), "error");
             }
+            setIsNumberEntered(false);
             navigate(Paths.WELCOME);
         }
     };

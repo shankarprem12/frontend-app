@@ -69,7 +69,7 @@ function CreateBatch() {
     }, []);
 
     useEffect(() => {
-        if (checkIsValueEmpty()) {
+        if (checkIsFieldsDirty()) {
             window.addEventListener("beforeunload", handleBeforeUnload);
         }
         return () => {
@@ -92,13 +92,11 @@ function CreateBatch() {
 
     const handleBeforeUnload = (e: any) => {
         e.preventDefault();
-        const message =
-            "Are you sure you want to leave? All provided data will be lost.";
-        e.returnValue = message;
-        return message;
+        e.returnValue = "Changes you made may not be saved.";
+        return e.returnValue;
     };
 
-    const checkIsValueEmpty = () => {
+    const checkIsFieldsDirty = () => {
         const watchAllFieldsObject = watch();
         for (const key in watchAllFieldsObject) {
             const element =

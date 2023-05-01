@@ -2,11 +2,10 @@ import { lazy } from "react";
 import { Navigate, Outlet, useRoutes } from "react-router-dom";
 import Paths from "../utils/Paths";
 
+const Auth = lazy(() => import("../Pages/Auth"));
 const Home = lazy(() => import("../Pages/Home"));
 const Sports = lazy(() => import("../Pages/Sports"));
 const Welcome = lazy(() => import("../Pages/Welcome"));
-const AuthOtp = lazy(() => import("../Pages/Auth/AuthOtp"));
-const AuthPhone = lazy(() => import("../Pages/Auth/AuthPhone"));
 const Registration = lazy(() => import("../Pages/Registration"));
 const PlayerToCoach = lazy(() => import("../Pages/PlayerToCoach"));
 const AboutCoach = lazy(() => import("../Pages/PlayerToCoach/AboutCoach"));
@@ -32,17 +31,7 @@ function LoggedOutRoute() {
                 },
                 {
                     path: Paths.AUTHENTICATION,
-                    element: <Outlet />,
-                    children: [
-                        {
-                            index: true,
-                            element: <AuthPhone />,
-                        },
-                        {
-                            path: Paths.OTP,
-                            element: <AuthOtp />,
-                        },
-                    ],
+                    element: <Auth />,
                 },
                 {
                     path: Paths.REGISTRATION,
