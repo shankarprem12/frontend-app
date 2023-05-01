@@ -91,8 +91,8 @@ function CreateBatch() {
             return;
         }
         for (let i = 0; i < array.length; i++) {
-            // @ts-ignore
-            const arr = batchDayAndTime[array[i]];
+            const arr =
+                batchDayAndTime[array[i] as keyof BatchDayAndTimeInterface];
             const timeSlotIsEmpty = arr.includes(
                 "00:00 AM - 00:00 PM" ||
                     "00:00 AM - 00:00 AM" ||
@@ -101,7 +101,7 @@ function CreateBatch() {
             if (timeSlotIsEmpty) {
                 openSnackbarFunction(
                     dispatch,
-                    "Please DELETE all empty time slots !",
+                    "Time slot can't be empty !",
                     "error"
                 );
                 return;
@@ -118,8 +118,16 @@ function CreateBatch() {
                 }
             }
         }
-        const obj = { ...data, batchDayAndTime };
-        console.log("data", obj);
+        const obj: any = {};
+        for (const day in batchDayAndTime) {
+            const element =
+                batchDayAndTime[day as keyof BatchDayAndTimeInterface];
+            if (element.length) {
+                obj[day] = element;
+            }
+        }
+        const finalObject = { ...data, batchSlots: { ...obj } };
+        console.log("data", finalObject);
     };
 
     return (
@@ -345,7 +353,7 @@ const BatchTime = ({
     }, [am, pm, batchStartTime, batchEndTime]);
 
     return (
-        <BatchTimeDiv am={am} pm={pm} id={id} error="">
+        <BatchTimeDiv am={am} pm={pm} id={id}>
             <input
                 type="time"
                 value={batchStartTime}
