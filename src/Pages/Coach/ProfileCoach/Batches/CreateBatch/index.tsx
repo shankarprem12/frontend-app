@@ -68,15 +68,6 @@ function CreateBatch() {
         scrollToTop();
     }, []);
 
-    useEffect(() => {
-        if (checkIsFieldsDirty()) {
-            window.addEventListener("beforeunload", handleBeforeUnload);
-        }
-        return () => {
-            window.removeEventListener("beforeunload", handleBeforeUnload);
-        };
-    });
-
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const { data } = useGetAllSportsQuery({ url: Urls.GET_SPORTS });
@@ -90,24 +81,46 @@ function CreateBatch() {
         formState: { errors },
     } = useForm<CreateBatchInterface>({ defaultValues });
 
+    // ASK USER FOR CONFIRMATION BEFORE PAGE RELOAD
+    useEffect(() => {
+        if (checkIsFieldsDirty()) {
+            window.addEventListener("beforeunload", handleBeforeUnload);
+        }
+        return () => {
+            window.removeEventListener("beforeunload", handleBeforeUnload);
+        };
+    });
+
     const handleBeforeUnload = (e: any) => {
         e.preventDefault();
         e.returnValue = "Changes you made may not be saved.";
         return e.returnValue;
     };
 
+    // CHECK IF ANY OF THE FIELD IN THE FORM IS DIRTY OR NOT
+    // IF "YES", IT RETURN THE VALUE
     const checkIsFieldsDirty = () => {
         const watchAllFieldsObject = watch();
+        const arr = [];
         for (const key in watchAllFieldsObject) {
             const element =
                 watchAllFieldsObject[key as keyof CreateBatchInterface];
             if (typeof element === "object" && element.constructor === Object) {
+                for (const key in element) {
+                    // @ts-ignore
+                    arr.push(element[key]);
+                }
                 continue;
             }
-            return typeof element === "string" && element.length ? true : false;
+            arr.push(element);
         }
+        const value = arr.find(
+            (item) => typeof item === "string" && item.length
+        );
+        return value;
     };
 
+    // SUBMIT CREATE-BATCH FORM
     const onSubmit = (data: CreateBatchInterface) => {
         const array = loopThroughObject(batchDayAndTime);
         if (!array.length) {
@@ -295,6 +308,7 @@ function CreateBatch() {
 
 export default CreateBatch;
 
+// DIV CORRESPONDING TO DAYS (TIME SLOT CHIPS CONTAINER)
 const BatchDay = ({
     day,
     batchDayAndTime,
@@ -355,6 +369,7 @@ const BatchDay = ({
     );
 };
 
+// TIME SLOT CHIPS COMPONENT
 const BatchTime = ({
     id,
     day,
@@ -368,6 +383,7 @@ const BatchTime = ({
     const [batchStartTime, setBatchStartTime] = useState<string>("00:00");
     const [batchEndTime, setBatchEndTime] = useState<string>("00:00");
 
+    // WILL UPDATE TIME CORRESPONDING TO DAY WHENEVER USER TOUCHES THE TIME SLOT COMPONENT
     useEffect(() => {
         const index = timeSlotsArray.findIndex((item: string) => item === id);
         const array = [...batchDayAndTime[day]];
