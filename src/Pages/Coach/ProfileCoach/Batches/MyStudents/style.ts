@@ -9,20 +9,22 @@ export const MyStudentsDiv = styled.div`
         margin: auto;
 
         thead {
-            color: var(--color-batch-text);
+            color: var(--color-dark-dull);
 
             th {
                 font-weight: var(--font400);
                 font-size: 1.1rem;
-                padding-bottom: 1rem;
+                padding-bottom: 2rem;
+                cursor: default;
             }
         }
 
         tbody {
-            color: white;
+            color: black;
             font-size: 14px;
             font-weight: var(--font300);
             letter-spacing: 0.1px;
+            cursor: default;
 
             tr {
                 border-bottom: 1px solid var(--color-batch-text);
@@ -31,19 +33,6 @@ export const MyStudentsDiv = styled.div`
                 td {
                     padding: 20px 0;
 
-                    // &:first-child {
-                    //     span.checkbox {
-                    //         position: relative;
-                    //         display: inline-block;
-                    //         cursor: pointer;
-                    //         border: 1px solid var(--color-dull);
-                    //         border-radius: 2px;
-                    //         height: 12px;
-                    //         width: 12px;
-                    //     }
-                    // }
-
-                    // &:nth-child(2) {
                     &:nth-child(1) {
                         display: flex;
                         align-items: center;
@@ -52,6 +41,8 @@ export const MyStudentsDiv = styled.div`
 
                         img {
                             width: 2.2rem;
+                            background: gray;
+                            border-radius: 100%;
                         }
                     }
 
@@ -60,34 +51,15 @@ export const MyStudentsDiv = styled.div`
                             padding: 1px 12px;
                             border-radius: 20px;
                             background: var(--color-payment-paid);
+                            color: white;
                         }
                     }
                 }
 
                 :hover {
-                    background: var(--color-batch-hover);
+                    background: rgb(240, 240, 240);
                 }
             }
-        }
-    }
-
-    .checkedCheckbox {
-        background: red;
-        border: 1px solid transparent !important;
-        transition: 100ms ease all;
-
-        &::after {
-            content: "";
-            position: absolute;
-            left: 3px;
-            bottom: 1px;
-            width: 2px;
-            height: 8px;
-            border: solid white;
-            border-width: 0 2px 2px 0;
-            -webkit-transform: rotate(45deg);
-            -ms-transform: rotate(45deg);
-            transform: rotate(45deg);
         }
     }
 `;

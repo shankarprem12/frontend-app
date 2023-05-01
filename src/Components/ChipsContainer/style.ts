@@ -24,14 +24,4 @@ export const ChipsStyledDiv = styled.div`
             cursor: pointer;
         }
     }
-
-    ::-webkit-scrollbar {
-        width: 5px;
-        background: var(--color-congrats);
-        border-radius: 12px;
-    }
-    ::-webkit-scrollbar-thumb {
-        background: #888;
-        border-radius: 12px;
-    }
 `;

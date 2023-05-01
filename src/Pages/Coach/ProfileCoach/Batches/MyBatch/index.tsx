@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 
 import { MyBatchDiv } from "./style";
 import createBatchButton from "../../../../../Assets/createBatchButton.svg";
+import createBatchPlus from "../../../../../Assets/createBatchPlus.svg";
 import Paths from "../../../../../utils/Paths";
 import CoachMyBatch from "../../../../../Components/Card/CoachMyBatch";
 
@@ -11,14 +12,14 @@ const MyBatches = () => {
 
     return (
         <MyBatchDiv>
-            {/* <Link className="create_batch_large" to={Paths.CREATE_BATCH}>
-                Create a Batch
-                <img src={createBatchButton} alt="add-batch" />
-            </Link> */}
+            <Link className="create_batch_large" to={Paths.CREATE_BATCH}>
+                <img src={createBatchPlus} alt="add-batch" />
+                <span>Create a Batch</span>
+                {/* <img src={createBatchButton} alt="add-batch" /> */}
+            </Link>
             <CoachMyBatch />
-            <button type="button" onClick={() => navigate(Paths.CREATE_BATCH)}>
-                +
-            </button>
+            <CoachMyBatch />
+            <CoachMyBatch />
         </MyBatchDiv>
     );
 };

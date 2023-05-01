@@ -7,12 +7,13 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     padding: 30px 40px;
     transition: 200ms ease all;
 
-    div#recaptcha-container {
-        display: none;
+    h1 {
+        font-size: 1.6rem;
+        font-weight: var(--font600);
     }
 
     > form {
-        padding-top: 3rem;
+        padding-top: 2rem;
 
         header {
             h2 {

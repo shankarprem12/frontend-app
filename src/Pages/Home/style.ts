@@ -11,9 +11,10 @@ export const HomeSection = styled.section<any>`
             ),
             url(${homeHero});
         background-size: cover;
+        background-repeat: no-repeat;
         background-position: center center;
         color: white;
-        padding: 140px 60px 60px;
+        padding: var(--padding-top) 60px 60px;
         text-align: center;
         height: var(--all-hero-height);
 
@@ -52,13 +53,14 @@ export const HomeSection = styled.section<any>`
                 align-items: center;
                 flex-direction: column;
                 cursor: pointer;
-
+                
                 > header {
                     width: 100%;
                     background: white;
                     display: flex;
                     justify-content: center;
                     margin-bottom: 1rem;
+                    border-radius: 12px;
                     transition: 200ms ease all;
 
                     img {

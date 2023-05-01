@@ -100,6 +100,7 @@ function SignUpPhone() {
             ) : (
                 <SectionWrapper>
                     <SignUpPhoneDiv error={errors.telNumber?.message || ""}>
+                        <h1>{isUserRegistered ? "Login" : "Sign Up"}</h1>
                         <form
                             onSubmit={handleSubmit(
                                 (data: SignUpPhoneInputInterface) =>

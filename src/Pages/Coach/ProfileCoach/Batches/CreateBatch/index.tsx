@@ -1,17 +1,23 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 
 import { scrollToTop } from "../../../../../global";
-import { CreateBatchInterface } from "./CreateBatch";
+import { StyledInputDiv } from "../../../../../Style/style";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
-import { BatchDayDivStyled, CreateBatchStyledSection } from "./style";
+import deleteBatchDays from "../../../../../Assets/deleteBatchDays.svg";
+import { useGetAllSportsQuery } from "../../../../../Redux/Api/api";
+import { BatchDayAndTimeInterface, CreateBatchInterface } from "./CreateBatch";
+import {
+    BatchDayDivStyled,
+    BatchTimeDiv,
+    CreateBatchStyledSection,
+} from "./style";
 
 import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
-import { useNavigate } from "react-router";
-import { StyledInputDiv } from "../../../../../Style/style";
 
 const defaultValues: CreateBatchInterface = {
     batchName: "",
@@ -24,6 +30,16 @@ const defaultValues: CreateBatchInterface = {
         quarterly: "",
         halfYearly: "",
     },
+};
+
+const initialBatchDayAndTime: BatchDayAndTimeInterface = {
+    monday: [],
+    tuesday: [],
+    wednesday: [],
+    thursday: [],
+    friday: [],
+    saturday: [],
+    sunday: [],
 };
 
 const days = [
@@ -42,9 +58,11 @@ function CreateBatch() {
     }, []);
 
     const navigate = useNavigate();
+    const { data } = useGetAllSportsQuery({ url: "sports/getSports" });
+    const [batchDayAndTime, setBatchDayAndTime] =
+        useState<BatchDayAndTimeInterface>(initialBatchDayAndTime);
 
     const {
-        reset,
         register,
         handleSubmit,
         formState: { errors },
@@ -53,6 +71,8 @@ function CreateBatch() {
     const onSubmit = (data: CreateBatchInterface) => {
         console.log("data", data);
     };
+
+    // console.log("batchDayAndTime", batchDayAndTime);
 
     return (
         <CreateBatchStyledSection>
@@ -87,7 +107,7 @@ function CreateBatch() {
                         register={register}
                         registerWith="gender"
                         errorMsg="* Please select a gender"
-                        array={["male", "female"]}
+                        array={["male", "female", "both"]}
                         errors={errors.gender?.message || ""}
                     />
                     <InputSelectOption
@@ -108,7 +128,7 @@ function CreateBatch() {
                         register={register}
                         registerWith="sports"
                         errorMsg="* Please select sports"
-                        array={["male", "female"]}
+                        array={data?.data}
                         errors={errors.sports?.message || ""}
                     />
                 </div>
@@ -117,7 +137,12 @@ function CreateBatch() {
                 <div className="batch_days">
                     <label>select time slots</label>
                     {days.map((item) => (
-                        <BatchDay day={item} key={item} />
+                        <BatchDay
+                            key={item}
+                            day={item}
+                            batchDayAndTime={batchDayAndTime}
+                            setBatchDayAndTime={setBatchDayAndTime}
+                        />
                     ))}
                 </div>
 
@@ -186,48 +211,101 @@ function CreateBatch() {
 
 export default CreateBatch;
 
-const BatchDay = ({ day }: any) => {
-    const [batchStartTime, setBatchStartTime] = useState<string>("07:00");
-    const [batchEndTime, setBatchEndTime] = useState<string>("08:00");
-    const [am, setAm] = useState<string>("AM");
-    const [pm, setPm] = useState<string>("PM");
-    const [showTime, setShowTime] = useState<boolean>(false);
+const BatchDay = ({ day, batchDayAndTime, setBatchDayAndTime }: any) => {
+    const [integer, setInteger] = useState<number>(0);
+    const [timeSlotsArray, setTimeSlotsArray] = useState<string[]>([]);
+
+    const handleAddTimeSlot = () => {
+        setInteger((prev: number) => prev + 1);
+        setTimeSlotsArray((prev: string[]) => [...prev, `${day}+${integer}`]);
+    };
+
+    const handleDeleteTimeSlot = (id: string) => {
+        const index = timeSlotsArray.findIndex((item: string) => item === id);
+        const arr = [...batchDayAndTime[day]];
+        timeSlotsArray.splice(index, 1);
+        setTimeSlotsArray(timeSlotsArray);
+        arr.splice(index, 1);
+        setBatchDayAndTime((prev: BatchDayAndTimeInterface) => {
+            return {
+                ...prev,
+                [day]: arr,
+            };
+        });
+    };
 
     return (
         <StyledInputDiv error="">
-            <BatchDayDivStyled am={am} pm={pm}>
+            <BatchDayDivStyled id={day}>
                 <div className="days">{day}</div>
-                {showTime ? (
-                    <div>
-                        <input
-                            type="time"
-                            value={batchStartTime}
-                            onChange={(e) => setBatchStartTime(e.target.value)}
-                            onClick={() =>
-                                am === "AM" ? setAm("PM") : setAm("AM")
-                            }
-                            min="00:00"
-                            max="12:00"
-                        />
-                        <span className="right-arrow">&rarr;</span>
-                        <input
-                            type="time"
-                            value={batchEndTime}
-                            onChange={(e) => setBatchEndTime(e.target.value)}
-                            onClick={() =>
-                                pm === "PM" ? setPm("AM") : setPm("PM")
-                            }
-                            min="00:00"
-                            max="12:00"
-                        />
-                    </div>
-                ) : null}
-                <img
-                    src={addBatchDays}
-                    alt="add"
-                    onClick={() => setShowTime(!showTime)}
-                />
+                {timeSlotsArray.map((item: string) => (
+                    <BatchTime
+                        key={item}
+                        day={day}
+                        id={item}
+                        timeSlotsArray={timeSlotsArray}
+                        batchDayAndTime={batchDayAndTime}
+                        setBatchDayAndTime={setBatchDayAndTime}
+                        handleDeleteTimeSlot={handleDeleteTimeSlot}
+                    />
+                ))}
+                <img src={addBatchDays} alt="add" onClick={handleAddTimeSlot} />
             </BatchDayDivStyled>
         </StyledInputDiv>
+    );
+};
+
+const BatchTime = ({
+    id,
+    day,
+    timeSlotsArray,
+    batchDayAndTime,
+    setBatchDayAndTime,
+    handleDeleteTimeSlot,
+}: any) => {
+    const [am, setAm] = useState<string>("AM");
+    const [pm, setPm] = useState<string>("PM");
+    const [batchStartTime, setBatchStartTime] = useState<string>("00:00");
+    const [batchEndTime, setBatchEndTime] = useState<string>("00:00");
+
+    useEffect(() => {
+        const index = timeSlotsArray.findIndex((item: string) => item === id);
+        const arr = [...batchDayAndTime[day]];
+        arr[index] = `${batchStartTime} ${am} - ${batchEndTime} ${pm}`;
+        setBatchDayAndTime((prev: BatchDayAndTimeInterface) => {
+            return {
+                ...prev,
+                [day]: arr,
+            };
+        });
+    }, [am, pm, batchStartTime, batchEndTime]);
+
+    return (
+        <BatchTimeDiv am={am} pm={pm} id={id}>
+            <input
+                type="time"
+                value={batchStartTime}
+                onChange={(e) => setBatchStartTime(e.target.value)}
+                onClick={() => (am === "AM" ? setAm("PM") : setAm("AM"))}
+                min="00:00"
+                max="12:00"
+                id="batchStartingTime"
+            />
+            <span className="right-arrow">&rarr;</span>
+            <input
+                type="time"
+                value={batchEndTime}
+                onChange={(e) => setBatchEndTime(e.target.value)}
+                onClick={() => (pm === "PM" ? setPm("AM") : setPm("PM"))}
+                min="00:00"
+                max="12:00"
+                id="batchEndingTime"
+            />
+            <img
+                src={deleteBatchDays}
+                alt="delete"
+                onClick={() => handleDeleteTimeSlot(id)}
+            />
+        </BatchTimeDiv>
     );
 };

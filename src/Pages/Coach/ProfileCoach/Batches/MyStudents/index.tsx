@@ -8,11 +8,11 @@ function MyStudents() {
                 <table>
                     <thead>
                         <tr>
-                            <th>Student Name</th>
+                            <th>Player Name</th>
                             <th>Batch Name</th>
+                            <th>Joining Date</th>
                             <th>Plan Type</th>
                             <th>Status</th>
-                            <th>Renew Date</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -23,11 +23,11 @@ function MyStudents() {
                                     Sarthak
                                 </td>
                                 <td>Batch - 1</td>
+                                <td>20-05-23</td>
                                 <td>Monthly Plan</td>
                                 <td className="payment-status">
                                     <span>Paid</span>
                                 </td>
-                                <td>20-05-23</td>
                             </tr>
                         ))}
                     </tbody>

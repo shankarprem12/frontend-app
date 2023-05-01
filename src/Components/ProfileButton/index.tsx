@@ -80,13 +80,8 @@ function ProfileButton() {
                     display: show ? "flex" : "none",
                 }}
             >
-                <button onClick={handleLogout}>
-                    {loading ? (
-                        <Loader color="inherit" small minHeight="20.5px" />
-                    ) : (
-                        "Logout"
-                    )}
-                </button>
+                <button onClick={() => navigate("/")}>View Profile</button>
+                <button>Edit Profile</button>
                 {isCoach ? (
                     <button
                         id="coach-create-batch-button"
@@ -103,7 +98,13 @@ function ProfileButton() {
                         Create Batch
                     </button>
                 ) : null}
-                <button>Edit Profile</button>
+                <button onClick={handleLogout}>
+                    {loading ? (
+                        <Loader color="inherit" small minHeight="20.5px" />
+                    ) : (
+                        "Logout"
+                    )}
+                </button>
             </div>
             <img
                 onClick={() => setShow(!show)}

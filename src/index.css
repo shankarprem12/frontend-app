@@ -19,25 +19,26 @@ main {
     --color-primary: #0095c2;
     --color-secondary: #f9f9f9;
     --color-third: #f8f8f8;
-    --color-four: #F1F3F4;
+    --color-four: #f1f3f4;
 
     --color-para: #565656;
+    --color-dull: #b5b5b5;
     --color-home-bg: #283d6f;
+    --color-congrats: #d9d9d9;
+    --color-dark-dull: #858585;
     --color-bg-light: #92b7ff33;
-    --color-batch-text: #5d79b7;
+    --color-batch-text: #B1B1B1;
     --color-batch-hover: #1e315d;
     --color-input-border: #d2d2d2;
     --color-progress-bar: #ff9900;
     --color-search-input: #24ccff33;
+    --color-file-button-bg: #f4f9fa;
     --color-profile-header: #676767;
     --color-batch-unactive-link: #303030;
-    --color-dark-dull: #858585;
-    --color-dull: #b5b5b5;
-    --color-congrats: #d9d9d9;
-    --color-file-button-bg: #f4f9fa;
 
-    --color-payment-paid: green;
+    --color-payment-paid: #1EBB54;
     --color-payment-unpaid: #da8a13;
+    --profile-button-hover: #DBDBDB;
 
     --fontPoppins: "Poppins", sans-serif;
     --font100: 100;
@@ -51,7 +52,18 @@ main {
     --font900: 900;
 
     --card-width: 450px;
-    --all-hero-height: 65vh;
+    --padding-top: 100px;
+    --all-hero-height: 50vh;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    background: var(--color-congrats);
+    border-radius: 12px;
+}
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 20px;
 }
 
 .invalid_form_error {

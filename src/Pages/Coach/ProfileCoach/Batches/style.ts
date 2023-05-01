@@ -3,9 +3,10 @@ import batchesHero from "../../../../Assets/batchesHero.webp";
 
 export const StyledBatchSection = styled.section`
     > header {
-        height: 60vh;
-        padding: 140px 60px 0;
-        background: url(${batchesHero}) center no-repeat black;
+        height: var(--all-hero-height);
+        padding: var(--padding-top) 60px 0;
+        background: url(${batchesHero}) center bottom no-repeat black;
+        background-size: cover;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -25,17 +26,16 @@ export const StyledBatchSection = styled.section`
                 border-top-left-radius: 1.5rem;
                 border-top-right-radius: 1.5rem;
                 background: var(--color-batch-unactive-link);
-
+                
                 :first-child {
                     margin-right: -12px;
                 }
-
+                
                 &.active {
                     z-index: 1;
                     color: white;
                     border: 2px solid white;
-                    background: var(--color-home-bg);
-                    border-bottom: 2px solid var(--color-home-bg);
+                    background: var(--color-primary);
                 }
             }
         }
@@ -52,8 +52,7 @@ export const StyledBatchSection = styled.section`
 
     section {
         min-height: 40vh;
-        background: var(--color-home-bg);
-        padding: 60px;
+        padding: 60px 100px;
         border-top: 2px solid white;
         z-index: 1;
         position: relative;

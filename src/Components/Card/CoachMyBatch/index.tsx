@@ -36,7 +36,7 @@ function CoachMyBatch() {
                     alt="location"
                     location="noida stadium"
                     padding="5px 10px"
-                    color="var(--color-home-bg)"
+                    color="var(--color-primary)"
                 />
             </footer>
         </MyBatchesArticle>
