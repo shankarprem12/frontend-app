@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 
+import Urls from "../../../../../utils/Urls";
 import { StyledInputDiv } from "../../../../../Style/style";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
 import deleteBatchDays from "../../../../../Assets/deleteBatchDays.svg";
@@ -28,7 +29,6 @@ import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
-import Urls from "../../../../../utils/Urls";
 
 const defaultValues: CreateBatchInterface = {
     batchName: "",
@@ -68,6 +68,15 @@ function CreateBatch() {
         scrollToTop();
     }, []);
 
+    useEffect(() => {
+        if (checkIsValueEmpty()) {
+            window.addEventListener("beforeunload", handleBeforeUnload);
+        }
+        return () => {
+            window.removeEventListener("beforeunload", handleBeforeUnload);
+        };
+    });
+
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const { data } = useGetAllSportsQuery({ url: Urls.GET_SPORTS });
@@ -75,10 +84,31 @@ function CreateBatch() {
         useState<BatchDayAndTimeInterface>(initialBatchDayAndTime);
 
     const {
+        watch,
         register,
         handleSubmit,
         formState: { errors },
     } = useForm<CreateBatchInterface>({ defaultValues });
+
+    const handleBeforeUnload = (e: any) => {
+        e.preventDefault();
+        const message =
+            "Are you sure you want to leave? All provided data will be lost.";
+        e.returnValue = message;
+        return message;
+    };
+
+    const checkIsValueEmpty = () => {
+        const watchAllFieldsObject = watch();
+        for (const key in watchAllFieldsObject) {
+            const element =
+                watchAllFieldsObject[key as keyof CreateBatchInterface];
+            if (typeof element === "object" && element.constructor === Object) {
+                continue;
+            }
+            return typeof element === "string" && element.length ? true : false;
+        }
+    };
 
     const onSubmit = (data: CreateBatchInterface) => {
         const array = loopThroughObject(batchDayAndTime);
