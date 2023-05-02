@@ -397,7 +397,7 @@ const BatchTime = ({
     }, [am, pm, batchStartTime, batchEndTime]);
 
     return (
-        <BatchTimeDiv am={am} pm={pm} id={id}>
+        <BatchTimeDiv am={am} pm={pm} id={id} error="">
             <input
                 type="time"
                 value={batchStartTime}

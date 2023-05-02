@@ -39,4 +39,5 @@ export interface BatchTimeInterface {
 export interface BatchTimeDivStyledInterface {
     am: string;
     pm: string;
+    error?: string;
 }
