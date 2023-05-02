@@ -153,9 +153,9 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                                 />
                                 {isUserRegistered ? (
                                     <p>
-                                        Dont have an Account?
+                                        Dont have an Account?{SPACE_BAR}
                                         <span onClick={handleIsRegistered}>
-                                            {SPACE_BAR}sign up
+                                            sign up
                                         </span>
                                     </p>
                                 ) : (
