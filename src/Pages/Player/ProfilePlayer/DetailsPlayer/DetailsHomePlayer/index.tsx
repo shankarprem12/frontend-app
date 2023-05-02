@@ -1,10 +1,15 @@
+import { useSelector } from "react-redux";
 import { DetailsSection } from "./style";
+import { SelectorInterface } from "../../../../..";
 
 function DetailsHomePlayer() {
+    const selector = useSelector((store: SelectorInterface) => store);
+    const data = selector.getUserDetailsSlice.userData;
+
     return (
         <DetailsSection>
             <article>
-                <h2>About Player</h2>
+                <h2>about {data.fullName}</h2>
                 <p>
                     Player believes it does not matter how slowly you go, as
                     long as you don’t stop. “The right habits play the most

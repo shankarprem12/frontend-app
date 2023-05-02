@@ -52,13 +52,14 @@ export const ProfilePlayerDiv = styled.div<any>`
 
         > div:nth-child(2) {
             padding: ${({ addPadding }) =>
-                addPadding ? "0 20px 10px" : "0 20px 0"};
+                addPadding ? "0 20px 0" : "0 20px 10px"};
             display: flex;
             flex-direction: column;
 
             h1 {
                 font-size: 1.5rem;
                 font-weight: var(--font600);
+                text-transform: capitalize;
             }
 
             > p {

@@ -12,6 +12,10 @@ export const PersonalDetailSection = styled.section`
 
         > div {
             margin-bottom: 2rem;
+
+            input#fullName {
+                text-transform: capitalize;
+            }
         }
 
         div.radio_button_container {

@@ -82,8 +82,16 @@ function ProfileButton() {
                     display: show ? "flex" : "none",
                 }}
             >
-                <button onClick={() => navigate("/")}>View Profile</button>
-                <button>Edit Profile</button>
+                <button onClick={() => navigate(Paths.PROFILE)}>
+                    View Profile
+                </button>
+                <button
+                    onClick={() =>
+                        navigate(Paths.PROFILE + "/" + Paths.PERSONAL_DETAILS)
+                    }
+                >
+                    Edit Profile
+                </button>
                 {isCoach ? (
                     <button
                         id="coach-create-batch-button"

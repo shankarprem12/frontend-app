@@ -20,3 +20,7 @@ export interface SelectOptionArrayInterface {
 export interface SelectOptionInterface {
     array: SelectOptionArrayInterface[];
 }
+
+export interface GetUserDetailsInterface {
+    userData: any;
+}
