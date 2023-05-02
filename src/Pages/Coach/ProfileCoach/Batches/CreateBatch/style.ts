@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import rupeeSymbol from "../../../../../Assets/rupeeSymbol.svg";
+import { BatchTimeDivStyledInterface } from "./CreateBatch";
 
 export const CreateBatchStyledSection = styled.section`
     padding: var(--padding-top) 60px 60px;
@@ -164,12 +165,12 @@ export const CreateBatchStyledSection = styled.section`
 export const BatchDayDivStyled = styled.div`
     width: max-content;
     display: flex;
-    align-items: center;
-    gap: 20px;
+    gap: 10px;
+    width: 100%;
 
     > div.days {
         border: 1.5px solid black;
-        width: 120px;
+        min-width: 135px;
         padding: 5px;
         text-align: center;
         text-transform: capitalize;
@@ -178,25 +179,34 @@ export const BatchDayDivStyled = styled.div`
         cursor: default;
     }
 
-    img {
-        cursor: pointer;
-        width: 1.3rem;
-    }
+    > div.time-slots-container {
+        max-width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
 
-    span.right-arrow {
-        border: 1px solid var(--color-input-border);
-        display: inline-block;
-        padding: 0 5px;
+        img {
+            cursor: pointer;
+            width: 1.3rem;
+        }
     }
 `;
 
-export const BatchTimeDiv = styled.div<any>`
+export const BatchTimeDiv = styled.div<BatchTimeDivStyledInterface>`
     display: flex;
     align-items: center;
 
     img[alt="delete"] {
         margin-left: 10px;
         margin-right: -10px;
+    }
+
+    span.right-arrow {
+        border: 1px solid
+            ${({ error }) => (error ? "red" : "var(--color-input-border)")};
+        display: inline-block;
+        padding: 0 5px;
     }
 
     input[type="time"] {

@@ -1,13 +1,24 @@
 import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 
-import { scrollToTop } from "../../../../../global";
+import Urls from "../../../../../utils/Urls";
 import { StyledInputDiv } from "../../../../../Style/style";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
 import deleteBatchDays from "../../../../../Assets/deleteBatchDays.svg";
 import { useGetAllSportsQuery } from "../../../../../Redux/Api/api";
-import { BatchDayAndTimeInterface, CreateBatchInterface } from "./CreateBatch";
+import {
+    BatchDayAndTimeInterface,
+    BatchDayInterface,
+    BatchTimeInterface,
+    CreateBatchInterface,
+} from "./CreateBatch";
+import {
+    loopThroughObject,
+    openSnackbarFunction,
+    scrollToTop,
+} from "../../../../../global";
 import {
     BatchDayDivStyled,
     BatchTimeDiv,
@@ -57,22 +68,108 @@ function CreateBatch() {
         scrollToTop();
     }, []);
 
+    const dispatch = useDispatch();
     const navigate = useNavigate();
-    const { data } = useGetAllSportsQuery({ url: "sports/getSports" });
+    const { data } = useGetAllSportsQuery({ url: Urls.GET_SPORTS });
     const [batchDayAndTime, setBatchDayAndTime] =
         useState<BatchDayAndTimeInterface>(initialBatchDayAndTime);
 
     const {
+        watch,
         register,
         handleSubmit,
         formState: { errors },
     } = useForm<CreateBatchInterface>({ defaultValues });
 
-    const onSubmit = (data: CreateBatchInterface) => {
-        console.log("data", data);
+    // ASK USER FOR CONFIRMATION BEFORE PAGE RELOAD
+    useEffect(() => {
+        if (checkIsFieldsDirty()) {
+            window.addEventListener("beforeunload", handleBeforeUnload);
+        }
+        return () => {
+            window.removeEventListener("beforeunload", handleBeforeUnload);
+        };
+    });
+
+    const handleBeforeUnload = (e: any) => {
+        e.preventDefault();
+        e.returnValue = "Changes you made may not be saved.";
+        return e.returnValue;
     };
 
-    // console.log("batchDayAndTime", batchDayAndTime);
+    // CHECK IF ANY OF THE FIELD IN THE FORM IS DIRTY OR NOT
+    // IF "YES", IT RETURN THE VALUE
+    const checkIsFieldsDirty = () => {
+        const watchAllFieldsObject = watch();
+        const arr = [];
+        for (const key in watchAllFieldsObject) {
+            const element =
+                watchAllFieldsObject[key as keyof CreateBatchInterface];
+            if (typeof element === "object" && element.constructor === Object) {
+                for (const key in element) {
+                    // @ts-ignore
+                    arr.push(element[key]);
+                }
+                continue;
+            }
+            arr.push(element);
+        }
+        const value = arr.find(
+            (item) => typeof item === "string" && item.length
+        );
+        return value;
+    };
+
+    // SUBMIT CREATE-BATCH FORM
+    const onSubmit = (data: CreateBatchInterface) => {
+        const array = loopThroughObject(batchDayAndTime);
+        if (!array.length) {
+            openSnackbarFunction(
+                dispatch,
+                "Please select TIME SLOT for training !",
+                "info"
+            );
+            return;
+        }
+        for (let i = 0; i < array.length; i++) {
+            const arr =
+                batchDayAndTime[array[i] as keyof BatchDayAndTimeInterface];
+            const timeSlotIsEmpty = arr.includes(
+                "00:00 AM - 00:00 PM" ||
+                    "00:00 AM - 00:00 AM" ||
+                    "00:00 PM - 00:00 PM"
+            );
+            if (timeSlotIsEmpty) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Time slot can't be empty !",
+                    "error"
+                );
+                return;
+            }
+            for (let j = 0; j < arr.length; j++) {
+                const timeIsEmpty = arr[j].split(" ").includes("00:00");
+                if (timeIsEmpty) {
+                    openSnackbarFunction(
+                        dispatch,
+                        `Batch time slot can't be "00:00"`,
+                        "error"
+                    );
+                    return;
+                }
+            }
+        }
+        const obj: any = {};
+        for (const day in batchDayAndTime) {
+            const element =
+                batchDayAndTime[day as keyof BatchDayAndTimeInterface];
+            if (element.length) {
+                obj[day] = element;
+            }
+        }
+        const finalObject = { ...data, batchSlots: { ...obj } };
+        console.log("data", finalObject);
+    };
 
     return (
         <CreateBatchStyledSection>
@@ -211,7 +308,12 @@ function CreateBatch() {
 
 export default CreateBatch;
 
-const BatchDay = ({ day, batchDayAndTime, setBatchDayAndTime }: any) => {
+// DIV CORRESPONDING TO DAYS (TIME SLOT CHIPS CONTAINER)
+const BatchDay = ({
+    day,
+    batchDayAndTime,
+    setBatchDayAndTime,
+}: BatchDayInterface) => {
     const [integer, setInteger] = useState<number>(0);
     const [timeSlotsArray, setTimeSlotsArray] = useState<string[]>([]);
 
@@ -222,39 +324,52 @@ const BatchDay = ({ day, batchDayAndTime, setBatchDayAndTime }: any) => {
 
     const handleDeleteTimeSlot = (id: string) => {
         const index = timeSlotsArray.findIndex((item: string) => item === id);
-        const arr = [...batchDayAndTime[day]];
+        const array = [...batchDayAndTime[day]];
         timeSlotsArray.splice(index, 1);
         setTimeSlotsArray(timeSlotsArray);
-        arr.splice(index, 1);
+        array.splice(index, 1);
         setBatchDayAndTime((prev: BatchDayAndTimeInterface) => {
             return {
                 ...prev,
-                [day]: arr,
+                [day]: array,
             };
         });
     };
 
     return (
         <StyledInputDiv error="">
-            <BatchDayDivStyled id={day}>
+            <BatchDayDivStyled
+                id={day}
+                style={{
+                    alignItems: timeSlotsArray.length ? "flex-start" : "center",
+                }}
+            >
                 <div className="days">{day}</div>
-                {timeSlotsArray.map((item: string) => (
-                    <BatchTime
-                        key={item}
-                        day={day}
-                        id={item}
-                        timeSlotsArray={timeSlotsArray}
-                        batchDayAndTime={batchDayAndTime}
-                        setBatchDayAndTime={setBatchDayAndTime}
-                        handleDeleteTimeSlot={handleDeleteTimeSlot}
+
+                <div className="time-slots-container">
+                    {timeSlotsArray.map((item: string) => (
+                        <BatchTime
+                            key={item}
+                            day={day}
+                            id={item}
+                            timeSlotsArray={timeSlotsArray}
+                            batchDayAndTime={batchDayAndTime}
+                            setBatchDayAndTime={setBatchDayAndTime}
+                            handleDeleteTimeSlot={handleDeleteTimeSlot}
+                        />
+                    ))}
+                    <img
+                        src={addBatchDays}
+                        alt="add"
+                        onClick={handleAddTimeSlot}
                     />
-                ))}
-                <img src={addBatchDays} alt="add" onClick={handleAddTimeSlot} />
+                </div>
             </BatchDayDivStyled>
         </StyledInputDiv>
     );
 };
 
+// TIME SLOT CHIPS COMPONENT
 const BatchTime = ({
     id,
     day,
@@ -262,20 +377,21 @@ const BatchTime = ({
     batchDayAndTime,
     setBatchDayAndTime,
     handleDeleteTimeSlot,
-}: any) => {
+}: BatchTimeInterface) => {
     const [am, setAm] = useState<string>("AM");
     const [pm, setPm] = useState<string>("PM");
     const [batchStartTime, setBatchStartTime] = useState<string>("00:00");
     const [batchEndTime, setBatchEndTime] = useState<string>("00:00");
 
+    // WILL UPDATE TIME CORRESPONDING TO DAY WHENEVER USER TOUCHES THE TIME SLOT COMPONENT
     useEffect(() => {
         const index = timeSlotsArray.findIndex((item: string) => item === id);
-        const arr = [...batchDayAndTime[day]];
-        arr[index] = `${batchStartTime} ${am} - ${batchEndTime} ${pm}`;
+        const array = [...batchDayAndTime[day]];
+        array[index] = `${batchStartTime} ${am} - ${batchEndTime} ${pm}`;
         setBatchDayAndTime((prev: BatchDayAndTimeInterface) => {
             return {
                 ...prev,
-                [day]: arr,
+                [day]: array,
             };
         });
     }, [am, pm, batchStartTime, batchEndTime]);
@@ -289,7 +405,6 @@ const BatchTime = ({
                 onClick={() => (am === "AM" ? setAm("PM") : setAm("AM"))}
                 min="00:00"
                 max="12:00"
-                id="batchStartingTime"
             />
             <span className="right-arrow">&rarr;</span>
             <input
@@ -299,7 +414,6 @@ const BatchTime = ({
                 onClick={() => (pm === "PM" ? setPm("AM") : setPm("PM"))}
                 min="00:00"
                 max="12:00"
-                id="batchEndingTime"
             />
             <img
                 src={deleteBatchDays}

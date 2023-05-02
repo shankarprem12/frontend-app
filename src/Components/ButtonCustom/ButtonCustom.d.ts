@@ -1,4 +1,3 @@
-//@ts-nocheck
 export interface ButtonPropsInterface {
     name: string;
     disabled: boolean;

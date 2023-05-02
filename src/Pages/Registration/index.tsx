@@ -13,6 +13,7 @@ import RegisterPlayer from "../Player/RegisterPlayer";
 import { FormSubmitArgumentsInterface } from "./Registration";
 import { useRegisterPlayerMutation } from "../../Redux/Api/api";
 import { storeUserAccessToken } from "../../Redux/Slices/AuthSlice";
+import Urls from "../../utils/Urls";
 
 function Registration() {
     const navigate = useNavigate();
@@ -30,7 +31,7 @@ function Registration() {
         userSignUpAndLogin,
     }: FormSubmitArgumentsInterface) => {
         const reqObject = {
-            url: "auth",
+            url: Urls.AUTH,
             body: {
                 firebaseToken: selector.authSlice.userFirebaseToken,
                 role: role,
@@ -43,8 +44,8 @@ function Registration() {
                 const registerFormData = {
                     url:
                         role === "player"
-                            ? "players/register"
-                            : "coaches/register",
+                            ? Urls.REGISTER_PLAYER
+                            : Urls.REGISTER_COACH,
                     body: bodyData,
                     headers: {
                         Authorization: `Bearer ${response.data.accessToken}`,

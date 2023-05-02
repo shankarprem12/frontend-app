@@ -25,7 +25,6 @@ const sportsArray = ["Athletics", "Badminton", "Cricket", "Hockey"];
 
 function KycDetailsCoach() {
     const {
-        reset,
         register,
         handleSubmit,
         formState: { errors },

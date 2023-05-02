@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { BaseSyntheticEvent, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -23,6 +23,8 @@ import ButtonCustom from "../../../Components/ButtonCustom";
 import ChipsContainer from "../../../Components/ChipsContainer";
 import InputTextAndEmail from "../../../Components/InputTextAndEmail";
 import { StyledSelectDiv } from "../../../Components/InputSelectOption/style";
+import { SelectOptionChipsInterface } from "../../../Components/ChipsContainer/ChipsContainer";
+import Urls from "../../../utils/Urls";
 
 const defaultValues: RegisterPlayerInterface = {
     fullName: "",
@@ -33,7 +35,7 @@ const defaultValues: RegisterPlayerInterface = {
 };
 
 function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
-    const { data } = useGetAllSportsQuery({ url: "sports/getSports" });
+    const { data } = useGetAllSportsQuery({ url: Urls.GET_SPORTS });
     const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
 
     const dispatch = useDispatch();
@@ -60,7 +62,9 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                 "error"
             );
         } else {
-            const sportsIdArray: string[] = chipsArray.map((item: any) => item.id);
+            const sportsIdArray: string[] = chipsArray.map(
+                (item: SelectOptionChipsInterface) => item.id
+            );
             const submitData: RegisterPlayerInterface = {
                 ...data,
                 preferredSports: sportsIdArray,
@@ -75,12 +79,14 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
         }
     };
 
-    const handleSelect = (e: any) => {
+    const handleSelect = (e: BaseSyntheticEvent<HTMLSelectElement>) => {
         const id = e.target[e.target.selectedIndex].id;
         const name = e.target[e.target.selectedIndex].value;
         if (!id || !name) return;
         else {
-            const itemExists = chipsArray.find((item: any) => item.id === id);
+            const itemExists = chipsArray.find(
+                (item: SelectOptionChipsInterface) => item.id === id
+            );
             if (itemExists) {
                 openSnackbarFunction(
                     dispatch,

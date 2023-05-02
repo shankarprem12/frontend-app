@@ -20,3 +20,23 @@ export interface BatchDayAndTimeInterface {
     saturday: string[];
     sunday: string[];
 }
+
+export interface BatchDayInterface {
+    day: string;
+    batchDayAndTime: any;
+    setBatchDayAndTime: (value: any) => void;
+}
+
+export interface BatchTimeInterface {
+    id: string;
+    day: string;
+    batchDayAndTime: any;
+    timeSlotsArray: string[];
+    setBatchDayAndTime: (value: any) => void;
+    handleDeleteTimeSlot: (value: string) => void;
+}
+
+export interface BatchTimeDivStyledInterface {
+    am: string;
+    pm: string;
+}

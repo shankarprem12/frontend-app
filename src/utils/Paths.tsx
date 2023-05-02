@@ -5,7 +5,6 @@ enum Paths {
     REGISTRATION = "/registration",
     AUTHENTICATION = "/authentication",
 
-    OTP = "otp",
     BATCHES = "batches",
     STUDENTS = "my-students",
     MY_SESSION = "my-session",

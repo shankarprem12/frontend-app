@@ -3,6 +3,7 @@ import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 import { auth } from "./Lib/firebase";
 import { RootState } from "./Redux/Store/Store";
 import { openAlert } from "./Redux/Slices/SnackbarSlice";
+import { AuthInterface } from "./Redux/Slices/Slices";
 
 // SINGLE SPACE
 export const SPACE_BAR = " ";
@@ -64,11 +65,36 @@ export const setUserAuthDetailsInLocalStorage = (
     key: string,
     value: string
 ) => {
-    const obj: any =
+    const obj: AuthInterface =
         localStorage.getItem("userAuthDetails") &&
         JSON.parse(localStorage.getItem("userAuthDetails") ?? "");
     localStorage.setItem(
         "userAuthDetails",
         JSON.stringify({ ...obj, [key]: value })
     );
+};
+
+// FUNCTION FOR LOOPING THROUGH AN OBJECT
+export const loopThroughObject = (object: any) => {
+    const arr = [];
+    for (const key in object) {
+        if (object.hasOwnProperty(key)) {
+            if (object[key].length > 0) {
+                arr.push(key);
+            }
+        }
+    }
+    return arr;
+};
+
+// TO CHECK IF ENTERED DATE IS NOT A FUTURE DATE
+export const checkFutureDate = (dob: string) => {
+    const today = new Date().getTime();
+    const userDobArr = dob.split("/");
+    const a = new Date(
+        Number(userDobArr[2]),
+        Number(userDobArr[1]) - 1,
+        Number(userDobArr[0])
+    ).getTime();
+    return today - a < 0;
 };

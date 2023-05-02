@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import Loader from "../Loader";
 import Paths from "../../utils/Paths";
+import { SelectorInterface } from "../..";
 import { ProfileIconsContainer } from "./style";
 import { openSnackbarFunction } from "../../global";
 import { logoutAction } from "../../Redux/Slices/AuthSlice";
@@ -12,12 +13,13 @@ import { useUserLogOutMutation } from "../../Redux/Api/api";
 import userProfile from "../../Assets/userProfile.webp";
 import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
 import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
+import Urls from "../../utils/Urls";
 
 function ProfileButton() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const [userLogOut] = useUserLogOutMutation();
-    const selector = useSelector((store: any) => store);
+    const selector = useSelector((store: SelectorInterface) => store);
 
     const userAccessToken = selector.authSlice.userAccessToken;
     const isCoach = selector.authSlice.userType === "coach";
@@ -28,7 +30,7 @@ function ProfileButton() {
     const handleLogout = async () => {
         setLoading(true);
         const reqObject = {
-            url: "auth/logout",
+            url: Urls.USER_LOGOUT,
             headers: {
                 Authorization: `Bearer ${userAccessToken}`,
             },

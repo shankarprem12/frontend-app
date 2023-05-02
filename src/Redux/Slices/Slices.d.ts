@@ -9,7 +9,7 @@ export interface AuthInterface {
 export interface SnackbarInterface {
     showAlert: boolean;
     message: string;
-    severity: string;
+    severity: any;
 }
 
 export interface SelectOptionArrayInterface {

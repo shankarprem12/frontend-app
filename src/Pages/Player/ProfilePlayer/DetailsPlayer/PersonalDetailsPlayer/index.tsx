@@ -49,7 +49,6 @@ function PersonalDetailsPlayer() {
     const pastHealthIssues = watch("pastHealthIssues");
     const pastInjuriesDescription = watch("pastInjuries.description");
     const pastHealthIssuesDescription = watch("pastHealthIssues.description");
-    // console.log(errors);
 
     return (
         <PersonalDetailSection>

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import OtpInput from "react-otp-input";
 
+import Urls from "../../../utils/Urls";
 import { SignUpOtpDiv } from "./style";
 import Paths from "../../../utils/Paths";
 import { SelectorInterface } from "../../..";
@@ -31,7 +32,7 @@ const recaptchaResendContainerId = [
     "recaptcha-container-resend-5",
 ];
 
-function SignUpOtp() {
+function SignUpOtp({ setIsNumberEntered }: any) {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
@@ -46,20 +47,19 @@ function SignUpOtp() {
     const [enableResendOtpBtn, setEnableResendOtpBtn] =
         useState<boolean>(false);
 
+    const inputOtpLength = 6;
     const userMobileNo = selector.authSlice.userMobileNo;
     const isUserRegistered = selector.authSlice.isUserRegistered;
 
-    const handleOnChange = async (inputValue: string) => {
-        setOtp(inputValue);
-        if (inputValue.length === 6) {
+    const handleOnChange = async (inputOtp: string) => {
+        setOtp(inputOtp);
+        if (inputOtp.length === inputOtpLength) {
             setIsSubmitting(true);
             setOtpError(false);
             try {
-                const request = await confirmObj.confirm(inputValue);
+                const request = await confirmObj.confirm(inputOtp);
                 const firebaseToken = request.user.accessToken;
                 if (firebaseToken) {
-                    // console.log("firebaseToken", firebaseToken);
-
                     // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
                     if (!isUserRegistered) {
                         dispatch(storeUserFirebaseToken(firebaseToken));
@@ -70,11 +70,12 @@ function SignUpOtp() {
                         );
                         setIsSubmitting(false);
                         setOtpError(false);
+                        setIsNumberEntered(false);
                         navigate(Paths.REGISTRATION, { replace: true });
                     } else {
                         // WHILE LOGGING-IN, 'isUserRegistered' IS TRUE
                         const reqObject = {
-                            url: "auth",
+                            url: Urls.AUTH,
                             body: {
                                 firebaseToken: firebaseToken,
                                 isSignup: false,
@@ -100,6 +101,7 @@ function SignUpOtp() {
                                     "Login successful",
                                     "success"
                                 );
+                                setIsNumberEntered(false);
                                 navigate("/", { replace: true });
                             }
                         } catch (error: any) {
@@ -121,7 +123,7 @@ function SignUpOtp() {
                             } else {
                                 openSnackbarFunction(
                                     dispatch,
-                                    String(error),
+                                    String(error.status),
                                     "error"
                                 );
                             }
@@ -226,18 +228,21 @@ function SignUpOtp() {
                         type="button"
                         onClick={handleReSendOtp}
                         style={{
-                            color: enableResendOtpBtn
-                                ? "var(--color-primary)"
-                                : "var(--color-input-border)",
-                            cursor: enableResendOtpBtn
-                                ? "pointer"
-                                : "not-allowed",
+                            color:
+                                enableResendOtpBtn && !isSubmitting
+                                    ? "var(--color-primary)"
+                                    : "var(--color-input-border)",
+                            cursor:
+                                enableResendOtpBtn && !isSubmitting
+                                    ? "pointer"
+                                    : "not-allowed",
                         }}
-                        disabled={!enableResendOtpBtn}
+                        disabled={isSubmitting || !enableResendOtpBtn}
                     >
                         <CountDown
                             setEnableResendOtpBtn={setEnableResendOtpBtn}
                             enableResendOtpBtn={enableResendOtpBtn}
+                            isSubmitting={isSubmitting}
                             minutes={minutes}
                             setMinutes={setMinutes}
                             seconds={seconds}
@@ -245,7 +250,10 @@ function SignUpOtp() {
                         />
                         <img
                             style={{
-                                display: enableResendOtpBtn ? "block" : "none",
+                                display:
+                                    enableResendOtpBtn && !isSubmitting
+                                        ? "block"
+                                        : "none",
                             }}
                             src={resendOtpArrow}
                             alt="resend"
@@ -266,6 +274,7 @@ export default SignUpOtp;
 function CountDown({
     setEnableResendOtpBtn,
     enableResendOtpBtn,
+    isSubmitting,
     minutes,
     setMinutes,
     seconds,
@@ -294,7 +303,7 @@ function CountDown({
 
     return (
         <>
-            {enableResendOtpBtn ? (
+            {enableResendOtpBtn && !isSubmitting ? (
                 "RESEND OTP"
             ) : (
                 <>
