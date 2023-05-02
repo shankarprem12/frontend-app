@@ -74,7 +74,7 @@ export const setUserAuthDetailsInLocalStorage = (
     );
 };
 
-// FUNCTION FOR LOOPING THROUGH AN OBJECT AND RETURN TRUE
+// FUNCTION FOR LOOPING THROUGH AN OBJECT
 export const loopThroughObject = (object: any) => {
     const arr = [];
     for (const key in object) {
@@ -85,4 +85,16 @@ export const loopThroughObject = (object: any) => {
         }
     }
     return arr;
+};
+
+// TO CHECK IF ENTERED DATE IS NOT A FUTURE DATE
+export const checkFutureDate = (dob: string) => {
+    const today = new Date().getTime();
+    const userDobArr = dob.split("/");
+    const a = new Date(
+        Number(userDobArr[2]),
+        Number(userDobArr[1]) - 1,
+        Number(userDobArr[0])
+    ).getTime();
+    return today - a < 0;
 };

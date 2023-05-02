@@ -47,17 +47,17 @@ function SignUpOtp({ setIsNumberEntered }: any) {
     const [enableResendOtpBtn, setEnableResendOtpBtn] =
         useState<boolean>(false);
 
-    const inputValueLength = 6;
+    const inputOtpLength = 6;
     const userMobileNo = selector.authSlice.userMobileNo;
     const isUserRegistered = selector.authSlice.isUserRegistered;
 
-    const handleOnChange = async (inputValue: string) => {
-        setOtp(inputValue);
-        if (inputValue.length === inputValueLength) {
+    const handleOnChange = async (inputOtp: string) => {
+        setOtp(inputOtp);
+        if (inputOtp.length === inputOtpLength) {
             setIsSubmitting(true);
             setOtpError(false);
             try {
-                const request = await confirmObj.confirm(inputValue);
+                const request = await confirmObj.confirm(inputOtp);
                 const firebaseToken = request.user.accessToken;
                 if (firebaseToken) {
                     // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE

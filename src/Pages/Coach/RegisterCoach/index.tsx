@@ -3,8 +3,9 @@ import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { StandaloneSearchBox, LoadScript } from "@react-google-maps/api";
 
+import Urls from "../../../utils/Urls";
 import { SelectorInterface } from "../../..";
-import { openSnackbarFunction } from "../../../global";
+import { checkFutureDate, openSnackbarFunction } from "../../../global";
 import { RegisterCoachInterface } from "./RegisterCoach";
 import { RegisterUserForm } from "../../Registration/style";
 import { UserFormSubmitPropInterface } from "../../Registration/Registration";
@@ -26,7 +27,6 @@ import InputTextAndEmail from "../../../Components/InputTextAndEmail";
 import { StyledSelectDiv } from "../../../Components/InputSelectOption/style";
 import { SelectOptionArrayInterface } from "../../../Redux/Slices/Slices";
 import { SelectOptionChipsInterface } from "../../../Components/ChipsContainer/ChipsContainer";
-import Urls from "../../../utils/Urls";
 
 const defaultValues: RegisterCoachInterface = {
     fullName: "",
@@ -41,26 +41,41 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
     const dispatch = useDispatch();
     const inputRef = useRef<HTMLInputElement>();
     const selector = useSelector((store: SelectorInterface) => store);
-    const [locationObj, setLocationObj] = useState<object>({});
 
     const { data } = useGetAllSportsQuery({ url: Urls.GET_SPORTS });
     const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
 
-    const chipsArray = selector.selectOptionSlice.array;
+    const [locationObj, setLocationObj] = useState<object>({});
+    const [customFieldError, setCustomFieldError] = useState<string>("");
 
-    useEffect(() => {
-        dispatch(storeDeleteSelectItem([]));
-    }, []);
+    const chipsArray = selector.selectOptionSlice.array;
 
     const {
         reset,
+        watch,
         register,
         handleSubmit,
         formState: { errors },
     } = useForm<RegisterCoachInterface>({ defaultValues });
 
+    const userDob = watch("dob");
+
+    useEffect(() => {
+        dispatch(storeDeleteSelectItem([]));
+    }, []);
+
+    useEffect(() => {
+        if (checkFutureDate(userDob)) {
+            setCustomFieldError("* Please provide valid DOB");
+        } else {
+            setCustomFieldError("");
+        }
+    }, [userDob]);
+
     const onSubmit = async (data: RegisterCoachInterface, e: any) => {
         e.stopPropagation();
+        if (customFieldError) return;
+
         if (!chipsArray.length) {
             openSnackbarFunction(
                 dispatch,
@@ -146,7 +161,11 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
                         />
                         <InputTextAndEmail
                             register={register}
-                            errors={errors.dob?.message || ""}
+                            errors={
+                                customFieldError
+                                    ? customFieldError
+                                    : errors.dob?.message || ""
+                            }
                             label="DOB"
                             id="dob"
                             errorMsg="* Please enter your DOB"
