@@ -18,6 +18,6 @@ export interface PlayerPersonalDetailsInterface {
     };
     vaccination: {
         answer: string;
-        file: file | null;
+        file: any;
     };
 }

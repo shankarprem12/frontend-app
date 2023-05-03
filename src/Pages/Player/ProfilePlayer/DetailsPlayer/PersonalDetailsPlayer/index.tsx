@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 
 import { SelectorInterface } from "../../../../..";
 import { RadioButtonDiv, PersonalDetailSection } from "./style";
+import useDateValidate from "../../../../../Hooks/useDateValidate";
 import { PlayerPersonalDetailsInterface } from "./PersonalDetailsPlayer";
 
 import InputRadio from "../../../../../Components/InputRadio";
@@ -36,7 +37,7 @@ function PersonalDetailsPlayer() {
         },
         vaccination: {
             answer: "",
-            file: null,
+            file: "",
         },
     };
 
@@ -48,9 +49,12 @@ function PersonalDetailsPlayer() {
     } = useForm<PlayerPersonalDetailsInterface>({ defaultValues });
 
     const onSubmit = (data: PlayerPersonalDetailsInterface) => {
+        if (customFieldError) return;
         console.log("data", data);
     };
 
+    const [customFieldError] = useDateValidate(watch("dob"));
+    const vaccination = watch("vaccination");
     const pastInjuries = watch("pastInjuries");
     const pastHealthIssues = watch("pastHealthIssues");
     const pastInjuriesDescription = watch("pastInjuries.description");
@@ -78,7 +82,11 @@ function PersonalDetailsPlayer() {
                     {/****** DOB ******/}
                     <InputTextAndEmail
                         register={register}
-                        errors={errors.dob?.message || ""}
+                        errors={
+                            customFieldError
+                                ? customFieldError
+                                : errors.dob?.message || ""
+                        }
                         label="DOB"
                         id="dob"
                         errorMsg="* Please enter your DOB"
@@ -334,14 +342,76 @@ function PersonalDetailsPlayer() {
                     {/****** PAST HEALTH ISSUES ENDS ******/}
 
                     {/****** VACCINATION CERTIFICATE ******/}
-                    <InputWithTypeFile
-                        id="vaccination"
-                        label="Vaccination Certificate"
-                        errors={errors.vaccination?.message || ""}
-                        errorMsg="* Vaccination Certificate is required"
-                        register={register}
-                        registerWith="vaccination"
-                    />
+                    <label className="label_for_input">
+                        Have you been vaccinated?
+                    </label>
+                    <div className="id_proof_radio radio_toggle">
+                        <RadioButtonDiv>
+                            <label
+                                className="label_for_radio"
+                                htmlFor="vaccinationYes"
+                            >
+                                yes
+                            </label>
+                            <input
+                                type="radio"
+                                id="vaccinationYes"
+                                value="yes"
+                                {...register("vaccination.answer", {
+                                    required: "* This field is required",
+                                })}
+                            />
+                        </RadioButtonDiv>
+                        <RadioButtonDiv>
+                            <label
+                                className="label_for_radio"
+                                htmlFor="vaccinationNo"
+                            >
+                                no
+                            </label>
+                            <input
+                                type="radio"
+                                id="vaccinationNo"
+                                value="no"
+                                {...register("vaccination.answer", {
+                                    required: "* This field is required",
+                                })}
+                            />
+                        </RadioButtonDiv>
+                        <RadioButtonDiv>
+                            <label
+                                className="label_for_radio"
+                                htmlFor="vaccinationDon_t"
+                            >
+                                Don't want to disclose
+                            </label>
+                            <input
+                                type="radio"
+                                id="vaccinationDon_t"
+                                value="Don't want to disclose"
+                                {...register("vaccination.answer", {
+                                    required: "* This field is required",
+                                })}
+                            />
+                        </RadioButtonDiv>
+                    </div>
+                    {errors.vaccination?.answer?.message ? (
+                        <p className="invalid_form_error _error">
+                            {errors.vaccination?.answer?.message}
+                        </p>
+                    ) : null}
+
+                    {vaccination.answer === "yes" ? (
+                        <InputWithTypeFile
+                            id="vaccination.file"
+                            label=""
+                            // @ts-ignore
+                            errors={errors.vaccination?.file?.message || ""}
+                            errorMsg="* Vaccination Certificate is required"
+                            register={register}
+                            registerWith="vaccination.file"
+                        />
+                    ) : null}
                     {/****** VACCINATION CERTIFICATE ENDS******/}
 
                     <ButtonCustom
