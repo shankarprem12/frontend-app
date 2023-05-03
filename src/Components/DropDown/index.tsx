@@ -38,7 +38,11 @@ function DropDown({
                             required: errorMsg,
                         })}
                     />
-                    <img src={selectArrowDown} alt="drop-arrow" />
+                    <img
+                        onClick={() => setShow(!show)}
+                        src={selectArrowDown}
+                        alt="drop-arrow"
+                    />
                 </div>
 
                 {show ? (
