@@ -46,7 +46,7 @@ function DetailsPlayer() {
                     <h1>{data.fullName}</h1>
                     <p>Football Player</p>
 
-                    {pathIsProfileDetails ? null : (
+                    {!pathIsProfileDetails && (
                         <ProfileProgressDiv>
                             <div className="profile-progress-value">
                                 <p>{progressValue}%</p>
@@ -68,13 +68,13 @@ function DetailsPlayer() {
                         </ProfileProgressDiv>
                     )}
 
-                    {pathIsProfileDetails ? (
+                    {pathIsProfileDetails && (
                         <CompleteProfileDiv>
                             <NavLink replace to={Paths.PERSONAL_DETAILS}>
                                 personal details
                             </NavLink>
                         </CompleteProfileDiv>
-                    ) : null}
+                    )}
                 </div>
 
                 <div>

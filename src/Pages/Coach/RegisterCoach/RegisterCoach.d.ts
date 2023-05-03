@@ -4,5 +4,6 @@ export interface RegisterCoachInterface {
     gender: string;
     email: string;
     sportsExperties: string;
+    experience: string;
     location: string;
 }

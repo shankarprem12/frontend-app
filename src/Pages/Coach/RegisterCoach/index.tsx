@@ -5,9 +5,10 @@ import { StandaloneSearchBox, LoadScript } from "@react-google-maps/api";
 
 import Urls from "../../../utils/Urls";
 import { SelectorInterface } from "../../..";
-import { checkFutureDate, openSnackbarFunction } from "../../../global";
+import { openSnackbarFunction } from "../../../global";
 import { RegisterCoachInterface } from "./RegisterCoach";
 import { RegisterUserForm } from "../../Registration/style";
+import useDateValidate from "../../../Hooks/useDateValidate";
 import { UserFormSubmitPropInterface } from "../../Registration/Registration";
 import {
     storeDeleteSelectItem,
@@ -20,11 +21,10 @@ import {
 } from "../../../Redux/Api/api";
 
 import Loader from "../../../Components/Loader";
+import DropDown from "../../../Components/DropDown";
 import InputRadio from "../../../Components/InputRadio";
 import ButtonCustom from "../../../Components/ButtonCustom";
-import ChipsContainer from "../../../Components/ChipsContainer";
 import InputTextAndEmail from "../../../Components/InputTextAndEmail";
-import { StyledSelectDiv } from "../../../Components/InputSelectOption/style";
 import { SelectOptionArrayInterface } from "../../../Redux/Slices/Slices";
 import { SelectOptionChipsInterface } from "../../../Components/ChipsContainer/ChipsContainer";
 
@@ -34,6 +34,7 @@ const defaultValues: RegisterCoachInterface = {
     gender: "",
     email: "",
     sportsExperties: "",
+    experience: "",
     location: "",
 };
 
@@ -46,31 +47,22 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
     const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
 
     const [locationObj, setLocationObj] = useState<object>({});
-    const [customFieldError, setCustomFieldError] = useState<string>("");
-
     const chipsArray = selector.selectOptionSlice.array;
-
-    const {
-        reset,
-        watch,
-        register,
-        handleSubmit,
-        formState: { errors },
-    } = useForm<RegisterCoachInterface>({ defaultValues });
-
-    const userDob = watch("dob");
 
     useEffect(() => {
         dispatch(storeDeleteSelectItem([]));
     }, []);
 
-    useEffect(() => {
-        if (checkFutureDate(userDob)) {
-            setCustomFieldError("* Please provide valid DOB");
-        } else {
-            setCustomFieldError("");
-        }
-    }, [userDob]);
+    const {
+        reset,
+        watch,
+        register,
+        clearErrors,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<RegisterCoachInterface>({ defaultValues });
+
+    const [customFieldError] = useDateValidate(watch("dob"));
 
     const onSubmit = async (data: RegisterCoachInterface, e: any) => {
         e.stopPropagation();
@@ -117,10 +109,11 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
     };
 
     const handleSelect = (e: BaseSyntheticEvent<HTMLSelectElement>) => {
-        const id = e.target[e.target.selectedIndex].id;
-        const name = e.target[e.target.selectedIndex].value;
+        const id = e.target.id;
+        const name = e.target.innerHTML;
         if (!id || !name) return;
         else {
+            clearErrors("sportsExperties");
             const itemExists = chipsArray.find(
                 (item: SelectOptionChipsInterface) => item.id === id
             );
@@ -213,41 +206,32 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
                         {/****** E-MAIL ENDS ******/}
 
                         {/****** SPORTS EXPERTISE ******/}
-                        <StyledSelectDiv
-                            error={errors?.sportsExperties ? "yes" : ""}
-                        >
-                            <label>Sports Expertise</label>
-                            <ChipsContainer />
-                            <div>
-                                <select
-                                    {...register("sportsExperties", {
-                                        required: "* This field is required",
-                                        onChange: (e) => handleSelect(e),
-                                    })}
-                                >
-                                    <option disabled></option>
-                                    {data ? (
-                                        data?.data.map((item: any) => (
-                                            <option
-                                                key={item._id}
-                                                id={item._id}
-                                                value={item.name}
-                                            >
-                                                {item.name}
-                                            </option>
-                                        ))
-                                    ) : (
-                                        <option>Loading...</option>
-                                    )}
-                                </select>
-                                {errors && (
-                                    <p className="invalid_form_error">
-                                        {errors?.sportsExperties?.message}
-                                    </p>
-                                )}
-                            </div>
-                        </StyledSelectDiv>
+                        <DropDown
+                            onClickFunc={handleSelect}
+                            array={data?.data}
+                            errors={errors?.sportsExperties}
+                            register={register}
+                            registerWith="sportsExperties"
+                            label="Sports Experties"
+                            errorMsg="* This field is required"
+                        />
+                        {errors?.sportsExperties && (
+                            <p className="invalid_form_error">
+                                {errors?.sportsExperties?.message}
+                            </p>
+                        )}
                         {/****** SPORTS EXPERTISE ENDS ******/}
+
+                        {/****** EXPERIENCE ******/}
+                        <InputTextAndEmail
+                            register={register}
+                            errors={errors.experience?.message || ""}
+                            label="Experience"
+                            id="experience"
+                            errorMsg="* Please enter your Experience"
+                            type="text"
+                        />
+                        {/****** EXPERIENCE ENDS ******/}
 
                         {/****** LOCATION ******/}
                         <StyledInputDiv error={errors.location?.message || ""}>

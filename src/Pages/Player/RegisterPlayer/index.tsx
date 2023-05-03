@@ -6,11 +6,13 @@ import {
     useGetAllSportsQuery,
     useUserSignUpAndLoginMutation,
 } from "../../../Redux/Api/api";
+import Urls from "../../../utils/Urls";
 import { SelectorInterface } from "../../..";
-import { openSnackbarFunction } from "../../../global";
 import { SectionWrapper } from "../../../Style/style";
+import { openSnackbarFunction } from "../../../global";
 import { RegisterPlayerInterface } from "./RegisterPlayer";
 import { RegisterUserForm } from "../../Registration/style";
+import useDateValidate from "../../../Hooks/useDateValidate";
 import {
     storeDeleteSelectItem,
     storeSelectOptionValue,
@@ -18,20 +20,18 @@ import {
 import { UserFormSubmitPropInterface } from "../../Registration/Registration";
 
 import Loader from "../../../Components/Loader";
+import DropDown from "../../../Components/DropDown";
 import InputRadio from "../../../Components/InputRadio";
 import ButtonCustom from "../../../Components/ButtonCustom";
-import ChipsContainer from "../../../Components/ChipsContainer";
 import InputTextAndEmail from "../../../Components/InputTextAndEmail";
-import { StyledSelectDiv } from "../../../Components/InputSelectOption/style";
 import { SelectOptionChipsInterface } from "../../../Components/ChipsContainer/ChipsContainer";
-import Urls from "../../../utils/Urls";
 
 const defaultValues: RegisterPlayerInterface = {
     fullName: "",
     dob: "",
     email: "",
     gender: "",
-    preferredSports: [],
+    preferredSports: "",
 };
 
 function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
@@ -48,13 +48,19 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
 
     const {
         reset,
+        watch,
         register,
+        clearErrors,
         handleSubmit,
         formState: { errors },
     } = useForm<RegisterPlayerInterface>({ defaultValues });
 
+    const [customFieldError] = useDateValidate(watch("dob"));
+
     const onSubmit = async (data: RegisterPlayerInterface, e: any) => {
         e.stopPropagation();
+        if (customFieldError) return;
+
         if (!chipsArray.length) {
             openSnackbarFunction(
                 dispatch,
@@ -67,6 +73,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
             );
             const submitData: RegisterPlayerInterface = {
                 ...data,
+                // @ts-ignore
                 preferredSports: sportsIdArray,
             };
             userFormSubmit({
@@ -80,10 +87,11 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
     };
 
     const handleSelect = (e: BaseSyntheticEvent<HTMLSelectElement>) => {
-        const id = e.target[e.target.selectedIndex].id;
-        const name = e.target[e.target.selectedIndex].value;
+        const id = e.target.id;
+        const name = e.target.innerHTML;
         if (!id || !name) return;
         else {
+            clearErrors("preferredSports");
             const itemExists = chipsArray.find(
                 (item: SelectOptionChipsInterface) => item.id === id
             );
@@ -113,6 +121,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                         )}
                     >
                         <h2>Player Registration Form</h2>
+
                         {/****** NAME, DOB ******/}
                         <InputTextAndEmail
                             register={register}
@@ -124,7 +133,11 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                         />
                         <InputTextAndEmail
                             register={register}
-                            errors={errors.dob?.message || ""}
+                            errors={
+                                customFieldError
+                                    ? customFieldError
+                                    : errors.dob?.message || ""
+                            }
                             label="DOB"
                             id="dob"
                             errorMsg="* Please enter your DOB"
@@ -172,40 +185,20 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                         {/****** E-MAIL ENDS ******/}
 
                         {/****** PREFERRED SPORTS ******/}
-                        <StyledSelectDiv
-                            error={errors?.preferredSports ? "yes" : ""}
-                        >
-                            <label>Preferred Sports</label>
-                            <ChipsContainer />
-                            <div>
-                                <select
-                                    {...register("preferredSports", {
-                                        required: "* This field is required",
-                                        onChange: (e) => handleSelect(e),
-                                    })}
-                                >
-                                    <option disabled></option>
-                                    {data ? (
-                                        data?.data.map((item: any) => (
-                                            <option
-                                                key={item._id}
-                                                id={item._id}
-                                                value={item.name}
-                                            >
-                                                {item.name}
-                                            </option>
-                                        ))
-                                    ) : (
-                                        <option>Loading...</option>
-                                    )}
-                                </select>
-                                {errors && (
-                                    <p className="invalid_form_error">
-                                        {errors?.preferredSports?.message}
-                                    </p>
-                                )}
-                            </div>
-                        </StyledSelectDiv>
+                        <DropDown
+                            onClickFunc={handleSelect}
+                            array={data?.data}
+                            errors={errors?.preferredSports}
+                            register={register}
+                            label="Preferred Sports"
+                            registerWith="preferredSports"
+                            errorMsg="* This field is required"
+                        />
+                        {errors?.preferredSports && (
+                            <p className="invalid_form_error">
+                                {errors?.preferredSports?.message}
+                            </p>
+                        )}
                         {/****** PREFERRED SPORTS ENDS ******/}
 
                         <ButtonCustom
