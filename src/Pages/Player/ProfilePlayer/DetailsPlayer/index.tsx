@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { useSelector } from "react-redux";
 import { NavLink } from "react-router-dom";
 import { Outlet, useLocation, useNavigate } from "react-router";
 
@@ -8,23 +9,29 @@ import {
     ProfileProgressDiv,
 } from "./style";
 import Paths from "../../../../utils/Paths";
-import Loader from "../../../../Components/Loader";
-import ButtonCustom from "../../../../Components/ButtonCustom";
+import { SelectorInterface } from "../../../..";
 import playerProfile from "../../../../Assets/playerProfile.webp";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
+
+import Loader from "../../../../Components/Loader";
+import ButtonCustom from "../../../../Components/ButtonCustom";
 import ProfileTabination from "../../../../Components/ProfileTabination";
 
 function DetailsPlayer() {
     const navigate = useNavigate();
     const urlLocation = useLocation();
+    const selector = useSelector((store: SelectorInterface) => store);
 
     const progressValue = 60;
     const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
     const pathIsMySession =
         urlLocation.pathname === Paths.PROFILE + "/" + Paths.MY_SESSION;
+    const pathIsProfileDetails =
+        urlLocation.pathname === Paths.PROFILE + "/" + Paths.PERSONAL_DETAILS;
+    const data = selector.getUserDetailsSlice.userData;
 
     return (
-        <ProfilePlayerDiv addPadding={pathIsProfile}>
+        <ProfilePlayerDiv addPadding={pathIsProfileDetails}>
             <header>
                 <div>
                     <div>
@@ -36,9 +43,10 @@ function DetailsPlayer() {
                 </div>
 
                 <div>
-                    <h1>Rahul</h1>
+                    <h1>{data.fullName}</h1>
                     <p>Football Player</p>
-                    {pathIsProfile ? (
+
+                    {!pathIsProfileDetails && (
                         <ProfileProgressDiv>
                             <div className="profile-progress-value">
                                 <p>{progressValue}%</p>
@@ -58,7 +66,9 @@ function DetailsPlayer() {
                                 onClick={() => navigate(Paths.PERSONAL_DETAILS)}
                             />
                         </ProfileProgressDiv>
-                    ) : (
+                    )}
+
+                    {pathIsProfileDetails && (
                         <CompleteProfileDiv>
                             <NavLink replace to={Paths.PERSONAL_DETAILS}>
                                 personal details
@@ -74,14 +84,16 @@ function DetailsPlayer() {
                 </div>
             </header>
 
-            <ProfileTabination
-                path1={Paths.PROFILE}
-                path2={Paths.MY_SESSION}
-                link1="profile"
-                link2="my session"
-                addActive1={pathIsProfile}
-                addActive2={pathIsMySession}
-            />
+            {pathIsProfileDetails ? null : (
+                <ProfileTabination
+                    path1={Paths.PROFILE}
+                    path2={Paths.MY_SESSION}
+                    link1="profile"
+                    link2="my session"
+                    addActive1={pathIsProfile}
+                    addActive2={pathIsMySession}
+                />
+            )}
 
             <Suspense fallback={<Loader minHeight="45vh" />}>
                 <Outlet />

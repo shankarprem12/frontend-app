@@ -1,5 +1,7 @@
+import { useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 
+import { SelectorInterface } from "../../../../..";
 import { RadioButtonDiv, PersonalDetailSection } from "./style";
 import { PlayerPersonalDetailsInterface } from "./PersonalDetailsPlayer";
 
@@ -8,33 +10,37 @@ import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputWithTypeFile from "../../../../../Components/InputWithTypeFile";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 
-const defaultValues: PlayerPersonalDetailsInterface = {
-    fullName: "",
-    dob: "",
-    gender: "",
-    email: "",
-    idProof: {
-        name: "",
-        file: "",
-    },
-    goals: "",
-    pastInjuries: {
-        answer: "",
-        description: "",
-    },
-    pastHealthIssues: {
-        answer: "",
-        description: "",
-    },
-    vaccination: {
-        answer: "",
-        file: null,
-    },
-};
-
 function PersonalDetailsPlayer() {
+    const selector = useSelector((store: SelectorInterface) => store);
+    const data = selector.getUserDetailsSlice.userData;
+    const a = data.dob.substring(0, 10).split("-").reverse();
+    const newDate = `${a[0] + "/" + a[1] + "/" + a[2]}`;
+
+    const defaultValues: PlayerPersonalDetailsInterface = {
+        fullName: data.fullName,
+        dob: newDate,
+        gender: data.gender,
+        email: data.email,
+        idProof: {
+            name: "",
+            file: "",
+        },
+        goals: "",
+        pastInjuries: {
+            answer: "",
+            description: "",
+        },
+        pastHealthIssues: {
+            answer: "",
+            description: "",
+        },
+        vaccination: {
+            answer: "",
+            file: null,
+        },
+    };
+
     const {
-        reset,
         watch,
         register,
         handleSubmit,
@@ -168,7 +174,7 @@ function PersonalDetailsPlayer() {
                         label="GOALS"
                         id="goals"
                         errorMsg="* Please enter your goals"
-                        type="number"
+                        type="text"
                     />
                     {/****** GOALS ENDS ******/}
 

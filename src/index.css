@@ -56,7 +56,7 @@ main {
     --all-hero-height: 50vh;
 }
 
-::-webkit-scrollbar {
+/* ::-webkit-scrollbar {
     width: 8px;
     background: var(--color-congrats);
     border-radius: 12px;
@@ -64,7 +64,7 @@ main {
 ::-webkit-scrollbar-thumb {
     background: #888;
     border-radius: 20px;
-}
+} */
 
 .invalid_form_error {
     color: red;

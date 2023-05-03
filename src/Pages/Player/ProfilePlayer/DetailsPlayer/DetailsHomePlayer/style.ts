@@ -13,6 +13,7 @@ export const DetailsSection = styled.section`
         h2 {
             font-weight: var(--font500);
             font-size: 2rem;
+            text-transform: capitalize;
         }
 
         p {

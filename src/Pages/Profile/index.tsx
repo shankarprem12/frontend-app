@@ -1,14 +1,35 @@
 import { useSelector } from "react-redux";
+
+import Urls from "../../utils/Urls";
 import { SelectorInterface } from "../..";
+import Loader from "../../Components/Loader";
 import CoachProfile from "../Coach/ProfileCoach";
 import PlayerProfile from "../Player/ProfilePlayer";
+import { useGetUserDetailsQuery } from "../../Redux/Api/api";
 
 function Profile() {
     const selector = useSelector((store: SelectorInterface) => store);
-
     const isCoach = selector.authSlice.userType === "coach";
 
-    return <>{isCoach ? <CoachProfile /> : <PlayerProfile />}</>;
+    const getUserDataReqObj = {
+        url: isCoach ? Urls.GET_COACH_DETAILS : Urls.GET_PLAYER_DETAILS,
+        headers: {
+            Authorization: `Bearer ${selector.authSlice.userAccessToken}`,
+        },
+    };
+    const { isLoading } = useGetUserDetailsQuery(getUserDataReqObj);
+
+    return (
+        <>
+            {isLoading ? (
+                <Loader />
+            ) : isCoach ? (
+                <CoachProfile />
+            ) : (
+                <PlayerProfile />
+            )}
+        </>
+    );
 }
 
 export default Profile;

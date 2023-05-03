@@ -38,6 +38,14 @@ export const api = createApi({
                 body: data.body,
             }),
         }),
+
+        getUserDetails: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+                headers: data.headers,
+            }),
+        }),
     }),
 });
 
@@ -46,4 +54,5 @@ export const {
     useUserSignUpAndLoginMutation,
     useGetAllSportsQuery,
     useRegisterPlayerMutation,
+    useGetUserDetailsQuery,
 } = api;

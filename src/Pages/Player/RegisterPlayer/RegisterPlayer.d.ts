@@ -3,5 +3,5 @@ export interface RegisterPlayerInterface {
     dob: string;
     email: string;
     gender: string;
-    preferredSports: string[];
+    preferredSports: string;
 }

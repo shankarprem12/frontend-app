@@ -18,7 +18,13 @@ const authSlice: Slice = createSlice({
     name: "authReducer",
     initialState,
     reducers: {
-        logoutAction: (): AuthInterface => initialState,
+        logoutAction: (state) => {
+            state.userType = "";
+            state.userMobileNo = "";
+            state.userAccessToken = "";
+            state.userFirebaseToken = "";
+            state.isUserRegistered = false;
+        },
 
         storeUserFirebaseToken: (state, action) => {
             setUserAuthDetailsInLocalStorage(

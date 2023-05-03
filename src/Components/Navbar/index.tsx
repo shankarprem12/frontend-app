@@ -20,10 +20,10 @@ function Navbar() {
 
     const [top, setTop] = useState(true);
 
-    const welcomePage = urlLocation.pathname === "/welcome";
-    const otpPage = urlLocation.pathname === "/authentication/otp";
-    const registrationPage = urlLocation.pathname === "/registration";
-    const authenticationPage = urlLocation.pathname === "/authentication";
+    const isCoach = selector.authSlice.userType === "coach";
+    const welcomePage = urlLocation.pathname === Paths.WELCOME;
+    const registrationPage = urlLocation.pathname === Paths.REGISTRATION;
+    const authenticationPage = urlLocation.pathname === Paths.AUTHENTICATION;
 
     const userAccessToken = selector.authSlice.userAccessToken;
 
@@ -41,12 +41,15 @@ function Navbar() {
     return (
         <NavbarMainHeader top={!top}>
             <nav>
-                <img onClick={() => navigate("/")} src={mainLogo} alt="logo" />
+                <img
+                    onClick={() =>
+                        isCoach ? navigate(Paths.PROFILE) : navigate("/")
+                    }
+                    src={mainLogo}
+                    alt="logo"
+                />
 
-                {!welcomePage &&
-                !otpPage &&
-                !registrationPage &&
-                !authenticationPage ? (
+                {!welcomePage && !registrationPage && !authenticationPage ? (
                     <>
                         <SearchBar />
                         <div className="location-get-started">

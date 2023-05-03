@@ -89,6 +89,7 @@ export const loopThroughObject = (object: any) => {
 
 // TO CHECK IF ENTERED DATE IS NOT A FUTURE DATE
 export const checkFutureDate = (dob: string) => {
+    if (!dob) return;
     const today = new Date().getTime();
     const userDobArr = dob.split("/");
     const a = new Date(
