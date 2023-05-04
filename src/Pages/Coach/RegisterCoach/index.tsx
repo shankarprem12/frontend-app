@@ -97,7 +97,7 @@ function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
 
     const handlePlaceChanged = () => {
         // @ts-ignore
-        const [place] = inputRef.current.getPlaces();
+        const [place] = inputRef?.current?.getPlaces();
         if (place) {
             const locationObj = {
                 formattedAddress: place.formatted_address,

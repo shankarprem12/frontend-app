@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import RPI from "react-phone-input-2";
 import { useNavigate } from "react-router-dom";
-import { Controller, useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 
 import "react-phone-input-2/lib/style.css";
@@ -19,24 +18,21 @@ import {
 import Paths from "../../../utils/Paths";
 import { SelectorInterface } from "../../..";
 import Loader from "../../../Components/Loader";
-import { SignUpPhoneInputInterface } from "./AuthPhone";
 import ButtonCustom from "../../../Components/ButtonCustom";
-
-const defaultValues: SignUpPhoneInputInterface = {
-    telNumber: "",
-};
 
 export let confirmObj: any;
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
-const ReactPhoneInput = RPI.default ? RPI.default : RPI;
+const ReactPhoneInput = (RPI as any).default ? (RPI as any).default : RPI;
 
 function SignUpPhone({ setIsNumberEntered }: any) {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const [isLoading, setIsLoading] = useState<boolean>(false);
     const selector = useSelector((store: SelectorInterface) => store);
+
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [phoneNumber, setPhoneNumber] = useState<string>("");
+    const [errorState, setErrorState] = useState<boolean>(false);
+    const [errorStateSecond, setErrorStateSecond] = useState<boolean>(false);
 
     const isUserRegistered = selector.authSlice.isUserRegistered;
 
@@ -49,22 +45,35 @@ function SignUpPhone({ setIsNumberEntered }: any) {
         }
     };
 
-    const onSubmit = async (data: SignUpPhoneInputInterface) => {
+    const handleFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (phoneNumber.length < 12) {
+            setErrorState(true);
+            return;
+        }
         setIsLoading(true);
+        const number = `+${phoneNumber.substring(
+            0,
+            2
+        )}${SPACE_BAR}${phoneNumber.substring(2, 7)}-${phoneNumber.substring(
+            7,
+            12
+        )}`;
+
         try {
             const response = await setUpRecaptcha(
                 "recaptcha-container",
-                data.telNumber
+                number
             );
             confirmObj = response;
             if (response?.verificationId) {
-                dispatch(storeUserMobileNo(data.telNumber));
+                dispatch(storeUserMobileNo(number));
                 openSnackbarFunction(
                     dispatch,
                     "OTP sent to your device",
                     "info"
                 );
-                reset(defaultValues);
+                setErrorState(false);
                 setIsLoading(false);
                 grecaptcha.reset();
                 setIsNumberEntered(true);
@@ -85,13 +94,17 @@ function SignUpPhone({ setIsNumberEntered }: any) {
         }
     };
 
-    const {
-        register,
-        handleSubmit,
-        reset,
-        control,
-        formState: { errors },
-    } = useForm<SignUpPhoneInputInterface>({ defaultValues });
+    const handlePhoneNoChange = (phoneNumber: string) => {
+        const len = phoneNumber.length;
+        if (errorState && len < 12) {
+            setErrorStateSecond(false);
+        } else if (len === 12) {
+            setErrorStateSecond(true);
+        } else if (errorStateSecond && len < 12) {
+            setErrorStateSecond(false);
+        }
+        setPhoneNumber(phoneNumber);
+    };
 
     return (
         <>
@@ -100,42 +113,28 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                 <Loader />
             ) : (
                 <SectionWrapper>
-                    <SignUpPhoneDiv error={errors.telNumber?.message || ""}>
+                    <SignUpPhoneDiv
+                        error={errorState && !errorStateSecond ? "string" : ""}
+                    >
                         <h1>{isUserRegistered ? "Login" : "Sign Up"}</h1>
-                        <form
-                            onSubmit={handleSubmit(
-                                (data: SignUpPhoneInputInterface) =>
-                                    onSubmit(data)
-                            )}
-                        >
+                        <form onSubmit={handleFormSubmit}>
                             <header>
                                 <h2>Enter your phone number!</h2>
-                                <Controller
-                                    control={control}
-                                    name="telNumber"
-                                    render={({ field: { ref, ...field } }) => (
-                                        <ReactPhoneInput
-                                            {...field}
-                                            inputProps={{
-                                                ...register("telNumber", {
-                                                    required:
-                                                        "* Please enter your mobile number !",
-                                                    validate: (value) =>
-                                                        /\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d\W*\d$/.test(
-                                                            value as string
-                                                        ) ||
-                                                        "* Mobile number must have 10 digits !",
-                                                }),
-                                            }}
-                                            placeholder="Enter your number"
-                                            country={"in"}
-                                            onlyCountries={["in"]}
-                                            countryCodeEditable={false}
-                                        />
-                                    )}
+                                <ReactPhoneInput
+                                    placeholder="Enter your number"
+                                    country={"in"}
+                                    onlyCountries={["in"]}
+                                    value={phoneNumber}
+                                    autoFocus={true}
+                                    onChange={(phoneNumber: string) =>
+                                        handlePhoneNoChange(phoneNumber)
+                                    }
+                                    countryCodeEditable={false}
                                 />
                                 <p className="invalid_form_error">
-                                    {errors.telNumber?.message}
+                                    {errorState && !errorStateSecond
+                                        ? "* Please enter a valid number"
+                                        : null}
                                 </p>
                                 <p>
                                     A 6 digit OTP will be sent via SMS to verify
