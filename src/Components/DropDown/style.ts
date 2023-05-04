@@ -13,7 +13,7 @@ export const DropDownStyledDiv = styled.div<any>`
         position: relative;
 
         img[alt="drop-arrow"] {
-            width: 12px;
+            width: 10px;
             position: absolute;
             right: 10px;
             top: 50%;
@@ -25,7 +25,7 @@ export const DropDownStyledDiv = styled.div<any>`
             height: 36px;
             padding-left: 0.5rem;
             caret-color: transparent;
-            
+
             :focus {
                 border: var(--color-input-border);
                 outline: var(--color-input-border);
@@ -35,14 +35,14 @@ export const DropDownStyledDiv = styled.div<any>`
 
     div.dropdown-list {
         position: absolute;
-        top: 105%;
+        top: 104%;
         left: 50%;
         transform: translateX(-50%);
         width: 100%;
         background: white;
         border-radius: 12px;
         padding: 10px 0;
-        box-shadow: 0 0 5px 1px gray;
+        box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.16);
         font-size: 14px;
         max-height: 150px;
         cursor: default;
@@ -51,7 +51,7 @@ export const DropDownStyledDiv = styled.div<any>`
         p {
             padding: 2px 10px;
             :hover {
-                background: var(--color-input-border);
+                background: var(--color-third);
             }
         }
     }

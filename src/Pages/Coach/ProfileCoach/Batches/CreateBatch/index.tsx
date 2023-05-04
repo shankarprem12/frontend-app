@@ -81,7 +81,7 @@ function CreateBatch() {
         formState: { errors },
     } = useForm<CreateBatchInterface>({ defaultValues });
 
-    // ASK USER FOR CONFIRMATION BEFORE PAGE RELOAD
+    // ASK USER FOR CONFIRMATION BEFORE PAGE RELOAD IF ANY FIELD IS FILLED
     useEffect(() => {
         if (checkIsFieldsDirty()) {
             window.addEventListener("beforeunload", handleBeforeUnload);

@@ -1,10 +1,12 @@
 #!/bin/bash
 . "$(dirname -- "$0")/_/husky.sh"
+
 #regex to validate commit message
-regex="\((fix|update|style|refactor|feat)\)\[SPOR-[0-9]{2,4}\]:"
+regex="\((fix|update|style|refactor|feat)\)\[(SPOR-[0-9]{2,4}(, ?SPOR-[0-9]{2,4})*)\]:"
 
 # Get the commit-msg from stdin
 commit_msg="$(cat $1)"
+
 # Check if the message matches the regex
 if ! [[ $commit_msg =~ $regex ]]; then
  echo $commit_msg

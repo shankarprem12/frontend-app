@@ -4,8 +4,8 @@ import { useSelector } from "react-redux";
 import { SelectorInterface } from "../..";
 import { DropDownStyledDiv } from "./style";
 import ChipsContainer from "../ChipsContainer";
-import selectArrowDown from "../../Assets/selectArrowDown.svg";
 import { DropDownPropsInterface } from "./DropDown";
+import selectArrowDown from "../../Assets/selectArrowDown.svg";
 
 function DropDown({
     array,
@@ -33,7 +33,7 @@ function DropDown({
                         onKeyDown={() => {
                             return;
                         }}
-                        value={lastElement?.name}
+                        value={lastElement ? lastElement?.name : ""}
                         {...register(registerWith, {
                             required: errorMsg,
                         })}
