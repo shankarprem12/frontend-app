@@ -8,5 +8,4 @@ export interface KycCoachInterface {
     coachBankName: string;
     coachAccountNumber: string;
     coachPanCard: null | File;
-    coachVaccinationCertificate: null | File;
 }

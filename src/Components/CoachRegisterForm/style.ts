@@ -1,11 +1,11 @@
 import styled from "styled-components";
 
-export const RegisterUserForm = styled.form`
+export const CoachRegForm = styled.form<any>`
+    padding: ${({ token }) => (token ? 0 : "1.5rem 2rem")};
+    margin: 80px 0 8rem;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    padding: 1.5rem 2rem;
-    margin: 80px 0 8rem;
+    gap: ${({ token }) => (token ? 0 : "1.5rem")};
 
     h2 {
         text-align: center;
@@ -28,7 +28,7 @@ export const RegisterUserForm = styled.form`
     > div.player_form_radio {
         gap: 30px;
         flex-direction: row;
-        margin-top: -0.8rem;
+        margin-top: ${({ token }) => (token ? 0 : "-1.5rem")};
 
         > div {
             flex-direction: row-reverse;

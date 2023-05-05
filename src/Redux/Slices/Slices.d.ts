@@ -23,4 +23,5 @@ export interface SelectOptionInterface {
 
 export interface GetUserDetailsInterface {
     userData: any;
+    allSports: any[];
 }

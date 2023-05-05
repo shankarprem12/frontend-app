@@ -47,7 +47,7 @@ function DropDown({
 
                 {show ? (
                     <div className="dropdown-list">
-                        {array ? (
+                        {array.length ? (
                             array?.map((item: any) => (
                                 <p
                                     key={item._id}

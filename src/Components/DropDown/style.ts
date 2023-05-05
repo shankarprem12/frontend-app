@@ -34,6 +34,7 @@ export const DropDownStyledDiv = styled.div<any>`
     }
 
     div.dropdown-list {
+        z-index: 10;
         position: absolute;
         top: 104%;
         left: 50%;

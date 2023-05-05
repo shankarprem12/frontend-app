@@ -47,6 +47,7 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
             h1 {
                 font-size: 1.5rem;
                 font-weight: var(--font600);
+                text-transform: capitalize;
             }
 
             > p {
