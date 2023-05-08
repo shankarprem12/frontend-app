@@ -35,6 +35,7 @@ export const TooltipDiv = styled.div<any>`
         visibility: ${({ show }) => (show ? "visible" : "hidden")};
         opacity: ${({ show }) => (show ? 0.8 : 0)};
         transition: 200ms ease;
+        border: 1px solid var(--profile-button-hover);
         font-size: 11px;
     }
 `;
