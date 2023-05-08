@@ -90,7 +90,6 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
     };
 
     const handlePersonalDetailsSubmit = (data: any) => {
-        console.log("data", data);
         navigate(Paths.PROFILE + "/" + Paths.KYC_DETAILS);
     };
 
@@ -201,7 +200,7 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
             {/****** SPORTS EXPERTISE ******/}
             <DropDown
                 onClickFunc={handleSelect}
-                array={data}
+                dropdownOptions={data}
                 errors={errors?.sportsExperties}
                 register={register}
                 registerWith="sportsExperties"

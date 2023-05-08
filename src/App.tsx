@@ -9,7 +9,6 @@ import { useGetAllSportsQuery } from "./Redux/Api/api";
 
 import Loader from "./Components/Loader";
 import Navbar from "./Components/Navbar";
-import LogoutModal from "./Components/Logout";
 import SnackbarComponent from "./Components/SnackbarComponent";
 
 function App() {
@@ -28,7 +27,6 @@ function App() {
                     {userAccessToken ? <LoggedInRoute /> : <LoggedOutRoute />}
                 </Suspense>
             </main>
-            <LogoutModal />
         </>
     );
 }

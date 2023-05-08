@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
+import Tooltip from "../Tooltip";
 import Paths from "../../utils/Paths";
 import { SelectorInterface } from "../..";
 import { ProfileIconsContainer } from "./style";
@@ -10,7 +11,6 @@ import userProfile from "../../Assets/userProfile.webp";
 import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
 import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
 import { setShowModal } from "../../Redux/Slices/ModalSlice";
-import Tooltip from "../Tooltip";
 
 function ProfileButton({ top }: any) {
     const ref = useRef(null);

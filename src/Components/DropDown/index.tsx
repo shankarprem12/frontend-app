@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useSelector } from "react-redux";
+import { ClickAwayListener } from "@mui/base";
 
 import { SelectorInterface } from "../..";
 import { DropDownStyledDiv } from "./style";
@@ -8,7 +9,7 @@ import { DropDownPropsInterface } from "./DropDown";
 import selectArrowDown from "../../Assets/selectArrowDown.svg";
 
 function DropDown({
-    array,
+    dropdownOptions,
     errors,
     label,
     errorMsg,
@@ -23,19 +24,6 @@ function DropDown({
     const chipsArray = selector.selectOptionSlice.array;
     const lastElement = chipsArray.slice(-1)[0];
 
-    useEffect(() => {
-        const handleClickOutside = (event: any) => {
-            // @ts-ignore
-            if (ref.current && !ref.current.contains(event.target)) {
-                setShow(false);
-            }
-        };
-        document.addEventListener("click", handleClickOutside);
-        return () => {
-            document.removeEventListener("click", handleClickOutside);
-        };
-    }, []);
-
     return (
         <>
             <DropDownStyledDiv errors={errors} ref={ref}>
@@ -43,9 +31,10 @@ function DropDown({
                 <ChipsContainer />
                 <div
                     className="select-type-input"
-                    onClick={() => setShow(!show)}
+                    onClick={() => setShow((prev) => !prev)}
                 >
                     <input
+                        autoComplete="off"
                         onKeyDown={() => {
                             return;
                         }}
@@ -57,25 +46,27 @@ function DropDown({
                     <img src={selectArrowDown} alt="drop-arrow" />
                 </div>
 
-                {show ? (
-                    <div className="dropdown-list">
-                        <div>
-                            {array.length ? (
-                                array?.map((item: any) => (
-                                    <p
-                                        key={item._id}
-                                        id={item._id}
-                                        onClick={(e) => onClickFunc(e)}
-                                    >
-                                        {item.name}
-                                    </p>
-                                ))
-                            ) : (
-                                <p>Loading...</p>
-                            )}
+                {show && (
+                    <ClickAwayListener onClickAway={() => setShow(false)}>
+                        <div className="dropdown-list">
+                            <div>
+                                {dropdownOptions.length ? (
+                                    dropdownOptions?.map((item: any) => (
+                                        <p
+                                            key={item._id}
+                                            id={item._id}
+                                            onClick={(e) => onClickFunc(e)}
+                                        >
+                                            {item.name}
+                                        </p>
+                                    ))
+                                ) : (
+                                    <p>Loading...</p>
+                                )}
+                            </div>
                         </div>
-                    </div>
-                ) : null}
+                    </ClickAwayListener>
+                )}
             </DropDownStyledDiv>
         </>
     );
