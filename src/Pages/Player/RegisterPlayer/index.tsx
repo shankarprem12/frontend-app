@@ -189,7 +189,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                         {/****** PREFERRED SPORTS ******/}
                         <DropDown
                             onClickFunc={handleSelect}
-                            array={data?.data}
+                            dropdownOptions={data?.data}
                             errors={errors?.preferredSports}
                             register={register}
                             label="Preferred Sports"

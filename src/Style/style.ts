@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import BreakPoints from "../utils/MediaBreakPoints";
 import { SignUpStyledInterface } from "../Pages/Auth/AuthPhone/AuthPhone";
 
 export const SectionWrapper = styled.section`
@@ -44,30 +43,5 @@ export const StyledInputDiv = styled.div<SignUpStyledInterface>`
                     ? "1px solid transparent !important"
                     : "1px solid var(--color-primary) !important"};
         }
-    }
-`;
-
-export const Container = styled.div`
-    max-width: 100%;
-    margin: auto;
-
-    @media (min-width: ${BreakPoints.MEDIA_SM}) {
-        max-width: ${BreakPoints.MEDIA_SM};
-    }
-
-    @media (min-width: ${BreakPoints.MEDIA_MD}) {
-        max-width: ${BreakPoints.MEDIA_MD};
-    }
-
-    @media (min-width: ${BreakPoints.MEDIA_LG}) {
-        max-width: ${BreakPoints.MEDIA_LG};
-    }
-
-    @media (min-width: ${BreakPoints.MEDIA_XL}) {
-        max-width: ${BreakPoints.MEDIA_XL};
-    }
-
-    @media (min-width: ${BreakPoints.MEDIA_XXL}) {
-        max-width: ${BreakPoints.MEDIA_XXL};
     }
 `;

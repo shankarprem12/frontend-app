@@ -1,0 +1,105 @@
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
+
+import Box from "@mui/material/Box";
+import Modal from "@mui/material/Modal";
+import Typography from "@mui/material/Typography";
+
+import Loader from "../Loader";
+import Urls from "../../utils/Urls";
+import { SelectorInterface } from "../..";
+import close from "../../Assets/close.svg";
+import { openSnackbarFunction } from "../../global";
+import { CloseImage, LogoutButton, customStyle } from "./style";
+
+import { useUserLogOutMutation } from "../../Redux/Api/api";
+import { logoutAction } from "../../Redux/Slices/AuthSlice";
+import { setShowModal } from "../../Redux/Slices/ModalSlice";
+import { emptyUserData } from "../../Redux/Slices/GetUserDetails";
+
+export default function LogoutModal() {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const selector = useSelector((store: SelectorInterface) => store);
+    const showModal = selector.modalSlice.showModal;
+
+    const [userLogOut] = useUserLogOutMutation();
+    const userAccessToken = selector.authSlice.userAccessToken;
+    const [loading, setLoading] = useState<boolean>(false);
+
+    const handleLogout = async () => {
+        setLoading(true);
+        const reqObject = {
+            url: Urls.USER_LOGOUT,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+        };
+        try {
+            const response: any = await userLogOut(reqObject).unwrap();
+            if (!response.success && response.status != 200) return;
+            openSnackbarFunction(
+                dispatch,
+                "Logged out successfully",
+                "success"
+            );
+            setLoading(false);
+            localStorage.removeItem("userAuthDetails");
+            dispatch(logoutAction(""));
+            dispatch(setShowModal(false));
+            dispatch(emptyUserData(""));
+            navigate("/");
+        } catch (error: any) {
+            console.log(error);
+            if (error.status === 401) {
+                openSnackbarFunction(
+                    dispatch,
+                    String(error.data.message),
+                    "error"
+                );
+            } else {
+                openSnackbarFunction(dispatch, String(error), "error");
+            }
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div>
+            <Modal
+                open={showModal}
+                onClose={() => dispatch(setShowModal(false))}
+                aria-labelledby="modal-modal-title"
+                aria-describedby="modal-modal-description"
+            >
+                <Box sx={customStyle}>
+                    <CloseImage
+                        src={close}
+                        alt="close"
+                        onClick={() => dispatch(setShowModal(false))}
+                    />
+                    <Typography
+                        id="modal-modal-title"
+                        variant="h6"
+                        component="h2"
+                        sx={{
+                            mb: "1.5rem",
+                            fontFamily: "var(--font-poppins)",
+                            fontSize: "1.2rem",
+                        }}
+                    >
+                        Are you sure you want to logout?
+                    </Typography>
+                    <LogoutButton onClick={handleLogout} disabled={loading}>
+                        {loading ? (
+                            <Loader color="inherit" minHeight="20px" />
+                        ) : (
+                            "Continue"
+                        )}
+                    </LogoutButton>
+                </Box>
+            </Modal>
+        </div>
+    );
+}

@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { BaseSyntheticEvent, useEffect, useRef, useState } from "react";
 import { LoadScript, StandaloneSearchBox } from "@react-google-maps/api";
@@ -7,6 +8,7 @@ import {
     storeDeleteSelectItem,
     storeSelectOptionValue,
 } from "../../Redux/Slices/SelectOption";
+import Paths from "../../utils/Paths";
 import { CoachRegForm } from "./style";
 import { SelectorInterface } from "../..";
 import { StyledInputDiv } from "../../Style/style";
@@ -40,6 +42,7 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
     }, []);
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const inputRef = useRef<HTMLInputElement>();
     const selector = useSelector((store: SelectorInterface) => store);
     const [userSignUpAndLogin] = useUserSignUpAndLoginMutation();
@@ -86,6 +89,10 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
         }
     };
 
+    const handlePersonalDetailsSubmit = (data: any) => {
+        navigate(Paths.PROFILE + "/" + Paths.KYC_DETAILS);
+    };
+
     const onSubmit = async (data: RegisterCoachInterface, e: any) => {
         e.stopPropagation();
         if (customFieldError) return;
@@ -108,7 +115,7 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
                 dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
             };
             userAccessToken
-                ? console.log("submitData", submitData) // NEED TO INTEGRATE EDIT API FUNCTION HERE
+                ? handlePersonalDetailsSubmit(submitData) // NEED TO INTEGRATE EDIT API FUNCTION HERE
                 : userFormSubmit({
                       role: "coach",
                       reset,
@@ -193,7 +200,7 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
             {/****** SPORTS EXPERTISE ******/}
             <DropDown
                 onClickFunc={handleSelect}
-                array={data}
+                dropdownOptions={data}
                 errors={errors?.sportsExperties}
                 register={register}
                 registerWith="sportsExperties"
@@ -239,7 +246,7 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
                     label="Experience"
                     id="experience"
                     errorMsg="* Please enter your Experience"
-                    type="text"
+                    type="number"
                 />
                 // ****** EXPERIENCE ENDS ******
             )}
@@ -284,7 +291,7 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
 
             <ButtonCustom
                 type="submit"
-                name="continue"
+                name="save"
                 padding="8px"
                 disabled={false}
                 applyWidth={false}

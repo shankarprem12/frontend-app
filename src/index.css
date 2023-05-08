@@ -8,9 +8,17 @@
     list-style: none;
     font-family: var(--fontPoppins);
 }
+*::selection {
+    color: white;
+    background: var(--color-primary);
+}
 
 main {
     position: relative;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 :root {
@@ -52,8 +60,8 @@ main {
     --font900: 900;
 
     --card-width: 450px;
-    --padding-top: 100px;
-    --all-hero-height: 50vh;
+    --padding-top-right-left: 100px 60px;
+    --all-hero-height: 55vh;
 }
 
 ::-webkit-scrollbar {

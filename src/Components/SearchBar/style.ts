@@ -1,41 +1,42 @@
 import styled from "styled-components";
 import searchIcon from "../../Assets/searchIcon.svg";
 
-export const StyledSearchBar = styled.div`
+export const StyledSearchBar = styled.div<any>`
     width: 60%;
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
 
     img {
-        transform: translateX(-100%);
+        position: absolute;
+        right: 0;
         padding: 9px 10px;
         cursor: pointer;
     }
 
     input[type="search"] {
-        width: 60%;
-        color: var(--color-primary);
+        width: 100%;
+        color: black;
         text-transform: capitalize;
         padding: 10px 10px 10px 45px;
         outline: none;
         margin-bottom: 0;
         border-radius: 8px;
-        transition: 100ms ease;
-        border: 1.5px solid transparent;
-        background: url(${searchIcon}) 10px center no-repeat
-            var(--color-search-input);
+        transition: 400ms ease;
+        border: 1.5px solid ${({ top }) => (top ? "white" : "black")};
+        background: url(${searchIcon}) 10px center no-repeat white;
 
         ::placeholder {
-            color: var(--color-third);
+            color: black;
             font-weight: var(--font300);
         }
         :-ms-input-placeholder {
-            color: var(--color-third);
+            color: black;
             font-weight: var(--font300);
         }
         ::-ms-input-placeholder {
-            color: var(--color-third);
+            color: black;
             font-weight: var(--font300);
         }
         :focus {

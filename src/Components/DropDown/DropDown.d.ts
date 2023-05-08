@@ -1,5 +1,5 @@
 export interface DropDownPropsInterface {
-    array: any[];
+    dropdownOptions: any[];
     errors: any;
     label: string;
     register: any;

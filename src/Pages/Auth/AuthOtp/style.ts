@@ -46,6 +46,11 @@ export const SignUpOtpDiv = styled.div`
         .hrsMPD {
             margin-left: 0.8rem;
         }
+
+        .MuiCircularProgress-indeterminate {
+            width: 1rem !important;
+            height: 1rem !important;
+        }
     }
 
     input[type="number"]:disabled {

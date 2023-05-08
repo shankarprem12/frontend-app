@@ -3,7 +3,7 @@ import rupeeSymbol from "../../../../../Assets/rupeeSymbol.svg";
 import { BatchTimeDivStyledInterface } from "./CreateBatch";
 
 export const CreateBatchStyledSection = styled.section`
-    padding: var(--padding-top) 60px 60px;
+    padding: var(--padding-top-right-left) 60px;
 
     header {
         h1 {

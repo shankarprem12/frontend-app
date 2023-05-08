@@ -4,8 +4,10 @@ import Paths from "../utils/Paths";
 
 const Auth = lazy(() => import("../Pages/Auth"));
 const Home = lazy(() => import("../Pages/Home"));
+const About = lazy(() => import("../Pages/About"));
 const Sports = lazy(() => import("../Pages/Sports"));
 const Welcome = lazy(() => import("../Pages/Welcome"));
+const HowItWorks = lazy(() => import("../Pages/HowItWorks"));
 const Registration = lazy(() => import("../Pages/Registration"));
 const PlayerToCoach = lazy(() => import("../Pages/PlayerToCoach"));
 const AboutCoach = lazy(() => import("../Pages/PlayerToCoach/AboutCoach"));
@@ -24,6 +26,14 @@ function LoggedOutRoute() {
                 {
                     index: true,
                     element: <Home />,
+                },
+                {
+                    path: Paths.ABOUT_US,
+                    element: <About />,
+                },
+                {
+                    path: Paths.HOW_IT_WORKS,
+                    element: <HowItWorks />,
                 },
                 {
                     path: Paths.WELCOME,

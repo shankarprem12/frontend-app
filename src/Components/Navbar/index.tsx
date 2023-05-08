@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Container } from "@mui/material";
 
 import SearchBar from "../SearchBar";
 import { SelectorInterface } from "../..";
@@ -9,7 +10,6 @@ import ButtonCustom from "../ButtonCustom";
 import ProfileButton from "../ProfileButton";
 
 import Paths from "../../utils/Paths";
-import target from "../../Assets/target.svg";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
 
@@ -18,7 +18,7 @@ function Navbar() {
     const urlLocation = useLocation();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const [top, setTop] = useState(true);
+    const [top, setTop] = useState<boolean>(true);
 
     const isCoach = selector.authSlice.userType === "coach";
     const welcomePage = urlLocation.pathname === Paths.WELCOME;
@@ -40,31 +40,52 @@ function Navbar() {
 
     return (
         <NavbarMainHeader top={!top}>
-            <nav>
-                <img
-                    onClick={() =>
-                        isCoach ? navigate(Paths.PROFILE) : navigate("/")
-                    }
-                    src={mainLogo}
-                    alt="logo"
-                />
-
-                {!welcomePage && !registrationPage && !authenticationPage ? (
-                    <>
-                        <SearchBar />
-                        <div className="location-get-started">
-                            <div className="location-select">
-                                <img src={location} alt="location" />
-                                <select name="location" id="location_dropdown">
-                                    <option value="delhi">delhi</option>
-                                    <option value="mumbai">mumbai</option>
-                                    <option value="noida">noida</option>
-                                    <option value="lucknow">lucknow</option>
-                                </select>
-                                <img src={target} alt="location" />
+            <Container>
+                <nav>
+                    <div>
+                        <img
+                            onClick={() =>
+                                isCoach
+                                    ? navigate(Paths.PROFILE)
+                                    : navigate("/")
+                            }
+                            src={mainLogo}
+                            alt="logo"
+                        />
+                        {!welcomePage &&
+                        !registrationPage &&
+                        !authenticationPage ? (
+                            <>
+                                <SearchBar top={top} />
+                                <div>
+                                    <img src={location} alt="location" />
+                                    <select
+                                        name="location"
+                                        id="location_dropdown"
+                                    >
+                                        <option value="delhi">
+                                            delhi, india
+                                        </option>
+                                        <option value="mumbai">mumbai</option>
+                                        <option value="noida">noida</option>
+                                        <option value="lucknow">lucknow</option>
+                                    </select>
+                                </div>
+                            </>
+                        ) : null}
+                    </div>
+                    {!welcomePage &&
+                    !registrationPage &&
+                    !authenticationPage ? (
+                        <div>
+                            <div>
+                                <Link to={Paths.HOW_IT_WORKS}>
+                                    How it works ?
+                                </Link>
+                                <Link to={Paths.ABOUT_US}>About us</Link>
                             </div>
                             {userAccessToken ? (
-                                <ProfileButton />
+                                <ProfileButton top={top} />
                             ) : (
                                 <ButtonCustom
                                     type="button"
@@ -77,9 +98,9 @@ function Navbar() {
                                 />
                             )}
                         </div>
-                    </>
-                ) : null}
-            </nav>
+                    ) : null}
+                </nav>
+            </Container>
         </NavbarMainHeader>
     );
 }

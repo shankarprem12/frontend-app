@@ -39,15 +39,19 @@ export const DropDownStyledDiv = styled.div<any>`
         top: 104%;
         left: 50%;
         transform: translateX(-50%);
-        width: 100%;
+        width: 101%;
         background: white;
         border-radius: 12px;
-        padding: 10px 0;
+        padding: 7px 10px 7px 0;
         box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.16);
         font-size: 14px;
         max-height: 150px;
         cursor: default;
-        overflow-y: scroll;
+        overflow: hidden;
+
+        div {
+            overflow-y: scroll;
+        }
 
         p {
             padding: 2px 10px;
