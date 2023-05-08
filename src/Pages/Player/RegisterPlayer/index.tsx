@@ -8,10 +8,10 @@ import {
 } from "../../../Redux/Api/api";
 import Urls from "../../../utils/Urls";
 import { SelectorInterface } from "../../..";
+import { RegisterPlayerForm } from "./style";
 import { SectionWrapper } from "../../../Style/style";
 import { openSnackbarFunction } from "../../../global";
 import { RegisterPlayerInterface } from "./RegisterPlayer";
-import { RegisterUserForm } from "../../Registration/style";
 import useDateValidate from "../../../Hooks/useDateValidate";
 import {
     storeDeleteSelectItem,
@@ -76,6 +76,8 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                 // @ts-ignore
                 preferredSports: sportsIdArray,
             };
+            console.log(submitData);
+
             userFormSubmit({
                 role: "player",
                 reset,
@@ -114,7 +116,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                 <Loader />
             ) : (
                 <SectionWrapper>
-                    <RegisterUserForm
+                    <RegisterPlayerForm
                         onSubmit={handleSubmit(
                             (data: RegisterPlayerInterface, e) =>
                                 onSubmit(data, e)
@@ -209,7 +211,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                             applyWidth={false}
                             fontSize="14px"
                         />
-                    </RegisterUserForm>
+                    </RegisterPlayerForm>
                 </SectionWrapper>
             )}
         </>

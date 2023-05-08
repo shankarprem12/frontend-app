@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -16,6 +16,7 @@ import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
 import Urls from "../../utils/Urls";
 
 function ProfileButton() {
+    // const ref = useRef(null);
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const [userLogOut] = useUserLogOutMutation();
@@ -26,6 +27,19 @@ function ProfileButton() {
 
     const [show, setShow] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
+
+    // useEffect(() => {
+    //     const handleClickOutside = (event: any) => {
+    //         // @ts-ignore
+    //         if (ref.current && !ref.current.contains(event.target)) {
+    //             setShow(false);
+    //         }
+    //     };
+    //     document.addEventListener("click", handleClickOutside);
+    //     return () => {
+    //         document.removeEventListener("click", handleClickOutside);
+    //     };
+    // }, []);
 
     const handleLogout = async () => {
         setLoading(true);
@@ -120,6 +134,8 @@ function ProfileButton() {
                 onClick={() => setShow(!show)}
                 src={ProfileButtonDownArrow}
                 alt="arrow"
+                id="show-more-details"
+                // ref={ref}
             />
         </ProfileIconsContainer>
     );

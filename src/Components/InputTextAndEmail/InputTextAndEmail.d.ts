@@ -3,7 +3,7 @@ export interface InputTextAndEmailInterface {
     type: string;
     label: string;
     register: any;
-    errors: string;
+    errors: any;
     errorMsg: string;
     className?: string;
     textLength?: number;

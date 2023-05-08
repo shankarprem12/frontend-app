@@ -3,6 +3,6 @@ export interface InputFileInterface {
     label?: string;
     errors: string;
     register: any;
-    errorMsg: string;
+    errorMsg: string | boolean;
     registerWith: string;
 }

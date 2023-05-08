@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 
-import Urls from "../../../../../utils/Urls";
 import { StyledInputDiv } from "../../../../../Style/style";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
 import deleteBatchDays from "../../../../../Assets/deleteBatchDays.svg";
-import { useGetAllSportsQuery } from "../../../../../Redux/Api/api";
 import {
     BatchDayAndTimeInterface,
     BatchDayInterface,
@@ -29,6 +27,7 @@ import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
+import { SelectorInterface } from "../../../../..";
 
 const defaultValues: CreateBatchInterface = {
     batchName: "",
@@ -70,7 +69,9 @@ function CreateBatch() {
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const { data } = useGetAllSportsQuery({ url: Urls.GET_SPORTS });
+    const selector = useSelector((store : SelectorInterface) => store);
+    const data = selector.getUserDetailsSlice.allSports;
+    
     const [batchDayAndTime, setBatchDayAndTime] =
         useState<BatchDayAndTimeInterface>(initialBatchDayAndTime);
 
@@ -225,7 +226,7 @@ function CreateBatch() {
                         register={register}
                         registerWith="sports"
                         errorMsg="* Please select sports"
-                        array={data?.data}
+                        array={data}
                         errors={errors.sports?.message || ""}
                     />
                 </div>

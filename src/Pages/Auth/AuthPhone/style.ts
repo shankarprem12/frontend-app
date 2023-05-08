@@ -13,7 +13,7 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     }
 
     > form {
-        padding-top: 2rem;
+        padding-top: 1rem;
 
         header {
             h2 {

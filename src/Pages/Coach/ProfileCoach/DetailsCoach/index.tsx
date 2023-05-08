@@ -12,13 +12,17 @@ import Loader from "../../../../Components/Loader";
 import ButtonCustom from "../../../../Components/ButtonCustom";
 import coachProfilePic from "../../../../Assets/coachProfilePic.png";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
+import { useSelector } from "react-redux";
+import { SelectorInterface } from "../../../..";
 
 function DetailsCoach() {
     const navigate = useNavigate();
     const urlLocation = useLocation();
+    const selector = useSelector((store: SelectorInterface) => store);
 
     const progressValue = 60;
     const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
+    const data = selector.getUserDetailsSlice.userData;
 
     return (
         <ProfileCoachDiv addPadding={pathIsProfile}>
@@ -31,7 +35,7 @@ function DetailsCoach() {
                 </div>
 
                 <div>
-                    <h1>Dharmendra Singh</h1>
+                    <h1>{data.fullName}</h1>
                     <p>Football Coach</p>
                     {pathIsProfile ? (
                         <ProfileProgressDiv>

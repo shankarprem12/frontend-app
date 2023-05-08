@@ -119,7 +119,12 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                         <h1>{isUserRegistered ? "Login" : "Sign Up"}</h1>
                         <form onSubmit={handleFormSubmit}>
                             <header>
-                                <h2>Enter your phone number!</h2>
+                                <h2>
+                                    Enter your
+                                    {isUserRegistered ? " registered" : null}
+                                    {SPACE_BAR}
+                                    phone number!
+                                </h2>
                                 <ReactPhoneInput
                                     placeholder="Enter your number"
                                     country={"in"}

@@ -4,6 +4,7 @@ import { api } from "../Api/api";
 
 const initialState: GetUserDetailsInterface = {
     userData: {},
+    allSports: [],
 };
 
 const getUserDetailsSlice: Slice = createSlice({
@@ -15,6 +16,12 @@ const getUserDetailsSlice: Slice = createSlice({
             api.endpoints.getUserDetails.matchFulfilled,
             (state, { payload }) => {
                 state.userData = payload.data;
+            }
+        );
+        builder.addMatcher(
+            api.endpoints.getAllSports.matchFulfilled,
+            (state, { payload }) => {
+                state.allSports = [...payload.data];
             }
         );
     },
