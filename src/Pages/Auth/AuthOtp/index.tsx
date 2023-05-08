@@ -262,9 +262,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                             src={resendOtpArrow}
                             alt="resend"
                         />
-                        {isSubmitting ? (
-                            <Loader small={true} minHeight="15px" />
-                        ) : null}
+                        {isSubmitting ? <Loader minHeight="15px" /> : null}
                     </button>
                 </SignUpOtpDiv>
             </SectionWrapper>

@@ -69,15 +69,16 @@ function CreateBatch() {
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const selector = useSelector((store : SelectorInterface) => store);
+    const selector = useSelector((store: SelectorInterface) => store);
     const data = selector.getUserDetailsSlice.allSports;
-    
+
     const [batchDayAndTime, setBatchDayAndTime] =
         useState<BatchDayAndTimeInterface>(initialBatchDayAndTime);
 
     const {
         watch,
         register,
+        formState,
         handleSubmit,
         formState: { errors },
     } = useForm<CreateBatchInterface>({ defaultValues });
@@ -297,7 +298,7 @@ function CreateBatch() {
                         type="submit"
                         name="continue"
                         padding="8px 3rem"
-                        disabled={false}
+                        disabled={!formState.isValid}
                         applyWidth={false}
                         fontSize="14px"
                     />
@@ -335,6 +336,23 @@ const BatchDay = ({
                 [day]: array,
             };
         });
+    };
+
+    useEffect(() => {
+        changeStyle();
+    });
+
+    const changeStyle = () => {
+        const node: any = document.getElementById(day)?.childNodes[0];
+        if (timeSlotsArray.length) {
+            node["style"].borderColor = "var(--color-primary)";
+            node["style"].color = "var(--color-primary)";
+            node["style"].backgroundColor = "rgb(240 251 255)";
+        } else {
+            node["style"].borderColor = "black";
+            node["style"].color = "black";
+            node["style"].backgroundColor = "white";
+        }
     };
 
     return (

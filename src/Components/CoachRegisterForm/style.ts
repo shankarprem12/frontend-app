@@ -60,6 +60,7 @@ export const CoachRegForm = styled.form<any>`
 
     button[type="submit"] {
         margin-top: 2rem;
-        text-transform: uppercase;
+        text-transform: capitalize;
+        width: 100px;
     }
 `;

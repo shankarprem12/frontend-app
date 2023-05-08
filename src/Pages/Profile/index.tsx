@@ -1,13 +1,19 @@
+import { useEffect } from "react";
 import { useSelector } from "react-redux";
 
 import Urls from "../../utils/Urls";
 import { SelectorInterface } from "../..";
+import { scrollToTop } from "../../global";
 import Loader from "../../Components/Loader";
 import CoachProfile from "../Coach/ProfileCoach";
 import PlayerProfile from "../Player/ProfilePlayer";
 import { useGetUserDetailsQuery } from "../../Redux/Api/api";
 
 function Profile() {
+    useEffect(() => {
+        scrollToTop();
+    }, []);
+
     const selector = useSelector((store: SelectorInterface) => store);
     const isCoach = selector.authSlice.userType === "coach";
 

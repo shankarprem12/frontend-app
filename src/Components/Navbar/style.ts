@@ -6,59 +6,104 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
     padding: 12px 60px;
     position: fixed;
     top: 0px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: ${({ top }) => (top ? "black" : "transparent")};
-    box-shadow: ${({ top }) => (top ? "0 0 20px black" : "none")};
-    transition: 400ms ease all;
+    transition: 400ms ease;
+    background: ${({ top }) =>
+        top
+            ? "white"
+            : "linear-gradient(to top, rgba(0, 0, 0, 0) 0%, #000000 300%)"};
+    box-shadow: ${({ top }) =>
+        top ? "rgb(169 169 169 / 56%) 0px 0px 5px 2px" : "none"};
     z-index: 100;
 
-    > nav {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-
-        > img {
-            width: 3.5rem;
-            cursor: pointer;
-            object-fit: contain;
-        }
-
-        div.location-get-started {
+    > div {
+        > nav {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            width: 30%;
-            
-            > div.location-select {
+
+            > div:first-child {
+                width: 55%;
                 display: flex;
-                margin-right: 20px;
+                align-items: center;
+                justify-content: space-between;
 
-                select {
-                    padding: 6px;
-                    border-radius: 8px;
-                    margin: 5px;
-                    border: 1.5px solid transparent;
+                img[alt="logo"] {
+                    width: 3.5rem;
                     cursor: pointer;
-                    transition: 100ms ease;
-                    color: white;
-                    text-transform: capitalize;
-                    width: 80px;
-                    text-align: center;
-                    -webkit-appearance: none;
-                    -moz-appearance: none;
-                    outline: 0;
-                    background: transparent;
+                    object-fit: contain;
                 }
 
-                img {
-                    vertical-align: text-bottom;
-                }
+                > div:last-child {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
 
-                @media only screen and (max-width: 768px) {
-                    display: none;
+                    img {
+                        transition: 400ms ease;
+                        filter: ${({ top }) => (top ? "invert(100%)" : "none")};
+                    }
+
+                    select {
+                        padding: 6px;
+                        transition: 400ms ease;
+                        border: 1.5px solid transparent;
+                        cursor: pointer;
+                        color: ${({ top }) => (top ? "black" : "white")};
+                        text-transform: capitalize;
+                        text-align: center;
+                        -webkit-appearance: none;
+                        -moz-appearance: none;
+                        outline: 0;
+                        background: transparent;
+
+                        option {
+                            color: black;
+                        }
+                    }
+                }
+            }
+
+            > div:last-child {
+                width: 35%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                > div:first-child {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    width: 53%;
+
+                    > a {
+                        transition: 400ms ease;
+                        transition-property: color;
+                        color: ${({ top }) => (top ? "black" : "white")};
+                        font-size: 16px;
+                        font-weight: var(--font300);
+                        border-bottom: 1px solid transparent;
+                        position: relative;
+
+                        &::after {
+                            content: "";
+                            position: absolute;
+                            bottom: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 1.5px;
+                            background: ${({ top }) =>
+                                top ? "black" : "white"};
+                            visibility: hidden;
+                            opacity: 0;
+                            transition: 200ms ease;
+                        }
+
+                        :hover::after {
+                            opacity: 1;
+                            visibility: visible;
+                        }
+                    }
                 }
             }
         }

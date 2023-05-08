@@ -1,11 +1,11 @@
 import { StyledSearchBar } from "./style";
 import searchFilter from "../../Assets/searchFilter.svg";
 
-function SearchBar() {
+function SearchBar({ top }: any) {
     return (
-        <StyledSearchBar>
-            <input type="search" placeholder="search for sports" />
+        <StyledSearchBar top={top}>
             <img src={searchFilter} alt="filter" />
+            <input type="search" placeholder="search for sports" />
         </StyledSearchBar>
     );
 }

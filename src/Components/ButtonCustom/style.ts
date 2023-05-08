@@ -3,11 +3,12 @@ import { ButtonStyledInterface } from "./ButtonCustom";
 
 export const ButtonStyled = styled.button<ButtonStyledInterface>`
     all: unset;
-    background: var(--color-primary);
+    background: ${({ disabled }) =>
+        disabled ? "var(--color-congrats)" : "var(--color-primary)"};
     padding: ${({ padding }) => padding};
     text-transform: capitalize;
     color: white;
-    cursor: pointer;
+    cursor: ${({ disabled }) => (disabled ? "not-allowed" : "pointer")};
     border-radius: 6px;
     font-weight: var(--font300);
     font-size: ${({ fontSize }) => fontSize};

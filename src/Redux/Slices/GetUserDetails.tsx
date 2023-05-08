@@ -10,7 +10,11 @@ const initialState: GetUserDetailsInterface = {
 const getUserDetailsSlice: Slice = createSlice({
     name: "getUserDetails",
     initialState,
-    reducers: {},
+    reducers: {
+        emptyUserData: (state) => {
+            state.userData = {};
+        },
+    },
     extraReducers: (builder) => {
         builder.addMatcher(
             api.endpoints.getUserDetails.matchFulfilled,
@@ -27,4 +31,5 @@ const getUserDetailsSlice: Slice = createSlice({
     },
 });
 
+export const { emptyUserData } = getUserDetailsSlice.actions;
 export default getUserDetailsSlice.reducer;

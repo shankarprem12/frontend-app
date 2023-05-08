@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 
 import { SelectorInterface } from "../..";
@@ -16,20 +16,36 @@ function DropDown({
     onClickFunc,
     registerWith,
 }: DropDownPropsInterface) {
+    const ref = useRef(null);
     const [show, setShow] = useState(false);
     const selector = useSelector((store: SelectorInterface) => store);
 
     const chipsArray = selector.selectOptionSlice.array;
     const lastElement = chipsArray.slice(-1)[0];
 
+    useEffect(() => {
+        const handleClickOutside = (event: any) => {
+            // @ts-ignore
+            if (ref.current && !ref.current.contains(event.target)) {
+                setShow(false);
+            }
+        };
+        document.addEventListener("click", handleClickOutside);
+        return () => {
+            document.removeEventListener("click", handleClickOutside);
+        };
+    }, []);
+
     return (
         <>
-            <DropDownStyledDiv errors={errors}>
+            <DropDownStyledDiv errors={errors} ref={ref}>
                 <label>{label}</label>
                 <ChipsContainer />
-                <div className="select-type-input">
+                <div
+                    className="select-type-input"
+                    onClick={() => setShow(!show)}
+                >
                     <input
-                        onClick={() => setShow(!show)}
                         onKeyDown={() => {
                             return;
                         }}
@@ -38,28 +54,26 @@ function DropDown({
                             required: errorMsg,
                         })}
                     />
-                    <img
-                        onClick={() => setShow(!show)}
-                        src={selectArrowDown}
-                        alt="drop-arrow"
-                    />
+                    <img src={selectArrowDown} alt="drop-arrow" />
                 </div>
 
                 {show ? (
                     <div className="dropdown-list">
-                        {array.length ? (
-                            array?.map((item: any) => (
-                                <p
-                                    key={item._id}
-                                    id={item._id}
-                                    onClick={(e) => onClickFunc(e)}
-                                >
-                                    {item.name}
-                                </p>
-                            ))
-                        ) : (
-                            <p>Loading...</p>
-                        )}
+                        <div>
+                            {array.length ? (
+                                array?.map((item: any) => (
+                                    <p
+                                        key={item._id}
+                                        id={item._id}
+                                        onClick={(e) => onClickFunc(e)}
+                                    >
+                                        {item.name}
+                                    </p>
+                                ))
+                            ) : (
+                                <p>Loading...</p>
+                            )}
+                        </div>
                     </div>
                 ) : null}
             </DropDownStyledDiv>

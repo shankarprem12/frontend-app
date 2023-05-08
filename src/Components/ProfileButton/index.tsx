@@ -2,100 +2,65 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
-import Loader from "../Loader";
 import Paths from "../../utils/Paths";
 import { SelectorInterface } from "../..";
 import { ProfileIconsContainer } from "./style";
-import { openSnackbarFunction } from "../../global";
-import { logoutAction } from "../../Redux/Slices/AuthSlice";
-import { useUserLogOutMutation } from "../../Redux/Api/api";
 
 import userProfile from "../../Assets/userProfile.webp";
 import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
 import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
-import Urls from "../../utils/Urls";
+import { setShowModal } from "../../Redux/Slices/ModalSlice";
+import Tooltip from "../Tooltip";
 
-function ProfileButton() {
-    // const ref = useRef(null);
+function ProfileButton({ top }: any) {
+    const ref = useRef(null);
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const [userLogOut] = useUserLogOutMutation();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const userAccessToken = selector.authSlice.userAccessToken;
     const isCoach = selector.authSlice.userType === "coach";
-
     const [show, setShow] = useState<boolean>(false);
-    const [loading, setLoading] = useState<boolean>(false);
 
-    // useEffect(() => {
-    //     const handleClickOutside = (event: any) => {
-    //         // @ts-ignore
-    //         if (ref.current && !ref.current.contains(event.target)) {
-    //             setShow(false);
-    //         }
-    //     };
-    //     document.addEventListener("click", handleClickOutside);
-    //     return () => {
-    //         document.removeEventListener("click", handleClickOutside);
-    //     };
-    // }, []);
-
-    const handleLogout = async () => {
-        setLoading(true);
-        const reqObject = {
-            url: Urls.USER_LOGOUT,
-            headers: {
-                Authorization: `Bearer ${userAccessToken}`,
-            },
-        };
-        try {
-            const response: any = await userLogOut(reqObject).unwrap();
-            if (!response.success && response.status != 200) return;
-            openSnackbarFunction(
-                dispatch,
-                "Logged out successfully",
-                "success"
-            );
-            setLoading(false);
-            localStorage.removeItem("userAuthDetails");
-            dispatch(logoutAction(""));
-            navigate("/");
-        } catch (error: any) {
-            console.log(error);
-            if (error.status === 401) {
-                openSnackbarFunction(
-                    dispatch,
-                    String(error.data.message),
-                    "error"
-                );
-            } else {
-                openSnackbarFunction(dispatch, String(error), "error");
+    useEffect(() => {
+        const handleClickOutside = (event: any) => {
+            // @ts-ignore
+            if (ref.current && !ref.current.contains(event.target)) {
+                setShow(false);
             }
-            setLoading(false);
-        }
-    };
+        };
+        document.addEventListener("click", handleClickOutside);
+        return () => {
+            document.removeEventListener("click", handleClickOutside);
+        };
+    }, []);
 
     const handleProfileClick = () => {
         isCoach
             ? navigate(Paths.PROFILE + "/" + Paths.BATCHES)
             : navigate(Paths.PROFILE);
+        setShow(false);
     };
 
     return (
-        <ProfileIconsContainer>
+        <ProfileIconsContainer top={top} ref={ref} show={show}>
             <img
                 onClick={handleProfileClick}
                 id="userDp"
                 src={userProfile}
                 alt="userProfile"
             />
-            <img src={ProfileButtonBell} alt="notification" />
-            <div
-                style={{
-                    display: show ? "flex" : "none",
-                }}
-            >
+            <Tooltip
+                content="Notifications"
+                children={
+                    <img
+                        src={ProfileButtonBell}
+                        alt="notification"
+                        onClick={() => setShow(false)}
+                        id="notification-icon"
+                    />
+                }
+            />
+            <div className="dropdown-menu">
                 <button onClick={() => navigate(Paths.PROFILE)}>
                     View Profile
                 </button>
@@ -122,20 +87,21 @@ function ProfileButton() {
                         Create Batch
                     </button>
                 ) : null}
-                <button onClick={handleLogout}>
-                    {loading ? (
-                        <Loader color="inherit" small minHeight="20.5px" />
-                    ) : (
-                        "Logout"
-                    )}
+                <button onClick={() => dispatch(setShowModal(true))}>
+                    Logout
                 </button>
             </div>
-            <img
-                onClick={() => setShow(!show)}
-                src={ProfileButtonDownArrow}
-                alt="arrow"
-                id="show-more-details"
-                // ref={ref}
+
+            <Tooltip
+                content="Menu"
+                children={
+                    <img
+                        onClick={() => setShow(!show)}
+                        src={ProfileButtonDownArrow}
+                        alt="arrow"
+                        id="show-more-details"
+                    />
+                }
             />
         </ProfileIconsContainer>
     );

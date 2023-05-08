@@ -3,7 +3,7 @@ import { ProfileCoachDivInterface } from "./DetailsCoach";
 
 export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
     > header {
-        padding: var(--padding-top) 60px 0;
+        padding: var(--padding-top-right-left) 0;
         width: 100%;
         display: grid;
         grid-template-columns: 1fr 3fr 1fr;

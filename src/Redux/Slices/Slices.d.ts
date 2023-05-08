@@ -25,3 +25,7 @@ export interface GetUserDetailsInterface {
     userData: any;
     allSports: any[];
 }
+
+export interface ModalSliceInterface {
+    showModal: boolean;
+}

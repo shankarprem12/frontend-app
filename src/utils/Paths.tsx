@@ -1,8 +1,10 @@
 enum Paths {
     PROFILE = "/profile",
     WELCOME = "/welcome",
+    ABOUT_US = "/about-us",
     SPORTS_COACHES = "/coaches",
     REGISTRATION = "/registration",
+    HOW_IT_WORKS = "/how-it-works",
     AUTHENTICATION = "/authentication",
 
     BATCHES = "batches",

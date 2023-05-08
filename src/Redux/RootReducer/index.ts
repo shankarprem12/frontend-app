@@ -1,12 +1,14 @@
 import { combineReducers } from "@reduxjs/toolkit";
 import { api } from "../Api/api";
 import authSlice from "../Slices/AuthSlice";
+import modalSlice from "../Slices/ModalSlice";
 import snackbarSlice from "../Slices/SnackbarSlice";
 import selectOptionSlice from "../Slices/SelectOption";
 import getUserDetailsSlice from "../Slices/GetUserDetails";
 
 const RootReducer = combineReducers({
     authSlice,
+    modalSlice,
     snackbarSlice,
     selectOptionSlice,
     getUserDetailsSlice,

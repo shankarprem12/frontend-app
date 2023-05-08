@@ -1,10 +1,11 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { useNavigate } from "react-router";
+import { Container } from "@mui/material";
 
 import Paths from "../../utils/Paths";
 import { HomeSection } from "./style";
 import { scrollToTop } from "../../global";
-import { Container } from "../../Style/style";
 
 import chess from "../../Assets/SportsCategory/chess.svg";
 import hockey from "../../Assets/SportsCategory/hockey.svg";
@@ -19,20 +20,21 @@ import badminton from "../../Assets/SportsCategory/badminton.svg";
 import taekwondo from "../../Assets/SportsCategory/taekwondo.svg";
 import basketball from "../../Assets/SportsCategory/basketball.svg";
 import sportsArrow from "../../Assets/SportsCategory/sportsArrow.svg";
+import homeSmallArrow from "../../Assets/homeSmallArrow.svg";
 
 const sportsArray = [
-    { name: "basketBall", img: basketball },
-    { name: "football", img: football },
-    { name: "boxing", img: boxing },
-    { name: "cricket", img: cricket },
     { name: "athletics", img: athletics },
     { name: "badminton", img: badminton },
+    { name: "basketBall", img: basketball },
+    { name: "boxing", img: boxing },
     { name: "chess", img: chess },
+    { name: "cricket", img: cricket },
+    { name: "football", img: football },
+    { name: "hockey", img: hockey },
     { name: "skating", img: skating },
     { name: "swimming", img: swimming },
     { name: "taekwondo", img: taekwondo },
     { name: "wrestling", img: wrestling },
-    { name: "hockey", img: hockey },
 ];
 
 function Home() {
@@ -45,16 +47,22 @@ function Home() {
     return (
         <HomeSection>
             <header>
-                <Container>
+                {/* <Container>
                     <h1>sportzentric</h1>
                     <p>make your mark</p>
                     <p>
                         360 &deg; sports centric development, a marketplace for
                         all your sport needs
                     </p>
-                </Container>
+                </Container> */}
+                <p>
+                    Hire your coach & boost your career
+                    <a href="#all-sports-home">
+                        <img src={homeSmallArrow} alt="arrow" />
+                    </a>
+                </p>
             </header>
-            <section>
+            <section id="all-sports-home">
                 <Container>
                     {sportsArray.map(({ name, img }) => (
                         <article
