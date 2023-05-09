@@ -47,6 +47,7 @@ html {
     --color-payment-paid: #1ebb54;
     --color-payment-unpaid: #da8a13;
     --profile-button-hover: #dbdbdb;
+    --mui-tooltip-border: #e6e8ed;
 
     --fontPoppins: "Poppins", sans-serif;
     --font100: 100;

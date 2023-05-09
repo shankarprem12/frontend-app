@@ -1,10 +1,11 @@
 import React, { forwardRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { closeAlert } from "../../Redux/Slices/SnackbarSlice";
-import MuiAlert, { AlertProps } from "@mui/material/Alert";
+
 import Snackbar from "@mui/material/Snackbar";
-import Slide from "@mui/material/Slide";
+import MuiAlert, { AlertProps } from "@mui/material/Alert";
+
 import { SelectorInterface } from "../..";
+import { closeAlert } from "../../Redux/Slices/SnackbarSlice";
 
 function SnackbarComponent() {
     const dispatch = useDispatch();
@@ -35,9 +36,6 @@ function SnackbarComponent() {
             autoHideDuration={3000}
             anchorOrigin={{ vertical: "top", horizontal: "right" }}
             onClose={handleClose}
-            TransitionComponent={(props) => (
-                <Slide {...props} direction="down" />
-            )}
         >
             <Alert
                 onClose={handleClose}

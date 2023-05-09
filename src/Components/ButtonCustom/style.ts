@@ -15,9 +15,15 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
     width: ${({ applyWidth }) => (applyWidth ? "100%" : "auto")};
     text-align: center;
     display: ${({ hasImage }) => (hasImage ? "flex" : "")};
+    gap: 6px;
 
-    img {
-        width: 0.9rem;
-        margin-right: 5px;
+    span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            width: 0.9rem;
+        }
     }
 `;

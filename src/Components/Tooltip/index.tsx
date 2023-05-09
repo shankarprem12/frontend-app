@@ -1,20 +1,42 @@
+import { Tooltip } from "@mui/material";
 import { useState } from "react";
-import { TooltipDiv } from "./style";
+import { TooltipPropInterface } from "./Tooltip";
 
-function Tooltip({ content, children }: any) {
-    const [show, setShow] = useState<boolean>(false);
+function TooltipCustom({ title, children, placement }: TooltipPropInterface) {
+    const [openTooltip, setOpenTooltip] = useState<boolean>(false);
 
     return (
-        <TooltipDiv
-            onClick={() => setShow(false)}
-            onMouseEnter={() => setShow(true)}
-            onMouseLeave={() => setShow(false)}
-            show={show}
-            content={content}
+        <Tooltip
+            arrow
+            title={title}
+            open={openTooltip}
+            placement={placement}
+            onClose={() => setOpenTooltip(false)}
+            componentsProps={{
+                tooltip: {
+                    sx: {
+                        bgcolor: "common.white",
+                        color: "black",
+                        border: "1px solid var(--mui-tooltip-border)",
+                        "& .MuiTooltip-arrow": {
+                            color: "common.white",
+                            "&:before": {
+                                border: "1px solid var(--mui-tooltip-border)",
+                            },
+                        },
+                    },
+                },
+            }}
         >
-            {children}
-        </TooltipDiv>
+            <span
+                onMouseEnter={() => setOpenTooltip(true)}
+                onMouseLeave={() => setOpenTooltip(false)}
+                onClick={() => setOpenTooltip(false)}
+            >
+                {children}
+            </span>
+        </Tooltip>
     );
 }
 
-export default Tooltip;
+export default TooltipCustom;
