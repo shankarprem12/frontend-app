@@ -2,17 +2,13 @@ import { BaseSyntheticEvent, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 
-import {
-    useGetAllSportsQuery,
-    useUserSignUpAndLoginMutation,
-} from "../../../Redux/Api/api";
-import Urls from "../../../utils/Urls";
 import { SelectorInterface } from "../../..";
 import { RegisterPlayerForm } from "./style";
 import { SectionWrapper } from "../../../Style/style";
 import { openSnackbarFunction } from "../../../global";
 import { RegisterPlayerInterface } from "./RegisterPlayer";
 import useDateValidate from "../../../Hooks/useDateValidate";
+import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
 import {
     storeDeleteSelectItem,
     storeSelectOptionValue,
@@ -35,12 +31,12 @@ const defaultValues: RegisterPlayerInterface = {
 };
 
 function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
-    const { data } = useGetAllSportsQuery({ url: Urls.GET_SPORTS });
     const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
 
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
     const chipsArray = selector.selectOptionSlice.array;
+    const data = selector.getUserDetailsSlice.allSports;
 
     useEffect(() => {
         dispatch(storeDeleteSelectItem([]));
@@ -189,7 +185,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                         {/****** PREFERRED SPORTS ******/}
                         <DropDown
                             onClickFunc={handleSelect}
-                            dropdownOptions={data?.data}
+                            dropdownOptions={data}
                             errors={errors?.preferredSports}
                             register={register}
                             label="Preferred Sports"

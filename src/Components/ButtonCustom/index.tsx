@@ -1,6 +1,7 @@
 import { ButtonStyled } from "./style";
 import { ButtonPropsInterface } from "./ButtonCustom";
 import completeYourProfile from "../../Assets/completeYourProfile.svg";
+import TooltipCustom from "../Tooltip";
 
 function ButtonCustom({
     name,
@@ -23,7 +24,11 @@ function ButtonCustom({
                 onClick={onClick}
             >
                 {name === "complete your profile" ? (
-                    <img src={completeYourProfile} />
+                    <TooltipCustom
+                        title="Your profile is incomplete !"
+                        placement="top"
+                        children={<img src={completeYourProfile} />}
+                    />
                 ) : null}
                 {name}
             </ButtonStyled>

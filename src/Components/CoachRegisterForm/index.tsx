@@ -246,7 +246,7 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
                     label="Experience"
                     id="experience"
                     errorMsg="* Please enter your Experience"
-                    type="number"
+                    type="tel"
                 />
                 // ****** EXPERIENCE ENDS ******
             )}

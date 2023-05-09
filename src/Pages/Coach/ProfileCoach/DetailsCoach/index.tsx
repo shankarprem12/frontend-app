@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { useSelector } from "react-redux";
 import { NavLink } from "react-router-dom";
 import { Outlet, useLocation, useNavigate } from "react-router";
 
@@ -8,12 +9,11 @@ import {
     ProfileProgressDiv,
 } from "./style";
 import Paths from "../../../../utils/Paths";
+import { SelectorInterface } from "../../../..";
 import Loader from "../../../../Components/Loader";
 import ButtonCustom from "../../../../Components/ButtonCustom";
 import coachProfilePic from "../../../../Assets/coachProfilePic.png";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
-import { useSelector } from "react-redux";
-import { SelectorInterface } from "../../../..";
 
 function DetailsCoach() {
     const navigate = useNavigate();
@@ -47,6 +47,7 @@ function DetailsCoach() {
                                     max="100"
                                 />
                             </div>
+
                             <ButtonCustom
                                 type="button"
                                 name="complete your profile"

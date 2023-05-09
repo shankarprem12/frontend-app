@@ -65,15 +65,17 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                     // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
                     if (!isUserRegistered) {
                         dispatch(storeUserFirebaseToken(firebaseToken));
-                        openSnackbarFunction(
-                            dispatch,
-                            "OTP varified successfully",
-                            "success"
-                        );
                         setIsSubmitting(false);
                         setOtpError(false);
                         setIsNumberEntered(false);
                         navigate(Paths.REGISTRATION, { replace: true });
+                        setTimeout(() => {
+                            openSnackbarFunction(
+                                dispatch,
+                                "OTP varified successfully",
+                                "success"
+                            );
+                        }, 300);
                     } else {
                         // WHILE LOGGING-IN, 'isUserRegistered' IS TRUE
                         const reqObject = {
@@ -210,6 +212,8 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                             width: "3em",
                             height: "3em",
                             fontSize: "1.1rem",
+                            background: isSubmitting ? "transparent" : "",
+                            cursor: isSubmitting ? "not-allowed" : "",
                         }}
                         containerStyle={
                             otpError ? "" : "otp-input-class-container"

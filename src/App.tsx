@@ -21,12 +21,12 @@ function App() {
     return (
         <>
             <Navbar />
-            {showAlert ? <SnackbarComponent /> : null}
             <main>
                 <Suspense fallback={<Loader />}>
                     {userAccessToken ? <LoggedInRoute /> : <LoggedOutRoute />}
                 </Suspense>
             </main>
+            {showAlert ? <SnackbarComponent /> : null}
         </>
     );
 }

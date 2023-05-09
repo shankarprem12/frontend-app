@@ -2,15 +2,15 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
-import Tooltip from "../Tooltip";
 import Paths from "../../utils/Paths";
+import TooltipCustom from "../Tooltip";
 import { SelectorInterface } from "../..";
 import { ProfileIconsContainer } from "./style";
+import { setShowModal } from "../../Redux/Slices/ModalSlice";
 
 import userProfile from "../../Assets/userProfile.webp";
 import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
 import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
-import { setShowModal } from "../../Redux/Slices/ModalSlice";
 
 function ProfileButton({ top }: any) {
     const ref = useRef(null);
@@ -49,13 +49,13 @@ function ProfileButton({ top }: any) {
                 src={userProfile}
                 alt="userProfile"
             />
-            <Tooltip
-                content="Notifications"
+            <TooltipCustom
+                title="Notifications"
+                placement="bottom"
                 children={
                     <img
                         src={ProfileButtonBell}
                         alt="notification"
-                        onClick={() => setShow(false)}
                         id="notification-icon"
                     />
                 }
@@ -92,11 +92,12 @@ function ProfileButton({ top }: any) {
                 </button>
             </div>
 
-            <Tooltip
-                content="Menu"
+            <TooltipCustom
+                title="Menu"
+                placement="bottom"
                 children={
                     <img
-                        onClick={() => setShow(!show)}
+                        onClick={() => setShow((prev) => !prev)}
                         src={ProfileButtonDownArrow}
                         alt="arrow"
                         id="show-more-details"
