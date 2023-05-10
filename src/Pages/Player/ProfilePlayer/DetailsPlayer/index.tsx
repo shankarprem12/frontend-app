@@ -16,6 +16,7 @@ import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
 import Loader from "../../../../Components/Loader";
 import ButtonCustom from "../../../../Components/ButtonCustom";
 import ProfileTabination from "../../../../Components/ProfileTabination";
+import TooltipCustom from "../../../../Components/Tooltip";
 
 function DetailsPlayer() {
     const navigate = useNavigate();
@@ -38,7 +39,11 @@ function DetailsPlayer() {
                         <img src={playerProfile} alt="player" />
                     </div>
                     <button type="button">
-                        <img src={profileEditIcon} alt="edit" />
+                        <TooltipCustom
+                            title="Edit profile picture"
+                            placement="top"
+                            children={<img src={profileEditIcon} alt="edit" />}
+                        />
                     </button>
                 </div>
 
@@ -79,7 +84,11 @@ function DetailsPlayer() {
 
                 <div>
                     <button>
-                        <img src={profileEditIcon} alt="edit" />
+                        <TooltipCustom
+                            title="Edit cover photo"
+                            placement="top"
+                            children={<img src={profileEditIcon} alt="edit" />}
+                        />
                     </button>
                 </div>
             </header>

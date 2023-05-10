@@ -12,6 +12,7 @@ const Registration = lazy(() => import("../Pages/Registration"));
 const PlayerToCoach = lazy(() => import("../Pages/PlayerToCoach"));
 const AboutCoach = lazy(() => import("../Pages/PlayerToCoach/AboutCoach"));
 const CoachBatches = lazy(() => import("../Pages/PlayerToCoach/CoachBatches"));
+const BatchDetails = lazy(() => import("../Pages/PlayerToCoach/BatchDetails"));
 
 function LoggedOutRoute() {
     const routes = useRoutes([
@@ -65,7 +66,17 @@ function LoggedOutRoute() {
                                 },
                                 {
                                     path: Paths.COACH_BATCHES,
-                                    element: <CoachBatches />,
+                                    element: <Outlet />,
+                                    children: [
+                                        {
+                                            index: true,
+                                            element: <CoachBatches />,
+                                        },
+                                        {
+                                            path: Paths.BATCH_DETAILS,
+                                            element: <BatchDetails />,
+                                        },
+                                    ],
                                 },
                             ],
                         },

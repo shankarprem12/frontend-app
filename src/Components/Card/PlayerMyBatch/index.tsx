@@ -1,19 +1,32 @@
+import { useNavigate } from "react-router";
 import { PlayerBatchArticle } from "./style";
 
+import Paths from "../../../utils/Paths";
 import SportsChip from "../../SportsChip";
 import LocationChip from "../../LocationChip";
+import ButtonCustom from "../../ButtonCustom";
 import { PlayerMyBatchPropInterface } from "./PlayerMyBatch";
 
 import footballIcon from "../../../Assets/footballIcon.svg";
 import batchCardBall from "../../../Assets/batchCardBall.svg";
 import batchCardPlayer from "../../../Assets/batchCardPlayer.svg";
 import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon.svg";
-import ButtonCustom from "../../ButtonCustom";
 
 function PlayerMyBatch({
     bgColor,
     showMoreDetails,
 }: PlayerMyBatchPropInterface) {
+    const navigate = useNavigate();
+
+    const batchDetailsRoute =
+        Paths.SPORTS_COACHES +
+        "/" +
+        Paths.COACH_PROFILE +
+        "/" +
+        Paths.COACH_BATCHES +
+        "/" +
+        Paths.BATCH_DETAILS;
+
     return (
         <PlayerBatchArticle bgColor={bgColor} showMoreDetails>
             <header>
@@ -52,7 +65,7 @@ function PlayerMyBatch({
                         disabled={false}
                         applyWidth={false}
                         fontSize="16px"
-                        onClick={() => null}
+                        onClick={() => navigate(batchDetailsRoute)}
                     />
                 ) : null}
             </footer>

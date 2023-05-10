@@ -14,6 +14,7 @@ import Loader from "../../../../Components/Loader";
 import ButtonCustom from "../../../../Components/ButtonCustom";
 import coachProfilePic from "../../../../Assets/coachProfilePic.png";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
+import TooltipCustom from "../../../../Components/Tooltip";
 
 function DetailsCoach() {
     const navigate = useNavigate();
@@ -30,7 +31,11 @@ function DetailsCoach() {
                 <div>
                     <img src={coachProfilePic} alt="coach" />
                     <button type="button">
-                        <img src={profileEditIcon} alt="edit" />
+                        <TooltipCustom
+                            title="Edit profile picture"
+                            placement="top"
+                            children={<img src={profileEditIcon} alt="edit" />}
+                        />
                     </button>
                 </div>
 
@@ -72,7 +77,11 @@ function DetailsCoach() {
 
                 <div>
                     <button>
-                        <img src={profileEditIcon} alt="edit" />
+                        <TooltipCustom
+                            title="Edit cover photo"
+                            placement="top"
+                            children={<img src={profileEditIcon} alt="edit" />}
+                        />
                     </button>
                 </div>
             </header>

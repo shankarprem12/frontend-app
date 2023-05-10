@@ -25,7 +25,7 @@ function ButtonCustom({
             >
                 {name === "complete your profile" ? (
                     <TooltipCustom
-                        title="Your profile is incomplete !"
+                        title="Profile is incomplete !"
                         placement="top"
                         children={<img src={completeYourProfile} />}
                     />

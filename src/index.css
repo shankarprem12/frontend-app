@@ -25,6 +25,7 @@ html {
     --background-primary: white;
 
     --color-primary: #0095c2;
+    --color-welcome: #77b7c9;
     --color-secondary: #f9f9f9;
     --color-third: #f8f8f8;
     --color-four: #f1f3f4;
@@ -43,6 +44,7 @@ html {
     --color-file-button-bg: #f4f9fa;
     --color-profile-header: #676767;
     --color-batch-unactive-link: #303030;
+    --hr-border: rgba(0, 0, 0, 0.1);
 
     --color-payment-paid: #1ebb54;
     --color-payment-unpaid: #da8a13;

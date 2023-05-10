@@ -38,28 +38,19 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                     display: flex;
                     align-items: center;
                     justify-content: center;
+                    gap: 5px;
 
                     img {
                         transition: 400ms ease;
                         filter: ${({ top }) => (top ? "invert(100%)" : "none")};
+                        width: 21px;
                     }
 
-                    select {
-                        padding: 6px;
+                    p {
                         transition: 400ms ease;
-                        border: 1.5px solid transparent;
-                        cursor: pointer;
                         color: ${({ top }) => (top ? "black" : "white")};
-                        text-transform: capitalize;
-                        text-align: center;
-                        -webkit-appearance: none;
-                        -moz-appearance: none;
-                        outline: 0;
-                        background: transparent;
-
-                        option {
-                            color: black;
-                        }
+                        font-size: 1rem;
+                        cursor: default;
                     }
                 }
             }

@@ -21,6 +21,7 @@ function Navbar() {
     const [top, setTop] = useState<boolean>(true);
 
     const isCoach = selector.authSlice.userType === "coach";
+    const homePage = urlLocation.pathname === "/";
     const welcomePage = urlLocation.pathname === Paths.WELCOME;
     const registrationPage = urlLocation.pathname === Paths.REGISTRATION;
     const authenticationPage = urlLocation.pathname === Paths.AUTHENTICATION;
@@ -46,7 +47,9 @@ function Navbar() {
                         <img
                             onClick={() =>
                                 isCoach
-                                    ? navigate(Paths.PROFILE)
+                                    ? navigate(
+                                          Paths.PROFILE + "/" + Paths.BATCHES
+                                      )
                                     : navigate("/")
                             }
                             src={mainLogo}
@@ -54,22 +57,13 @@ function Navbar() {
                         />
                         {!welcomePage &&
                         !registrationPage &&
-                        !authenticationPage ? (
+                        !authenticationPage &&
+                        !isCoach ? (
                             <>
                                 <SearchBar top={top} />
                                 <div>
                                     <img src={location} alt="location" />
-                                    <select
-                                        name="location"
-                                        id="location_dropdown"
-                                    >
-                                        <option value="delhi">
-                                            delhi, india
-                                        </option>
-                                        <option value="mumbai">mumbai</option>
-                                        <option value="noida">noida</option>
-                                        <option value="lucknow">lucknow</option>
-                                    </select>
+                                    <p>Delhi, India</p>
                                 </div>
                             </>
                         ) : null}
@@ -79,10 +73,25 @@ function Navbar() {
                     !authenticationPage ? (
                         <div>
                             <div>
-                                <Link to={Paths.HOW_IT_WORKS}>
-                                    How it works ?
-                                </Link>
-                                <Link to={Paths.ABOUT_US}>About us</Link>
+                                {!userAccessToken ? (
+                                    <>
+                                        <Link to={Paths.HOW_IT_WORKS}>
+                                            How it works ?
+                                        </Link>
+                                        <Link to={Paths.ABOUT_US}>
+                                            About us
+                                        </Link>
+                                    </>
+                                ) : homePage ? (
+                                    <>
+                                        <Link to={Paths.HOW_IT_WORKS}>
+                                            How it works ?
+                                        </Link>
+                                        <Link to={Paths.ABOUT_US}>
+                                            About us
+                                        </Link>
+                                    </>
+                                ) : null}
                             </div>
                             {userAccessToken ? (
                                 <ProfileButton top={top} />
