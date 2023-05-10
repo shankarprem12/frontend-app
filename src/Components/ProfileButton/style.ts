@@ -3,9 +3,10 @@ import styled from "styled-components";
 export const ProfileIconsContainer = styled.div<any>`
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     position: relative;
-    width: 115px;
+    gap: 20px;
+    height: 50px;
 
     img {
         width: 1rem;
@@ -32,6 +33,7 @@ export const ProfileIconsContainer = styled.div<any>`
     }
 
     > div.dropdown-menu {
+        width: 120px;
         border: 1px solid var(--profile-button-hover);
         display: flex;
         flex-direction: column;

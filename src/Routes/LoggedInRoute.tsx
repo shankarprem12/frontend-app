@@ -6,9 +6,11 @@ import Paths from "../utils/Paths";
 import { SelectorInterface } from "..";
 
 const Home = lazy(() => import("../Pages/Home"));
+const About = lazy(() => import("../Pages/About"));
 const Sports = lazy(() => import("../Pages/Sports"));
 const Profile = lazy(() => import("../Pages/Profile"));
 const Details = lazy(() => import("../Pages/Details"));
+const HowItWorks = lazy(() => import("../Pages/HowItWorks"));
 const PlayerToCoach = lazy(() => import("../Pages/PlayerToCoach"));
 const KycDetails = lazy(() => import("../Pages/Details/KycDetails"));
 const DetailsHome = lazy(() => import("../Pages/Details/DetailsHome"));
@@ -16,6 +18,7 @@ const Batches = lazy(() => import("../Pages/Coach/ProfileCoach/Batches"));
 const AboutCoach = lazy(() => import("../Pages/PlayerToCoach/AboutCoach"));
 const PersonalDetails = lazy(() => import("../Pages/Details/PersonalDetails"));
 const CoachBatches = lazy(() => import("../Pages/PlayerToCoach/CoachBatches"));
+const BatchDetails = lazy(() => import("../Pages/PlayerToCoach/BatchDetails"));
 const MyBatches = lazy(
     () => import("../Pages/Coach/ProfileCoach/Batches/MyBatch")
 );
@@ -110,6 +113,14 @@ const PlayerRoutes = () => {
                     element: <Home />,
                 },
                 {
+                    path: Paths.ABOUT_US,
+                    element: <About />,
+                },
+                {
+                    path: Paths.HOW_IT_WORKS,
+                    element: <HowItWorks />,
+                },
+                {
                     path: Paths.SPORTS_COACHES,
                     element: <Outlet />,
                     children: [
@@ -127,7 +138,17 @@ const PlayerRoutes = () => {
                                 },
                                 {
                                     path: Paths.COACH_BATCHES,
-                                    element: <CoachBatches />,
+                                    element: <Outlet />,
+                                    children: [
+                                        {
+                                            index: true,
+                                            element: <CoachBatches />,
+                                        },
+                                        {
+                                            path: Paths.BATCH_DETAILS,
+                                            element: <BatchDetails />,
+                                        },
+                                    ],
                                 },
                             ],
                         },

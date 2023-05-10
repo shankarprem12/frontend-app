@@ -4,8 +4,8 @@ import { useNavigate } from "react-router-dom";
 
 import { WelcomeSection } from "./style";
 import { SectionWrapper } from "../../Style/style";
-import joinAsCoach from "../../Assets/joinAsCoach.png";
-import joinAsPlayer from "../../Assets/joinAsPlayer.png";
+import joinAsCoach from "../../Assets/joinAsCoach.svg";
+import joinAsPlayer from "../../Assets/joinAsPlayer.svg";
 import ButtonCustom from "../../Components/ButtonCustom";
 import {
     storeUserType,

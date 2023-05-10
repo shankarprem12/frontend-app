@@ -56,7 +56,7 @@ function PersonalDetailsPlayer() {
     };
 
     const [customFieldError] = useDateValidate(watch("dob"));
-    
+
     const vaccination = watch("vaccination");
     const pastInjuries = watch("pastInjuries");
     const pastHealthIssues = watch("pastHealthIssues");

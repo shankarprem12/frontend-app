@@ -6,9 +6,7 @@ import { scrollToTop } from "../../global";
 import Loader from "../../Components/Loader";
 import ProfileTabination from "../../Components/ProfileTabination";
 import { ProfileCoachDiv } from "../Coach/ProfileCoach/DetailsCoach/style";
-
 import coachProfilePic from "../../Assets/coachProfilePic.png";
-import profileEditIcon from "../../Assets/profileEditIcon.svg";
 
 function PlayerToCoach() {
     useEffect(() => {
@@ -18,6 +16,9 @@ function PlayerToCoach() {
     const location = useLocation();
     const pathIsCoachBatch =
         location.pathname === "/coaches/coach-profile/coach-batches";
+    const pathIsBatchDetails =
+        location.pathname ===
+        "/coaches/coach-profile/coach-batches/batch-details";
     const pathIsCoachProfile = location.pathname === "/coaches/coach-profile";
 
     return (
@@ -25,20 +26,11 @@ function PlayerToCoach() {
             <header>
                 <div>
                     <img src={coachProfilePic} alt="coach" />
-                    <button type="button">
-                        <img src={profileEditIcon} alt="edit" />
-                    </button>
                 </div>
 
                 <div>
                     <h1>Dharmendra Singh</h1>
                     <p>Football Coach</p>
-                </div>
-
-                <div>
-                    <button>
-                        <img src={profileEditIcon} alt="edit" />
-                    </button>
                 </div>
             </header>
 
@@ -48,7 +40,7 @@ function PlayerToCoach() {
                 link1="about coach"
                 link2="football batches"
                 addActive1={pathIsCoachProfile}
-                addActive2={pathIsCoachBatch}
+                addActive2={pathIsCoachBatch || pathIsBatchDetails}
             />
 
             <section>

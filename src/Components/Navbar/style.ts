@@ -44,22 +44,12 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                         filter: ${({ top }) => (top ? "invert(100%)" : "none")};
                     }
 
-                    select {
-                        padding: 6px;
+                    p {
                         transition: 400ms ease;
-                        border: 1.5px solid transparent;
-                        cursor: pointer;
                         color: ${({ top }) => (top ? "black" : "white")};
-                        text-transform: capitalize;
-                        text-align: center;
-                        -webkit-appearance: none;
-                        -moz-appearance: none;
-                        outline: 0;
-                        background: transparent;
-
-                        option {
-                            color: black;
-                        }
+                        font-size: 1rem;
+                        margin-left: 10px;
+                        cursor: default;
                     }
                 }
             }

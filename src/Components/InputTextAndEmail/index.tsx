@@ -148,11 +148,11 @@ function InputTextAndEmail({
                                     ? (value: string) =>
                                           /^[\w\W]{11}$/.test(value) ||
                                           "* IFSC Code must have 11 digits"
-                                    : label === "Full Name"
-                                    ? (value: string) =>
-                                          /^[\w\W]{8,}$/.test(value) ||
-                                          "* Name must have atleast 8 letters"
-                                    : type === "email"
+                                    : // : label === "Full Name"
+                                    // ? (value: string) =>
+                                    //       /^[\w\W]{8,}$/.test(value) ||
+                                    //       "* Name must have atleast 8 letters"
+                                    type === "email"
                                     ? (value: string) =>
                                           /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(
                                               value

@@ -39,13 +39,18 @@ export const WelcomeSection = styled.section`
                 font-size: 14px;
                 cursor: pointer;
 
-                img {
-                    width: 7rem;
+                img[alt="coach"] {
+                    width: 6rem;
+                    margin-bottom: 1rem;
+                    transition: 200ms ease all;
+                }
+                img[alt="player"] {
+                    width: 5rem;
                     margin-bottom: 1rem;
                     transition: 200ms ease all;
                 }
                 :hover img {
-                    filter: drop-shadow(0 0 5px gray);
+                    filter: drop-shadow(0 0 5px var(--color-welcome));
                 }
                 span {
                     border-bottom: 1.5px solid transparent;

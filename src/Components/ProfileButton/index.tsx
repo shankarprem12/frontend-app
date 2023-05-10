@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
 import Paths from "../../utils/Paths";
@@ -16,10 +16,19 @@ function ProfileButton({ top }: any) {
     const ref = useRef(null);
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const urlLocation = useLocation();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const isCoach = selector.authSlice.userType === "coach";
     const [show, setShow] = useState<boolean>(false);
+
+    const isCoach = selector.authSlice.userType === "coach";
+    const isProfilePage = urlLocation.pathname === Paths.PROFILE;
+    const isMySessionPage =
+        urlLocation.pathname === Paths.PROFILE + "/" + Paths.MY_SESSION;
+    const isCompleteProfilePage =
+        urlLocation.pathname === Paths.PROFILE + "/" + Paths.PERSONAL_DETAILS;
+    const isCompleteKycPage =
+        urlLocation.pathname === Paths.PROFILE + "/" + Paths.KYC_DETAILS;
 
     useEffect(() => {
         const handleClickOutside = (event: any) => {
@@ -35,9 +44,7 @@ function ProfileButton({ top }: any) {
     }, []);
 
     const handleProfileClick = () => {
-        isCoach
-            ? navigate(Paths.PROFILE + "/" + Paths.BATCHES)
-            : navigate(Paths.PROFILE);
+        navigate(Paths.PROFILE);
         setShow(false);
     };
 
@@ -46,9 +53,33 @@ function ProfileButton({ top }: any) {
             <img
                 onClick={handleProfileClick}
                 id="userDp"
-                src={userProfile}
-                alt="userProfile"
+                src={
+                    isProfilePage ||
+                    isCompleteProfilePage ||
+                    isCompleteKycPage ||
+                    isMySessionPage
+                        ? ""
+                        : userProfile
+                }
+                alt={
+                    isProfilePage ||
+                    isCompleteProfilePage ||
+                    isCompleteKycPage ||
+                    isMySessionPage
+                        ? ""
+                        : "userProfile"
+                }
+                style={{
+                    visibility:
+                        isProfilePage ||
+                        isCompleteProfilePage ||
+                        isCompleteKycPage ||
+                        isMySessionPage
+                            ? "hidden"
+                            : "visible",
+                }}
             />
+
             <TooltipCustom
                 title="Notifications"
                 placement="bottom"

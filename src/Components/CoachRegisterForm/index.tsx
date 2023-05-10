@@ -261,7 +261,7 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
                     <div className="location-div">
                         <label>Location</label>
                         <LoadScript
-                            googleMapsApiKey="*************************************"
+                            googleMapsApiKey="AIzaSyC40FIkjR-RzI-fZL3efaJtngh3o7aO3iw"
                             // @ts-ignore
                             libraries={placeLibraries}
                         >
