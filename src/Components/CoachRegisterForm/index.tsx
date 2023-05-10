@@ -12,7 +12,7 @@ import Paths from "../../utils/Paths";
 import { CoachRegForm } from "./style";
 import { SelectorInterface } from "../..";
 import { StyledInputDiv } from "../../Style/style";
-import { openSnackbarFunction } from "../../global";
+import { GOOGLE_LOCATION_API_KEY, openSnackbarFunction } from "../../global";
 import { useUserSignUpAndLoginMutation } from "../../Redux/Api/api";
 import { SelectOptionArrayInterface } from "../../Redux/Slices/Slices";
 import { RegisterCoachInterface } from "../../Pages/Coach/RegisterCoach/RegisterCoach";
@@ -261,7 +261,7 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
                     <div className="location-div">
                         <label>Location</label>
                         <LoadScript
-                            googleMapsApiKey="AIzaSyC40FIkjR-RzI-fZL3efaJtngh3o7aO3iw"
+                            googleMapsApiKey={GOOGLE_LOCATION_API_KEY}
                             // @ts-ignore
                             libraries={placeLibraries}
                         >

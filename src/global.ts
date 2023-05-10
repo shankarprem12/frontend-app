@@ -13,6 +13,8 @@ export const apiRoot = import.meta.env.PROD
     ? "https://apis-sportz.qkkalabs.com/api/v1/"
     : import.meta.env.VITE_API_ROOT;
 
+export const GOOGLE_LOCATION_API_KEY = import.meta.env.VITE_GOOGLE_KEY;
+
 // FUNCTION TO SCROOL TO TOP
 export const scrollToTop = () => window.scrollTo(0, 0);
 

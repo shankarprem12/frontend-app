@@ -38,17 +38,18 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                     display: flex;
                     align-items: center;
                     justify-content: center;
+                    gap: 5px;
 
                     img {
                         transition: 400ms ease;
                         filter: ${({ top }) => (top ? "invert(100%)" : "none")};
+                        width: 21px;
                     }
 
                     p {
                         transition: 400ms ease;
                         color: ${({ top }) => (top ? "black" : "white")};
                         font-size: 1rem;
-                        margin-left: 10px;
                         cursor: default;
                     }
                 }
