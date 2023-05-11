@@ -2,6 +2,7 @@ import { ButtonStyled } from "./style";
 import { ButtonPropsInterface } from "./ButtonCustom";
 import completeYourProfile from "../../Assets/completeYourProfile.svg";
 import TooltipCustom from "../Tooltip";
+import Loader from "../Loader";
 
 function ButtonCustom({
     name,
@@ -9,6 +10,7 @@ function ButtonCustom({
     padding,
     fontSize,
     disabled,
+    isLoading,
     applyWidth,
     onClick,
 }: ButtonPropsInterface) {
@@ -30,7 +32,7 @@ function ButtonCustom({
                         children={<img src={completeYourProfile} />}
                     />
                 ) : null}
-                {name}
+                {isLoading ? <Loader color="inherit" minHeight="20px" /> : name}
             </ButtonStyled>
         </>
     );

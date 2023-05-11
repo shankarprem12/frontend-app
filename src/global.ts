@@ -101,3 +101,20 @@ export const checkFutureDate = (dob: string) => {
     ).getTime();
     return today - a < 0;
 };
+
+export const convertObjectToFormData = (obj: any) => {
+    const formData = new FormData();
+    let value;
+    for (const key in obj) {
+        if (
+            key === "idProofs" ||
+            key === "panCard" ||
+            key === "vaccinationCertificates" ||
+            key === "academicCertificates"
+        )
+            value = obj[key][0];
+        else value = obj[key];
+        formData.set(key, value);
+    }
+    return formData;
+};

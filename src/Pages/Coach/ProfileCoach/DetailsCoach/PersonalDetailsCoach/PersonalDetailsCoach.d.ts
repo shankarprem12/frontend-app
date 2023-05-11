@@ -4,7 +4,7 @@ export interface PersonalCoachInterface {
     gender: string;
     email: string;
     sportsExperties: string;
-    vaccination: any;
-    academic: any;
+    vaccinationCertificates: any;
+    academicCertificates: any;
     location: any;
 }

@@ -1,5 +1,8 @@
 import styled from "styled-components";
-import { ProfileCoachDivInterface } from "./DetailsCoach";
+import {
+    ProfileCoachDivInterface,
+    ProfileProgressDivInterface,
+} from "./DetailsCoach";
 
 export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
     > header {
@@ -48,6 +51,14 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
                 font-size: 1.5rem;
                 font-weight: var(--font600);
                 text-transform: capitalize;
+                display: flex;
+                gap: 10px;
+                align-items: center;
+
+                img {
+                    width: 1.5rem;
+                    margin-bottom: -5px;
+                }
             }
 
             > p {
@@ -78,7 +89,7 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
     }
 `;
 
-export const ProfileProgressDiv = styled.div`
+export const ProfileProgressDiv = styled.div<ProfileProgressDivInterface>`
     display: flex;
     gap: 1.5rem;
 
@@ -103,7 +114,10 @@ export const ProfileProgressDiv = styled.div`
                 border-radius: 10px;
             }
             ::-webkit-progress-value {
-                background-color: var(--color-progress-bar);
+                background-color: ${({ isProfileComplete }) =>
+                    isProfileComplete
+                        ? "var(--color-payment-paid)"
+                        : "var(--color-progress-bar)"};
                 border-radius: 10px;
             }
             ::-moz-progress-bar {
@@ -120,13 +134,16 @@ export const CompleteProfileDiv = styled.div`
     text-transform: capitalize;
 
     a {
-        color: white;
+        color: var(--color-dull);
         border-bottom: 1.5px solid transparent;
+        font-weight: var(--font400);
         padding: 0 15px 5px;
 
         &.active {
-            color: var(--color-primary);
-            border-bottom: 1.5px solid var(--color-primary);
+            color: white;
+            font-weight: var(--font500);
+            border-bottom: 1.5px solid white;
+            margin-bottom: 2px;
         }
     }
 `;
