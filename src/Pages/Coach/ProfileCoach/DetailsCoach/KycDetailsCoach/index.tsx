@@ -1,37 +1,102 @@
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
-import { KycDetailsSection } from "./style";
-import { KycCoachInterface } from "./KycDetailsCoach";
 
+import Urls from "../../../../../utils/Urls";
+import { KycDetailsSection } from "./style";
+import { SelectorInterface } from "../../../../..";
+import { KycCoachInterface } from "./KycDetailsCoach";
+import { useUpdateCoachKycMutation } from "../../../../../Redux/Api/api";
+
+import {
+    convertObjectToFormData,
+    openSnackbarFunction,
+} from "../../../../../global";
 import InputRadio from "../../../../../Components/InputRadio";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputWithTypeFile from "../../../../../Components/InputWithTypeFile";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 
-const defaultValues: KycCoachInterface = {
-    coachAccountNumber: "",
-    coachBankName: "",
-    coachIfscCode: "",
-    coachUpiId: "",
-    coachIdProof: {
-        idProofName: "",
-        idProofFile: null,
-    },
-    coachPanCard: null,
-};
-
-const sportsArray = ["Athletics", "Badminton", "Cricket", "Hockey"];
-
 function KycDetailsCoach() {
+    const selector = useSelector((store: SelectorInterface) => store);
+    const userData = selector.getUserDetailsSlice.userData;
+    const dispatch = useDispatch();
+    const [loading, setLoading] = useState<boolean>(false);
+
+    const userAccessToken = selector.authSlice.userAccessToken;
+    const idProofType =
+        userData.idProofType === "aadhaar"
+            ? "Aadhaar Card"
+            : userData.idProofType === "pan"
+            ? "Pan Card"
+            : userData.idProofType === "dl"
+            ? "DL"
+            : "";
+
+    const defaultValues: KycCoachInterface = {
+        accountNumber: userData.accountNumber || "",
+        bankName: userData.bankName || "",
+        ifscCode: userData.ifscCode || "",
+        upiId: userData.upiId || "",
+        idProofType: idProofType,
+        idProofs: "",
+        panCard: "",
+    };
+
     const {
+        trigger,
         register,
         handleSubmit,
         formState: { errors },
-    } = useForm<KycCoachInterface>({ defaultValues });
+    } = useForm<KycCoachInterface>({ defaultValues, mode: "onChange" });
 
-    const onSubmit = (data: KycCoachInterface) => {
-        console.log("data", data);
+    const [updateCoachKyc] = useUpdateCoachKycMutation();
+    const isErrorExist = Object.keys(errors).length >= 1;
+
+    const onSubmit = async (data: KycCoachInterface) => {
+        setLoading(true);
+        const idProofType = data.idProofType.split(" ")[0].toLowerCase();
+        const rawData = {
+            ...data,
+            idProofType,
+        };
+        const finalFormData = convertObjectToFormData(rawData);
+        const reqObject = {
+            url: Urls.UPDATE_COACH_PROFILE,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: finalFormData,
+        };
+
+        try {
+            const response = await updateCoachKyc(reqObject);
+            // @ts-ignore
+            if (response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "KYC details updated",
+                    "success"
+                );
+                // @ts-ignore
+            } else if (!response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    // @ts-ignore
+                    response?.error?.data.message,
+                    "error"
+                );
+            }
+            setLoading(false);
+        } catch (error) {
+            console.log(error);
+        }
     };
+
+    useEffect(() => {
+        if (userAccessToken) trigger();
+    }, []);
 
     return (
         <KycDetailsSection>
@@ -46,51 +111,53 @@ function KycDetailsCoach() {
                     <div className="radio_button_container">
                         <InputRadio
                             register={register}
-                            label="Aadhar Card"
+                            label="Aadhaar Card"
                             id="coachAadharCard"
-                            registerWith="coachIdProof.idProofName"
+                            registerWith="idProofType"
                             errorMsg="* Please select your ID"
                         />
                         <InputRadio
                             register={register}
                             label="Pan Card"
                             id="coachPanCard"
-                            registerWith="coachIdProof.idProofName"
+                            registerWith="idProofType"
                             errorMsg="* Please select your ID"
                         />
                         <InputRadio
                             register={register}
                             label="DL"
                             id="coachDL"
-                            registerWith="coachIdProof.idProofName"
+                            registerWith="idProofType"
                             errorMsg="* Please select your ID"
                         />
                     </div>
                     <InputWithTypeFile
                         id="idProof"
-                        errors={errors.coachIdProof?.idProofName?.message || ""}
+                        errors={errors.idProofType?.message || ""}
                         errorMsg="* ID proof is required"
                         register={register}
-                        registerWith="coachIdProof.idProofFile"
+                        registerWith="idProofs"
                     />
-                    {errors.coachIdProof && (
+                    {errors.idProofType ? (
                         <p className="invalid_form_error">
-                            {errors.coachIdProof?.idProofName
-                                ? errors.coachIdProof?.idProofName?.message
-                                : errors.coachIdProof?.idProofFile?.message}
+                            {errors.idProofType?.message}
                         </p>
-                    )}
+                    ) : errors.idProofs ? (
+                        <p className="invalid_form_error">
+                            {errors.idProofs?.message}
+                        </p>
+                    ) : null}
                 </div>
                 {/****** ID PROOF: AADHAR, PAN, DRIVING LICENSE ENDS ******/}
 
                 {/****** PAN CARD ******/}
                 <InputWithTypeFile
-                    id="coachPanCard"
+                    id="panCard"
                     label="Pan Card"
-                    errors={errors.coachPanCard?.message || ""}
+                    errors={errors.panCard?.message || ""}
                     errorMsg="* Pan Card is required"
                     register={register}
-                    registerWith="coachPanCard"
+                    registerWith="panCard"
                 />
                 {/****** PAN CARD ENDS ******/}
 
@@ -98,19 +165,19 @@ function KycDetailsCoach() {
                 <InputSelectOption
                     label="Bank Name"
                     register={register}
-                    registerWith="coachBankName"
+                    registerWith="bankName"
                     errorMsg="* Please select your Bank"
-                    array={sportsArray}
-                    errors={errors.coachBankName?.message || ""}
+                    array={bankNames}
+                    errors={errors.bankName?.message || ""}
                 />
                 {/****** BANK NAME ENDS ******/}
 
                 {/****** ACCOUNT NUMBER ENDS ******/}
                 <InputTextAndEmail
                     register={register}
-                    errors={errors.coachAccountNumber?.message || ""}
+                    errors={errors.accountNumber?.message || ""}
                     label="Account Number"
-                    id="coachAccountNumber"
+                    id="accountNumber"
                     errorMsg="* Please enter your Account Number"
                     type="number"
                 />
@@ -119,9 +186,9 @@ function KycDetailsCoach() {
                 {/****** IFSC CODE ******/}
                 <InputTextAndEmail
                     register={register}
-                    errors={errors.coachIfscCode?.message || ""}
+                    errors={errors.ifscCode?.message || ""}
                     label="IFSC Code"
-                    id="coachIfscCode"
+                    id="ifscCode"
                     errorMsg="* Please enter your IFSC Code"
                     type="text"
                 />
@@ -130,9 +197,9 @@ function KycDetailsCoach() {
                 {/****** UPI ID ******/}
                 <InputTextAndEmail
                     register={register}
-                    errors={errors.coachUpiId?.message || ""}
+                    errors={errors.upiId?.message || ""}
                     label="UPI ID"
-                    id="coachUpiId"
+                    id="upiId"
                     errorMsg="* Please enter your UPI ID"
                     type="text"
                 />
@@ -142,8 +209,9 @@ function KycDetailsCoach() {
                     type="submit"
                     name="save"
                     padding="0.5rem 3rem"
-                    disabled={false}
+                    disabled={isErrorExist || loading}
                     applyWidth={false}
+                    isLoading={loading}
                     fontSize="14px"
                 />
             </form>
@@ -152,3 +220,144 @@ function KycDetailsCoach() {
 }
 
 export default KycDetailsCoach;
+
+const bankNames = [
+    "Bank of Baroda",
+    "Bank of India",
+    "Bank of Maharashtra",
+    "Canara Bank",
+    "Central Bank of India",
+    "Indian Bank",
+    "Indian Overseas Bank",
+    "Punjab & Sind Bank",
+    "Punjab National Bank",
+    "State Bank of India",
+    "UCO Bank",
+    "Union Bank of India",
+    "Axis Bank Ltd.",
+    "Bandhan Bank Ltd.",
+    "CSB Bank Ltd.",
+    "City Union Bank Ltd.",
+    "DCB Bank Ltd.",
+    "Dhanlaxmi Bank Ltd.",
+    "Federal Bank Ltd.",
+    "HDFC Bank Ltd",
+    "ICICI Bank Ltd.",
+    "Induslnd Bank Ltd",
+    "IDFC First Bank Ltd.",
+    "Jammu & Kashmir Bank Ltd.",
+    "Karnataka Bank Ltd.",
+    "Karur Vysya Bank Ltd.",
+    "Kotak Mahindra Bank Ltd",
+    "Lakshmi Vilas Bank Ltd.",
+    "Nainital Bank Ltd.",
+    "RBL Bank Ltd.",
+    "South Indian Bank Ltd.",
+    "Tamilnad Mercantile Bank Ltd.",
+    "YES Bank Ltd.",
+    "IDBI Bank Ltd.",
+    "Au Small Finance Bank Limited",
+    "Capital Small Finance Bank Limited",
+    "Equitas Small Finance Bank Limited",
+    "Suryoday Small Finance Bank Limited",
+    "Ujjivan Small Finance Bank Limited",
+    "Utkarsh Small Finance Bank Limited",
+    "ESAF Small Finance Bank Limited",
+    "Fincare Small Finance Bank Limited",
+    "Jana Small Finance Bank Limited",
+    "North East Small Finance Bank Limited",
+    "Shivalik Small Finance Bank Limited",
+    "Unity Small Finance Bank Limited",
+    "India Post Payments Bank Limited",
+    "Fino Payments Bank Limited",
+    "Paytm Payments Bank Limited",
+    "Airtel Payments Bank Limited",
+    "Andhra Pragathi Grameena Bank",
+    "Andhra Pradesh Grameena Vikas Bank",
+    "Arunachal Pradesh Rural Bank",
+    "Aryavart Bank",
+    "Assam Gramin Vikash Bank",
+    "Bangiya Gramin Vikas Bank",
+    "Baroda Gujarat Gramin Bank",
+    "Baroda Rajasthan Kshetriya Gramin Bank",
+    "Baroda UP Bank",
+    "Chaitanya Godavari Grameena Bank",
+    "Chhattisgarh Rajya Gramin Bank",
+    "Dakshin Bihar Gramin Bank",
+    "Ellaquai Dehati Bank",
+    "Himachal Pradesh Gramin Bank",
+    "J&K Grameen Bank",
+    "Jharkhand Rajya Gramin Bank",
+    "Karnataka Gramin Bank",
+    "Karnataka Vikas Grameena Bank",
+    "Kerala Gramin Bank",
+    "Madhya Pradesh Gramin Bank",
+    "Madhyanchal Gramin Bank",
+    "Maharashtra Gramin Bank",
+    "Manipur Rural Bank",
+    "Meghalaya Rural Bank",
+    "Mizoram Rural Bank",
+    "Nagaland Rural Bank",
+    "Odisha Gramya Bank",
+    "Paschim Banga Gramin Bank",
+    "Prathama UP Gramin Bank",
+    "Puduvai Bharathiar Grama Bank",
+    "Punjab Gramin Bank",
+    "Rajasthan Marudhara Gramin Bank",
+    "Saptagiri Grameena Bank",
+    "Sarva Haryana Gramin Bank",
+    "Saurashtra Gramin Bank",
+    "Tamil Nadu Grama Bank",
+    "Telangana Grameena Bank",
+    "Tripura Gramin Bank",
+    "Utkal Grameen bank",
+    "Uttar Bihar Gramin Bank",
+    "Uttarakhand Gramin Bank",
+    "Uttarbanga Kshetriya Gramin Bank",
+    "Vidharbha Konkan Gramin Bank",
+    "AB Bank Ltd.",
+    "Abu Dhabi Commercial Bank Ltd.",
+    "American Express Banking Corporation",
+    "Australia and New Zealand Banking Group Ltd.",
+    "Barclays Bank Plc.",
+    "Bank of America",
+    "Bank of Bahrain & Kuwait BSC",
+    "Bank of Ceylon",
+    "Bank of China",
+    "Bank of Nova Scotia",
+    "BNP Paribas",
+    "Citibank N.A.",
+    "Cooperatieve Rabobank U.A.",
+    "Credit Agricole Corporate & Investment Bank",
+    "Credit Suisse A.G",
+    "CTBC Bank Co., Ltd.",
+    "DBS Bank India Limited*",
+    "Deutsche Bank",
+    "Doha Bank Q.P.S.C",
+    "Emirates Bank NBD",
+    "First Abu Dhabi Bank PJSC",
+    "FirstRand Bank Ltd",
+    "HSBC Ltd",
+    "Industrial & Commercial Bank of China Ltd.",
+    "Industrial Bank of Korea",
+    "J.P. Morgan Chase Bank N.A.",
+    "JSC VTB Bank",
+    "KEB Hana Bank",
+    "Kookmin Bank",
+    "Krung Thai Bank Public Co. Ltd.",
+    "Mashreq Bank PSC",
+    "Mizuho Bank Ltd.",
+    "MUFG Bank, Ltd.",
+    "NatWest Markets Plc",
+    "PT Bank Maybank Indonesia TBK",
+    "Qatar National Bank (Q.P.S.C.)",
+    "Sberbank",
+    "SBM Bank (India) Limited*",
+    "Shinhan Bank",
+    "Societe Generale",
+    "Sonali Bank Ltd.",
+    "Standard Chartered Bank",
+    "Sumitomo Mitsui Banking Corporation",
+    "United Overseas Bank Ltd",
+    "Woori Bank",
+];

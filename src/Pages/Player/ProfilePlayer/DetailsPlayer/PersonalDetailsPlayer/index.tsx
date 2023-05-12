@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 
@@ -45,10 +46,15 @@ function PersonalDetailsPlayer() {
 
     const {
         watch,
+        trigger,
         register,
         handleSubmit,
         formState: { errors },
     } = useForm<PlayerPersonalDetailsInterface>({ defaultValues });
+
+    useEffect(() => {
+        trigger();
+    }, []);
 
     const onSubmit = (data: PlayerPersonalDetailsInterface) => {
         if (customFieldError) return;

@@ -13,7 +13,7 @@ export interface SnackbarInterface {
 }
 
 export interface SelectOptionArrayInterface {
-    id: string;
+    _id: string;
     name: string;
 }
 

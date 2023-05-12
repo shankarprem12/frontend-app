@@ -63,4 +63,9 @@ export const CoachRegForm = styled.form<any>`
         text-transform: capitalize;
         width: 100px;
     }
+    
+    .MuiCircularProgress-indeterminate {
+        width: 1.4rem !important;
+        height: 1.4rem !important;
+    }
 `;

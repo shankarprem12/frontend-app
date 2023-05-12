@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { ClickAwayListener } from "@mui/base";
 
@@ -18,11 +18,17 @@ function DropDown({
     registerWith,
 }: DropDownPropsInterface) {
     const ref = useRef(null);
-    const [show, setShow] = useState(false);
     const selector = useSelector((store: SelectorInterface) => store);
 
+    const [show, setShow] = useState(false);
+    const [value, setValue] = useState<string>("");
+
     const chipsArray = selector.selectOptionSlice.array;
-    const lastElement = chipsArray.slice(-1)[0];
+
+    useEffect(() => {
+        const lastElement = chipsArray.slice(-1)[0];
+        setValue(lastElement ? lastElement?.name : "");
+    }, [chipsArray]);
 
     return (
         <>
@@ -38,7 +44,7 @@ function DropDown({
                         onKeyDown={() => {
                             return;
                         }}
-                        value={lastElement ? lastElement?.name : ""}
+                        value={value}
                         {...register(registerWith, {
                             required: errorMsg,
                         })}

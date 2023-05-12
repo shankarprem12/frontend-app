@@ -14,14 +14,19 @@ function PersonalDetailsCoach() {
     const a = userData.dob.substring(0, 10).split("-").reverse();
     const newDate = `${a[0] + "/" + a[1] + "/" + a[2]}`;
 
+    // const vaccinationCertificatesName =
+    //     userData.vaccineCertificateUrls[0].split("/")[5] +
+    //     "-" +
+    //     userData.vaccineCertificateUrls[0].split("/")[6];
+
     const defaultValues: PersonalCoachInterface = {
-        fullName: userData.fullName,
-        dob: newDate,
-        gender: userData.gender,
-        email: userData.email,
-        sportsExperties: userData.sportsExperties,
-        vaccination: "",
-        academic: "",
+        fullName: userData.fullName || "",
+        dob: newDate || "",
+        gender: userData.gender || "",
+        email: userData.email || "",
+        sportsExperties: userData.sportsExperties || "",
+        vaccinationCertificates: "",
+        academicCertificates: "",
         location: "",
     };
 

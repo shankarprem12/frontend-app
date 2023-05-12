@@ -1,5 +1,4 @@
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { BaseSyntheticEvent, useEffect, useRef, useState } from "react";
 import { LoadScript, StandaloneSearchBox } from "@react-google-maps/api";
@@ -8,12 +7,19 @@ import {
     storeDeleteSelectItem,
     storeSelectOptionValue,
 } from "../../Redux/Slices/SelectOption";
-import Paths from "../../utils/Paths";
+import Urls from "../../utils/Urls";
 import { CoachRegForm } from "./style";
 import { SelectorInterface } from "../..";
 import { StyledInputDiv } from "../../Style/style";
-import { GOOGLE_LOCATION_API_KEY, openSnackbarFunction } from "../../global";
-import { useUserSignUpAndLoginMutation } from "../../Redux/Api/api";
+import {
+    GOOGLE_LOCATION_API_KEY,
+    convertObjectToFormData,
+    openSnackbarFunction,
+} from "../../global";
+import {
+    useUpdateCoachProfileMutation,
+    useUserSignUpAndLoginMutation,
+} from "../../Redux/Api/api";
 import { SelectOptionArrayInterface } from "../../Redux/Slices/Slices";
 import { RegisterCoachInterface } from "../../Pages/Coach/RegisterCoach/RegisterCoach";
 
@@ -27,54 +33,66 @@ import { SelectOptionChipsInterface } from "../ChipsContainer/ChipsContainer";
 
 const placeLibraries = ["places"];
 
-function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
-    const {
-        reset,
-        watch,
-        register,
-        clearErrors,
-        handleSubmit,
-        formState: { errors },
-    } = useForm({ defaultValues });
-
-    useEffect(() => {
-        dispatch(storeDeleteSelectItem(defaultValues.sportsExperties));
-    }, []);
-
+function CoachRegisterForm({ defaultValues, userFormSubmit, setLoading }: any) {
     const dispatch = useDispatch();
-    const navigate = useNavigate();
     const inputRef = useRef<HTMLInputElement>();
     const selector = useSelector((store: SelectorInterface) => store);
-    const [userSignUpAndLogin] = useUserSignUpAndLoginMutation();
 
-    const [customFieldError] = useDateValidate(watch("dob"));
     const [locationObj, setLocationObj] = useState<object>({});
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+
+    const [updateCoachProfile] = useUpdateCoachProfileMutation();
+    const [userSignUpAndLogin] = useUserSignUpAndLoginMutation();
 
     const chipsArray = selector.selectOptionSlice.array;
     const data = selector.getUserDetailsSlice.allSports;
     const userAccessToken = selector.authSlice.userAccessToken;
+    const mode = userAccessToken ? "onChange" : undefined;
+
+    const {
+        reset,
+        watch,
+        trigger,
+        setValue,
+        register,
+        clearErrors,
+        handleSubmit,
+        formState: { errors },
+    } = useForm({ defaultValues, mode });
+
+    const [customFieldError] = useDateValidate(watch("dob"));
+    const isErrorExist = Object.keys(errors).length >= 1;
+
+    useEffect(() => {
+        dispatch(storeDeleteSelectItem(defaultValues.sportsExperties));
+        if (userAccessToken) trigger();
+    }, []);
+
+    useEffect(() => {
+        setValue("sportsExperties", chipsArray?.slice(-1)[0]?.name);
+    }, [chipsArray]);
 
     const handlePlaceChanged = () => {
         // @ts-ignore
         const [place] = inputRef?.current?.getPlaces();
         if (place) {
             const locationObj = {
-                formattedAddress: place.formatted_address,
-                lat: String(place.geometry.location.lat()),
-                long: String(place.geometry.location.lng()),
+                formattdAddress: place.formatted_address,
+                latitude: place.geometry.location.lat(),
+                longitude: place.geometry.location.lng(),
             };
             setLocationObj(locationObj);
         }
     };
 
     const handleSelect = (e: BaseSyntheticEvent<HTMLSelectElement>) => {
-        const id = e.target.id;
+        const _id = e.target.id;
         const name = e.target.innerHTML;
-        if (!id || !name) return;
+        if (!_id || !name) return;
         else {
             clearErrors("sportsExperties");
             const itemExists = chipsArray.find(
-                (item: SelectOptionChipsInterface) => item.id === id
+                (item: SelectOptionChipsInterface) => item._id === _id
             );
             if (itemExists) {
                 openSnackbarFunction(
@@ -84,46 +102,92 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
                 );
                 return;
             }
-            const obj = { id, name };
+            const obj = { _id, name };
             dispatch(storeSelectOptionValue(obj));
         }
     };
 
-    const handlePersonalDetailsSubmit = (data: any) => {
-        navigate(Paths.PROFILE + "/" + Paths.KYC_DETAILS);
+    const handlePersonalDetailsSubmit = async (data: any) => {
+        setIsLoading(true);
+        const rawData = {
+            ...data,
+            location: JSON.stringify({
+                formattedAddress: "Noida, Uttar Pradesh, India",
+                lat: "28.5355161",
+                long: "77.3910265",
+            }),
+            sportsExperties: JSON.stringify([...data.sportsExperties]),
+        };
+        const finalFormData = convertObjectToFormData(rawData);
+        const reqObject = {
+            url: Urls.UPDATE_COACH_PROFILE,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: finalFormData,
+        };
+        // console.log("rawData", rawData);
+
+        try {
+            const response = await updateCoachProfile(reqObject);
+            // @ts-ignore
+            if (response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Personal details updated",
+                    "success"
+                );
+                setTimeout(() => {
+                    openSnackbarFunction(
+                        dispatch,
+                        "Please complete your KYC details now",
+                        "info"
+                    );
+                }, 4000);
+                // @ts-ignore
+            } else if (!response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    // @ts-ignore
+                    response?.error?.data.message,
+                    "error"
+                );
+            }
+            setIsLoading(false);
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, error?.message, "error");
+            setIsLoading(false);
+        }
     };
 
     const onSubmit = async (data: RegisterCoachInterface, e: any) => {
         e.stopPropagation();
         if (customFieldError) return;
 
-        if (!chipsArray.length) {
-            openSnackbarFunction(
-                dispatch,
-                "Please select atlease ONE sport",
-                "error"
-            );
-        } else {
-            const newDate = data.dob.split("/");
-            const sportsIdArray: string[] = chipsArray.map(
-                (item: SelectOptionArrayInterface) => item.id
-            );
-            const submitData = {
-                ...data,
-                location: locationObj,
-                sportsExperties: sportsIdArray,
-                dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
-            };
-            userAccessToken
-                ? handlePersonalDetailsSubmit(submitData) // NEED TO INTEGRATE EDIT API FUNCTION HERE
-                : userFormSubmit({
-                      role: "coach",
-                      reset,
-                      defaultValues,
-                      bodyData: submitData,
-                      userSignUpAndLogin,
-                  });
-        }
+        const newDate = data.dob.split("/");
+        const sportsIdArray: string[] = chipsArray.map(
+            (item: SelectOptionArrayInterface) => item._id
+        );
+        const submitData = {
+            ...data,
+            location: locationObj,
+            sportsExperties: sportsIdArray,
+            dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
+        };
+
+        console.log(submitData);
+
+        userAccessToken
+            ? handlePersonalDetailsSubmit(submitData)
+            : userFormSubmit({
+                  role: "coach",
+                  reset,
+                  defaultValues,
+                  bodyData: submitData,
+                  userSignUpAndLogin,
+                  setLoading: setLoading,
+              });
     };
 
     return (
@@ -209,7 +273,7 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
             />
             {errors?.sportsExperties && (
                 <p className="invalid_form_error">
-                    {String(errors?.sportsExperties?.message)}
+                    {errors?.sportsExperties?.message as string}
                 </p>
             )}
             {/****** SPORTS EXPERTISE ENDS ******/}
@@ -218,23 +282,26 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
                 <>
                     {/****** VACCINATION CERTIFICATE ******/}
                     <InputWithTypeFile
-                        id="vaccination"
+                        id="vaccinationCertificates"
                         label="Vaccination Certificate"
                         errors=""
                         errorMsg={false}
                         register={register}
-                        registerWith="vaccination"
+                        registerWith="vaccinationCertificates"
                     />
                     {/****** VACCINATION CERTIFICATE ENDS******/}
 
                     {/****** ACADEMIC CERTIFICATE ******/}
                     <InputWithTypeFile
-                        id="academic"
+                        id="academicCertificates"
                         label="Academic Certificate"
-                        errors={(errors?.academic?.message as string) || ""}
-                        errorMsg="* academic Certificate is required"
+                        errors={
+                            (errors?.academicCertificates?.message as string) ||
+                            ""
+                        }
+                        errorMsg="* Academic Certificate is required"
                         register={register}
-                        registerWith="academic"
+                        registerWith="academicCertificates"
                     />
                     {/****** ACADEMIC CERTIFICATE ENDS******/}
                 </>
@@ -292,9 +359,14 @@ function CoachRegisterForm({ defaultValues, userFormSubmit }: any) {
             <ButtonCustom
                 type="submit"
                 name="save"
-                padding="8px"
-                disabled={false}
+                padding={isLoading ? "6px 8px 1px 8px" : "8px"}
+                disabled={
+                    userAccessToken
+                        ? isLoading || isErrorExist || !chipsArray.length
+                        : false
+                }
                 applyWidth={false}
+                isLoading={isLoading}
                 fontSize="14px"
             />
         </CoachRegForm>

@@ -29,5 +29,10 @@ export const KycDetailsSection = styled.section`
             background-color: white;
             border: 1px solid transparent;
         }
+
+        .MuiCircularProgress-indeterminate {
+            width: 1.4rem !important;
+            height: 1.4rem !important;
+        }
     }
 `;
