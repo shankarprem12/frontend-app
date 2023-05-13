@@ -44,6 +44,7 @@ export const api = createApi({
                 url: `${apiRoot}${data.url}`,
                 method: "GET",
                 headers: data.headers,
+                skipCache: true,
             }),
             providesTags: ["getUserDataModule"],
         }),
@@ -67,6 +68,26 @@ export const api = createApi({
             }),
             invalidatesTags: ["getUserDataModule"],
         }),
+
+        updatePlayerProfile: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDataModule"],
+        }),
+
+        createBatch: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDataModule"],
+        }),
     }),
 });
 
@@ -78,4 +99,6 @@ export const {
     useGetUserDetailsQuery,
     useUpdateCoachProfileMutation,
     useUpdateCoachKycMutation,
+    useUpdatePlayerProfileMutation,
+    useCreateBatchMutation,
 } = api;

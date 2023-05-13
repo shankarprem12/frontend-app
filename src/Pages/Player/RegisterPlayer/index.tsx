@@ -1,4 +1,4 @@
-import { BaseSyntheticEvent, useEffect, useState } from "react";
+import { BaseSyntheticEvent, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -39,7 +39,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
     const data = selector.getUserDetailsSlice.allSports;
 
     useEffect(() => {
-        dispatch(storeDeleteSelectItem([]));
+        if (chipsArray.length) dispatch(storeDeleteSelectItem([]));
     }, []);
 
     useEffect(() => {
@@ -49,6 +49,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
     const {
         reset,
         watch,
+        trigger,
         register,
         setValue,
         clearErrors,
@@ -57,13 +58,12 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
     } = useForm<RegisterPlayerInterface>({ defaultValues });
 
     const [customFieldError] = useDateValidate(watch("dob"));
-    const [loading, setLoading] = useState<boolean>(false);
 
     const onSubmit = async (data: RegisterPlayerInterface, e: any) => {
         e.stopPropagation();
         if (customFieldError) return;
 
-        const newDate = data.dob.split("/");
+        const newDate = data.dob?.split("/");
         if (!chipsArray.length) {
             openSnackbarFunction(
                 dispatch,
@@ -71,7 +71,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                 "error"
             );
         } else {
-            const sportsIdArray: string[] = chipsArray.map(
+            const sportsIdArray: string[] = chipsArray?.map(
                 (item: SelectOptionChipsInterface) => item._id
             );
             const submitData: RegisterPlayerInterface = {
@@ -80,7 +80,6 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                 preferredSports: sportsIdArray,
                 dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
             };
-            console.log(submitData);
 
             userFormSubmit({
                 role: "player",
@@ -88,7 +87,6 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                 bodyData: submitData,
                 defaultValues,
                 userSignUpAndLogin,
-                setLoading,
             });
         }
     };
@@ -99,7 +97,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
         if (!_id || !name) return;
         else {
             clearErrors("preferredSports");
-            const itemExists = chipsArray.find(
+            const itemExists = chipsArray?.find(
                 (item: SelectOptionChipsInterface) => item._id === _id
             );
             if (itemExists) {
@@ -195,7 +193,9 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                         <DropDown
                             onClickFunc={handleSelect}
                             dropdownOptions={data}
+                            trigger={trigger}
                             errors={errors?.preferredSports}
+                            clearErrors={clearErrors}
                             register={register}
                             label="Preferred Sports"
                             registerWith="preferredSports"

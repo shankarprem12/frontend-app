@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const CoachRegForm = styled.form<any>`
+export const CoachRegForm = styled.form<{ token: string }>`
     padding: ${({ token }) => (token ? 0 : "1.5rem 2rem")};
     margin: 80px 0 8rem;
     display: grid;
@@ -63,7 +63,7 @@ export const CoachRegForm = styled.form<any>`
         text-transform: capitalize;
         width: 100px;
     }
-    
+
     .MuiCircularProgress-indeterminate {
         width: 1.4rem !important;
         height: 1.4rem !important;

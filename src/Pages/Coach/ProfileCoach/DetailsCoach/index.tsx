@@ -46,8 +46,8 @@ function DetailsCoach() {
 
                 <div>
                     <h1>
-                        {data.fullName}
-                        {data.isProfileComplete && (
+                        {data?.fullName}
+                        {data?.isProfileComplete && (
                             <TooltipCustom
                                 title="Profile Completed"
                                 placement="top"
@@ -55,7 +55,7 @@ function DetailsCoach() {
                             />
                         )}
                     </h1>
-                    <p>Football Coach</p>
+                    <p>{data?.sportsExperties[0]?.name} Coach</p>
                     {pathIsProfile ? (
                         <ProfileProgressDiv
                             isProfileComplete={

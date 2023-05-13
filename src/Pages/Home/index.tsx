@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import { useNavigate } from "react-router";
 import { Container } from "@mui/material";
 
@@ -47,16 +46,8 @@ function Home() {
     return (
         <HomeSection>
             <header>
-                {/* <Container>
-                    <h1>sportzentric</h1>
-                    <p>make your mark</p>
-                    <p>
-                        360 &deg; sports centric development, a marketplace for
-                        all your sport needs
-                    </p>
-                </Container> */}
                 <p>
-                    Hire your coach & boost your career
+                    Looking to hire a coach?
                     <a href="#all-sports-home">
                         <img src={homeSmallArrow} alt="arrow" />
                     </a>

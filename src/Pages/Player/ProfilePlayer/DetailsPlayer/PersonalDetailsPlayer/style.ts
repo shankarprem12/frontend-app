@@ -78,6 +78,11 @@ export const PersonalDetailSection = styled.section`
             margin-top: -1.6rem;
             margin-bottom: 1.6rem;
         }
+
+        .MuiCircularProgress-indeterminate {
+            width: 1.4rem !important;
+            height: 1.4rem !important;
+        }
     }
 `;
 

@@ -14,9 +14,9 @@ import playerProfile from "../../../../Assets/playerProfile.webp";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
 
 import Loader from "../../../../Components/Loader";
+import TooltipCustom from "../../../../Components/Tooltip";
 import ButtonCustom from "../../../../Components/ButtonCustom";
 import ProfileTabination from "../../../../Components/ProfileTabination";
-import TooltipCustom from "../../../../Components/Tooltip";
 
 function DetailsPlayer() {
     const navigate = useNavigate();
@@ -30,6 +30,10 @@ function DetailsPlayer() {
     const pathIsProfileDetails =
         urlLocation.pathname === Paths.PROFILE + "/" + Paths.PERSONAL_DETAILS;
     const data = selector.getUserDetailsSlice.userData;
+    const playerPreferredSport = data.preferredSports[0];
+    const sport = selector.getUserDetailsSlice.allSports.find(
+        (item: any) => item._id === playerPreferredSport
+    );
 
     return (
         <ProfilePlayerDiv addPadding={pathIsProfileDetails}>
@@ -49,7 +53,7 @@ function DetailsPlayer() {
 
                 <div>
                     <h1>{data.fullName}</h1>
-                    <p>Football Player</p>
+                    <p>{sport.name} Player</p>
 
                     {!pathIsProfileDetails && (
                         <ProfileProgressDiv>

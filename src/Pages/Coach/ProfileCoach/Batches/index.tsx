@@ -5,6 +5,8 @@ import Paths from "../../../../utils/Paths";
 import { StyledBatchSection } from "./style";
 import { scrollToTop } from "../../../../global";
 import Loader from "../../../../Components/Loader";
+import { useSelector } from "react-redux";
+import { SelectorInterface } from "../../../..";
 
 function Batches() {
     useEffect(() => {
@@ -12,6 +14,9 @@ function Batches() {
     }, []);
 
     const url = useLocation();
+    const selector = useSelector((store: SelectorInterface) => store);
+
+    const data = selector.getUserDetailsSlice.userData;
     const isMyBatchesPage = url.pathname === "/profile/batches";
     const isMyStudentsPage = url.pathname === "/profile/batches/my-students";
 
@@ -19,7 +24,7 @@ function Batches() {
         <StyledBatchSection>
             <header>
                 <h1>
-                    <span>Hello</span> Dharmendra
+                    <span>Hello</span> {data.fullName.split(" ")[0]}
                 </h1>
                 <div>
                     <Link
