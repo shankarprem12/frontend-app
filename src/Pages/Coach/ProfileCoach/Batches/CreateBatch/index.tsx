@@ -3,35 +3,34 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 
+import {
+    BatchDayInterface,
+    BatchTimeInterface,
+    CreateBatchInterface,
+    BatchDayAndTimeInterface,
+} from "./CreateBatch";
+import Urls from "../../../../../utils/Urls";
+import Paths from "../../../../../utils/Paths";
 import { SelectorInterface } from "../../../../..";
 import { StyledInputDiv } from "../../../../../Style/style";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
 import { useCreateBatchMutation } from "../../../../../Redux/Api/api";
 import deleteBatchDays from "../../../../../Assets/deleteBatchDays.svg";
 import {
-    BatchDayAndTimeInterface,
-    BatchDayInterface,
-    BatchTimeInterface,
-    CreateBatchInterface,
-} from "./CreateBatch";
-import {
+    scrollToTop,
     loopThroughObject,
     openSnackbarFunction,
-    scrollToTop,
 } from "../../../../../global";
 import {
-    BatchDayDivStyled,
     BatchTimeDiv,
+    BatchDayDivStyled,
     CreateBatchStyledSection,
 } from "./style";
-
 import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
-import Urls from "../../../../../utils/Urls";
 import { SelectOptionChipsInterface } from "../../../../../Components/ChipsContainer/ChipsContainer";
-import Paths from "../../../../../utils/Paths";
 
 const defaultValues: CreateBatchInterface = {
     batchName: "",

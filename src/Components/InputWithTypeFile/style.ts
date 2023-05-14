@@ -22,3 +22,29 @@ export const FileInput = styled.input`
         box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.08);
     }
 `;
+
+export const PreviewImageDiv = styled.div`
+    display: flex;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 10px;
+
+    span {
+        border: 1px solid var(--color-input-border);
+        padding: 10px;
+        border-radius: 10px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.08);
+        width: 20% !important;
+        height: 100%;
+
+        img[alt="document-preview"] {
+            width: 100%;
+            object-fit: cover;
+        }
+    }
+`;

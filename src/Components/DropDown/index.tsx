@@ -31,33 +31,36 @@ function DropDown({
     const chipsArray = selector.selectOptionSlice.array;
     const trainingLocationsArray =
         selector.selectOptionSlice.trainingLocationsArray;
+    const userAccessToken = selector.authSlice.userAccessToken;
 
     useEffect(() => {
-        if (chipsArray && chipsArray.length) {
+        if (chipsArray && chipsArray?.length) {
             const lastElement = chipsArray.slice(-1)[0];
             setSportsName(lastElement ? lastElement?.name : "");
             setTimeout(() => {
                 clearErrors("sportsExperties");
             }, 10);
-        } else if (!chipsArray.length) {
+        } else if (userAccessToken && !chipsArray?.length) {
             setSportsName("");
             trigger("sportsExperties");
         }
+        return () => setSportsName("");
     }, [chipsArray]);
 
     useEffect(() => {
-        if (trainingLocationsArray && trainingLocationsArray.length) {
+        if (trainingLocationsArray && trainingLocationsArray?.length) {
             const lastElement = trainingLocationsArray.slice(-1)[0];
             setlocationName(lastElement ? lastElement : "");
             setTimeout(() => {
                 clearErrors("trainingLocations");
             }, 10);
-        } else if (!trainingLocationsArray.length) {
+        } else if (!trainingLocationsArray?.length) {
             setlocationName("");
             setTimeout(() => {
                 trigger("trainingLocations");
             }, 5);
         }
+        return () => setlocationName("");
     }, [trainingLocationsArray]);
 
     return (
@@ -98,7 +101,7 @@ function DropDown({
                             {label === "Sports Experties" ||
                             label === "Preferred Sports" ? (
                                 <div>
-                                    {dropdownOptions.length ? (
+                                    {dropdownOptions?.length ? (
                                         dropdownOptions?.map(
                                             (
                                                 item: SelectOptionChipsInterface
@@ -120,7 +123,7 @@ function DropDown({
                                 </div>
                             ) : (
                                 <div>
-                                    {dropdownOptions.length ? (
+                                    {dropdownOptions?.length ? (
                                         dropdownOptions?.map((item: any) => (
                                             <p
                                                 key={item}
@@ -135,7 +138,7 @@ function DropDown({
                                     )}
                                 </div>
                                 // <div>
-                                //     {dropdownOptions.length ? (
+                                //     {dropdownOptions?.length ? (
                                 //         dropdownOptions?.map((item: SelectOptionChipsInterface) => (
                                 //             <p
                                 //                 key={item._id}

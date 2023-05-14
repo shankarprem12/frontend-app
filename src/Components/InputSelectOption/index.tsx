@@ -18,6 +18,7 @@ function InputSelectOption({
                     {...register(registerWith, {
                         required: errorMsg,
                     })}
+                    defaultValue=""
                 >
                     <option disabled></option>
                     {label === "sports" ? (

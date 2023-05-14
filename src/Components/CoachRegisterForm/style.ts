@@ -21,6 +21,12 @@ export const CoachRegForm = styled.form<{ token: string }>`
         margin-bottom: -0.5rem;
     }
 
+    > div:nth-child(1) {
+        input {
+            text-transform: capitalize;
+        }
+    }
+
     > p.invalid_form_error {
         margin-top: -20px;
     }
@@ -46,10 +52,12 @@ export const CoachRegForm = styled.form<{ token: string }>`
         }
     }
 
-    label.label_for_input,
-    span {
+    label.label_for_input {
         font-weight: var(--font500);
         width: max-content;
+        margin-bottom: 0.5rem;
+    }
+    span {
         margin-bottom: 0.5rem;
     }
 
@@ -60,8 +68,8 @@ export const CoachRegForm = styled.form<{ token: string }>`
 
     button[type="submit"] {
         margin-top: 2rem;
-        text-transform: capitalize;
-        width: 100px;
+        width: ${({ token }) => (token ? "100px" : "auto")};
+        text-transform: uppercase;
     }
 
     .MuiCircularProgress-indeterminate {

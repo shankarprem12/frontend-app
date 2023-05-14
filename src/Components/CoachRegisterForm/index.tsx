@@ -1,6 +1,12 @@
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
-import { BaseSyntheticEvent, useEffect, useRef, useState } from "react";
+import {
+    useRef,
+    useState,
+    useEffect,
+    useLayoutEffect,
+    BaseSyntheticEvent,
+} from "react";
 import { LoadScript, StandaloneSearchBox } from "@react-google-maps/api";
 
 import {
@@ -17,10 +23,7 @@ import {
     convertObjectToFormData,
     openSnackbarFunction,
 } from "../../global";
-import {
-    useUpdateCoachProfileMutation,
-    useUserSignUpAndLoginMutation,
-} from "../../Redux/Api/api";
+import { useUpdateCoachProfileMutation } from "../../Redux/Api/api";
 import { SelectOptionArrayInterface } from "../../Redux/Slices/Slices";
 import { RegisterCoachInterface } from "../../Pages/Coach/RegisterCoach/RegisterCoach";
 
@@ -30,9 +33,9 @@ import ButtonCustom from "../ButtonCustom";
 import InputWithTypeFile from "../InputWithTypeFile";
 import InputTextAndEmail from "../InputTextAndEmail";
 import useDateValidate from "../../Hooks/useDateValidate";
+import { CoachRegisterFormPropsInterface } from "./CoachRegisterForm";
 import { SelectOptionChipsInterface } from "../ChipsContainer/ChipsContainer";
 import { storeDeleteTrainingLocations } from "../../Redux/Slices/SelectOption";
-import { CoachRegisterFormPropsInterface } from "./CoachRegisterForm";
 
 const placeLibraries = ["places"];
 
@@ -49,7 +52,6 @@ function CoachRegisterForm({
     const [isLoading, setIsLoading] = useState<boolean>(false);
 
     const [updateCoachProfile] = useUpdateCoachProfileMutation();
-    const [userSignUpAndLogin] = useUserSignUpAndLoginMutation();
 
     const chipsArray = selector.selectOptionSlice.array;
     const trainingLocationsArray =
@@ -60,7 +62,6 @@ function CoachRegisterForm({
     const mode = userAccessToken ? "onChange" : undefined;
 
     const {
-        reset,
         watch,
         trigger,
         setValue,
@@ -71,9 +72,9 @@ function CoachRegisterForm({
     } = useForm({ defaultValues, mode });
 
     const [customFieldError] = useDateValidate(watch("dob"));
-    const isErrorExist = Object.keys(errors).length >= 1;
+    const isErrorExist = Object.keys(errors)?.length >= 1;
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         dispatch(storeDeleteSelectItem(defaultValues.sportsExperties));
         dispatch(storeDeleteTrainingLocations(defaultValues.trainingLocations));
         if (userAccessToken) trigger();
@@ -83,10 +84,13 @@ function CoachRegisterForm({
         setValue("sportsExperties", chipsArray?.slice(-1)[0]?.name);
         setValue("trainingLocations", trainingLocationsArray?.slice(-1)[0]);
 
-        if (!chipsArray.length) {
-            trigger("sportsExperties");
-        } else if (!trainingLocationsArray.length) {
-            trigger("trainingLocations");
+        if (userAccessToken) {
+            if (!chipsArray?.length) {
+                trigger("sportsExperties");
+            }
+            if (!trainingLocationsArray?.length) {
+                trigger("trainingLocations");
+            }
         }
     }, [chipsArray, trainingLocationsArray]);
 
@@ -115,8 +119,8 @@ function CoachRegisterForm({
             if (itemExists) {
                 openSnackbarFunction(
                     dispatch,
-                    "Sport selected already !",
-                    "error"
+                    "Sport already selected !",
+                    "info"
                 );
                 return;
             }
@@ -217,14 +221,13 @@ function CoachRegisterForm({
             dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
         };
 
+        console.log("submitData", submitData);
+
         userAccessToken
             ? handlePersonalDetailsSubmit(submitData)
             : userFormSubmit({
                   role: "coach",
-                  reset,
-                  defaultValues,
                   bodyData: submitData,
-                  userSignUpAndLogin,
                   setLoading: setLoading,
               });
     };
@@ -421,11 +424,11 @@ function CoachRegisterForm({
 
             <ButtonCustom
                 type="submit"
-                name="save"
+                name={userAccessToken ? "save" : "continue"}
                 padding={isLoading ? "6px 8px 1px 8px" : "8px"}
                 disabled={
                     userAccessToken
-                        ? isLoading || isErrorExist || !chipsArray.length
+                        ? isLoading || isErrorExist || !chipsArray?.length
                         : false
                 }
                 applyWidth={false}

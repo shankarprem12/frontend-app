@@ -21,7 +21,7 @@ export const PersonalDetailSection = styled.section`
         div.radio_button_container {
             display: flex;
             gap: 20px;
-            margin-bottom: 16px;
+            margin-bottom: 6px;
             font-size: 14px;
 
             div {

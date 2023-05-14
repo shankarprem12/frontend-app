@@ -51,6 +51,10 @@ function KycDetailsCoach() {
         formState: { errors },
     } = useForm<KycCoachInterface>({ defaultValues, mode: "onChange" });
 
+    useEffect(() => {
+        if (userAccessToken) trigger();
+    }, []);
+
     const [updateCoachKyc] = useUpdateCoachKycMutation();
     const isErrorExist = Object.keys(errors).length >= 1;
 
@@ -94,10 +98,6 @@ function KycDetailsCoach() {
             console.log(error);
         }
     };
-
-    useEffect(() => {
-        if (userAccessToken) trigger();
-    }, []);
 
     return (
         <KycDetailsSection>
@@ -211,7 +211,7 @@ function KycDetailsCoach() {
                 <ButtonCustom
                     type="submit"
                     name="save"
-                    padding="0.5rem 3rem"
+                    padding="8px"
                     disabled={isErrorExist || loading}
                     applyWidth={false}
                     isLoading={loading}
@@ -225,6 +225,12 @@ function KycDetailsCoach() {
 export default KycDetailsCoach;
 
 const bankNames = [
+    "HDFC Bank Ltd",
+    "ICICI Bank Ltd.",
+    "State Bank of India",
+    "Kotak Mahindra Bank Ltd",
+    "Axis Bank Ltd.",
+    "Punjab National Bank",
     "Bank of Baroda",
     "Bank of India",
     "Bank of Maharashtra",
@@ -233,25 +239,19 @@ const bankNames = [
     "Indian Bank",
     "Indian Overseas Bank",
     "Punjab & Sind Bank",
-    "Punjab National Bank",
-    "State Bank of India",
     "UCO Bank",
     "Union Bank of India",
-    "Axis Bank Ltd.",
     "Bandhan Bank Ltd.",
     "CSB Bank Ltd.",
     "City Union Bank Ltd.",
     "DCB Bank Ltd.",
     "Dhanlaxmi Bank Ltd.",
     "Federal Bank Ltd.",
-    "HDFC Bank Ltd",
-    "ICICI Bank Ltd.",
     "Induslnd Bank Ltd",
     "IDFC First Bank Ltd.",
     "Jammu & Kashmir Bank Ltd.",
     "Karnataka Bank Ltd.",
     "Karur Vysya Bank Ltd.",
-    "Kotak Mahindra Bank Ltd",
     "Lakshmi Vilas Bank Ltd.",
     "Nainital Bank Ltd.",
     "RBL Bank Ltd.",

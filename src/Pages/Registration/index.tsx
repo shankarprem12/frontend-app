@@ -2,6 +2,14 @@ import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
 import {
+    useRegisterPlayerMutation,
+    useUserSignUpAndLoginMutation,
+} from "../../Redux/Api/api";
+import {
+    logoutAction,
+    storeUserAccessToken,
+} from "../../Redux/Slices/AuthSlice";
+import {
     openSnackbarFunction,
     setUserAuthDetailsInLocalStorage,
 } from "../../global";
@@ -12,27 +20,20 @@ import Loader from "../../Components/Loader";
 import RegisterCoach from "../Coach/RegisterCoach";
 import RegisterPlayer from "../Player/RegisterPlayer";
 import { FormSubmitArgumentsInterface } from "./Registration";
-import { useRegisterPlayerMutation } from "../../Redux/Api/api";
-import {
-    logoutAction,
-    storeUserAccessToken,
-} from "../../Redux/Slices/AuthSlice";
 
 function Registration() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [registerPlayer, { isLoading }] = useRegisterPlayerMutation();
+    const [userSignUpAndLogin] = useUserSignUpAndLoginMutation();
     const selector = useSelector((store: SelectorInterface) => store);
 
     const isCoach = selector.authSlice.userType === "coach";
 
     const userFormSubmit = async ({
         role,
-        reset,
         bodyData,
         setLoading,
-        defaultValues,
-        userSignUpAndLogin,
     }: FormSubmitArgumentsInterface) => {
         setLoading(true);
         const reqObject = {
@@ -68,7 +69,6 @@ function Registration() {
                 dispatch(storeUserAccessToken(response.data.accessToken));
                 openSnackbarFunction(dispatch, "Signup successful", "success");
                 setLoading(false);
-                reset(defaultValues);
                 navigate("/", { replace: true });
             }
         } catch (error: any) {

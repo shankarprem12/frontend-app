@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
-import { FileInput } from "./style";
-import { StyledInputDiv } from "../../Style/style";
-import { InputFileInterface } from "./InputWithTypeFile";
-import { openSnackbarFunction } from "../../global";
 import { useDispatch } from "react-redux";
+import { useEffect, useState } from "react";
+
+import { openSnackbarFunction } from "../../global";
+import { StyledInputDiv } from "../../Style/style";
+import { FileInput, PreviewImageDiv } from "./style";
+import { InputFileInterface } from "./InputWithTypeFile";
 
 function InputWithTypeFile({
     id,
@@ -16,6 +17,10 @@ function InputWithTypeFile({
 }: InputFileInterface) {
     const dispatch = useDispatch();
     const [imageUrlArray, setImageUrlArray] = useState<string[]>([]);
+
+    useEffect(() => {
+        if (urls.length) setImageUrlArray(urls);
+    }, []);
 
     const handleFileChange = (e: any) => {
         e.preventDefault();
@@ -33,20 +38,31 @@ function InputWithTypeFile({
         setImageUrlArray(arr);
     };
 
-    useEffect(() => {
-        if (urls.length) setImageUrlArray(urls);
-    }, []);
-
     return (
         <StyledInputDiv error={errors}>
-            {imageUrlArray.length
-                ? imageUrlArray.map((item: string) => (
-                      <img key={item} src={item} alt="document-preview" />
-                  ))
-                : null}
-            <label className="label_for_input" htmlFor={id}>
+            <label
+                className="label_for_input"
+                htmlFor={id}
+                style={{
+                    display:
+                        label === "Pan Card" ||
+                        label === "Vaccination Certificate" ||
+                        label === "Academic Certificate"
+                            ? "block"
+                            : "none",
+                }}
+            >
                 {label}
             </label>
+            <PreviewImageDiv>
+                {imageUrlArray.length
+                    ? imageUrlArray.map((item: string) => (
+                          <span key={item}>
+                              <img src={item} alt="document-preview" />
+                          </span>
+                      ))
+                    : null}
+            </PreviewImageDiv>
             <FileInput
                 id={id}
                 type="file"

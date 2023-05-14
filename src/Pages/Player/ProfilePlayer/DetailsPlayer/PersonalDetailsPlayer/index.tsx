@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 
@@ -29,6 +29,8 @@ function PersonalDetailsPlayer() {
     const userAccessToken = selector.authSlice.userAccessToken;
     const a = data.dob.substring(0, 10).split("-").reverse();
     const newDate = `${a[0] + "/" + a[1] + "/" + a[2]}`;
+    const mode = "onChange" && "onTouched";
+    const VALUE_IS_YES = "yes";
 
     const idProofType =
         data.idProofType === "aadhaar"
@@ -59,17 +61,14 @@ function PersonalDetailsPlayer() {
         watch,
         trigger,
         register,
+        clearErrors,
         handleSubmit,
         formState: { errors },
     } = useForm<PlayerPersonalDetailsInterface>({
         defaultValues,
-        mode: "onChange",
+        mode,
     });
     const isErrorExist = Object.keys(errors).length >= 1;
-
-    useLayoutEffect(() => {
-        trigger();
-    }, []);
 
     const onSubmit = async (submitData: PlayerPersonalDetailsInterface) => {
         if (customFieldError) return;
@@ -134,6 +133,22 @@ function PersonalDetailsPlayer() {
     const healthIssues = watch("healthIssues");
     const injuriesDescription = watch("injuriesDescription");
     const healthIssuesDescription = watch("healthIssuesDescription");
+
+    useEffect(() => {
+        trigger();
+    }, []);
+
+    useEffect(() => {
+        if (vaccinationStatus != VALUE_IS_YES) {
+            clearErrors("vaccineCertificates");
+        }
+        if (injuries != VALUE_IS_YES) {
+            clearErrors("injuriesDescription");
+        }
+        if (healthIssues != VALUE_IS_YES) {
+            clearErrors("healthIssuesDescription");
+        }
+    }, [vaccinationStatus, injuries, healthIssues]);
 
     return (
         <PersonalDetailSection>
@@ -271,7 +286,13 @@ function PersonalDetailsPlayer() {
                 <label className="label_for_input">
                     Past Injury / Injuries
                 </label>
-                <div className="id_proof_radio radio_toggle">
+                <div
+                    className="id_proof_radio radio_toggle"
+                    style={{
+                        marginBottom:
+                            injuries === VALUE_IS_YES ? "1rem" : "2rem",
+                    }}
+                >
                     <RadioButtonDiv>
                         <label
                             className="label_for_radio"
@@ -282,7 +303,7 @@ function PersonalDetailsPlayer() {
                         <input
                             type="radio"
                             id="pastInjuriesYes"
-                            value="yes"
+                            value={VALUE_IS_YES}
                             {...register("injuries", {
                                 required: "* This field is required",
                             })}
@@ -327,7 +348,7 @@ function PersonalDetailsPlayer() {
                     </p>
                 ) : null}
 
-                {injuries === "yes" ? (
+                {injuries === VALUE_IS_YES ? (
                     <InputTextAndEmail
                         register={register}
                         errors={errors.injuriesDescription?.message || ""}
@@ -344,7 +365,13 @@ function PersonalDetailsPlayer() {
 
                 {/****** PAST HEALTH ISSUES ******/}
                 <label className="label_for_input">Past Health issues</label>
-                <div className="id_proof_radio radio_toggle">
+                <div
+                    className="id_proof_radio radio_toggle"
+                    style={{
+                        marginBottom:
+                            healthIssues === VALUE_IS_YES ? "1rem" : "2rem",
+                    }}
+                >
                     <RadioButtonDiv>
                         <label
                             className="label_for_radio"
@@ -355,7 +382,7 @@ function PersonalDetailsPlayer() {
                         <input
                             type="radio"
                             id="pastHealthIssuesYes"
-                            value="yes"
+                            value={VALUE_IS_YES}
                             {...register("healthIssues", {
                                 required: "* This field is required",
                             })}
@@ -400,7 +427,7 @@ function PersonalDetailsPlayer() {
                     </p>
                 ) : null}
 
-                {healthIssues === "yes" ? (
+                {healthIssues === VALUE_IS_YES ? (
                     <InputTextAndEmail
                         register={register}
                         errors={errors.healthIssuesDescription?.message || ""}
@@ -419,7 +446,15 @@ function PersonalDetailsPlayer() {
                 <label className="label_for_input">
                     Have you been vaccinated?
                 </label>
-                <div className="id_proof_radio radio_toggle">
+                <div
+                    className="id_proof_radio radio_toggle"
+                    style={{
+                        marginBottom:
+                            vaccinationStatus === VALUE_IS_YES
+                                ? "12px"
+                                : "2rem",
+                    }}
+                >
                     <RadioButtonDiv>
                         <label
                             className="label_for_radio"
@@ -430,7 +465,7 @@ function PersonalDetailsPlayer() {
                         <input
                             type="radio"
                             id="vaccinationYes"
-                            value="yes"
+                            value={VALUE_IS_YES}
                             {...register("vaccinationStatus", {
                                 required: "* This field is required",
                             })}
@@ -475,7 +510,7 @@ function PersonalDetailsPlayer() {
                     </p>
                 ) : null}
 
-                {vaccinationStatus === "yes" ? (
+                {vaccinationStatus === VALUE_IS_YES ? (
                     <InputWithTypeFile
                         id="vaccineCertificates"
                         label=""
