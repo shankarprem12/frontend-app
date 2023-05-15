@@ -22,10 +22,7 @@ function KycDetailsCoach() {
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
     const userData = selector.getUserDetailsSlice.userData;
-
     const [loading, setLoading] = useState<boolean>(false);
-    const [idProofsArray, setIdProofsArray] = useState([]);
-    const [panArray, setPanArray] = useState([]);
 
     const userAccessToken = selector.authSlice.userAccessToken;
     const idProofType =
@@ -62,19 +59,16 @@ function KycDetailsCoach() {
     const isErrorExist = Object.keys(errors).length >= 1;
 
     const onSubmit = async (data: KycCoachInterface) => {
-        // setLoading(true);
+        setLoading(true);
         const idProofType = data.idProofType?.split(" ")[0].toLowerCase();
         const rawData = {
             ...data,
             idProofType,
-            // idProofs: idProofsArray,
-            // panCard: panArray,
         };
         if (userData?.idProofUrls?.length && !data.idProofs) {
             delete rawData["idProofType"];
             delete rawData["idProofs"];
         }
-        console.log(rawData);
         const finalFormData = convertObjectToFormData(rawData);
         const reqObject = {
             url: Urls.UPDATE_COACH_PROFILE,
@@ -84,25 +78,25 @@ function KycDetailsCoach() {
             body: finalFormData,
         };
 
-        // try {
-        //     const response: any = await updateCoachKyc(reqObject);
-        //     if (response?.data?.success) {
-        //         openSnackbarFunction(
-        //             dispatch,
-        //             "KYC details updated",
-        //             "success"
-        //         );
-        //     } else if (!response?.data?.success) {
-        //         openSnackbarFunction(
-        //             dispatch,
-        //             response?.error?.data.message,
-        //             "error"
-        //         );
-        //     }
-        //     setLoading(false);
-        // } catch (error) {
-        //     console.log(error);
-        // }
+        try {
+            const response: any = await updateCoachKyc(reqObject);
+            if (response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "KYC details updated",
+                    "success"
+                );
+            } else if (!response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    response?.error?.data.message,
+                    "error"
+                );
+            }
+            setLoading(false);
+        } catch (error) {
+            console.log(error);
+        }
     };
 
     return (
