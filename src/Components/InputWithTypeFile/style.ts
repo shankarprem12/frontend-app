@@ -41,10 +41,22 @@ export const PreviewImageDiv = styled.div`
         box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.08);
         width: 20% !important;
         height: 100%;
+        position: relative;
 
         img[alt="document-preview"] {
             width: 100%;
             object-fit: cover;
+        }
+        img[alt="delete"] {
+            width: 18px;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            border: 1px solid var(--color-input-border);
+            border-radius: 100%;
+            background: white;
+            padding: 3px;
+            cursor: pointer;
         }
     }
 `;
