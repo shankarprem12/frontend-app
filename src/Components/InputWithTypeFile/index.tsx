@@ -2,6 +2,7 @@ import { useDispatch } from "react-redux";
 import { useEffect, useState } from "react";
 
 import pdf from "../../Assets/pdf.webp";
+import close from "../../Assets/close.svg";
 import { openSnackbarFunction } from "../../global";
 import { StyledInputDiv } from "../../Style/style";
 import { FileInput, PreviewImageDiv } from "./style";
@@ -18,9 +19,21 @@ function InputWithTypeFile({
 }: InputFileInterface) {
     const dispatch = useDispatch();
     const [imageUrlArray, setImageUrlArray] = useState<string[]>([]);
+    const [fileArray, setFileArray] = useState<any[]>([]);
 
     useEffect(() => {
-        if (urls.length) setImageUrlArray(urls);
+        if (urls.length) {
+            const arr: string[] = [];
+            urls.forEach((item) => {
+                const a = item.split(".").slice(-1)[0];
+                if (a === "pdf") {
+                    arr.push("application/pdf");
+                } else {
+                    arr.push(item);
+                }
+            });
+            setImageUrlArray(arr);
+        }
     }, []);
 
     const handleFileChange = (e: any) => {
@@ -32,14 +45,21 @@ function InputWithTypeFile({
             e.target.value = null;
             return;
         }
+        setFileArray((prev) => [...prev, ...allFiles]);
         for (let i = 0; i < allFiles.length; i++) {
             const element = allFiles[i];
             if (element.type === "application/pdf") {
-                arr.push(element.type);
+                arr.push("application/pdf");
                 continue;
             }
             arr.push(URL.createObjectURL(element));
         }
+        setImageUrlArray(arr);
+    };
+
+    const handleDelete = (index: number) => {
+        const arr = [...imageUrlArray];
+        arr.splice(index, 1);
         setImageUrlArray(arr);
     };
 
@@ -61,11 +81,16 @@ function InputWithTypeFile({
             </label>
             <PreviewImageDiv>
                 {imageUrlArray.length
-                    ? imageUrlArray.map((item: string) => {
+                    ? imageUrlArray.map((item: string, index: number) => {
                           const src = item === "application/pdf" ? pdf : item;
                           return (
-                              <span key={item}>
+                              <span key={index}>
                                   <img src={src} alt="document-preview" />
+                                  <img
+                                      src={close}
+                                      alt="delete"
+                                      onClick={() => handleDelete(index)}
+                                  />
                               </span>
                           );
                       })
@@ -80,6 +105,7 @@ function InputWithTypeFile({
                     required: !urls.length ? errorMsg : false,
                     onChange: (e: any) => handleFileChange(e),
                 })}
+                value={urls.length ? "" : imageUrlArray}
             />
             {id === "idProof" ? null : (
                 <p className="invalid_form_error">{errors}</p>
