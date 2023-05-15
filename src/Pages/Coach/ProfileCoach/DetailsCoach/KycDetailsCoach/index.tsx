@@ -45,8 +45,10 @@ function KycDetailsCoach() {
     };
 
     const {
+        reset,
         trigger,
         register,
+        clearErrors,
         handleSubmit,
         formState: { errors },
     } = useForm<KycCoachInterface>({ defaultValues, mode: "onChange" });
@@ -115,27 +117,33 @@ function KycDetailsCoach() {
                             label="Aadhaar Card"
                             id="coachAadharCard"
                             registerWith="idProofType"
-                            errorMsg="* Please select your ID"
+                            errorMsg="* Please select your ID type"
                         />
                         <InputRadio
                             register={register}
                             label="Pan Card"
                             id="coachPanCard"
                             registerWith="idProofType"
-                            errorMsg="* Please select your ID"
+                            errorMsg="* Please select your ID type"
                         />
                         <InputRadio
                             register={register}
                             label="DL"
                             id="coachDL"
                             registerWith="idProofType"
-                            errorMsg="* Please select your ID"
+                            errorMsg="* Please select your ID type"
                         />
                     </div>
                     <InputWithTypeFile
                         id="idProof"
-                        errors={errors.idProofType?.message || ""}
-                        errorMsg="* ID proof is required"
+                        trigger={trigger}
+                        clearErrors={clearErrors}
+                        errors={
+                            errors.idProofType?.message ||
+                            errors.idProofs?.message ||
+                            ""
+                        }
+                        errorMsg="* ID proof docs. is required"
                         register={register}
                         registerWith="idProofs"
                         urls={userData.idProofUrls}
@@ -155,6 +163,8 @@ function KycDetailsCoach() {
                 {/****** PAN CARD ******/}
                 <InputWithTypeFile
                     id="panCard"
+                    trigger={trigger}
+                    clearErrors={clearErrors}
                     label="Pan Card"
                     errors={errors.panCard?.message || ""}
                     errorMsg="* Pan Card is required"

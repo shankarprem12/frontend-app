@@ -8,7 +8,7 @@ export const PersonalDetailSection = styled.section`
 
     form {
         width: var(--card-width);
-        margin-left: 20%;
+        margin-left: 17%;
 
         > div {
             margin-bottom: 2rem;

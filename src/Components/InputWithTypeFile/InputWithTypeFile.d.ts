@@ -3,7 +3,9 @@ export interface InputFileInterface {
     urls: string[];
     label?: string;
     errors: string;
-    errorMsg: string | boolean;
     registerWith: string;
+    errorMsg: string | boolean;
+    trigger: UseFormTrigger<TFieldValues>;
     register: UseFormRegister<TFieldValues>;
+    clearErrors: UseFormClearErrors<TFieldValues>;
 }

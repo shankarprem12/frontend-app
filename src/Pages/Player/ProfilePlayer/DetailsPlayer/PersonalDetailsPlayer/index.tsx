@@ -11,12 +11,12 @@ import { SelectorInterface } from "../../../../..";
 import { RadioButtonDiv, PersonalDetailSection } from "./style";
 import useDateValidate from "../../../../../Hooks/useDateValidate";
 import { PlayerPersonalDetailsInterface } from "./PersonalDetailsPlayer";
+import { useUpdatePlayerProfileMutation } from "../../../../../Redux/Api/api";
 
 import InputRadio from "../../../../../Components/InputRadio";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputWithTypeFile from "../../../../../Components/InputWithTypeFile";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
-import { useUpdatePlayerProfileMutation } from "../../../../../Redux/Api/api";
 
 function PersonalDetailsPlayer() {
     const dispatch = useDispatch();
@@ -249,12 +249,14 @@ function PersonalDetailsPlayer() {
                     <InputWithTypeFile
                         id="idProof"
                         errors={
-                            (errors?.idProofType &&
-                                errors?.idProofType?.message) ||
+                            errors?.idProofType?.message ||
+                            errors.idProofs?.message ||
                             ""
                         }
                         errorMsg="* ID proof is required"
                         register={register}
+                        trigger={trigger}
+                        clearErrors={clearErrors}
                         registerWith="idProofs"
                         urls={data.idProofUrls}
                     />
@@ -516,6 +518,8 @@ function PersonalDetailsPlayer() {
                         errors={errors.vaccineCertificates?.message || ""}
                         errorMsg="* Vaccination Certificate is required"
                         register={register}
+                        trigger={trigger}
+                        clearErrors={clearErrors}
                         registerWith="vaccineCertificates"
                         urls={data.vaccineCertificateUrls}
                     />

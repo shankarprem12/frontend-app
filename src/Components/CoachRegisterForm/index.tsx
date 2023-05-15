@@ -221,8 +221,6 @@ function CoachRegisterForm({
             dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
         };
 
-        console.log("submitData", submitData);
-
         userAccessToken
             ? handlePersonalDetailsSubmit(submitData)
             : userFormSubmit({
@@ -296,7 +294,7 @@ function CoachRegisterForm({
             <InputTextAndEmail
                 register={register}
                 errors={errors.email?.message || ""}
-                label="Email"
+                label="Email ID"
                 id="email"
                 errorMsg="* Please enter your Email"
                 type="email"
@@ -331,6 +329,8 @@ function CoachRegisterForm({
                         errors=""
                         errorMsg={false}
                         register={register}
+                        trigger={trigger}
+                        clearErrors={clearErrors}
                         registerWith="vaccinationCertificates"
                         urls={userData.vaccineCertificateUrls}
                     />
@@ -346,6 +346,8 @@ function CoachRegisterForm({
                         }
                         errorMsg="* Academic Certificate is required"
                         register={register}
+                        trigger={trigger}
+                        clearErrors={clearErrors}
                         registerWith="academicCertificates"
                         urls={userData.academicCertificateUrls}
                     />
