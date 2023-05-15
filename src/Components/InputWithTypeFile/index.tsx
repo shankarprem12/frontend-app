@@ -36,21 +36,26 @@ function InputWithTypeFile({
 
     useEffect(() => {
         if (urls.length) {
-            const arr: string[] = [];
-            urls.forEach((item) => {
-                const a = item.split(".").slice(-1)[0];
-                if (a === "pdf") {
-                    arr.push(typePdf);
-                } else {
-                    arr.push(item);
-                }
-            });
+            const arr = arrangeItemsInArray();
             setImageUrlArray(arr);
             setTimeout(() => {
                 clearErrors(registerWith);
             }, 5);
         }
     }, []);
+
+    const arrangeItemsInArray = () => {
+        const arr: string[] = [];
+        urls.forEach((item) => {
+            const fileType = item.split(".").slice(-1)[0];
+            if (fileType === "pdf") {
+                arr.push(typePdf);
+            } else {
+                arr.push(item);
+            }
+        });
+        return arr;
+    };
 
     const handleFileChange = (e: any) => {
         e.preventDefault();
@@ -63,7 +68,8 @@ function InputWithTypeFile({
                 "info"
             );
             e.target.value = null;
-            setImageUrlArray([]);
+            const initialArray = arrangeItemsInArray();
+            setImageUrlArray(initialArray);
             return;
         }
         for (let i = 0; i < allFiles.length; i++) {

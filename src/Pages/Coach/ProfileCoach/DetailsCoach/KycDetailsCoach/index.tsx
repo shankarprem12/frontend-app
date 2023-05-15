@@ -45,7 +45,6 @@ function KycDetailsCoach() {
     };
 
     const {
-        reset,
         trigger,
         register,
         clearErrors,
@@ -67,7 +66,7 @@ function KycDetailsCoach() {
             ...data,
             idProofType,
         };
-        if (userData?.idProofUrls?.length && !data.idProofs) {
+        if (userData?.idProofUrls?.length && !data.idProofs?.length) {
             delete rawData["idProofType"];
             delete rawData["idProofs"];
         }

@@ -142,7 +142,7 @@ function CoachRegisterForm({
             if (itemExists) {
                 openSnackbarFunction(
                     dispatch,
-                    "Location selected already !",
+                    "Location already selected !",
                     "error"
                 );
                 return;
@@ -161,7 +161,7 @@ function CoachRegisterForm({
         };
         if (
             userData.academicCertificateUrls?.length &&
-            !data.academicCertificates
+            !data.academicCertificates?.length
         ) {
             delete rawData["academicCertificates"];
         }

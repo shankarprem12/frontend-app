@@ -82,13 +82,13 @@ function PersonalDetailsPlayer() {
 
         // TO DELETE BELOW FIELDS FROM SUBMITTING DATA
         // WHEN USER WANTS TO SUBMIT THE FORM WITHOUT UPDATING HIS ID PROOFS
-        if (data?.idProofUrls?.length && !submitData.idProofs) {
+        if (data?.idProofUrls?.length && !submitData.idProofs?.length) {
             delete rawData["idProofType"];
             delete rawData["idProofs"];
         }
         if (
             data?.vaccineCertificateUrls?.length &&
-            !submitData.vaccineCertificates
+            !submitData.vaccineCertificates?.length
         ) {
             delete rawData["vaccinationStatus"];
             delete rawData["vaccineCertificates"];
