@@ -29,7 +29,6 @@ function PersonalDetailsPlayer() {
     const userAccessToken = selector.authSlice.userAccessToken;
     const a = data.dob.substring(0, 10).split("-").reverse();
     const newDate = `${a[0] + "/" + a[1] + "/" + a[2]}`;
-    const mode = "onChange" && "onTouched";
     const VALUE_IS_YES = "yes";
 
     const idProofType =
@@ -66,7 +65,7 @@ function PersonalDetailsPlayer() {
         formState: { errors },
     } = useForm<PlayerPersonalDetailsInterface>({
         defaultValues,
-        mode,
+        mode: "onChange",
     });
     const isErrorExist = Object.keys(errors).length >= 1;
 
@@ -128,9 +127,9 @@ function PersonalDetailsPlayer() {
 
     const [customFieldError] = useDateValidate(watch("dob"));
 
-    const vaccinationStatus = watch("vaccinationStatus");
     const injuries = watch("injuries");
     const healthIssues = watch("healthIssues");
+    const vaccinationStatus = watch("vaccinationStatus");
     const injuriesDescription = watch("injuriesDescription");
     const healthIssuesDescription = watch("healthIssuesDescription");
 

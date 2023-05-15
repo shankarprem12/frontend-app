@@ -31,13 +31,18 @@ export const DetailsSection = styled.section`
         top: 2px;
     }
 
-    article:nth-child(1)::before {
-        background: url(${userAbout}) no-repeat center;
+    article:nth-child(1) {
+        span {
+            text-transform: capitalize;
+        }
+        &::before {
+            background: url(${userAbout}) no-repeat center;
+        }
     }
-    article:nth-child(2)::before {
+    /* article:nth-child(2)::before {
         background: url(${userAward}) no-repeat center;
     }
     article:nth-child(3)::before {
         background: url(${userAbout}) no-repeat center;
-    }
+    } */
 `;

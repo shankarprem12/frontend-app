@@ -93,8 +93,6 @@ function Registration() {
             } else {
                 openSnackbarFunction(dispatch, String(error.error), "error");
             }
-            localStorage.removeItem("userAuthDetails");
-            dispatch(logoutAction(""));
             navigate(Paths.WELCOME);
         }
     };

@@ -69,7 +69,7 @@ export const CoachRegForm = styled.form<{ token: string }>`
     button[type="submit"] {
         margin-top: 2rem;
         width: ${({ token }) => (token ? "100px" : "auto")};
-        text-transform: uppercase;
+        text-transform: ${({ token }) => (token ? "capitalize" : "uppercase")};
     }
 
     .MuiCircularProgress-indeterminate {

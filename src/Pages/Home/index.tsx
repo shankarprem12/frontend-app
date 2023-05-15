@@ -1,10 +1,13 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import { Container } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
 
 import Paths from "../../utils/Paths";
 import { HomeSection } from "./style";
 import { scrollToTop } from "../../global";
+import { SelectorInterface } from "../..";
+import { logoutAction } from "../../Redux/Slices/AuthSlice";
 
 import chess from "../../Assets/SportsCategory/chess.svg";
 import hockey from "../../Assets/SportsCategory/hockey.svg";
@@ -37,11 +40,18 @@ const sportsArray = [
 ];
 
 function Home() {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const selector = useSelector((store: SelectorInterface) => store);
+    const userAccessToken = selector.authSlice.userAccessToken;
+
     useEffect(() => {
         scrollToTop();
+        if (!userAccessToken) {
+            localStorage.removeItem("userAuthDetails");
+            dispatch(logoutAction(""));
+        }
     }, []);
-
-    const navigate = useNavigate();
 
     return (
         <HomeSection>

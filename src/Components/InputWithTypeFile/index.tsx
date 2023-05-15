@@ -1,6 +1,7 @@
 import { useDispatch } from "react-redux";
 import { useEffect, useState } from "react";
 
+import pdf from "../../Assets/pdf.webp";
 import { openSnackbarFunction } from "../../global";
 import { StyledInputDiv } from "../../Style/style";
 import { FileInput, PreviewImageDiv } from "./style";
@@ -33,6 +34,10 @@ function InputWithTypeFile({
         }
         for (let i = 0; i < allFiles.length; i++) {
             const element = allFiles[i];
+            if (element.type === "application/pdf") {
+                arr.push(element.type);
+                continue;
+            }
             arr.push(URL.createObjectURL(element));
         }
         setImageUrlArray(arr);
@@ -56,11 +61,14 @@ function InputWithTypeFile({
             </label>
             <PreviewImageDiv>
                 {imageUrlArray.length
-                    ? imageUrlArray.map((item: string) => (
-                          <span key={item}>
-                              <img src={item} alt="document-preview" />
-                          </span>
-                      ))
+                    ? imageUrlArray.map((item: string) => {
+                          const src = item === "application/pdf" ? pdf : item;
+                          return (
+                              <span key={item}>
+                                  <img src={src} alt="document-preview" />
+                              </span>
+                          );
+                      })
                     : null}
             </PreviewImageDiv>
             <FileInput

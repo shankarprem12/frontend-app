@@ -38,7 +38,7 @@ export const KycDetailsSection = styled.section`
         }
 
         button[type="submit"] {
-            text-transform: uppercase;
+            text-transform: capitalize;
             width: 100px;
         }
     }
