@@ -1,5 +1,6 @@
 import { StyledSelectDiv } from "./style";
 import { SelectOptionInterface } from "./InputSelectOption";
+import { SelectOptionChipsInterface } from "../ChipsContainer/ChipsContainer";
 
 function InputSelectOption({
     array,
@@ -17,11 +18,12 @@ function InputSelectOption({
                     {...register(registerWith, {
                         required: errorMsg,
                     })}
+                    defaultValue=""
                 >
                     <option disabled></option>
                     {label === "sports" ? (
                         array ? (
-                            array.map((item: any) => (
+                            array.map((item: SelectOptionChipsInterface) => (
                                 <option
                                     key={item._id}
                                     id={item._id}

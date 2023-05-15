@@ -21,7 +21,7 @@ export const PersonalDetailSection = styled.section`
         div.radio_button_container {
             display: flex;
             gap: 20px;
-            margin-bottom: 16px;
+            margin-bottom: 6px;
             font-size: 14px;
 
             div {
@@ -77,6 +77,11 @@ export const PersonalDetailSection = styled.section`
         p._error {
             margin-top: -1.6rem;
             margin-bottom: 1.6rem;
+        }
+
+        .MuiCircularProgress-indeterminate {
+            width: 1.4rem !important;
+            height: 1.4rem !important;
         }
     }
 `;

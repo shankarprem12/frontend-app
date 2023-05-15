@@ -3,6 +3,7 @@ import styled from "styled-components";
 export const WelcomeSection = styled.section`
     width: 100%;
     padding-top: 35px;
+    padding-bottom: 35px;
 
     header {
         text-align: center;
@@ -46,10 +47,12 @@ export const WelcomeSection = styled.section`
                     border-radius: 100%;
 
                     &[alt="coach"] {
-                        width: 6rem;
+                        width: 7rem;
+                        padding: 1rem;
                     }
                     &[alt="player"] {
-                        width: 5rem;
+                        width: 7rem;
+                        padding: 1rem;
                     }
                 }
 
@@ -62,6 +65,10 @@ export const WelcomeSection = styled.section`
                     transition: 200ms ease all;
                 }
             }
+        }
+
+        button[type="button"] {
+            text-transform: uppercase;
         }
     }
 

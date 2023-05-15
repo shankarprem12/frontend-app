@@ -3,7 +3,7 @@ import { SignUpStyledInterface } from "./AuthPhone";
 
 export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     border-radius: 12px;
-    margin: 110px 0 0;
+    margin: 110px 0 50px;
     padding: 30px 40px;
     transition: 200ms ease all;
 
@@ -25,6 +25,7 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
                 padding: 0.75rem;
                 margin-bottom: 0.5rem;
                 border-radius: 12px;
+                appearance: textfield;
                 -moz-appearance: textfield;
                 border: ${({ error }) =>
                     error

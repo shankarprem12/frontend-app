@@ -9,6 +9,8 @@ export const KycDetailsSection = styled.section`
     form {
         width: var(--card-width);
         margin-left: 20%;
+        display: grid;
+        grid-template-columns: 1fr;
 
         > div {
             margin-bottom: 2rem;
@@ -33,6 +35,11 @@ export const KycDetailsSection = styled.section`
         .MuiCircularProgress-indeterminate {
             width: 1.4rem !important;
             height: 1.4rem !important;
+        }
+
+        button[type="submit"] {
+            text-transform: capitalize;
+            width: 100px;
         }
     }
 `;

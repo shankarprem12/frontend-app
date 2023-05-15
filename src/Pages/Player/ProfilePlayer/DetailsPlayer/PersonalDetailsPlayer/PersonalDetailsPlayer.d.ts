@@ -3,21 +3,13 @@ export interface PlayerPersonalDetailsInterface {
     dob: string;
     gender: string;
     email: string;
-    idProof: {
-        name: string;
-        file: string;
-    };
+    idProofType?: string;
+    idProofs?: string;
     goals: string;
-    pastInjuries: {
-        answer: string;
-        description: string;
-    };
-    pastHealthIssues: {
-        answer: string;
-        description: string;
-    };
-    vaccination: {
-        answer: string;
-        file: any;
-    };
+    injuries: string;
+    injuriesDescription: string;
+    healthIssues: string;
+    healthIssuesDescription: string;
+    vaccineCertificates?: string;
+    vaccinationStatus?: string;
 }

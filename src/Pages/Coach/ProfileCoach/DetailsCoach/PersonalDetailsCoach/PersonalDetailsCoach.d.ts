@@ -6,5 +6,5 @@ export interface PersonalCoachInterface {
     sportsExperties: string;
     vaccinationCertificates: any;
     academicCertificates: any;
-    location: any;
+    trainingLocations: any;
 }

@@ -3,43 +3,44 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 
-import { StyledInputDiv } from "../../../../../Style/style";
-import addBatchDays from "../../../../../Assets/addBatchDays.svg";
-import deleteBatchDays from "../../../../../Assets/deleteBatchDays.svg";
 import {
-    BatchDayAndTimeInterface,
     BatchDayInterface,
     BatchTimeInterface,
     CreateBatchInterface,
+    BatchDayAndTimeInterface,
 } from "./CreateBatch";
+import Urls from "../../../../../utils/Urls";
+import Paths from "../../../../../utils/Paths";
+import { SelectorInterface } from "../../../../..";
+import { StyledInputDiv } from "../../../../../Style/style";
+import addBatchDays from "../../../../../Assets/addBatchDays.svg";
+import { useCreateBatchMutation } from "../../../../../Redux/Api/api";
+import deleteBatchDays from "../../../../../Assets/deleteBatchDays.svg";
 import {
+    scrollToTop,
     loopThroughObject,
     openSnackbarFunction,
-    scrollToTop,
 } from "../../../../../global";
 import {
-    BatchDayDivStyled,
     BatchTimeDiv,
+    BatchDayDivStyled,
     CreateBatchStyledSection,
 } from "./style";
-
 import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
-import { SelectorInterface } from "../../../../..";
+import { SelectOptionChipsInterface } from "../../../../../Components/ChipsContainer/ChipsContainer";
 
 const defaultValues: CreateBatchInterface = {
     batchName: "",
     gender: "",
     ageGroup: "",
-    sports: "",
-    venue: "",
-    fees: {
-        monthly: "",
-        quarterly: "",
-        halfYearly: "",
-    },
+    sportId: "",
+    batchStrength: "",
+    monthlyFee: "",
+    quaterlyFee: "",
+    halfYearlyFee: "",
 };
 
 const initialBatchDayAndTime: BatchDayAndTimeInterface = {
@@ -62,18 +63,30 @@ const days = [
     "sunday",
 ];
 
+const batchVenueStyle = {
+    borderColor: "var(--color-primary)",
+    color: "var(--color-primary)",
+    backgroundColor: "rgb(240, 251, 255)",
+};
+
 function CreateBatch() {
     useEffect(() => {
         scrollToTop();
     }, []);
 
+    const [createBatch] = useCreateBatchMutation();
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
-    const data = selector.getUserDetailsSlice.allSports;
 
     const [batchDayAndTime, setBatchDayAndTime] =
         useState<BatchDayAndTimeInterface>(initialBatchDayAndTime);
+    const [batchVenue, setBatchVenue] = useState<string>("");
+    const [loading, setLoading] = useState<boolean>(false);
+
+    const allSports = selector.getUserDetailsSlice.allSports;
+    const userData = selector.getUserDetailsSlice.userData;
+    const userAccessToken = selector.authSlice.userAccessToken;
 
     const {
         watch,
@@ -105,11 +118,10 @@ function CreateBatch() {
         const watchAllFieldsObject = watch();
         const arr = [];
         for (const key in watchAllFieldsObject) {
-            const element =
+            const element: any =
                 watchAllFieldsObject[key as keyof CreateBatchInterface];
             if (typeof element === "object" && element.constructor === Object) {
                 for (const key in element) {
-                    // @ts-ignore
                     arr.push(element[key]);
                 }
                 continue;
@@ -123,9 +135,9 @@ function CreateBatch() {
     };
 
     // SUBMIT CREATE-BATCH FORM
-    const onSubmit = (data: CreateBatchInterface) => {
-        const array = loopThroughObject(batchDayAndTime);
-        if (!array.length) {
+    const onSubmit = async (data: CreateBatchInterface) => {
+        const timeSlotArray = loopThroughObject(batchDayAndTime);
+        if (!timeSlotArray.length) {
             openSnackbarFunction(
                 dispatch,
                 "Please select TIME SLOT for training !",
@@ -133,9 +145,15 @@ function CreateBatch() {
             );
             return;
         }
-        for (let i = 0; i < array.length; i++) {
+        if (!batchVenue) {
+            openSnackbarFunction(dispatch, "Please select a Venue", "info");
+            return;
+        }
+        for (let i = 0; i < timeSlotArray.length; i++) {
             const arr =
-                batchDayAndTime[array[i] as keyof BatchDayAndTimeInterface];
+                batchDayAndTime[
+                    timeSlotArray[i] as keyof BatchDayAndTimeInterface
+                ];
             const timeSlotIsEmpty = arr.includes(
                 "00:00 AM - 00:00 PM" ||
                     "00:00 AM - 00:00 AM" ||
@@ -154,23 +172,69 @@ function CreateBatch() {
                 if (timeIsEmpty) {
                     openSnackbarFunction(
                         dispatch,
-                        `Batch time slot can't be "00:00"`,
+                        `Batch timing can't be "00:00"`,
                         "error"
                     );
                     return;
                 }
             }
         }
-        const obj: any = {};
+        setLoading(true);
+        const timeSlotObj: any = {};
         for (const day in batchDayAndTime) {
             const element =
                 batchDayAndTime[day as keyof BatchDayAndTimeInterface];
             if (element.length) {
-                obj[day] = element;
+                timeSlotObj[day] = element;
             }
         }
-        const finalObject = { ...data, batchSlots: { ...obj } };
-        console.log("data", finalObject);
+        const minMaxAgeGroup = data.ageGroup?.split("-");
+        const sportObj = allSports.find(
+            (item: SelectOptionChipsInterface) => item.name === data.sportId
+        );
+        // @ts-ignore
+        delete data["ageGroup"];
+
+        const finalObject = {
+            ...data,
+            timeSlots: { ...timeSlotObj },
+            venue: batchVenue,
+            sportId: sportObj._id,
+            minAge: Number(minMaxAgeGroup[0]),
+            maxAge: Number(minMaxAgeGroup[1]),
+            monthlyFee: Number(data.monthlyFee),
+            quaterlyFee: Number(data.quaterlyFee),
+            halfYearlyFee: Number(data.halfYearlyFee),
+            batchStrength: Number(data.batchStrength),
+        };
+        // console.log(finalObject);
+        const reqObject = {
+            url: Urls.CREATE_BATCH,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: finalObject,
+        };
+
+        try {
+            const response: any = await createBatch(reqObject);
+            if (response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Batch Created updated",
+                    "success"
+                );
+            } else if (!response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    response?.error?.data.message,
+                    "error"
+                );
+            }
+            setLoading(false);
+        } catch (error) {
+            console.log(error);
+        }
     };
 
     return (
@@ -225,13 +289,26 @@ function CreateBatch() {
                     <InputSelectOption
                         label="sports"
                         register={register}
-                        registerWith="sports"
+                        registerWith="sportId"
                         errorMsg="* Please select sports"
-                        array={data}
-                        errors={errors.sports?.message || ""}
+                        array={allSports}
+                        errors={errors.sportId?.message || ""}
                     />
                 </div>
                 {/******* SPORTS ENDS *******/}
+
+                {/******* BATCH STRENGTH *******/}
+                <div className="batch_sports">
+                    <InputTextAndEmail
+                        register={register}
+                        errors={errors.batchStrength?.message || ""}
+                        label="Batch Strength"
+                        id="batchStrength"
+                        errorMsg="* Please enter batch strength"
+                        type="number"
+                    />
+                </div>
+                {/******* BATCH STRENGTH ENDS *******/}
 
                 <div className="batch_days">
                     <label>select time slots</label>
@@ -247,14 +324,26 @@ function CreateBatch() {
 
                 {/******* VENUE ***** div.batch_venue *******/}
                 <div className="batch_venue">
-                    <InputTextAndEmail
-                        register={register}
-                        errors={errors.venue?.message || ""}
-                        label="venue"
-                        id="venue"
-                        errorMsg="* Please enter venue"
-                        type="text"
-                    />
+                    <label htmlFor="">Venue</label>
+                    <div>
+                        {userData.trainingLocations &&
+                        userData.trainingLocations?.length
+                            ? userData.trainingLocations.map((item: string) => (
+                                  <span
+                                      id={item}
+                                      key={item}
+                                      style={
+                                          batchVenue === item
+                                              ? batchVenueStyle
+                                              : {}
+                                      }
+                                      onClick={() => setBatchVenue(item)}
+                                  >
+                                      {item}
+                                  </span>
+                              ))
+                            : null}
+                    </div>
                 </div>
                 {/******* VENUE ENDS *******/}
 
@@ -263,25 +352,25 @@ function CreateBatch() {
                     <label>Fees</label>
                     <InputTextAndEmail
                         register={register}
-                        errors={errors.fees?.monthly?.message || ""}
+                        errors={errors.monthlyFee?.message || ""}
                         label="monthly"
-                        id="fees.monthly"
+                        id="monthlyFee"
                         errorMsg="* Please provide monthly fees"
                         type="number"
                     />
                     <InputTextAndEmail
                         register={register}
-                        errors={errors.fees?.quarterly?.message || ""}
+                        errors={errors.quaterlyFee?.message || ""}
                         label="quarterly"
-                        id="fees.quarterly"
+                        id="quaterlyFee"
                         errorMsg="* Please provide quarterly fees"
                         type="number"
                     />
                     <InputTextAndEmail
                         register={register}
-                        errors={errors.fees?.halfYearly?.message || ""}
+                        errors={errors.halfYearlyFee?.message || ""}
                         label="half yearly"
-                        id="fees.halfYearly"
+                        id="halfYearlyFee"
                         errorMsg="* Please provide half yearly fees"
                         type="number"
                     />
@@ -291,14 +380,20 @@ function CreateBatch() {
                 <hr />
 
                 <footer>
-                    <button type="button" onClick={() => navigate(-1)}>
+                    <button
+                        type="button"
+                        onClick={() =>
+                            navigate(Paths.PROFILE + "/" + Paths.BATCHES)
+                        }
+                    >
                         cancel
                     </button>
                     <ButtonCustom
                         type="submit"
                         name="continue"
                         padding="8px 3rem"
-                        disabled={!formState.isValid}
+                        disabled={loading || !formState.isValid}
+                        isLoading={loading}
                         applyWidth={false}
                         fontSize="14px"
                     />

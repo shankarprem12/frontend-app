@@ -104,17 +104,22 @@ export const checkFutureDate = (dob: string) => {
 
 export const convertObjectToFormData = (obj: any) => {
     const formData = new FormData();
-    let value;
     for (const key in obj) {
-        if (
-            key === "idProofs" ||
-            key === "panCard" ||
-            key === "vaccinationCertificates" ||
-            key === "academicCertificates"
-        )
-            value = obj[key][0];
-        else value = obj[key];
-        formData.set(key, value);
+        if (obj.hasOwnProperty(key)) {
+            if (
+                key === "idProofs" ||
+                key === "panCard" ||
+                key === "vaccineCertificates" ||
+                key === "vaccinationCertificates" ||
+                (key === "academicCertificates" && obj[key].length > 0)
+            ) {
+                for (let i = 0; i < obj[key].length; i++) {
+                    formData.append(key, obj[key][i]);
+                }
+            } else {
+                formData.append(key, obj[key]);
+            }
+        }
     }
     return formData;
 };

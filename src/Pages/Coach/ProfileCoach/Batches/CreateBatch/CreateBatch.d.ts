@@ -1,14 +1,12 @@
 export interface CreateBatchInterface {
-    batchName: string;
     gender: string;
+    sportId: string;
+    batchName: string;
     ageGroup: string;
-    sports: string;
-    venue: string;
-    fees: {
-        monthly: string;
-        quarterly: string;
-        halfYearly: string;
-    };
+    monthlyFee: string;
+    quaterlyFee: string;
+    halfYearlyFee: string;
+    batchStrength: string;
 }
 
 export interface BatchDayAndTimeInterface {

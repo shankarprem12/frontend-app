@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { BatchDetailsDiv } from "./style";
+import { scrollToTop } from "../../../global";
 import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
 
 function Payment() {
+    useEffect(() => {
+        scrollToTop();
+    }, []);
+
     const monthlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "monthly",

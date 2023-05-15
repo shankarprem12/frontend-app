@@ -19,9 +19,9 @@ import InputSelectOption from "../../../../../Components/InputSelectOption";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 
 function KycDetailsCoach() {
+    const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
     const userData = selector.getUserDetailsSlice.userData;
-    const dispatch = useDispatch();
     const [loading, setLoading] = useState<boolean>(false);
 
     const userAccessToken = selector.authSlice.userAccessToken;
@@ -35,10 +35,10 @@ function KycDetailsCoach() {
             : "";
 
     const defaultValues: KycCoachInterface = {
-        accountNumber: userData.accountNumber || "",
-        bankName: userData.bankName || "",
-        ifscCode: userData.ifscCode || "",
-        upiId: userData.upiId || "",
+        accountNumber: userData.accountNumber,
+        bankName: userData.bankName,
+        ifscCode: userData.ifscCode,
+        upiId: userData.upiId,
         idProofType: idProofType,
         idProofs: "",
         panCard: "",
@@ -51,16 +51,24 @@ function KycDetailsCoach() {
         formState: { errors },
     } = useForm<KycCoachInterface>({ defaultValues, mode: "onChange" });
 
+    useEffect(() => {
+        if (userAccessToken) trigger();
+    }, []);
+
     const [updateCoachKyc] = useUpdateCoachKycMutation();
     const isErrorExist = Object.keys(errors).length >= 1;
 
     const onSubmit = async (data: KycCoachInterface) => {
         setLoading(true);
-        const idProofType = data.idProofType.split(" ")[0].toLowerCase();
+        const idProofType = data.idProofType?.split(" ")[0].toLowerCase();
         const rawData = {
             ...data,
             idProofType,
         };
+        if (userData?.idProofUrls?.length && !data.idProofs) {
+            delete rawData["idProofType"];
+            delete rawData["idProofs"];
+        }
         const finalFormData = convertObjectToFormData(rawData);
         const reqObject = {
             url: Urls.UPDATE_COACH_PROFILE,
@@ -71,19 +79,16 @@ function KycDetailsCoach() {
         };
 
         try {
-            const response = await updateCoachKyc(reqObject);
-            // @ts-ignore
+            const response: any = await updateCoachKyc(reqObject);
             if (response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,
                     "KYC details updated",
                     "success"
                 );
-                // @ts-ignore
             } else if (!response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,
-                    // @ts-ignore
                     response?.error?.data.message,
                     "error"
                 );
@@ -93,10 +98,6 @@ function KycDetailsCoach() {
             console.log(error);
         }
     };
-
-    useEffect(() => {
-        if (userAccessToken) trigger();
-    }, []);
 
     return (
         <KycDetailsSection>
@@ -137,6 +138,7 @@ function KycDetailsCoach() {
                         errorMsg="* ID proof is required"
                         register={register}
                         registerWith="idProofs"
+                        urls={userData.idProofUrls}
                     />
                     {errors.idProofType ? (
                         <p className="invalid_form_error">
@@ -158,6 +160,7 @@ function KycDetailsCoach() {
                     errorMsg="* Pan Card is required"
                     register={register}
                     registerWith="panCard"
+                    urls={userData.panCardUrls}
                 />
                 {/****** PAN CARD ENDS ******/}
 
@@ -208,7 +211,7 @@ function KycDetailsCoach() {
                 <ButtonCustom
                     type="submit"
                     name="save"
-                    padding="0.5rem 3rem"
+                    padding="8px"
                     disabled={isErrorExist || loading}
                     applyWidth={false}
                     isLoading={loading}
@@ -222,6 +225,12 @@ function KycDetailsCoach() {
 export default KycDetailsCoach;
 
 const bankNames = [
+    "HDFC Bank Ltd",
+    "ICICI Bank Ltd.",
+    "State Bank of India",
+    "Kotak Mahindra Bank Ltd",
+    "Axis Bank Ltd.",
+    "Punjab National Bank",
     "Bank of Baroda",
     "Bank of India",
     "Bank of Maharashtra",
@@ -230,25 +239,19 @@ const bankNames = [
     "Indian Bank",
     "Indian Overseas Bank",
     "Punjab & Sind Bank",
-    "Punjab National Bank",
-    "State Bank of India",
     "UCO Bank",
     "Union Bank of India",
-    "Axis Bank Ltd.",
     "Bandhan Bank Ltd.",
     "CSB Bank Ltd.",
     "City Union Bank Ltd.",
     "DCB Bank Ltd.",
     "Dhanlaxmi Bank Ltd.",
     "Federal Bank Ltd.",
-    "HDFC Bank Ltd",
-    "ICICI Bank Ltd.",
     "Induslnd Bank Ltd",
     "IDFC First Bank Ltd.",
     "Jammu & Kashmir Bank Ltd.",
     "Karnataka Bank Ltd.",
     "Karur Vysya Bank Ltd.",
-    "Kotak Mahindra Bank Ltd",
     "Lakshmi Vilas Bank Ltd.",
     "Nainital Bank Ltd.",
     "RBL Bank Ltd.",
