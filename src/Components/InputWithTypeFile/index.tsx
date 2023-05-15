@@ -68,6 +68,10 @@ function InputWithTypeFile({
                 "info"
             );
             e.target.value = null;
+            if (!imageUrlArray.length) {
+                setImageUrlArray([]);
+                return;
+            }
             const initialArray = arrangeItemsInArray();
             setImageUrlArray(initialArray);
             return;
