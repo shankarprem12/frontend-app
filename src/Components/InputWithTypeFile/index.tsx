@@ -60,11 +60,24 @@ function InputWithTypeFile({
     const handleFileChange = (e: any) => {
         e.preventDefault();
         const allFiles = e.target.files;
-        const arr = [];
+        const maxSize = 1048576;
+
+        for (let i = 0; i < allFiles.length; i++) {
+            const file = allFiles[i];
+            if (file.size > maxSize) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Maximum file size is 1MB",
+                    "error"
+                );
+                e.target.value = null;
+                return;
+            }
+        }
         if (allFiles.length > 2) {
             openSnackbarFunction(
                 dispatch,
-                "Mamimum docs. upload limit is 2",
+                "Maximum docs. upload limit is 2",
                 "info"
             );
             e.target.value = null;
@@ -76,6 +89,7 @@ function InputWithTypeFile({
             setImageUrlArray(initialArray);
             return;
         }
+        const arr = [];
         for (let i = 0; i < allFiles.length; i++) {
             const element = allFiles[i];
             if (element.type === typePdf) {
