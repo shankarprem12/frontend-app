@@ -13,7 +13,7 @@ const TrainingLocationChipsContainer = () => {
 
     const handleChipsDelete = (id: string) => {
         const index = trainingLocationsArray.findIndex(
-            (item: any) => item === id
+            (item: any) => item._id === id
         );
         const arr = [...trainingLocationsArray];
         arr.splice(index, 1);
@@ -23,16 +23,18 @@ const TrainingLocationChipsContainer = () => {
     return (
         <ChipsStyledDiv>
             {trainingLocationsArray && trainingLocationsArray.length
-                ? trainingLocationsArray.map((item: any) => (
-                      <span key={item}>
-                          {item}
-                          <img
-                              onClick={() => handleChipsDelete(item)}
-                              src={chipsCross}
-                              alt="delete"
-                          />
-                      </span>
-                  ))
+                ? trainingLocationsArray.map((item: any) => {
+                      return (
+                          <span key={item._id}>
+                              {item?.title}
+                              <img
+                                  onClick={() => handleChipsDelete(item._id)}
+                                  src={chipsCross}
+                                  alt="delete"
+                              />
+                          </span>
+                      );
+                  })
                 : null}
         </ChipsStyledDiv>
     );

@@ -1,6 +1,7 @@
 enum Urls {
     AUTH = "auth",
     USER_LOGOUT = "auth/logout",
+    GET_ACADEMIES = "academies",
     GET_SPORTS = "sports/getSports",
     CREATE_BATCH = "batches/create",
     REGISTER_COACH = "coaches/register",

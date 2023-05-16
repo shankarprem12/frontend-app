@@ -49,7 +49,7 @@ function DropDown({
 
     useEffect(() => {
         if (trainingLocationsArray && trainingLocationsArray?.length) {
-            const lastElement = trainingLocationsArray.slice(-1)[0];
+            const lastElement = trainingLocationsArray.slice(-1)[0].title;
             setlocationName(lastElement ? lastElement : "");
             setTimeout(() => {
                 clearErrors("trainingLocations");
@@ -124,34 +124,23 @@ function DropDown({
                             ) : (
                                 <div>
                                     {dropdownOptions?.length ? (
-                                        dropdownOptions?.map((item: any) => (
-                                            <p
-                                                key={item}
-                                                id={item}
-                                                onClick={(e) => onClickFunc(e)}
-                                            >
-                                                {item}
-                                            </p>
-                                        ))
+                                        dropdownOptions?.map((item) => {
+                                            return (
+                                                <p
+                                                    key={item._id}
+                                                    id={item._id}
+                                                    onClick={(e) =>
+                                                        onClickFunc(e)
+                                                    }
+                                                >
+                                                    {item.title}
+                                                </p>
+                                            );
+                                        })
                                     ) : (
                                         <p>Loading...</p>
                                     )}
                                 </div>
-                                // <div>
-                                //     {dropdownOptions?.length ? (
-                                //         dropdownOptions?.map((item: SelectOptionChipsInterface) => (
-                                //             <p
-                                //                 key={item._id}
-                                //                 id={item._id}
-                                //                 onClick={(e) => onClickFunc(e)}
-                                //             >
-                                //                 {item.name}
-                                //             </p>
-                                //         ))
-                                //     ) : (
-                                //         <p>Loading...</p>
-                                //     )}
-                                // </div>
                             )}
                         </div>
                     </ClickAwayListener>
