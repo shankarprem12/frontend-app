@@ -237,6 +237,7 @@ function CoachRegisterForm({
             ...data,
             location: locationObj,
             sportsExperties: sportsIdArray,
+            experience: Number(data.experience),
             dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
         };
 
