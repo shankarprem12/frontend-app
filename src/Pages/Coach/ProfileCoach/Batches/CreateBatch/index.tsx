@@ -90,6 +90,7 @@ function CreateBatch() {
 
     const {
         watch,
+        reset,
         register,
         formState,
         handleSubmit,
@@ -221,9 +222,11 @@ function CreateBatch() {
             if (response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,
-                    "Batch Created updated",
+                    "Batch Created successfully",
                     "success"
                 );
+                reset();
+                setBatchVenue("");
             } else if (!response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,
@@ -328,20 +331,24 @@ function CreateBatch() {
                     <div>
                         {userData.trainingLocations &&
                         userData.trainingLocations?.length
-                            ? userData.trainingLocations.map((item: string) => (
-                                  <span
-                                      id={item}
-                                      key={item}
-                                      style={
-                                          batchVenue === item
-                                              ? batchVenueStyle
-                                              : {}
-                                      }
-                                      onClick={() => setBatchVenue(item)}
-                                  >
-                                      {item}
-                                  </span>
-                              ))
+                            ? userData.trainingLocations.map((item: any) => {
+                                  return (
+                                      <span
+                                          id={item._id}
+                                          key={item._id}
+                                          style={
+                                              batchVenue === item._id
+                                                  ? batchVenueStyle
+                                                  : {}
+                                          }
+                                          onClick={() =>
+                                              setBatchVenue(item._id)
+                                          }
+                                      >
+                                          {item.title}
+                                      </span>
+                                  );
+                              })
                             : null}
                     </div>
                 </div>

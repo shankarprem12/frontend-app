@@ -17,11 +17,11 @@ function TooltipCustom({ title, children, placement }: TooltipPropInterface) {
                     sx: {
                         bgcolor: "common.white",
                         color: "black",
-                        border: "1px solid var(--mui-tooltip-border)",
+                        border: "1px solid var(--color-input-border)",
                         "& .MuiTooltip-arrow": {
                             color: "common.white",
                             "&:before": {
-                                border: "1px solid var(--mui-tooltip-border)",
+                                border: "1px solid var(--color-input-border)",
                             },
                         },
                     },

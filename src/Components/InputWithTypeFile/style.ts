@@ -27,36 +27,51 @@ export const PreviewImageDiv = styled.div`
     display: flex;
     flex-direction: row !important;
     align-items: center;
+    justify-content: flex-start;
     gap: 1rem;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
+    position: relative;
 
-    span {
-        border: 1px solid var(--color-input-border);
-        padding: 10px;
-        border-radius: 10px;
-        position: relative;
+    > div:first-child {
         display: flex;
+        flex-direction: row !important;
         align-items: center;
-        justify-content: center;
-        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.08);
-        width: 20% !important;
-        height: 100%;
-        position: relative;
+        justify-content: flex-start;
+        gap: 1rem;
+        width: 80%;
 
-        img[alt="document-preview"] {
-            width: 100%;
-            object-fit: cover;
-        }
-        img[alt="delete"] {
-            width: 18px;
-            position: absolute;
-            top: -5px;
-            right: -5px;
+        span {
             border: 1px solid var(--color-input-border);
-            border-radius: 100%;
-            background: white;
-            padding: 3px;
-            cursor: pointer;
+            padding: 7px;
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.08);
+            width: 35%;
+            height: 5rem;
+
+            img[alt="document-preview"] {
+                width: 100%;
+                object-fit: contain;
+                height: 100%;
+            }
         }
+    }
+`;
+
+export const InputFileLabel = styled.label`
+    width: max-content;
+
+    span.optional {
+        background-color: #c0c0c0;
+        color: white;
+        padding: 4px 10px;
+        margin-left: 8px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: var(--font400);
+        letter-spacing: 1px;
     }
 `;

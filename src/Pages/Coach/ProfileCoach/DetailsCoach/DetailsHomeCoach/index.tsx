@@ -35,7 +35,7 @@ function DetailsHomeCoach() {
                 <h2>Training Locations</h2>
                 {userData?.trainingLocations?.length ? (
                     userData?.trainingLocations?.map((location: any) => (
-                        <p key={location}>&#x2022; {location}</p>
+                        <p key={location._id}>&#x2022; {location.title}</p>
                     ))
                 ) : (
                     <p>* Please choose your training location(s) *</p>

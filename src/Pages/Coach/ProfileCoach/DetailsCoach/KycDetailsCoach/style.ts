@@ -8,7 +8,7 @@ export const KycDetailsSection = styled.section`
 
     form {
         width: var(--card-width);
-        margin-left: 20%;
+        margin-left: 17%;
         display: grid;
         grid-template-columns: 1fr;
 

@@ -11,12 +11,12 @@ import { SelectorInterface } from "../../../../..";
 import { RadioButtonDiv, PersonalDetailSection } from "./style";
 import useDateValidate from "../../../../../Hooks/useDateValidate";
 import { PlayerPersonalDetailsInterface } from "./PersonalDetailsPlayer";
+import { useUpdatePlayerProfileMutation } from "../../../../../Redux/Api/api";
 
 import InputRadio from "../../../../../Components/InputRadio";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputWithTypeFile from "../../../../../Components/InputWithTypeFile";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
-import { useUpdatePlayerProfileMutation } from "../../../../../Redux/Api/api";
 
 function PersonalDetailsPlayer() {
     const dispatch = useDispatch();
@@ -82,13 +82,13 @@ function PersonalDetailsPlayer() {
 
         // TO DELETE BELOW FIELDS FROM SUBMITTING DATA
         // WHEN USER WANTS TO SUBMIT THE FORM WITHOUT UPDATING HIS ID PROOFS
-        if (data?.idProofUrls?.length && !submitData.idProofs) {
+        if (data?.idProofUrls?.length && !submitData.idProofs?.length) {
             delete rawData["idProofType"];
             delete rawData["idProofs"];
         }
         if (
             data?.vaccineCertificateUrls?.length &&
-            !submitData.vaccineCertificates
+            !submitData.vaccineCertificates?.length
         ) {
             delete rawData["vaccinationStatus"];
             delete rawData["vaccineCertificates"];
@@ -249,12 +249,14 @@ function PersonalDetailsPlayer() {
                     <InputWithTypeFile
                         id="idProof"
                         errors={
-                            (errors?.idProofType &&
-                                errors?.idProofType?.message) ||
+                            errors?.idProofType?.message ||
+                            errors.idProofs?.message ||
                             ""
                         }
                         errorMsg="* ID proof is required"
                         register={register}
+                        trigger={trigger}
+                        clearErrors={clearErrors}
                         registerWith="idProofs"
                         urls={data.idProofUrls}
                     />
@@ -516,6 +518,8 @@ function PersonalDetailsPlayer() {
                         errors={errors.vaccineCertificates?.message || ""}
                         errorMsg="* Vaccination Certificate is required"
                         register={register}
+                        trigger={trigger}
+                        clearErrors={clearErrors}
                         registerWith="vaccineCertificates"
                         urls={data.vaccineCertificateUrls}
                     />
