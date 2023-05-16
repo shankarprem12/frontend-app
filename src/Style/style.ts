@@ -45,3 +45,4 @@ export const StyledInputDiv = styled.div<SignUpStyledInterface>`
         }
     }
 `;
+

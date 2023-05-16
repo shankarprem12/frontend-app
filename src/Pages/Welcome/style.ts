@@ -17,12 +17,30 @@ export const WelcomeSection = styled.section`
             font-weight: var(--font400);
             margin: 0 0 2rem;
         }
+        @media (max-width: 465px) {
+            h2 {
+                margin: 6rem 0 2rem;
+                font-size: 24px;
+            }
+            h3 {
+                font-size: 12px;
+                font-weight: 400;
+            }
+        }
     }
 
     section {
-        padding: 2rem 2rem;
+        /* padding: 2rem; */
         display: grid;
         grid-template-columns: 1fr;
+
+        > section {
+            padding: 2rem;
+            @media (max-width: 465px) {
+                padding: 0;
+                margin: 1rem;
+            }
+        }
 
         div {
             display: grid;

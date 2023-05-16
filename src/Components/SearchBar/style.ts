@@ -46,4 +46,7 @@ export const StyledSearchBar = styled.div<any>`
             margin-right: 35px;
         }
     }
+    @media (max-width: 768px) {
+            display: none;
+        }
 `;

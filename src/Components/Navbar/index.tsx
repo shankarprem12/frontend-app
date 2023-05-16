@@ -44,6 +44,11 @@ function Navbar() {
             <Container>
                 <nav>
                     <div>
+                        <div className="burger-menu">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
                         <img
                             onClick={() =>
                                 isCoach
@@ -61,7 +66,7 @@ function Navbar() {
                         !isCoach ? (
                             <>
                                 <SearchBar top={top} />
-                                <div>
+                                <div className="hidden">
                                     <img src={location} alt="location" />
                                     <p>Delhi, India</p>
                                 </div>
