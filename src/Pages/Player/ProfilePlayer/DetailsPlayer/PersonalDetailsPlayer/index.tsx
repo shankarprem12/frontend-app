@@ -110,12 +110,6 @@ function PersonalDetailsPlayer() {
                     "Personal details updated",
                     "success"
                 );
-            } else if (!response?.data?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    response?.error?.data.message,
-                    "error"
-                );
             }
             setLoading(false);
         } catch (error: any) {
