@@ -1,18 +1,17 @@
-import { BaseSyntheticEvent, useEffect } from "react";
+import { BaseSyntheticEvent, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 
+import {
+    storeDeleteSelectItem,
+    storeSelectOptionValue,
+} from "../../../Redux/Slices/SelectOption";
 import { SelectorInterface } from "../../..";
 import { RegisterPlayerForm } from "./style";
 import { SectionWrapper } from "../../../Style/style";
 import { openSnackbarFunction } from "../../../global";
 import { RegisterPlayerInterface } from "./RegisterPlayer";
 import useDateValidate from "../../../Hooks/useDateValidate";
-import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
-import {
-    storeDeleteSelectItem,
-    storeSelectOptionValue,
-} from "../../../Redux/Slices/SelectOption";
 import { UserFormSubmitPropInterface } from "../../Registration/Registration";
 
 import Loader from "../../../Components/Loader";
@@ -31,7 +30,7 @@ const defaultValues: RegisterPlayerInterface = {
 };
 
 function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
-    const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
+    const [loading, setLoading] = useState<boolean>(false);
 
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
@@ -39,13 +38,18 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
     const data = selector.getUserDetailsSlice.allSports;
 
     useEffect(() => {
-        dispatch(storeDeleteSelectItem([]));
+        if (chipsArray.length) dispatch(storeDeleteSelectItem([]));
     }, []);
 
+    useEffect(() => {
+        setValue("preferredSports", chipsArray?.slice(-1)[0]?.name);
+    }, [chipsArray]);
+
     const {
-        reset,
         watch,
+        trigger,
         register,
+        setValue,
         clearErrors,
         handleSubmit,
         formState: { errors },
@@ -53,10 +57,11 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
 
     const [customFieldError] = useDateValidate(watch("dob"));
 
-    const onSubmit = async (data: RegisterPlayerInterface, e: any) => {
+    const onSubmit = (data: RegisterPlayerInterface, e: any) => {
         e.stopPropagation();
         if (customFieldError) return;
 
+        const newDate = data.dob?.split("/");
         if (!chipsArray.length) {
             openSnackbarFunction(
                 dispatch,
@@ -64,51 +69,48 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                 "error"
             );
         } else {
-            const sportsIdArray: string[] = chipsArray.map(
-                (item: SelectOptionChipsInterface) => item.id
+            const sportsIdArray: string[] = chipsArray?.map(
+                (item: SelectOptionChipsInterface) => item._id
             );
             const submitData: RegisterPlayerInterface = {
                 ...data,
                 // @ts-ignore
                 preferredSports: sportsIdArray,
+                dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
             };
-            console.log(submitData);
-
             userFormSubmit({
                 role: "player",
-                reset,
                 bodyData: submitData,
-                defaultValues,
-                userSignUpAndLogin,
+                setLoading: setLoading,
             });
         }
     };
 
     const handleSelect = (e: BaseSyntheticEvent<HTMLSelectElement>) => {
-        const id = e.target.id;
+        const _id = e.target.id;
         const name = e.target.innerHTML;
-        if (!id || !name) return;
+        if (!_id || !name) return;
         else {
             clearErrors("preferredSports");
-            const itemExists = chipsArray.find(
-                (item: SelectOptionChipsInterface) => item.id === id
+            const itemExists = chipsArray?.find(
+                (item: SelectOptionChipsInterface) => item._id === _id
             );
             if (itemExists) {
                 openSnackbarFunction(
                     dispatch,
-                    "Sport selected already !",
-                    "error"
+                    "Sport already selected !",
+                    "info"
                 );
                 return;
             }
-            const obj = { id, name };
+            const obj = { _id, name };
             dispatch(storeSelectOptionValue(obj));
         }
     };
 
     return (
         <>
-            {isLoading ? (
+            {loading ? (
                 <Loader />
             ) : (
                 <SectionWrapper>
@@ -186,7 +188,9 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                         <DropDown
                             onClickFunc={handleSelect}
                             dropdownOptions={data}
+                            trigger={trigger}
                             errors={errors?.preferredSports}
+                            clearErrors={clearErrors}
                             register={register}
                             label="Preferred Sports"
                             registerWith="preferredSports"

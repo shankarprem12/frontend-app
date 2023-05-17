@@ -9,10 +9,7 @@ import { AuthInterface } from "./Redux/Slices/Slices";
 export const SPACE_BAR = " ";
 
 // API ROOT
-export const apiRoot = import.meta.env.PROD
-    ? "https://apis-sportz.qkkalabs.com/api/v1/"
-    : import.meta.env.VITE_API_ROOT;
-
+export const apiRoot = import.meta.env.VITE_API_ROOT;
 export const GOOGLE_LOCATION_API_KEY = import.meta.env.VITE_GOOGLE_KEY;
 
 // FUNCTION TO SCROOL TO TOP
@@ -100,4 +97,26 @@ export const checkFutureDate = (dob: string) => {
         Number(userDobArr[0])
     ).getTime();
     return today - a < 0;
+};
+
+export const convertObjectToFormData = (obj: any) => {
+    const formData = new FormData();
+    for (const key in obj) {
+        if (obj.hasOwnProperty(key)) {
+            if (
+                key === "idProofs" ||
+                key === "panCard" ||
+                key === "vaccineCertificates" ||
+                key === "vaccinationCertificates" ||
+                (key === "academicCertificates" && obj[key].length > 0)
+            ) {
+                for (let i = 0; i < obj[key].length; i++) {
+                    formData.append(key, obj[key][i]);
+                }
+            } else {
+                formData.append(key, obj[key]);
+            }
+        }
+    }
+    return formData;
 };

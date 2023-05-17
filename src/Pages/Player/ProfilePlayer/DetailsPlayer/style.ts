@@ -137,8 +137,10 @@ export const CompleteProfileDiv = styled.div`
         padding: 0 15px 5px;
 
         &.active {
-            color: var(--color-primary);
-            border-bottom: 1.5px solid var(--color-primary);
+            color: white;
+            font-weight: var(--font500);
+            border-bottom: 1.5px solid white;
+            margin-bottom: 2px;
         }
     }
 `;

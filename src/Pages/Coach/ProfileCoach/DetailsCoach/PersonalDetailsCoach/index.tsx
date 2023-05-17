@@ -4,9 +4,6 @@ import { PersonalDetailsSection } from "./style";
 import { SelectorInterface } from "../../../../..";
 import { PersonalCoachInterface } from "./PersonalDetailsCoach";
 import CoachRegisterForm from "../../../../../Components/CoachRegisterForm";
-// import ErrorBoundary from "../../../../../Components/ErrorBoundary";
-
-// Intl.DateTimeFormat('en-GB',a).format()
 
 function PersonalDetailsCoach() {
     const selector = useSelector((store: SelectorInterface) => store);
@@ -15,21 +12,19 @@ function PersonalDetailsCoach() {
     const newDate = `${a[0] + "/" + a[1] + "/" + a[2]}`;
 
     const defaultValues: PersonalCoachInterface = {
-        fullName: userData.fullName,
-        dob: newDate,
-        gender: userData.gender,
-        email: userData.email,
-        sportsExperties: userData.sportsExperties,
-        vaccination: "",
-        academic: "",
-        location: "",
+        fullName: userData.fullName || "",
+        dob: newDate || "",
+        gender: userData.gender || "",
+        email: userData.email || "",
+        sportsExperties: userData.sportsExperties || "",
+        vaccinationCertificates: "",
+        academicCertificates: "",
+        trainingLocations: userData.trainingLocations,
     };
 
     return (
         <PersonalDetailsSection>
-            {/* <ErrorBoundary {...defaultValues}> */}
             <CoachRegisterForm defaultValues={defaultValues} />
-            {/* </ErrorBoundary> */}
         </PersonalDetailsSection>
     );
 }

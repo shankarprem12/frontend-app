@@ -1,11 +1,9 @@
 export interface KycCoachInterface {
-    coachIdProof: {
-        idProofName: string;
-        idProofFile: null | File;
-    };
-    coachUpiId: string;
-    coachIfscCode: string;
-    coachBankName: string;
-    coachAccountNumber: string;
-    coachPanCard: null | File;
+    idProofType?: string;
+    idProofs?: string | File;
+    upiId: string;
+    ifscCode: string;
+    bankName: string;
+    accountNumber: string;
+    panCard?: string | File;
 }

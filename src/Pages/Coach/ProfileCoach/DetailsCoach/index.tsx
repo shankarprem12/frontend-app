@@ -11,19 +11,24 @@ import {
 import Paths from "../../../../utils/Paths";
 import { SelectorInterface } from "../../../..";
 import Loader from "../../../../Components/Loader";
+import TooltipCustom from "../../../../Components/Tooltip";
 import ButtonCustom from "../../../../Components/ButtonCustom";
+
+import verify from "../../../../Assets/verify.svg";
 import coachProfilePic from "../../../../Assets/coachProfilePic.png";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
-import TooltipCustom from "../../../../Components/Tooltip";
 
 function DetailsCoach() {
     const navigate = useNavigate();
     const urlLocation = useLocation();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const progressValue = 60;
-    const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
     const data = selector.getUserDetailsSlice.userData;
+    const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
+    const progressValue = selector.getUserDetailsSlice.userData
+        .isProfileComplete
+        ? 100
+        : 60;
 
     return (
         <ProfileCoachDiv addPadding={pathIsProfile}>
@@ -40,10 +45,24 @@ function DetailsCoach() {
                 </div>
 
                 <div>
-                    <h1>{data.fullName}</h1>
-                    <p>Football Coach</p>
+                    <h1>
+                        {data?.fullName}
+                        {data?.isProfileComplete && (
+                            <TooltipCustom
+                                title="Profile Completed"
+                                placement="top"
+                                children={<img src={verify} alt="verified" />}
+                            />
+                        )}
+                    </h1>
+                    <p>{data?.sportsExperties[0]?.name} Coach</p>
                     {pathIsProfile ? (
-                        <ProfileProgressDiv>
+                        <ProfileProgressDiv
+                            isProfileComplete={
+                                selector.getUserDetailsSlice.userData
+                                    .isProfileComplete
+                            }
+                        >
                             <div className="profile-progress-value">
                                 <p>{progressValue}%</p>
                                 <progress
@@ -53,15 +72,19 @@ function DetailsCoach() {
                                 />
                             </div>
 
-                            <ButtonCustom
-                                type="button"
-                                name="complete your profile"
-                                padding="6px 12px 6px 8px"
-                                disabled={false}
-                                applyWidth={false}
-                                fontSize="12px"
-                                onClick={() => navigate(Paths.PERSONAL_DETAILS)}
-                            />
+                            {!data.isProfileComplete && (
+                                <ButtonCustom
+                                    type="button"
+                                    name="complete your profile"
+                                    padding="6px 12px 6px 8px"
+                                    disabled={false}
+                                    applyWidth={false}
+                                    fontSize="12px"
+                                    onClick={() =>
+                                        navigate(Paths.PERSONAL_DETAILS)
+                                    }
+                                />
+                            )}
                         </ProfileProgressDiv>
                     ) : (
                         <CompleteProfileDiv>

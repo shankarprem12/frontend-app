@@ -1,4 +1,4 @@
 export interface SelectOptionChipsInterface {
-    id: string;
+    _id: string;
     name: string;
 }

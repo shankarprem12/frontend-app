@@ -4,7 +4,7 @@ import { apiRoot, baseQuery } from "../../global";
 export const api = createApi({
     reducerPath: "api",
     baseQuery: baseQuery,
-    tagTypes: [],
+    tagTypes: ["getUserDataModule"],
 
     endpoints: (builder) => ({
         userSignUpAndLogin: builder.mutation<any, any>({
@@ -30,6 +30,20 @@ export const api = createApi({
             }),
         }),
 
+        getAcademies: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+            }),
+        }),
+
+        getBatchesByCoachId: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+            }),
+        }),
+
         registerPlayer: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -44,7 +58,49 @@ export const api = createApi({
                 url: `${apiRoot}${data.url}`,
                 method: "GET",
                 headers: data.headers,
+                skipCache: true,
             }),
+            providesTags: ["getUserDataModule"],
+        }),
+
+        updateCoachProfile: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDataModule"],
+        }),
+
+        updateCoachKyc: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDataModule"],
+        }),
+
+        updatePlayerProfile: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDataModule"],
+        }),
+
+        createBatch: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDataModule"],
         }),
     }),
 });
@@ -55,4 +111,10 @@ export const {
     useGetAllSportsQuery,
     useRegisterPlayerMutation,
     useGetUserDetailsQuery,
+    useUpdateCoachProfileMutation,
+    useUpdateCoachKycMutation,
+    useUpdatePlayerProfileMutation,
+    useCreateBatchMutation,
+    useGetAcademiesQuery,
+    useGetBatchesByCoachIdQuery,
 } = api;

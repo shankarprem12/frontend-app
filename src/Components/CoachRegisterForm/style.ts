@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const CoachRegForm = styled.form<any>`
+export const CoachRegForm = styled.form<{ token: string }>`
     padding: ${({ token }) => (token ? 0 : "1.5rem 2rem")};
     margin: 80px 0 8rem;
     display: grid;
@@ -19,6 +19,12 @@ export const CoachRegForm = styled.form<any>`
 
     span {
         margin-bottom: -0.5rem;
+    }
+
+    > div:nth-child(1) {
+        input {
+            text-transform: capitalize;
+        }
     }
 
     > p.invalid_form_error {
@@ -46,10 +52,12 @@ export const CoachRegForm = styled.form<any>`
         }
     }
 
-    label.label_for_input,
-    span {
+    label.label_for_input {
         font-weight: var(--font500);
         width: max-content;
+        margin-bottom: 0.5rem;
+    }
+    span {
         margin-bottom: 0.5rem;
     }
 
@@ -60,7 +68,12 @@ export const CoachRegForm = styled.form<any>`
 
     button[type="submit"] {
         margin-top: 2rem;
-        text-transform: capitalize;
-        width: 100px;
+        width: ${({ token }) => (token ? "100px" : "auto")};
+        text-transform: ${({ token }) => (token ? "capitalize" : "uppercase")};
+    }
+
+    .MuiCircularProgress-indeterminate {
+        width: 1.4rem !important;
+        height: 1.4rem !important;
     }
 `;

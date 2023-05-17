@@ -20,24 +20,39 @@ export const DetailsSection = styled.section`
             font-weight: var(--font400);
             font-size: 14px;
         }
-    }
 
-    article::before {
-        content: "";
-        position: absolute;
-        height: 40px;
-        width: 40px;
-        left: -60px;
-        top: 2px;
-    }
+        &::before {
+            content: "";
+            position: absolute;
+            height: 40px;
+            width: 40px;
+            left: -60px;
+            top: 2px;
+        }
 
-    article:nth-child(1)::before {
-        background: url(${userAbout}) no-repeat center;
-    }
-    article:nth-child(2)::before {
-        background: url(${userAward}) no-repeat center;
-    }
-    article:nth-child(3)::before {
-        background: url(${userAbout}) no-repeat center;
+        &:nth-child(1) {
+            span {
+                text-transform: capitalize;
+            }
+            &::before {
+                background: url(${userAbout}) no-repeat center;
+            }
+        }
+        &:nth-child(2) {
+            p {
+                margin-bottom: 5px;
+            }
+            &::before {
+                background: url(${userAward}) no-repeat center;
+            }
+        }
+        &:nth-child(3) {
+            p {
+                margin-bottom: 5px;
+            }
+            &::before {
+                background: url(${userAbout}) no-repeat center;
+            }
+        }
     }
 `;

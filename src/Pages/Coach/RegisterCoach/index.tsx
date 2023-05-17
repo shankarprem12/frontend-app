@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 
+import Loader from "../../../Components/Loader";
 import { SectionWrapper } from "../../../Style/style";
 import { RegisterCoachInterface } from "./RegisterCoach";
 import CoachRegisterForm from "../../../Components/CoachRegisterForm";
@@ -19,16 +20,20 @@ const defaultValues: RegisterCoachInterface = {
 
 function RegisterCoach({ userFormSubmit }: UserFormSubmitPropInterface) {
     const dispatch = useDispatch();
+    const [loading, setLoading] = useState<boolean>(false);
 
     useEffect(() => {
         dispatch(storeDeleteSelectItem([]));
     }, []);
 
-    return (
+    return loading ? (
+        <Loader />
+    ) : (
         <SectionWrapper>
             <CoachRegisterForm
                 defaultValues={defaultValues}
                 userFormSubmit={userFormSubmit}
+                setLoading={setLoading}
             />
         </SectionWrapper>
     );

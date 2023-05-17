@@ -1,10 +1,17 @@
-import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 
+import {
+    convertObjectToFormData,
+    openSnackbarFunction,
+} from "../../../../../global";
+import Urls from "../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../..";
 import { RadioButtonDiv, PersonalDetailSection } from "./style";
 import useDateValidate from "../../../../../Hooks/useDateValidate";
 import { PlayerPersonalDetailsInterface } from "./PersonalDetailsPlayer";
+import { useUpdatePlayerProfileMutation } from "../../../../../Redux/Api/api";
 
 import InputRadio from "../../../../../Components/InputRadio";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
@@ -12,56 +19,138 @@ import InputWithTypeFile from "../../../../../Components/InputWithTypeFile";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 
 function PersonalDetailsPlayer() {
+    const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
+
+    const [loading, setLoading] = useState<boolean>(false);
+    const [updatePlayerProfile] = useUpdatePlayerProfileMutation();
+
     const data = selector.getUserDetailsSlice.userData;
+    const userAccessToken = selector.authSlice.userAccessToken;
     const a = data.dob.substring(0, 10).split("-").reverse();
     const newDate = `${a[0] + "/" + a[1] + "/" + a[2]}`;
+    const VALUE_IS_YES = "yes";
 
-    // const date = Intl.DateTimeFormat('en-GB',data.dob).format();
+    const idProofType =
+        data.idProofType === "aadhaar"
+            ? "Aadhaar Card"
+            : data.idProofType === "pan"
+            ? "Pan Card"
+            : data.idProofType === "dl"
+            ? "DL"
+            : "";
 
     const defaultValues: PlayerPersonalDetailsInterface = {
         fullName: data.fullName,
         dob: newDate,
         gender: data.gender,
         email: data.email,
-        idProof: {
-            name: "",
-            file: "",
-        },
-        goals: "",
-        pastInjuries: {
-            answer: "",
-            description: "",
-        },
-        pastHealthIssues: {
-            answer: "",
-            description: "",
-        },
-        vaccination: {
-            answer: "",
-            file: "",
-        },
+        idProofType: idProofType,
+        idProofs: "",
+        goals: data.goals,
+        injuries: data.injuries,
+        injuriesDescription: data.injuriesDescription,
+        healthIssues: data.healthIssues,
+        healthIssuesDescription: data.healthIssuesDescription,
+        vaccineCertificates: "",
+        vaccinationStatus: data.vaccinationStatus,
     };
 
     const {
         watch,
+        trigger,
         register,
+        clearErrors,
         handleSubmit,
         formState: { errors },
-    } = useForm<PlayerPersonalDetailsInterface>({ defaultValues });
+    } = useForm<PlayerPersonalDetailsInterface>({
+        defaultValues,
+        mode: "onChange",
+    });
+    const isErrorExist = Object.keys(errors).length >= 1;
 
-    const onSubmit = (data: PlayerPersonalDetailsInterface) => {
+    const onSubmit = async (submitData: PlayerPersonalDetailsInterface) => {
         if (customFieldError) return;
-        console.log("data", data);
+        setLoading(true);
+        const idProofType = submitData.idProofType?.split(" ")[0].toLowerCase();
+        const newDate = submitData.dob?.split("/");
+        const rawData = {
+            ...submitData,
+            idProofType,
+            dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
+        };
+
+        // TO DELETE BELOW FIELDS FROM SUBMITTING DATA
+        // WHEN USER WANTS TO SUBMIT THE FORM WITHOUT UPDATING HIS ID PROOFS
+        if (data?.idProofUrls?.length && !submitData.idProofs?.length) {
+            delete rawData["idProofType"];
+            delete rawData["idProofs"];
+        }
+        if (
+            data?.vaccineCertificateUrls?.length &&
+            !submitData.vaccineCertificates?.length
+        ) {
+            delete rawData["vaccinationStatus"];
+            delete rawData["vaccineCertificates"];
+        }
+        const finalFormData = convertObjectToFormData(rawData);
+        const reqObject = {
+            url: Urls.UPDATE_PLAYER_PROFILE,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: finalFormData,
+        };
+
+        try {
+            const response: any = await updatePlayerProfile(reqObject);
+            if (response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Personal details updated",
+                    "success"
+                );
+<<<<<<< Updated upstream
+=======
+            } else if (!response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    response?.error?.data.message,
+                    "error"
+                );
+>>>>>>> Stashed changes
+            }
+            setLoading(false);
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, error as string, "error");
+            setLoading(false);
+        }
     };
 
     const [customFieldError] = useDateValidate(watch("dob"));
 
-    const vaccination = watch("vaccination");
-    const pastInjuries = watch("pastInjuries");
-    const pastHealthIssues = watch("pastHealthIssues");
-    const pastInjuriesDescription = watch("pastInjuries.description");
-    const pastHealthIssuesDescription = watch("pastHealthIssues.description");
+    const injuries = watch("injuries");
+    const healthIssues = watch("healthIssues");
+    const vaccinationStatus = watch("vaccinationStatus");
+    const injuriesDescription = watch("injuriesDescription");
+    const healthIssuesDescription = watch("healthIssuesDescription");
+
+    useEffect(() => {
+        trigger();
+    }, []);
+
+    useEffect(() => {
+        if (vaccinationStatus != VALUE_IS_YES) {
+            clearErrors("vaccineCertificates");
+        }
+        if (injuries != VALUE_IS_YES) {
+            clearErrors("injuriesDescription");
+        }
+        if (healthIssues != VALUE_IS_YES) {
+            clearErrors("healthIssuesDescription");
+        }
+    }, [vaccinationStatus, injuries, healthIssues]);
 
     return (
         <PersonalDetailSection>
@@ -140,40 +229,49 @@ function PersonalDetailsPlayer() {
                     <div className="radio_button_container">
                         <InputRadio
                             register={register}
-                            label="Aadhar Card"
+                            label="Aadhaar Card"
                             id="playerAadharCard"
-                            registerWith="idProof.name"
+                            registerWith="idProofType"
                             errorMsg="* Please select your ID"
                         />
                         <InputRadio
                             register={register}
                             label="Pan Card"
                             id="playerPanCard"
-                            registerWith="idProof.name"
+                            registerWith="idProofType"
                             errorMsg="* Please select your ID"
                         />
                         <InputRadio
                             register={register}
                             label="DL"
                             id="playerDL"
-                            registerWith="idProof.name"
+                            registerWith="idProofType"
                             errorMsg="* Please select your ID"
                         />
                     </div>
                     <InputWithTypeFile
                         id="idProof"
-                        errors={errors.idProof?.name?.message || ""}
+                        errors={
+                            errors?.idProofType?.message ||
+                            errors.idProofs?.message ||
+                            ""
+                        }
                         errorMsg="* ID proof is required"
                         register={register}
-                        registerWith="idProof.file"
+                        trigger={trigger}
+                        clearErrors={clearErrors}
+                        registerWith="idProofs"
+                        urls={data.idProofUrls}
                     />
-                    {errors.idProof && (
+                    {errors.idProofType ? (
                         <p className="invalid_form_error">
-                            {errors.idProof?.name
-                                ? errors.idProof?.name?.message
-                                : errors.idProof?.file?.message}
+                            {errors.idProofType?.message}
                         </p>
-                    )}
+                    ) : errors.idProofs ? (
+                        <p className="invalid_form_error">
+                            {errors.idProofs?.message}
+                        </p>
+                    ) : null}
                 </div>
                 {/****** ID PROOF: AADHAR, PAN, DRIVING LICENSE ENDS ******/}
 
@@ -192,7 +290,13 @@ function PersonalDetailsPlayer() {
                 <label className="label_for_input">
                     Past Injury / Injuries
                 </label>
-                <div className="id_proof_radio radio_toggle">
+                <div
+                    className="id_proof_radio radio_toggle"
+                    style={{
+                        marginBottom:
+                            injuries === VALUE_IS_YES ? "1rem" : "2rem",
+                    }}
+                >
                     <RadioButtonDiv>
                         <label
                             className="label_for_radio"
@@ -203,8 +307,8 @@ function PersonalDetailsPlayer() {
                         <input
                             type="radio"
                             id="pastInjuriesYes"
-                            value="yes"
-                            {...register("pastInjuries.answer", {
+                            value={VALUE_IS_YES}
+                            {...register("injuries", {
                                 required: "* This field is required",
                             })}
                         />
@@ -220,7 +324,7 @@ function PersonalDetailsPlayer() {
                             type="radio"
                             id="pastInjuriesNo"
                             value="no"
-                            {...register("pastInjuries.answer", {
+                            {...register("injuries", {
                                 required: "* This field is required",
                             })}
                         />
@@ -235,37 +339,43 @@ function PersonalDetailsPlayer() {
                         <input
                             type="radio"
                             id="pastInjuriesDon_t"
-                            value="Don't want to disclose"
-                            {...register("pastInjuries.answer", {
+                            value="dnd"
+                            {...register("injuries", {
                                 required: "* This field is required",
                             })}
                         />
                     </RadioButtonDiv>
                 </div>
-                {errors.pastInjuries?.answer?.message ? (
+                {errors.injuries?.message ? (
                     <p className="invalid_form_error _error">
-                        {errors.pastInjuries?.answer?.message}
+                        {errors.injuries?.message}
                     </p>
                 ) : null}
 
-                {pastInjuries.answer === "yes" ? (
+                {injuries === VALUE_IS_YES ? (
                     <InputTextAndEmail
                         register={register}
-                        errors={errors.pastInjuries?.description?.message || ""}
+                        errors={errors.injuriesDescription?.message || ""}
                         label="What are your Past Injury / Injuries?"
-                        id="pastInjuries.description"
+                        id="injuriesDescription"
                         errorMsg="* Please enter description"
                         type="text"
                         placeholder="Write in detail about your past injury"
                         className="injury-health-container"
-                        textLength={pastInjuriesDescription.length}
+                        textLength={injuriesDescription?.length}
                     />
                 ) : null}
                 {/****** PAST INJURIES ENDS ******/}
 
                 {/****** PAST HEALTH ISSUES ******/}
                 <label className="label_for_input">Past Health issues</label>
-                <div className="id_proof_radio radio_toggle">
+                <div
+                    className="id_proof_radio radio_toggle"
+                    style={{
+                        marginBottom:
+                            healthIssues === VALUE_IS_YES ? "1rem" : "2rem",
+                    }}
+                >
                     <RadioButtonDiv>
                         <label
                             className="label_for_radio"
@@ -276,8 +386,8 @@ function PersonalDetailsPlayer() {
                         <input
                             type="radio"
                             id="pastHealthIssuesYes"
-                            value="yes"
-                            {...register("pastHealthIssues.answer", {
+                            value={VALUE_IS_YES}
+                            {...register("healthIssues", {
                                 required: "* This field is required",
                             })}
                         />
@@ -293,7 +403,7 @@ function PersonalDetailsPlayer() {
                             type="radio"
                             id="pastHealthIssuesNo"
                             value="no"
-                            {...register("pastHealthIssues.answer", {
+                            {...register("healthIssues", {
                                 required: "* This field is required",
                             })}
                         />
@@ -308,32 +418,30 @@ function PersonalDetailsPlayer() {
                         <input
                             type="radio"
                             id="pastHealthIssuesDon_t"
-                            value="Don't want to disclose"
-                            {...register("pastHealthIssues.answer", {
+                            value="dnd"
+                            {...register("healthIssues", {
                                 required: "* This field is required",
                             })}
                         />
                     </RadioButtonDiv>
                 </div>
-                {errors.pastHealthIssues?.answer?.message ? (
+                {errors.healthIssues?.message ? (
                     <p className="invalid_form_error _error">
-                        {errors.pastHealthIssues?.answer?.message}
+                        {errors.healthIssues?.message}
                     </p>
                 ) : null}
 
-                {pastHealthIssues.answer === "yes" ? (
+                {healthIssues === VALUE_IS_YES ? (
                     <InputTextAndEmail
                         register={register}
-                        errors={
-                            errors.pastHealthIssues?.description?.message || ""
-                        }
+                        errors={errors.healthIssuesDescription?.message || ""}
                         label="Briefly describe your health issues"
-                        id="pastHealthIssues.description"
+                        id="healthIssuesDescription"
                         errorMsg="* Please enter description"
                         type="textarea"
                         placeholder="Descirbe your health issues"
                         className="injury-health-container"
-                        textLength={pastHealthIssuesDescription.length}
+                        textLength={healthIssuesDescription?.length}
                     />
                 ) : null}
                 {/****** PAST HEALTH ISSUES ENDS ******/}
@@ -342,7 +450,15 @@ function PersonalDetailsPlayer() {
                 <label className="label_for_input">
                     Have you been vaccinated?
                 </label>
-                <div className="id_proof_radio radio_toggle">
+                <div
+                    className="id_proof_radio radio_toggle"
+                    style={{
+                        marginBottom:
+                            vaccinationStatus === VALUE_IS_YES
+                                ? "12px"
+                                : "2rem",
+                    }}
+                >
                     <RadioButtonDiv>
                         <label
                             className="label_for_radio"
@@ -353,8 +469,8 @@ function PersonalDetailsPlayer() {
                         <input
                             type="radio"
                             id="vaccinationYes"
-                            value="yes"
-                            {...register("vaccination.answer", {
+                            value={VALUE_IS_YES}
+                            {...register("vaccinationStatus", {
                                 required: "* This field is required",
                             })}
                         />
@@ -370,7 +486,7 @@ function PersonalDetailsPlayer() {
                             type="radio"
                             id="vaccinationNo"
                             value="no"
-                            {...register("vaccination.answer", {
+                            {...register("vaccinationStatus", {
                                 required: "* This field is required",
                             })}
                         />
@@ -385,28 +501,30 @@ function PersonalDetailsPlayer() {
                         <input
                             type="radio"
                             id="vaccinationDon_t"
-                            value="Don't want to disclose"
-                            {...register("vaccination.answer", {
+                            value="dnd"
+                            {...register("vaccinationStatus", {
                                 required: "* This field is required",
                             })}
                         />
                     </RadioButtonDiv>
                 </div>
-                {errors.vaccination?.answer?.message ? (
+                {errors.vaccinationStatus?.message ? (
                     <p className="invalid_form_error _error">
-                        {errors.vaccination?.answer?.message}
+                        {errors.vaccinationStatus?.message}
                     </p>
                 ) : null}
 
-                {vaccination.answer === "yes" ? (
+                {vaccinationStatus === VALUE_IS_YES ? (
                     <InputWithTypeFile
-                        id="vaccination.file"
+                        id="vaccineCertificates"
                         label=""
-                        // @ts-ignore
-                        errors={errors.vaccination?.file?.message || ""}
+                        errors={errors.vaccineCertificates?.message || ""}
                         errorMsg="* Vaccination Certificate is required"
                         register={register}
-                        registerWith="vaccination.file"
+                        trigger={trigger}
+                        clearErrors={clearErrors}
+                        registerWith="vaccineCertificates"
+                        urls={data.vaccineCertificateUrls}
                     />
                 ) : null}
                 {/****** VACCINATION CERTIFICATE ENDS******/}
@@ -415,7 +533,8 @@ function PersonalDetailsPlayer() {
                     type="submit"
                     name="save"
                     padding="0.5rem 3rem"
-                    disabled={false}
+                    disabled={isErrorExist || loading}
+                    isLoading={loading}
                     applyWidth={false}
                     fontSize="14px"
                 />

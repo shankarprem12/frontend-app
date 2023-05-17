@@ -60,8 +60,6 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                 const request = await confirmObj.confirm(inputOtp);
                 const firebaseToken = request.user.accessToken;
                 if (firebaseToken) {
-                    // console.log("firebaseToken", firebaseToken);
-
                     // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
                     if (!isUserRegistered) {
                         dispatch(storeUserFirebaseToken(firebaseToken));
@@ -99,8 +97,6 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                                         response.data.accessToken
                                     )
                                 );
-                                // console.log(response.data.accessToken);
-
                                 dispatch(storeUserType(response.data.role));
                                 openSnackbarFunction(
                                     dispatch,
@@ -209,7 +205,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                                 ? "1px solid red"
                                 : "1px solid var(--color-input-border)",
                             marginBottom: "1rem",
-                            width: "3em",
+                            width: "md:w-[3em] w-[2em] ",
                             height: "3em",
                             fontSize: "1.1rem",
                             background: isSubmitting ? "transparent" : "",

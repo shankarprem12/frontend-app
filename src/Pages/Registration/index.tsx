@@ -2,34 +2,40 @@ import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
 import {
+    useRegisterPlayerMutation,
+    useUserSignUpAndLoginMutation,
+} from "../../Redux/Api/api";
+import {
+    logoutAction,
+    storeUserAccessToken,
+} from "../../Redux/Slices/AuthSlice";
+import {
     openSnackbarFunction,
     setUserAuthDetailsInLocalStorage,
 } from "../../global";
+import Urls from "../../utils/Urls";
 import Paths from "../../utils/Paths";
 import { SelectorInterface } from "../..";
 import Loader from "../../Components/Loader";
 import RegisterCoach from "../Coach/RegisterCoach";
 import RegisterPlayer from "../Player/RegisterPlayer";
 import { FormSubmitArgumentsInterface } from "./Registration";
-import { useRegisterPlayerMutation } from "../../Redux/Api/api";
-import { storeUserAccessToken } from "../../Redux/Slices/AuthSlice";
-import Urls from "../../utils/Urls";
 
 function Registration() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [registerPlayer, { isLoading }] = useRegisterPlayerMutation();
+    const [userSignUpAndLogin] = useUserSignUpAndLoginMutation();
     const selector = useSelector((store: SelectorInterface) => store);
 
     const isCoach = selector.authSlice.userType === "coach";
 
     const userFormSubmit = async ({
         role,
-        reset,
         bodyData,
-        defaultValues,
-        userSignUpAndLogin,
+        setLoading,
     }: FormSubmitArgumentsInterface) => {
+        setLoading(true);
         const reqObject = {
             url: Urls.AUTH,
             body: {
@@ -62,7 +68,7 @@ function Registration() {
                 );
                 dispatch(storeUserAccessToken(response.data.accessToken));
                 openSnackbarFunction(dispatch, "Signup successful", "success");
-                reset(defaultValues);
+                setLoading(false);
                 navigate("/", { replace: true });
             }
         } catch (error: any) {
@@ -87,6 +93,7 @@ function Registration() {
             } else {
                 openSnackbarFunction(dispatch, String(error.error), "error");
             }
+            navigate(Paths.WELCOME);
         }
     };
 

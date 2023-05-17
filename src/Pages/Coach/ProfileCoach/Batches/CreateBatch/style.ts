@@ -98,13 +98,29 @@ export const CreateBatchStyledSection = styled.section`
         }
 
         div.batch_venue {
+            display: flex;
+
+            label {
+                min-width: 200px;
+            }
+
             div {
                 display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
 
-                div {
-                    display: flex;
-                    flex-direction: column;
-                    width: 35%;
+                span {
+                    border: 1px solid var(--color-input-border);
+                    cursor: pointer;
+                    font-size: 13px;
+                    text-transform: capitalize;
+                    padding: 8px 12px;
+                    border-radius: 12px;
+
+                    &:hover {
+                        border: 1px solid var(--color-primary);
+                        color: var(--color-primary);
+                    }
                 }
             }
         }
@@ -157,6 +173,17 @@ export const CreateBatchStyledSection = styled.section`
                 padding: 0 2rem;
                 border-radius: 6px;
                 cursor: pointer;
+                text-transform: capitalize;
+            }
+
+            button[type="submit"] {
+                width: 100px;
+                text-transform: uppercase;
+
+                .MuiCircularProgress-indeterminate {
+                    width: 1.4rem !important;
+                    height: 1.4rem !important;
+                }
             }
         }
     }

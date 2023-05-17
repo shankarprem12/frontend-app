@@ -4,6 +4,7 @@ export interface ButtonPropsInterface {
     padding: string;
     fontSize: string;
     applyWidth: boolean;
+    isLoading?: boolean;
     type: "submit" | "reset" | "button" | undefined;
     onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }

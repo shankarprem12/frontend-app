@@ -1,11 +1,17 @@
 enum Urls {
     AUTH = "auth",
+    BATCHES = "batches",
     USER_LOGOUT = "auth/logout",
+    GET_ACADEMIES = "academies",
     GET_SPORTS = "sports/getSports",
+    CREATE_BATCH = "batches/create",
     REGISTER_COACH = "coaches/register",
     REGISTER_PLAYER = "players/register",
-    GET_PLAYER_DETAILS = "players/profile",
     GET_COACH_DETAILS = "coaches/profile",
+    GET_PLAYER_DETAILS = "players/profile",
+    UPDATE_COACH_PROFILE = "coaches/update-profile",
+    UPDATE_PLAYER_PROFILE = "players/update-profile",
 }
 
 export default Urls;
+

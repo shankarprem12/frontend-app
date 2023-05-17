@@ -67,6 +67,8 @@ html {
     --font800: 800;
     --font900: 900;
 
+    --breakpoint-small: 576px;
+
     --card-width: 450px;
     --padding-top-right-left: 100px 60px;
     --all-hero-height: 55vh;

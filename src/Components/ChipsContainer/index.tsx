@@ -14,7 +14,7 @@ const ChipsContainer = () => {
 
     const handleChipsDelete = (id: string) => {
         const index = chipsArray.findIndex(
-            (item: SelectOptionArrayInterface) => item.id === id
+            (item: SelectOptionArrayInterface) => item._id === id
         );
         const arr = [...chipsArray];
         arr.splice(index, 1);
@@ -25,10 +25,10 @@ const ChipsContainer = () => {
         <ChipsStyledDiv>
             {chipsArray.length
                 ? chipsArray.map((item: SelectOptionChipsInterface) => (
-                      <span key={item.id}>
+                      <span key={item._id}>
                           {item.name}
                           <img
-                              onClick={() => handleChipsDelete(item.id)}
+                              onClick={() => handleChipsDelete(item._id)}
                               src={chipsCross}
                               alt="delete"
                           />

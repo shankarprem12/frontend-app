@@ -2,9 +2,9 @@ import CircularProgress from "@mui/material/CircularProgress";
 import { LoaderContainer } from "./style";
 import { LoaderPropsInterface } from "./Loader";
 
-function Loader({ minHeight, color }: LoaderPropsInterface) {
+function Loader({ minHeight, color, width }: LoaderPropsInterface) {
     return (
-        <LoaderContainer minHeight={minHeight}>
+        <LoaderContainer minHeight={minHeight} width={width}>
             <CircularProgress color={color} />
         </LoaderContainer>
     );

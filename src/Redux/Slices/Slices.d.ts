@@ -13,12 +13,14 @@ export interface SnackbarInterface {
 }
 
 export interface SelectOptionArrayInterface {
-    id: string;
+    _id: string;
     name: string;
 }
 
 export interface SelectOptionInterface {
     array: SelectOptionArrayInterface[];
+    trainingLocationsArray: any[];
+    allTrainingLocationsArray: any[];
 }
 
 export interface GetUserDetailsInterface {

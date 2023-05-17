@@ -3,6 +3,7 @@ import styled from "styled-components";
 export const WelcomeSection = styled.section`
     width: 100%;
     padding-top: 35px;
+    padding-bottom: 35px;
 
     header {
         text-align: center;
@@ -30,7 +31,7 @@ export const WelcomeSection = styled.section`
     }
 
     section {
-        /* padding: 2rem; */
+        padding: 2rem 2rem;
         display: grid;
         grid-template-columns: 1fr;
 
@@ -38,7 +39,7 @@ export const WelcomeSection = styled.section`
             padding: 2rem;
             @media (max-width: 465px) {
                 padding: 0;
-                margin: 1rem;
+                margin: 2rem 1rem 1rem;
             }
         }
 

@@ -8,7 +8,9 @@ export const KycDetailsSection = styled.section`
 
     form {
         width: var(--card-width);
-        margin-left: 20%;
+        margin-left: 17%;
+        display: grid;
+        grid-template-columns: 1fr;
 
         > div {
             margin-bottom: 2rem;
@@ -28,6 +30,16 @@ export const KycDetailsSection = styled.section`
             -moz-appearance: textfield;
             background-color: white;
             border: 1px solid transparent;
+        }
+
+        .MuiCircularProgress-indeterminate {
+            width: 1.4rem !important;
+            height: 1.4rem !important;
+        }
+
+        button[type="submit"] {
+            text-transform: capitalize;
+            width: 100px;
         }
     }
 `;
