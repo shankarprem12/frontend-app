@@ -6,7 +6,7 @@ export const LoaderContainer = styled.div<LoaderPropsInterface>`
     justify-content: center;
     align-items: center;
     min-height: ${({ minHeight }) => (minHeight ? minHeight : "95vh")};
-    width: "100%";
+    width: ${({ width }) => (width ? width : "")};
     background-color: transparent;
     z-index: 9998;
 `;

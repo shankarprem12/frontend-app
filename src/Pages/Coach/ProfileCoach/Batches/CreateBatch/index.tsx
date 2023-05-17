@@ -83,6 +83,7 @@ function CreateBatch() {
         useState<BatchDayAndTimeInterface>(initialBatchDayAndTime);
     const [batchVenue, setBatchVenue] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(false);
+    const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
 
     const allSports = selector.getUserDetailsSlice.allSports;
     const userData = selector.getUserDetailsSlice.userData;
@@ -227,6 +228,7 @@ function CreateBatch() {
                 );
                 reset();
                 setBatchVenue("");
+                setIsFormSubmitted(true);
             } else if (!response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,
@@ -321,6 +323,8 @@ function CreateBatch() {
                             day={item}
                             batchDayAndTime={batchDayAndTime}
                             setBatchDayAndTime={setBatchDayAndTime}
+                            isFormSubmitted={isFormSubmitted}
+                            setIsFormSubmitted={setIsFormSubmitted}
                         />
                     ))}
                 </div>
@@ -329,27 +333,27 @@ function CreateBatch() {
                 <div className="batch_venue">
                     <label htmlFor="">Venue</label>
                     <div>
-                        {userData.trainingLocations &&
-                        userData.trainingLocations?.length
-                            ? userData.trainingLocations.map((item: any) => {
-                                  return (
-                                      <span
-                                          id={item._id}
-                                          key={item._id}
-                                          style={
-                                              batchVenue === item._id
-                                                  ? batchVenueStyle
-                                                  : {}
-                                          }
-                                          onClick={() =>
-                                              setBatchVenue(item._id)
-                                          }
-                                      >
-                                          {item.title}
-                                      </span>
-                                  );
-                              })
-                            : null}
+                        {userData?.trainingLocations &&
+                        userData?.trainingLocations?.length ? (
+                            userData?.trainingLocations?.map((item: any) => {
+                                return (
+                                    <span
+                                        id={item._id}
+                                        key={item._id}
+                                        style={
+                                            batchVenue === item._id
+                                                ? batchVenueStyle
+                                                : {}
+                                        }
+                                        onClick={() => setBatchVenue(item._id)}
+                                    >
+                                        {item.title}
+                                    </span>
+                                );
+                            })
+                        ) : (
+                            <p>* No Training locations selected !</p>
+                        )}
                     </div>
                 </div>
                 {/******* VENUE ENDS *******/}
@@ -416,7 +420,9 @@ export default CreateBatch;
 const BatchDay = ({
     day,
     batchDayAndTime,
+    isFormSubmitted,
     setBatchDayAndTime,
+    setIsFormSubmitted,
 }: BatchDayInterface) => {
     const [integer, setInteger] = useState<number>(0);
     const [timeSlotsArray, setTimeSlotsArray] = useState<string[]>([]);
@@ -443,6 +449,13 @@ const BatchDay = ({
     useEffect(() => {
         changeStyle();
     });
+
+    useEffect(() => {
+        if (isFormSubmitted) {
+            setTimeSlotsArray([]);
+            setIsFormSubmitted(false);
+        }
+    }, [isFormSubmitted]);
 
     const changeStyle = () => {
         const node: any = document.getElementById(day)?.childNodes[0];
@@ -516,6 +529,8 @@ const BatchTime = ({
             };
         });
     }, [am, pm, batchStartTime, batchEndTime]);
+
+    console.log(timeSlotsArray);
 
     return (
         <BatchTimeDiv am={am} pm={pm} id={id} error="">
