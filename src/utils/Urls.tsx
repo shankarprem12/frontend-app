@@ -1,5 +1,6 @@
 enum Urls {
     AUTH = "auth",
+    BATCHES = "batches",
     USER_LOGOUT = "auth/logout",
     GET_ACADEMIES = "academies",
     GET_SPORTS = "sports/getSports",
@@ -13,3 +14,4 @@ enum Urls {
 }
 
 export default Urls;
+

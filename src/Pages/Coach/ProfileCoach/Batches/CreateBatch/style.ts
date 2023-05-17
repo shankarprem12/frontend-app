@@ -116,6 +116,11 @@ export const CreateBatchStyledSection = styled.section`
                     text-transform: capitalize;
                     padding: 8px 12px;
                     border-radius: 12px;
+
+                    &:hover {
+                        border: 1px solid var(--color-primary);
+                        color: var(--color-primary);
+                    }
                 }
             }
         }

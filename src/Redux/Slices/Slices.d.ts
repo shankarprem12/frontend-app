@@ -20,6 +20,7 @@ export interface SelectOptionArrayInterface {
 export interface SelectOptionInterface {
     array: SelectOptionArrayInterface[];
     trainingLocationsArray: any[];
+    allTrainingLocationsArray: any[];
 }
 
 export interface GetUserDetailsInterface {

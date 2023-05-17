@@ -1,9 +1,11 @@
 import { createSlice, Slice } from "@reduxjs/toolkit";
 import { SelectOptionInterface } from "./Slices";
+import { api } from "../Api/api";
 
 const initialState: SelectOptionInterface = {
     array: [],
     trainingLocationsArray: [],
+    allTrainingLocationsArray: [],
 };
 
 const selectOptionSlice: Slice = createSlice({
@@ -28,6 +30,14 @@ const selectOptionSlice: Slice = createSlice({
         storeDeleteTrainingLocations: (state, action) => {
             state.trainingLocationsArray = action.payload;
         },
+    },
+    extraReducers: (builder) => {
+        builder.addMatcher(
+            api.endpoints.getAcademies.matchFulfilled,
+            (state, { payload }) => {
+                state.allTrainingLocationsArray = payload.data;
+            }
+        );
     },
 });
 

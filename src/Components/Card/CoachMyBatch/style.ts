@@ -34,14 +34,18 @@ export const MyBatchesArticle = styled.article`
             font-size: 1.5rem;
             font-weight: var(--font600);
             margin-bottom: 5px;
+            text-transform: capitalize;
         }
 
         > p:last-child {
             background: white;
             color: var(--color-primary);
-            padding: 10px 15px;
+            width: 2.5rem;
+            height: 2.5rem;
             border-radius: 100%;
-            height: max-content;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
     }
 
@@ -56,20 +60,18 @@ export const MyBatchesArticle = styled.article`
 
         > div {
             display: flex;
-            justify-content: space-between;
-            width: 50%;
-            gap: 1rem;
+            justify-content: flex-start;
             margin-bottom: 1rem;
 
             span {
-                padding: 6px 10px;
                 border: 1.5px solid white;
                 border-radius: 100%;
                 font-size: 14px;
-
-                :last-child {
-                    padding: 6px 13px;
-                }
+                width: 2.5rem;
+                height: 2.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
             }
         }
     }

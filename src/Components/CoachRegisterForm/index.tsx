@@ -23,10 +23,7 @@ import {
     convertObjectToFormData,
     openSnackbarFunction,
 } from "../../global";
-import {
-    useGetAcademiesQuery,
-    useUpdateCoachProfileMutation,
-} from "../../Redux/Api/api";
+import { useUpdateCoachProfileMutation } from "../../Redux/Api/api";
 import { SelectOptionArrayInterface } from "../../Redux/Slices/Slices";
 import { RegisterCoachInterface } from "../../Pages/Coach/RegisterCoach/RegisterCoach";
 
@@ -49,27 +46,23 @@ function CoachRegisterForm({
 }: CoachRegisterFormPropsInterface) {
     const dispatch = useDispatch();
     const inputRef = useRef<HTMLInputElement>();
+
     const selector = useSelector((store: SelectorInterface) => store);
+    const [updateCoachProfile] = useUpdateCoachProfileMutation();
 
     const [locationObj, setLocationObj] = useState<object>({});
     const [isLoading, setIsLoading] = useState<boolean>(false);
 
-    const reqObj = {
-        url: Urls.GET_ACADEMIES,
-        headers: {
-            Authorization: `Bearer ${selector.authSlice.userAccessToken}`,
-        },
-    };
-    const { data: academyArray } = useGetAcademiesQuery(reqObj);
-    const [updateCoachProfile] = useUpdateCoachProfileMutation();
-
     const chipsArray = selector.selectOptionSlice.array;
-    const trainingLocationsArray =
-        selector.selectOptionSlice.trainingLocationsArray;
     const data = selector.getUserDetailsSlice.allSports;
     const userData = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
     const mode = userAccessToken ? "onChange" : undefined;
+    
+    const trainingLocationsArray =
+        selector.selectOptionSlice.trainingLocationsArray;
+    const allTrainingLocationsArray =
+        selector.selectOptionSlice.allTrainingLocationsArray;
 
     const {
         watch,
@@ -160,7 +153,7 @@ function CoachRegisterForm({
                 );
                 return;
             }
-            const obj = academyArray?.data.find(
+            const obj = allTrainingLocationsArray.find(
                 (item: any) => item._id === _id
             );
             dispatch(storeTrainingLocations(obj));
@@ -392,7 +385,7 @@ function CoachRegisterForm({
                     <DropDown
                         clearErrors={clearErrors}
                         onClickFunc={handleTrainingLocationSelect}
-                        dropdownOptions={academyArray?.data}
+                        dropdownOptions={allTrainingLocationsArray}
                         errors={errors?.trainingLocations}
                         register={register}
                         trigger={trigger}

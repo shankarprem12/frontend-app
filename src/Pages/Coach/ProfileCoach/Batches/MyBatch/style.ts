@@ -2,7 +2,8 @@ import styled from "styled-components";
 
 export const MyBatchDiv = styled.div`
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); */
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 2rem;
     align-items: center;
 

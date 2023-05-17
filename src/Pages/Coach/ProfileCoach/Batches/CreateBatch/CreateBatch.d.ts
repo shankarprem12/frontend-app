@@ -22,7 +22,9 @@ export interface BatchDayAndTimeInterface {
 export interface BatchDayInterface {
     day: string;
     batchDayAndTime: any;
+    isFormSubmitted: boolean;
     setBatchDayAndTime: (value: any) => void;
+    setIsFormSubmitted: (value: any) => void;
 }
 
 export interface BatchTimeInterface {
