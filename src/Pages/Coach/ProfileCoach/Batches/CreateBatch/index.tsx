@@ -88,6 +88,7 @@ function CreateBatch() {
     const allSports = selector.getUserDetailsSlice.allSports;
     const userData = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
+    const noTrainingLocation = "* No Training locations selected !";
 
     const {
         watch,
@@ -352,7 +353,7 @@ function CreateBatch() {
                                 );
                             })
                         ) : (
-                            <p>* No Training locations selected !</p>
+                            <p>{noTrainingLocation}</p>
                         )}
                     </div>
                 </div>
@@ -529,8 +530,6 @@ const BatchTime = ({
             };
         });
     }, [am, pm, batchStartTime, batchEndTime]);
-
-    console.log(timeSlotsArray);
 
     return (
         <BatchTimeDiv am={am} pm={pm} id={id} error="">
