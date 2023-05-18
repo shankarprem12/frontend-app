@@ -5,7 +5,7 @@ import { scrollToTop } from "../../../global";
 import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
 
-function Payment() {
+function BatchDetails() {
     useEffect(() => {
         scrollToTop();
     }, []);
@@ -186,4 +186,4 @@ function Payment() {
     );
 }
 
-export default Payment;
+export default BatchDetails;

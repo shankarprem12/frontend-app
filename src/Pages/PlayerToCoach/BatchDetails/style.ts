@@ -1,7 +1,6 @@
 import styled from "styled-components";
 
 export const BatchDetailsDiv = styled.div`
-    padding: 60px 80px;
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 1.5rem;

@@ -6,10 +6,11 @@ export const ProfileTabinationDiv = styled.div`
     padding: 0 60px 0;
     gap: 20px;
 
-    a {
+    p {
         text-transform: capitalize;
         color: var(--color-dark-dull);
         padding: 20px 10px 10px;
+        cursor: pointer;
 
         &.active {
             border-bottom: 1.5px solid black;

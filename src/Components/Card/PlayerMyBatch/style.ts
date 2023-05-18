@@ -24,6 +24,7 @@ export const PlayerBatchArticle = styled.article<PlayerMyBatchPropInterface>`
 
         h3 {
             color: white;
+            text-transform: capitalize;
         }
 
         p {
@@ -77,22 +78,23 @@ export const PlayerBatchArticle = styled.article<PlayerMyBatchPropInterface>`
 
         > div {
             display: flex;
-            justify-content: space-between;
-            width: 50%;
+            justify-content: flex-start;
+            width: 100%;
             gap: 1rem;
             margin-bottom: 1rem;
 
             span {
-                padding: 6px 10px;
+                width: 2.5rem;
+                height: 2.5rem;
                 border: 1.5px solid
                     ${({ bgColor }) => (bgColor ? "white" : "black")};
                 color: ${({ bgColor }) => (bgColor ? "white" : "black")};
                 border-radius: 100%;
                 font-size: 14px;
-
-                :last-child {
-                    padding: 6px 13px;
-                }
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-transform: capitalize;
             }
         }
 

@@ -1,27 +1,32 @@
 import { useNavigate } from "react-router";
 import { CoachCardArticle } from "./style";
 import ButtonCustom from "../../ButtonCustom";
-
-import mapPin from "../../../Assets/mapPin.svg";
-import coach from "../../../Assets/coach.png";
-import experienceBriefcase from "../../../Assets/experienceBriefcase.svg";
 import Paths from "../../../utils/Paths";
+import coach from "../../../Assets/coach.png";
+import mapPin from "../../../Assets/mapPin.svg";
+import experienceBriefcase from "../../../Assets/experienceBriefcase.svg";
 
-const CoachBriefCard = () => {
+const CoachBriefCard = ({
+    fullName,
+    location,
+    experience,
+    _id,
+    sportsId,
+}: any) => {
     const navigate = useNavigate();
 
     return (
         <CoachCardArticle>
             <header>
                 <img src={coach} alt="coach" />
-                <h3>Andrew Maskowisk</h3>
+                <h3>{fullName}</h3>
                 <p>
                     <img src={mapPin} alt="location" />
-                    Prague
+                    {location}
                 </p>
                 <h4>
-                    <img src={experienceBriefcase} alt="experience" />5 years
-                    Experience
+                    <img src={experienceBriefcase} alt="experience" />
+                    {experience} years Experience
                 </h4>
             </header>
             <footer>
@@ -32,7 +37,11 @@ const CoachBriefCard = () => {
                     disabled={false}
                     applyWidth={false}
                     fontSize="14px"
-                    onClick={() => navigate(Paths.COACH_PROFILE)}
+                    onClick={() =>
+                        navigate(
+                            `${Paths.COACH_PROFILE}?sport-id=${sportsId}&coach-id=${_id}`
+                        )
+                    }
                 />
             </footer>
         </CoachCardArticle>
