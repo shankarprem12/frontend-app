@@ -6,9 +6,9 @@ import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
 
 function Payment() {
-    useEffect(() => {
-        scrollToTop();
-    }, []);
+    // useEffect(() => {
+    //     scrollToTop();
+    // }, []);
 
     const monthlyFeesPlan = {
         subscriptionDate: "10-04-2023",
@@ -130,6 +130,7 @@ function Payment() {
                 </footer>
             </article>
 
+            {/* <article className="hidden md:block"> */}
             <article>
                 <header>
                     <h3>Plan Summay</h3>

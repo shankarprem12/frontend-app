@@ -35,6 +35,16 @@ export const BatchDetailsDiv = styled.div`
                         font-size: 1rem;
                     }
                 }
+                @media (max-width: 465px) {
+                    > div {
+                        h3 {
+                            font-size: 16px;
+                        }
+                        h4 {
+                            font-size: 12px;
+                        }
+                    }
+                }
             }
 
             > div {
@@ -56,6 +66,17 @@ export const BatchDetailsDiv = styled.div`
                     p:nth-child(2) {
                         font-weight: var(--font400);
                         font-size: 14px;
+                    }
+                }
+                @media (max-width: 465px) {
+                    padding: 30px 40px;
+                    > div {
+                        p:first-child {
+                            font-size: 12px;
+                        }
+                        p:nth-child(2) {
+                            font-size: 12px;
+                        }
                     }
                 }
             }
@@ -108,6 +129,18 @@ export const BatchDetailsDiv = styled.div`
                         }
                     }
                 }
+                @media (max-width: 465px) {
+                    padding: 30px 40px;
+                    > div {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: baseline;
+                        gap: 2rem;
+                        > article {
+                            width: 50%;
+                        }
+                    }
+                }
             }
         }
 
@@ -122,18 +155,18 @@ export const BatchDetailsDiv = styled.div`
                     margin-top: 1rem;
                     text-align: center;
                 }
-                div {
-                    border-top: 1px solid var(--hr-border);
-                    border-bottom: 1px solid var(--hr-border);
-                    padding: 1.5rem 0;
+                    div {
+                        border-top: 1px solid var(--hr-border);
+                        border-bottom: 1px solid var(--hr-border);
+                        padding: 1.5rem 0;
 
-                    p {
-                        &:first-child {
-                            color: #999999;
-                            margin-bottom: 5px;
+                        p {
+                            &:first-child {
+                                color: #999999;
+                                margin-bottom: 5px;
+                            }
                         }
                     }
-                }
             }
 
             > div {
@@ -155,6 +188,9 @@ export const BatchDetailsDiv = styled.div`
                             text-transform: capitalize;
                         }
                     }
+                    @media (max-width:465px){
+                        font-size: 12px;
+                    }
                 }
             }
 
@@ -172,12 +208,32 @@ export const BatchDetailsDiv = styled.div`
                         font-weight: var(--font600);
                     }
                 }
+                @media (max-width:465px){
+                    font-size: 12px;
+                }
             }
 
             footer {
                 display: flex;
                 button {
                     width: 100%;
+                }
+            }
+            @media (max-width: 465px) {
+                header {
+                    h3 {
+                        font-size: 16px;
+                       
+                    }
+                    div {
+
+                        p {
+                            font-size: 12px;
+                            &:first-child {
+                              font-size: 12px;
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -194,5 +250,9 @@ export const BatchDetailsDiv = styled.div`
         p {
             color: var(--color-primary) !important;
         }
+    }
+    @media (max-width: 465px) {
+        padding: 30px;
+        grid-template-columns: 1fr;
     }
 `;
