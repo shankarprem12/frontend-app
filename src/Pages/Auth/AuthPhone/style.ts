@@ -6,6 +6,10 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     margin: 110px 0 50px;
     padding: 30px 40px;
     transition: 200ms ease all;
+    @media (max-width: 465px) {
+        margin: 170px 0 50px;
+        padding: 30px 50px;
+    }
 
     h1 {
         font-size: 1.6rem;
@@ -91,6 +95,33 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
                     :hover {
                         text-decoration: underline;
                     }
+                }
+            }
+        }
+    }
+    @media (max-width: 465px) {
+        h1 {
+            font-size: 18px;
+        }
+        form {
+            padding-top: 1rem;
+
+            header {
+                h2 {
+                    font-size: 16px;
+                }
+            }
+            footer {
+                gap:1rem;
+                button {
+                    width: 232px;
+                    padding: 0.75rem;
+                }
+                p:nth-child(2) {
+                    font-size: 10px;
+                }
+                p:last-child {
+                    font-size: 6px;
                 }
             }
         }

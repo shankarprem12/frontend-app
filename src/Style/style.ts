@@ -6,6 +6,10 @@ export const SectionWrapper = styled.section`
     background-color: var(--color-third);
     border-radius: 12px;
     margin: auto;
+    @media(max-width:465px){
+        margin: 2rem;
+        width: auto;
+    }
 
     h2 {
         font-size: 1.5rem;
@@ -45,3 +49,4 @@ export const StyledInputDiv = styled.div<SignUpStyledInterface>`
         }
     }
 `;
+

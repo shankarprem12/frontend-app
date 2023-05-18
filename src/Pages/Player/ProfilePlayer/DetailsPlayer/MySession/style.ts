@@ -5,4 +5,7 @@ export const MySessionSection = styled.section`
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 2rem;
+    @media (max-width: 465px){
+        padding: 40px;
+    }
 `;

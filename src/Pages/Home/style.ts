@@ -6,30 +6,13 @@ export const HomeSection = styled.section`
         background: url(${homeHero});
         background-size: cover;
         background-repeat: no-repeat;
-        background-position: center center;
+        background-position: center;
         color: white;
         padding: var(--padding-top-right-left) 60px;
         text-align: center;
         height: var(--all-hero-height);
         position: relative;
-
-        // h1 {
-        //     color: var(--color-primary);
-        //     font-size: 3rem;
-        //     text-transform: capitalize;
-        // }
-        // p:nth-child(2) {
-        //     font-style: italic;
-        //     font-size: 1.1rem;
-        //     margin-top: -10px;
-        //     margin-bottom: 1.5rem;
-        //     text-transform: capitalize;
-        // }
-        // p:last-child {
-        //     font-weight: var(--font600);
-        //     font-size: 1.1rem;
-        // }
-
+ 
         p {
             position: absolute;
             bottom: 0;
@@ -53,6 +36,19 @@ export const HomeSection = styled.section`
                 }
             }
         }
+        @media (max-width:465px){
+        height: 16rem;
+        p{
+            font-size: 8px;
+            a {
+
+                img {
+                    width: 1rem;
+                }
+            }
+        }
+    }
+
     }
 
     > section {
@@ -61,11 +57,19 @@ export const HomeSection = styled.section`
         // background-color: var(--color-four);
         background-color: white;
 
+        @media (max-width: 465px){
+            padding: 30px 30px;
+        }
         > div {
             display: grid;
             row-gap: 2rem;
             // grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             grid-template-columns: repeat(6, 1fr);
+
+            @media (max-width:465px){
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
 
             article {
                 margin: auto;
@@ -101,6 +105,11 @@ export const HomeSection = styled.section`
                         font-weight: var(--font600);
                         text-transform: capitalize;
                         transition: 200ms ease all;
+                    }
+                    @media (max-width: 465px){
+                        span{
+                            font-size: 8px;
+                        }
                     }
 
                     img {

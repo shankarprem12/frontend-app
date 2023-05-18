@@ -88,7 +88,7 @@ function Welcome() {
                         onClick={handleContinue}
                     />
                 </section>
-                <p className="have_an_account">
+                <p className="have_an_account pt-4 pb-10">
                     Already have an Account?
                     <span onClick={handleIsRegistered}>{SPACE_BAR}Login</span>
                 </p>

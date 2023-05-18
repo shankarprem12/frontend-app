@@ -18,12 +18,30 @@ export const WelcomeSection = styled.section`
             font-weight: var(--font400);
             margin: 0 0 2rem;
         }
+        @media (max-width: 465px) {
+            h2 {
+                margin: 6rem 0 2rem;
+                font-size: 24px;
+            }
+            h3 {
+                font-size: 12px;
+                font-weight: 400;
+            }
+        }
     }
 
     section {
         padding: 2rem 2rem;
         display: grid;
         grid-template-columns: 1fr;
+
+        > section {
+            padding: 2rem;
+            @media (max-width: 465px) {
+                padding: 0;
+                margin: 2rem 1rem 1rem;
+            }
+        }
 
         div {
             display: grid;
@@ -47,12 +65,10 @@ export const WelcomeSection = styled.section`
                     border-radius: 100%;
 
                     &[alt="coach"] {
-                        width: 7rem;
-                        padding: 1rem;
+                        width: 6rem;
                     }
                     &[alt="player"] {
-                        width: 7rem;
-                        padding: 1rem;
+                        width: 5rem;
                     }
                 }
 
@@ -65,10 +81,6 @@ export const WelcomeSection = styled.section`
                     transition: 200ms ease all;
                 }
             }
-        }
-
-        button[type="button"] {
-            text-transform: uppercase;
         }
     }
 

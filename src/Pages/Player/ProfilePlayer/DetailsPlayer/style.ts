@@ -19,6 +19,9 @@ export const ProfilePlayerDiv = styled.div<any>`
         align-items: end;
         color: white;
 
+        @media (max-width: 465px){
+            padding: 0 1.5rem;
+        }
         > div:first-child {
             position: relative;
 
@@ -47,6 +50,11 @@ export const ProfilePlayerDiv = styled.div<any>`
                 img {
                     width: 100%;
                 }
+                @media (max-width:465px){
+                    width: 1rem;
+                    top: 8px;
+                    right: 8px;
+                }
             }
         }
 
@@ -61,11 +69,22 @@ export const ProfilePlayerDiv = styled.div<any>`
                 font-weight: var(--font600);
                 text-transform: capitalize;
             }
+            @media (max-width:465px){
+                h1{
+                    font-size: 10px;
+                }
+            }
 
             > p {
                 font-size: 1rem;
                 font-weight: var(--font500);
                 margin-bottom: 0.5rem;
+            }
+            @media (max-width:465px){
+                padding-right: 0;
+                p{
+                    font-size: 8px;
+                }
             }
         }
 
@@ -84,6 +103,9 @@ export const ProfilePlayerDiv = styled.div<any>`
 
                 img {
                     width: 100%;
+                }
+                @media (max-width: 465px){
+                    font-size: 8px;
                 }
             }
         }
@@ -122,6 +144,9 @@ export const ProfileProgressDiv = styled.div`
                 background-color: white;
                 border-radius: 10px;
             }
+        }
+        @media (max-width:465px){
+            width: 60%;
         }
     }
 `;

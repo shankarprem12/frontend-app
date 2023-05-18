@@ -51,7 +51,7 @@ function DetailsPlayer() {
                     </button>
                 </div>
 
-                <div>
+                <div className="col-span-2">
                     <h1>{data.fullName}</h1>
                     <p>{sport.name} Player</p>
 
@@ -71,7 +71,7 @@ function DetailsPlayer() {
                                 padding="6px 12px 6px 8px"
                                 disabled={false}
                                 applyWidth={false}
-                                fontSize="12px"
+                                fontSize="8px"
                                 onClick={() => navigate(Paths.PERSONAL_DETAILS)}
                             />
                         </ProfileProgressDiv>
@@ -86,7 +86,7 @@ function DetailsPlayer() {
                     )}
                 </div>
 
-                <div>
+                <div className="hidden md:block">
                     <button>
                         <TooltipCustom
                             title="Edit cover photo"
