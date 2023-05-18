@@ -205,7 +205,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                                 ? "1px solid red"
                                 : "1px solid var(--color-input-border)",
                             marginBottom: "1rem",
-                            width: "3em",
+                            width: "md:w-[3em] w-[2em] ",
                             height: "3em",
                             fontSize: "1.1rem",
                             background: isSubmitting ? "transparent" : "",

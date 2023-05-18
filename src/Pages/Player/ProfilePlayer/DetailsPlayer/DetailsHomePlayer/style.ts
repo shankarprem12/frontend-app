@@ -8,6 +8,7 @@ export const DetailsSection = styled.section`
     grid-template-columns: 1fr;
     gap: 3rem;
 
+   
     article {
         position: relative;
         h2 {
@@ -20,6 +21,18 @@ export const DetailsSection = styled.section`
             font-weight: var(--font400);
             font-size: 14px;
         }
+    }
+    @media (max-width: 465px){
+        padding:4rem 6rem;
+        article {
+        h2 {
+            font-size: 14px;
+            line-height: 3em;
+        }
+        p{
+            font-size: 8px;
+        }
+    }
     }
 
     article::before {

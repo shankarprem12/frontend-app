@@ -112,7 +112,7 @@ function DetailsPlayer() {
                     )}
                 </div>
 
-                <div>
+                <div className="hidden md:block">
                     <button>
                         <TooltipCustom
                             title="Edit cover photo"
