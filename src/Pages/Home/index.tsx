@@ -23,6 +23,7 @@ import taekwondo from "../../Assets/SportsCategory/taekwondo.svg";
 import basketball from "../../Assets/SportsCategory/basketball.svg";
 import sportsArrow from "../../Assets/SportsCategory/sportsArrow.svg";
 import homeSmallArrow from "../../Assets/homeSmallArrow.svg";
+import Loader from "../../Components/Loader";
 
 const sportsArray = [
     { name: "athletics", img: athletics, _id: "643f87f4e855a2cda02fcf34" },
@@ -44,6 +45,7 @@ function Home() {
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
     const userAccessToken = selector.authSlice.userAccessToken;
+    const allSports = selector.getUserDetailsSlice.allSports;
 
     useEffect(() => {
         scrollToTop();
@@ -65,24 +67,57 @@ function Home() {
             </header>
             <section id="all-sports-home">
                 <Container>
-                    {sportsArray.map(({ name, img, _id }) => (
-                        <article
-                            key={name}
-                            onClick={() =>
-                                navigate(
-                                    `${Paths.SPORTS_COACHES}?sports=${_id}`
-                                )
-                            }
-                        >
-                            <header>
-                                <img src={img} alt={name} />
-                            </header>
-                            <footer>
-                                <span>{name}</span>
-                                <img src={sportsArrow} alt="arrow" />
-                            </footer>
-                        </article>
-                    ))}
+                    {!allSports.length ? (
+                        <Loader minHeight="35vh" width="85vw" />
+                    ) : (
+                        allSports?.map(({ name, _id }: any) => (
+                            <article
+                                key={name}
+                                onClick={() =>
+                                    navigate(
+                                        `${Paths.SPORTS_COACHES}?sports=${_id}`
+                                    )
+                                }
+                            >
+                                <header>
+                                    <img
+                                        src={
+                                            name === "Athletics"
+                                                ? athletics
+                                                : name === "Badminton"
+                                                ? badminton
+                                                : name === "Basketball"
+                                                ? basketball
+                                                : name === "Boxing"
+                                                ? boxing
+                                                : name === "Chess"
+                                                ? chess
+                                                : name === "Cricket"
+                                                ? cricket
+                                                : name === "Football"
+                                                ? football
+                                                : name === "Hockey"
+                                                ? hockey
+                                                : name === "Skating"
+                                                ? skating
+                                                : name === "Swimming"
+                                                ? swimming
+                                                : name === "Taekwondo"
+                                                ? taekwondo
+                                                : name === "Wrestling"
+                                                ? wrestling
+                                                : ""
+                                        }
+                                        alt={name}
+                                    />
+                                </header>
+                                <footer>
+                                    <span>{name}</span>
+                                    <img src={sportsArrow} alt="arrow" />
+                                </footer>
+                            </article>
+                        ))
+                    )}
                 </Container>
             </section>
         </HomeSection>
