@@ -25,21 +25,6 @@ import sportsArrow from "../../Assets/SportsCategory/sportsArrow.svg";
 import homeSmallArrow from "../../Assets/homeSmallArrow.svg";
 import Loader from "../../Components/Loader";
 
-const sportsArray = [
-    { name: "athletics", img: athletics, _id: "643f87f4e855a2cda02fcf34" },
-    { name: "badminton", img: badminton, _id: "643f87f4e855a2cda02fcf35" },
-    { name: "basketBall", img: basketball, _id: "643f87f4e855a2cda02fcf36" },
-    { name: "boxing", img: boxing, _id: "643f87f4e855a2cda02fcf37" },
-    { name: "chess", img: chess, _id: "643f87f4e855a2cda02fcf38" },
-    { name: "cricket", img: cricket, _id: "643f87f4e855a2cda02fcf39" },
-    { name: "football", img: football, _id: "643f87f4e855a2cda02fcf3a" },
-    { name: "hockey", img: hockey, _id: "6464a21a5dfcc95238ec746e" },
-    { name: "skating", img: skating, _id: "643f87f4e855a2cda02fcf3b" },
-    { name: "swimming", img: swimming, _id: "643f87f4e855a2cda02fcf3c" },
-    { name: "taekwondo", img: taekwondo, _id: "643f87f4e855a2cda02fcf3d" },
-    { name: "wrestling", img: wrestling, _id: "643f87f4e855a2cda02fcf3e" },
-];
-
 function Home() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
