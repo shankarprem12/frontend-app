@@ -110,15 +110,6 @@ function PersonalDetailsPlayer() {
                     "Personal details updated",
                     "success"
                 );
-<<<<<<< Updated upstream
-=======
-            } else if (!response?.data?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    response?.error?.data.message,
-                    "error"
-                );
->>>>>>> Stashed changes
             }
             setLoading(false);
         } catch (error: any) {
