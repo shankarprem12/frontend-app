@@ -56,7 +56,7 @@ function DetailsPlayer() {
                     </button>
                 </div>
 
-                <div>
+                <div className="col-span-2">
                     <h1>
                         {data.fullName}
                         {data?.isProfileComplete && (
