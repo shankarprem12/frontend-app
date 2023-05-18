@@ -12,6 +12,7 @@ import ProfileButton from "../ProfileButton";
 import Paths from "../../utils/Paths";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
+import searchMobo from "../../Assets/searchquery.svg";
 
 function Navbar() {
     const navigate = useNavigate();
@@ -80,23 +81,27 @@ function Navbar() {
                             <div>
                                 {!userAccessToken ? (
                                     <>
-                                        <Link to={Paths.HOW_IT_WORKS}>
+                                        <Link className="hidden md:block" to={Paths.HOW_IT_WORKS}>
                                             How it works ?
                                         </Link>
-                                        <Link to={Paths.ABOUT_US}>
+                                        <Link className="hidden md:block" to={Paths.ABOUT_US}>
                                             About us
                                         </Link>
+                                        <img src={searchMobo} alt="search" />
                                     </>
                                 ) : homePage ? (
                                     <>
-                                        <Link to={Paths.HOW_IT_WORKS}>
+                                        <Link className="hidden md:block" to={Paths.HOW_IT_WORKS}>
                                             How it works ?
                                         </Link>
-                                        <Link to={Paths.ABOUT_US}>
+                                        <Link className="hidden md:block" to={Paths.ABOUT_US}>
                                             About us
                                         </Link>
                                     </>
                                 ) : null}
+                            </div>
+                            <div className="block md:hidden">
+                                <img src={searchMobo} alt="" />
                             </div>
                             {userAccessToken ? (
                                 <ProfileButton top={top} />

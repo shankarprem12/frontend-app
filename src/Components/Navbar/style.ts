@@ -1,7 +1,6 @@
 import styled from "styled-components";
 import { NavbarHeaderInterface } from "./Navbar";
 export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
-
     width: 100%;
     padding: 12px 60px;
     position: fixed;
@@ -15,9 +14,9 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
         top ? "rgb(169 169 169 / 56%) 0px 0px 5px 2px" : "none"};
     z-index: 100;
 
-    @media (max-width:465px){
+    @media (max-width: 465px) {
         padding: 2px 5px;
-        border-bottom: 1px solid #EBEBEB;
+        border-bottom: 0.5px solid rgba(255,255,255,0.5);
     }
     > div {
         > nav {
@@ -31,7 +30,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-  
+
                 div.burger-menu {
                     display: flex;
                     flex-direction: column;
@@ -67,12 +66,20 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                         cursor: default;
                     }
                 }
-                @media (max-width:465px){
+                @media (max-width: 465px) {
+                    justify-content: start;
+                    gap: 0.5rem;
                     img[alt="logo"] {
-                    width: 2.5rem;
-                    cursor: pointer;
-                    object-fit: contain;
-                }
+                        width: 2.5rem;
+                        cursor: pointer;
+                        object-fit: contain;
+                    }
+
+                    div:last-child {
+                        p {
+                            font-size: 10px;
+                        }
+                    }
                 }
             }
 
@@ -81,12 +88,8 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                @media (max-width:465px){
-        width: auto;
-        gap: 1rem;
-        padding: 1rem 0;
-    }
 
+            
 
                 > div:first-child {
                     display: flex;
@@ -123,12 +126,18 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                         }
                     }
                 }
+                @media (max-width: 465px) {
+                    width: auto;
+                    gap: 1rem;
+                    padding: 0.5rem 0;
+                    div:first-child {
+                        display: none;
+                    }
+                }
             }
         }
     }
 
-    @media (max-width:768px) {
-
+    @media (max-width: 768px) {
     }
 `;
-
