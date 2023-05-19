@@ -93,7 +93,7 @@ function BatchDetails({ batchObject }: any) {
                             <h6>Monthly</h6>
                             <div>
                                 <p>₹ {batchObject.monthlyFee} /</p>
-                                <p>per month</p>
+                                <p>month</p>
                             </div>
                         </article>
                         <article
@@ -108,7 +108,7 @@ function BatchDetails({ batchObject }: any) {
                             <h6>Quarterly</h6>
                             <div>
                                 <p>₹ {batchObject.quaterlyFee} /</p>
-                                <p>per quarter</p>
+                                <p>3 months</p>
                             </div>
                         </article>
                         <article
@@ -123,7 +123,7 @@ function BatchDetails({ batchObject }: any) {
                             <h6>Half-Yearly</h6>
                             <div>
                                 <p>₹ {batchObject.halfYearlyFee} /</p>
-                                <p>per half-yearly</p>
+                                <p>6 months</p>
                             </div>
                         </article>
                     </div>
