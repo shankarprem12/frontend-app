@@ -22,13 +22,17 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
             position: relative;
 
             > img {
+                height: 9rem;
                 width: 10rem;
                 float: right;
+                object-fit: cover;
+                border-top-right-radius: 24px;
+                border-top-left-radius: 24px;
             }
             button {
                 all: unset;
                 cursor: pointer;
-                width: 2rem;
+                width: 1.5rem;
                 position: absolute;
                 top: 10px;
                 right: 10px;

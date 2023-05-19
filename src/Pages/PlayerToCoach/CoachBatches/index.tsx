@@ -5,11 +5,12 @@ import PlayerMyBatch from "../../../Components/Card/PlayerMyBatch";
 
 function CoachBatches({ batches, sportsName }: any) {
     const [showBatchDetails, setShowBatchDetails] = useState<boolean>(false);
+    const [batchObject, setBatchObject] = useState<any>({});
 
     return (
         <CoachBatchesDiv showBatchDetails={showBatchDetails}>
             {showBatchDetails ? (
-                <BatchDetails />
+                <BatchDetails batchObject={batchObject} />
             ) : batches && batches.length ? (
                 batches?.map((batch: any) => (
                     <PlayerMyBatch
@@ -19,6 +20,7 @@ function CoachBatches({ batches, sportsName }: any) {
                         batch={batch}
                         sportsName={sportsName}
                         setShowBatchDetails={setShowBatchDetails}
+                        setBatchObject={setBatchObject}
                     />
                 ))
             ) : (

@@ -1,17 +1,19 @@
 import { useNavigate } from "react-router";
+
 import { CoachCardArticle } from "./style";
 import ButtonCustom from "../../ButtonCustom";
 import Paths from "../../../utils/Paths";
+
 import coach from "../../../Assets/coach.png";
 import mapPin from "../../../Assets/mapPin.svg";
 import experienceBriefcase from "../../../Assets/experienceBriefcase.svg";
 
 const CoachBriefCard = ({
+    _id,
     fullName,
     location,
-    experience,
-    _id,
     sportsId,
+    experience,
 }: any) => {
     const navigate = useNavigate();
 

@@ -5,7 +5,7 @@ import { scrollToTop } from "../../../global";
 import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
 
-function BatchDetails() {
+function BatchDetails({ batchObject }: any) {
     useEffect(() => {
         scrollToTop();
     }, []);
@@ -13,22 +13,22 @@ function BatchDetails() {
     const monthlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "monthly",
-        subTotal: 4000,
+        subTotal: batchObject?.monthlyFee,
         platformFees: 400,
         taxes: 200,
     };
     const quarterlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "quarterly",
-        subTotal: 12000,
-        platformFees: 800,
-        taxes: 300,
+        subTotal: batchObject?.quaterlyFee,
+        platformFees: 600,
+        taxes: 350,
     };
     const halfYearlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "half-yearly",
-        subTotal: 24000,
-        platformFees: 1000,
+        subTotal: batchObject?.halfYearlyFee,
+        platformFees: 800,
         taxes: 500,
     };
 
@@ -50,19 +50,19 @@ function BatchDetails() {
                 <header>
                     <img src={sportLogo} alt="sport-logo" />
                     <div>
-                        <h3>batch 1</h3>
-                        <h4>football</h4>
+                        <h3>{batchObject?.batchName}</h3>
+                        <h4>{batchObject?.sport}</h4>
                     </div>
                 </header>
 
                 <div>
                     <div>
                         <p>Gender</p>
-                        <p>Male</p>
+                        <p>{batchObject?.gender}</p>
                     </div>
                     <div>
                         <p>Age Group</p>
-                        <p>18-24</p>
+                        <p>{`${batchObject?.minAge}-${batchObject?.maxAge}`}</p>
                     </div>
                     <div>
                         <p>Time Slot</p>
@@ -70,11 +70,11 @@ function BatchDetails() {
                     </div>
                     <div>
                         <p>Venue</p>
-                        <p>Noida Stadium</p>
+                        <p>{batchObject?.venue}</p>
                     </div>
                     <div>
                         <p>Batch Strength</p>
-                        <p>50</p>
+                        <p>{batchObject?.batchStrength}</p>
                     </div>
                 </div>
 
@@ -92,8 +92,8 @@ function BatchDetails() {
                         >
                             <h6>Monthly</h6>
                             <div>
-                                <p>₹ 4000 /</p>
-                                <p>per month</p>
+                                <p>₹ {batchObject?.monthlyFee} /</p>
+                                <p>month</p>
                             </div>
                         </article>
                         <article
@@ -107,8 +107,8 @@ function BatchDetails() {
                         >
                             <h6>Quarterly</h6>
                             <div>
-                                <p>₹ 12000 /</p>
-                                <p>per month</p>
+                                <p>₹ {batchObject?.quaterlyFee} /</p>
+                                <p>3 months</p>
                             </div>
                         </article>
                         <article
@@ -122,8 +122,8 @@ function BatchDetails() {
                         >
                             <h6>Half-Yearly</h6>
                             <div>
-                                <p>₹ 24000 /</p>
-                                <p>per month</p>
+                                <p>₹ {batchObject?.halfYearlyFee} /</p>
+                                <p>6 months</p>
                             </div>
                         </article>
                     </div>
