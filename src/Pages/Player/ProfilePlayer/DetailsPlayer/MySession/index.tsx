@@ -2,14 +2,7 @@ import PlayerMyBatch from "../../../../../Components/Card/PlayerMyBatch";
 import { MySessionSection } from "./style";
 
 function MySession() {
-    return (
-        <MySessionSection>
-            <PlayerMyBatch />
-            <PlayerMyBatch />
-            <PlayerMyBatch />
-            <PlayerMyBatch />
-        </MySessionSection>
-    );
+    return <MySessionSection>Nothing to show !</MySessionSection>;
 }
 
 export default MySession;

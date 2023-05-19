@@ -9,16 +9,32 @@ const Home = lazy(() => import("../Pages/Home"));
 const About = lazy(() => import("../Pages/About"));
 const Sports = lazy(() => import("../Pages/Sports"));
 const Profile = lazy(() => import("../Pages/Profile"));
-const Details = lazy(() => import("../Pages/Details"));
 const HowItWorks = lazy(() => import("../Pages/HowItWorks"));
 const PlayerToCoach = lazy(() => import("../Pages/PlayerToCoach"));
-const KycDetails = lazy(() => import("../Pages/Details/KycDetails"));
-const DetailsHome = lazy(() => import("../Pages/Details/DetailsHome"));
 const Batches = lazy(() => import("../Pages/Coach/ProfileCoach/Batches"));
-const AboutCoach = lazy(() => import("../Pages/PlayerToCoach/AboutCoach"));
-const PersonalDetails = lazy(() => import("../Pages/Details/PersonalDetails"));
-const CoachBatches = lazy(() => import("../Pages/PlayerToCoach/CoachBatches"));
-const BatchDetails = lazy(() => import("../Pages/PlayerToCoach/BatchDetails"));
+
+const DetailsHomeCoach = lazy(
+    () => import("../Pages/Coach/ProfileCoach/DetailsCoach/DetailsHomeCoach")
+);
+const PersonalDetailsCoach = lazy(
+    () =>
+        import("../Pages/Coach/ProfileCoach/DetailsCoach/PersonalDetailsCoach")
+);
+const PersonalDetailsPlayer = lazy(
+    () =>
+        import(
+            "../Pages/Player/ProfilePlayer/DetailsPlayer/PersonalDetailsPlayer"
+        )
+);
+const KycDetailsCoach = lazy(
+    () => import("../Pages/Coach/ProfileCoach/DetailsCoach/KycDetailsCoach")
+);
+const DetailsCoach = lazy(
+    () => import("../Pages/Coach/ProfileCoach/DetailsCoach")
+);
+const DetailsPlayer = lazy(
+    () => import("../Pages/Player/ProfilePlayer/DetailsPlayer")
+);
 const MyBatches = lazy(
     () => import("../Pages/Coach/ProfileCoach/Batches/MyBatch")
 );
@@ -27,9 +43,6 @@ const MyStudents = lazy(
 );
 const CreateBatch = lazy(
     () => import("../Pages/Coach/ProfileCoach/Batches/CreateBatch")
-);
-const MySession = lazy(
-    () => import("../Pages/Player/ProfilePlayer/DetailsPlayer/MySession")
 );
 
 function LoggedInRoute() {
@@ -52,19 +65,19 @@ const CoachRoutes = () => {
             children: [
                 {
                     path: "",
-                    element: <Details />,
+                    element: <DetailsCoach />,
                     children: [
                         {
                             index: true,
-                            element: <DetailsHome />,
+                            element: <DetailsHomeCoach />,
                         },
                         {
                             path: Paths.PERSONAL_DETAILS,
-                            element: <PersonalDetails />,
+                            element: <PersonalDetailsCoach />,
                         },
                         {
                             path: Paths.KYC_DETAILS,
-                            element: <KycDetails />,
+                            element: <KycDetailsCoach />,
                         },
                     ],
                 },
@@ -131,26 +144,6 @@ const PlayerRoutes = () => {
                         {
                             path: Paths.COACH_PROFILE,
                             element: <PlayerToCoach />,
-                            children: [
-                                {
-                                    index: true,
-                                    element: <AboutCoach />,
-                                },
-                                {
-                                    path: Paths.COACH_BATCHES,
-                                    element: <Outlet />,
-                                    children: [
-                                        {
-                                            index: true,
-                                            element: <CoachBatches />,
-                                        },
-                                        {
-                                            path: Paths.BATCH_DETAILS,
-                                            element: <BatchDetails />,
-                                        },
-                                    ],
-                                },
-                            ],
                         },
                     ],
                 },
@@ -160,23 +153,11 @@ const PlayerRoutes = () => {
                     children: [
                         {
                             path: "",
-                            element: <Details />,
+                            element: <DetailsPlayer />,
                             children: [
                                 {
-                                    index: true,
-                                    element: <DetailsHome />,
-                                },
-                                {
                                     path: Paths.PERSONAL_DETAILS,
-                                    element: <PersonalDetails />,
-                                },
-                                {
-                                    path: Paths.KYC_DETAILS,
-                                    element: <KycDetails />,
-                                },
-                                {
-                                    path: Paths.MY_SESSION,
-                                    element: <MySession />,
+                                    element: <PersonalDetailsPlayer />,
                                 },
                             ],
                         },
