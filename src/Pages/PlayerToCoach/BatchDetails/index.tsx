@@ -13,21 +13,21 @@ function BatchDetails({ batchObject }: any) {
     const monthlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "monthly",
-        subTotal: batchObject.monthlyFee,
+        subTotal: batchObject?.monthlyFee,
         platformFees: 400,
         taxes: 200,
     };
     const quarterlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "quarterly",
-        subTotal: batchObject.quaterlyFee,
+        subTotal: batchObject?.quaterlyFee,
         platformFees: 600,
         taxes: 350,
     };
     const halfYearlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "half-yearly",
-        subTotal: batchObject.halfYearlyFee,
+        subTotal: batchObject?.halfYearlyFee,
         platformFees: 800,
         taxes: 500,
     };
@@ -50,19 +50,19 @@ function BatchDetails({ batchObject }: any) {
                 <header>
                     <img src={sportLogo} alt="sport-logo" />
                     <div>
-                        <h3>{batchObject.batchName}</h3>
-                        <h4>{batchObject.sport}</h4>
+                        <h3>{batchObject?.batchName}</h3>
+                        <h4>{batchObject?.sport}</h4>
                     </div>
                 </header>
 
                 <div>
                     <div>
                         <p>Gender</p>
-                        <p>{batchObject.gender}</p>
+                        <p>{batchObject?.gender}</p>
                     </div>
                     <div>
                         <p>Age Group</p>
-                        <p>{`${batchObject.minAge}-${batchObject.maxAge}`}</p>
+                        <p>{`${batchObject?.minAge}-${batchObject?.maxAge}`}</p>
                     </div>
                     <div>
                         <p>Time Slot</p>
@@ -70,11 +70,11 @@ function BatchDetails({ batchObject }: any) {
                     </div>
                     <div>
                         <p>Venue</p>
-                        <p>{batchObject.venue}</p>
+                        <p>{batchObject?.venue}</p>
                     </div>
                     <div>
                         <p>Batch Strength</p>
-                        <p>{batchObject.batchStrength}</p>
+                        <p>{batchObject?.batchStrength}</p>
                     </div>
                 </div>
 
@@ -92,7 +92,7 @@ function BatchDetails({ batchObject }: any) {
                         >
                             <h6>Monthly</h6>
                             <div>
-                                <p>₹ {batchObject.monthlyFee} /</p>
+                                <p>₹ {batchObject?.monthlyFee} /</p>
                                 <p>month</p>
                             </div>
                         </article>
@@ -107,7 +107,7 @@ function BatchDetails({ batchObject }: any) {
                         >
                             <h6>Quarterly</h6>
                             <div>
-                                <p>₹ {batchObject.quaterlyFee} /</p>
+                                <p>₹ {batchObject?.quaterlyFee} /</p>
                                 <p>3 months</p>
                             </div>
                         </article>
@@ -122,7 +122,7 @@ function BatchDetails({ batchObject }: any) {
                         >
                             <h6>Half-Yearly</h6>
                             <div>
-                                <p>₹ {batchObject.halfYearlyFee} /</p>
+                                <p>₹ {batchObject?.halfYearlyFee} /</p>
                                 <p>6 months</p>
                             </div>
                         </article>
