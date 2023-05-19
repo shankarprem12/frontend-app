@@ -4,6 +4,7 @@ export interface PlayerMyBatchPropInterface {
     batchName?: any;
     sportsName?: any;
     bgColor?: string;
+    setBatchObject?: any;
     showMoreDetails?: boolean;
     setShowBatchDetails?: any;
 }

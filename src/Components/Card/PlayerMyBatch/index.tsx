@@ -13,10 +13,16 @@ function PlayerMyBatch({
     batch,
     bgColor,
     sportsName,
+    setBatchObject,
     showMoreDetails,
     setShowBatchDetails,
 }: PlayerMyBatchPropInterface) {
     const days = Object.keys(batch?.timeSlots);
+
+    const handleJoinBatchClick = () => {
+        setShowBatchDetails(true);
+        setBatchObject(batch);
+    };
 
     return (
         <PlayerBatchArticle bgColor={bgColor} showMoreDetails>
@@ -61,7 +67,7 @@ function PlayerMyBatch({
                         disabled={false}
                         applyWidth={false}
                         fontSize="16px"
-                        onClick={() => setShowBatchDetails(true)}
+                        onClick={handleJoinBatchClick}
                     />
                 ) : null}
             </footer>

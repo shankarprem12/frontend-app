@@ -55,6 +55,7 @@ export const BatchDetailsDiv = styled.div`
                     p:nth-child(2) {
                         font-weight: var(--font400);
                         font-size: 14px;
+                        text-transform: capitalize;
                     }
                 }
             }
