@@ -21,6 +21,8 @@ export const ProfileIconsContainer = styled.div<any>`
         margin-right: -8px;
         filter: none;
         border: 1px solid transparent;
+        height: 3rem;
+        object-fit: cover;
 
         :hover {
             border: 1px solid ${({ top }) => (top ? "white" : "black")};

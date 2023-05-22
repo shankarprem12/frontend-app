@@ -1,11 +1,11 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useLayoutEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 import Urls from "../../utils/Urls";
 import { scrollToTop } from "../../global";
 import { SelectorInterface } from "../..";
-import coachProfilePic from "../../Assets/coachProfilePic.png";
+import coachProfilePic from "../../Assets/coachProfilePic.svg";
 import {
     useGetBatchesByCoachIdQuery,
     useGetCoachBySportIdQuery,
@@ -24,7 +24,10 @@ function PlayerToCoach() {
 
     const [searchParams] = useSearchParams();
     const selector = useSelector((store: SelectorInterface) => store);
+
     const [tabination, setTabination] = useState<string>("about coach");
+    const [userDpBlobUrl, setUserDpBlobUrl] = useState<string>("");
+    const [userBannerBlobUrl, setUserBannerBlobUrl] = useState<string>("");
 
     const coachId = useMemo(() => {
         return searchParams.get("coach-id");
@@ -48,15 +51,30 @@ function PlayerToCoach() {
     )?.name;
     const coach = data?.data?.find((item: any) => item._id === coachId);
 
+    useLayoutEffect(() => {
+        if (coach?.bannerImageUrl) {
+            setUserBannerBlobUrl(coach?.bannerImageUrl);
+        }
+        if (coach?.profileImageUrl) {
+            setUserDpBlobUrl(coach?.profileImageUrl);
+        }
+    }, []);
+
     return (
         <>
             {isLoading || batchesIsLoading ? (
                 <Loader />
             ) : (
-                <ProfileCoachDiv addPadding={false}>
+                <ProfileCoachDiv
+                    addPadding={false}
+                    bannerUrl={userBannerBlobUrl}
+                >
                     <header>
                         <div>
-                            <img src={coachProfilePic} alt="coach" />
+                            <img
+                                src={userDpBlobUrl || coachProfilePic}
+                                alt="coach"
+                            />
                         </div>
 
                         <div>
@@ -76,8 +94,9 @@ function PlayerToCoach() {
                     <section>
                         {tabination === "about coach" ? (
                             <AboutCoach
-                                fullName={coach.fullName}
-                                sportsExperties={coach.sportsExperties}
+                                fullName={coach?.fullName}
+                                sportsExperties={coach?.sportsExperties}
+                                trainingLocations={coach?.trainingLocations}
                             />
                         ) : tabination === "batches" ? (
                             <CoachBatches

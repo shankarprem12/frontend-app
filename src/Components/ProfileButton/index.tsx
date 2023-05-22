@@ -8,7 +8,7 @@ import { SelectorInterface } from "../..";
 import { ProfileIconsContainer } from "./style";
 import { setShowModal } from "../../Redux/Slices/ModalSlice";
 
-import userProfile from "../../Assets/userProfile.webp";
+import small_default_dp from "../../Assets/small_default_dp.svg";
 import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
 import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
 
@@ -21,6 +21,7 @@ function ProfileButton({ top }: any) {
 
     const [show, setShow] = useState<boolean>(false);
 
+    const data = selector.getUserDetailsSlice.userData;
     const isCoach = selector.authSlice.userType === "coach";
     const isProfilePage = urlLocation.pathname === Paths.PROFILE;
     const isMySessionPage =
@@ -59,7 +60,7 @@ function ProfileButton({ top }: any) {
                     isCompleteKycPage ||
                     isMySessionPage
                         ? ""
-                        : userProfile
+                        : data?.profileImageUrl || small_default_dp
                 }
                 alt={
                     isProfilePage ||

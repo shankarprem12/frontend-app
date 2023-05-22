@@ -1,12 +1,12 @@
+import { useSelector } from "react-redux";
 import { Suspense, useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 
 import Paths from "../../../../utils/Paths";
 import { StyledBatchSection } from "./style";
+import { SelectorInterface } from "../../../..";
 import { scrollToTop } from "../../../../global";
 import Loader from "../../../../Components/Loader";
-import { useSelector } from "react-redux";
-import { SelectorInterface } from "../../../..";
 
 function Batches() {
     useEffect(() => {
@@ -24,7 +24,7 @@ function Batches() {
         <StyledBatchSection>
             <header>
                 <h1>
-                    <span>Hello</span> {data.fullName.split(" ")[0]}
+                    <span>Hello</span> {data?.fullName?.split(" ")[0]}
                 </h1>
                 <div>
                     <Link
