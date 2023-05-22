@@ -5,8 +5,9 @@ import { useDispatch, useSelector } from "react-redux";
 
 import Paths from "../../utils/Paths";
 import { HomeSection } from "./style";
-import { scrollToTop } from "../../global";
 import { SelectorInterface } from "../..";
+import { scrollToTop } from "../../global";
+import Loader from "../../Components/Loader";
 import { logoutAction } from "../../Redux/Slices/AuthSlice";
 
 import chess from "../../Assets/SportsCategory/chess.svg";
@@ -23,7 +24,6 @@ import taekwondo from "../../Assets/SportsCategory/taekwondo.svg";
 import basketball from "../../Assets/SportsCategory/basketball.svg";
 import sportsArrow from "../../Assets/SportsCategory/sportsArrow.svg";
 import homeSmallArrow from "../../Assets/homeSmallArrow.svg";
-import Loader from "../../Components/Loader";
 
 function Home() {
     const dispatch = useDispatch();

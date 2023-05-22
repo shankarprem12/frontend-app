@@ -30,11 +30,13 @@ function DetailsCoach() {
         ? 100
         : 60;
 
+    const avatar = data?.profileImageUrl;
+
     return (
         <ProfileCoachDiv addPadding={pathIsProfile}>
             <header>
                 <div>
-                    <img src={coachProfilePic} alt="coach" />
+                    <img src={avatar || coachProfilePic} alt="coach" />
                     <button type="button">
                         <TooltipCustom
                             title="Edit profile picture"

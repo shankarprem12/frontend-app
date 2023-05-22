@@ -37,20 +37,20 @@ function PlayerToCoach() {
     const { data, isLoading } = useGetCoachBySportIdQuery({
         url: Urls.SPORTS + "/" + sportsId + "/" + Urls.GET_COACHES,
     });
-    const coach = data?.data?.find((item: any) => item._id === coachId);
-
-    const { data: allBatches } = useGetBatchesByCoachIdQuery({
-        url: "coaches" + "/" + coachId + "/" + Urls.BATCHES,
-    });
+    const { data: allBatches, isLoading: batchesIsLoading } =
+        useGetBatchesByCoachIdQuery({
+            url: "coaches" + "/" + coachId + "/" + Urls.BATCHES,
+        });
 
     const allSports = selector.getUserDetailsSlice.allSports;
     const sportsName = allSports?.find(
         (item: any) => item._id === sportsId
     )?.name;
+    const coach = data?.data?.find((item: any) => item._id === coachId);
 
     return (
         <>
-            {isLoading ? (
+            {isLoading || batchesIsLoading ? (
                 <Loader />
             ) : (
                 <ProfileCoachDiv addPadding={false}>
