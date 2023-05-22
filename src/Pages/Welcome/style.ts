@@ -68,7 +68,7 @@ export const WelcomeSection = styled.section`
                         width: 6rem;
                     }
                     &[alt="player"] {
-                        width: 5rem;
+                        width: 6rem;
                     }
                 }
 

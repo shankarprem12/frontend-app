@@ -52,15 +52,18 @@ function Sports() {
                     <Loader minHeight="30vh" width="85vw" />
                 ) : allCoachesArray.length ? (
                     allCoachesArray.map((coach: any) => {
-                        const coachLocation =
-                            coach?.location?.formattdAddress?.split(",")[0];
                         return (
                             <CoachBriefCard
                                 key={coach._id}
                                 _id={coach._id}
                                 sportsId={sportsId}
+                                profileImage={coach.profileImageUrl}
                                 fullName={coach.fullName}
-                                location={coachLocation}
+                                location={
+                                    coach.location.formattedAddress.split(
+                                        ","
+                                    )[0]
+                                }
                                 experience={coach.experience}
                             />
                         );

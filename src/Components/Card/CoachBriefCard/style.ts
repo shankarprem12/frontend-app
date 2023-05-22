@@ -16,6 +16,10 @@ export const CoachCardArticle = styled.article`
 
         > img {
             margin-bottom: 16px;
+            border-radius: 100%;
+            height: 10rem;
+            width: 75%;
+            object-fit: cover;
         }
 
         h3 {

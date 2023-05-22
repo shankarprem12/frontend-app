@@ -51,7 +51,7 @@ function BatchDetails({ batchObject }: any) {
                     <img src={sportLogo} alt="sport-logo" />
                     <div>
                         <h3>{batchObject?.batchName}</h3>
-                        <h4>{batchObject?.sport}</h4>
+                        <h4>{batchObject?.sport.name}</h4>
                     </div>
                 </header>
 
@@ -70,7 +70,7 @@ function BatchDetails({ batchObject }: any) {
                     </div>
                     <div>
                         <p>Venue</p>
-                        <p>{batchObject?.venue}</p>
+                        <p>{batchObject?.venue.title}</p>
                     </div>
                     <div>
                         <p>Batch Strength</p>

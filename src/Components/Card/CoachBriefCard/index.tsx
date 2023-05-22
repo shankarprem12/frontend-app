@@ -1,11 +1,11 @@
 import { useNavigate } from "react-router";
 
+import Paths from "../../../utils/Paths";
 import { CoachCardArticle } from "./style";
 import ButtonCustom from "../../ButtonCustom";
-import Paths from "../../../utils/Paths";
 
-import coach from "../../../Assets/coach.png";
 import mapPin from "../../../Assets/mapPin.svg";
+import small_default_dp from "../../../Assets/small_default_dp.svg";
 import experienceBriefcase from "../../../Assets/experienceBriefcase.svg";
 
 const CoachBriefCard = ({
@@ -14,13 +14,14 @@ const CoachBriefCard = ({
     location,
     sportsId,
     experience,
+    profileImage,
 }: any) => {
     const navigate = useNavigate();
 
     return (
         <CoachCardArticle>
             <header>
-                <img src={coach} alt="coach" />
+                <img src={profileImage || small_default_dp} alt="coach" />
                 <h3>{fullName}</h3>
                 <p>
                     <img src={mapPin} alt="location" />

@@ -34,7 +34,7 @@ const MyBatches = () => {
                         <span>Create a Batch</span>
                     </Link>
                     {allBatches?.map((batch: any) => {
-                        return <CoachMyBatch key={batch._id} batch={batch} />;
+                        return <CoachMyBatch key={batch?._id} batch={batch} />;
                     })}
                 </>
             )}

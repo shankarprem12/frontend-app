@@ -50,7 +50,7 @@ function Navbar() {
                             <div></div>
                             <div></div>
                         </div>
-                        <img
+                        <img className="mr-1 md:mr-8"
                             onClick={() =>
                                 isCoach
                                     ? navigate(
@@ -77,32 +77,25 @@ function Navbar() {
                     {!welcomePage &&
                     !registrationPage &&
                     !authenticationPage ? (
-                        <div>
+                        <div className="flex md:inline-flex items-center gap-6 text-white">
                             <div>
                                 {!userAccessToken ? (
                                     <>
-                                        <Link className="hidden md:block" to={Paths.HOW_IT_WORKS}>
-                                            How it works ?
-                                        </Link>
+                                      
                                         <Link className="hidden md:block" to={Paths.ABOUT_US}>
                                             About us
                                         </Link>
-                                        <img src={searchMobo} alt="search" />
+                                        <img className=" block md:hidden" src={searchMobo} alt="search" />
                                     </>
                                 ) : homePage ? (
-                                    <>
-                                        <Link className="hidden md:block" to={Paths.HOW_IT_WORKS}>
-                                            How it works ?
-                                        </Link>
                                         <Link className="hidden md:block" to={Paths.ABOUT_US}>
                                             About us
                                         </Link>
-                                    </>
                                 ) : null}
                             </div>
-                            <div className="block md:hidden">
+                            {/* <div className="block md:hidden">
                                 <img src={searchMobo} alt="" />
-                            </div>
+                            </div> */}
                             {userAccessToken ? (
                                 <ProfileButton top={top} />
                             ) : (

@@ -10,16 +10,23 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
         width: 100%;
         display: grid;
         grid-template-columns: 1fr 3fr 1fr;
-        background: linear-gradient(
-            to bottom,
-            var(--color-profile-header),
-            black
-        );
+        background: ${({ bannerUrl }) =>
+            bannerUrl
+                ? `linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000000 300%), url(${bannerUrl})`
+                : "linear-gradient(to bottom,var(--color-profile-header),black)"};
         align-items: end;
         color: white;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
 
         > div:first-child {
             position: relative;
+
+            .MuiCircularProgress-indeterminate {
+                width: 1rem !important;
+                height: 1rem !important;
+            }
 
             > img {
                 height: 9rem;
@@ -28,16 +35,18 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
                 object-fit: cover;
                 border-top-right-radius: 24px;
                 border-top-left-radius: 24px;
+                background: var(--color-search-input);
             }
-            button {
-                all: unset;
-                cursor: pointer;
+            label {
                 width: 1.5rem;
                 position: absolute;
                 top: 10px;
                 right: 10px;
                 display: flex;
                 border-radius: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
 
                 img {
                     width: 100%;
@@ -75,14 +84,15 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
         > div:last-child {
             position: relative;
 
-            button {
-                all: unset;
-                cursor: pointer;
+            label {
                 position: absolute;
+                cursor: pointer;
                 bottom: 10px;
                 right: 5px;
                 width: 3rem;
                 display: flex;
+                align-items: center;
+                justify-content: center;
                 border-radius: 100%;
 
                 img {

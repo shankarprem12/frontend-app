@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import playerHeroDefault from "../../../../Assets/playerHeroDefault.webp";
 
 export const ProfilePlayerDiv = styled.div<any>`
     > header {
@@ -7,53 +6,50 @@ export const ProfilePlayerDiv = styled.div<any>`
         width: 100%;
         display: grid;
         grid-template-columns: 1fr 3fr 1fr;
-        background: linear-gradient(
-                to bottom,
-                rgba(0, 0, 0, 0) 30.44%,
-                rgba(0, 0, 0, 0.47) 55.59%,
-                #000000 95.4%
-            ),
-            url(${playerHeroDefault}) no-repeat center center;
-        background-size: cover;
         height: var(--all-hero-height);
+        background: ${({ bannerUrl }) =>
+            bannerUrl
+                ? `linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000000 300%), url(${bannerUrl})`
+                : "linear-gradient(to bottom,var(--color-profile-header),black)"};
         align-items: end;
         color: white;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
 
-        @media (max-width: 465px){
+        @media (max-width: 465px) {
             padding: 0 1.5rem;
         }
         > div:first-child {
             position: relative;
 
-            > div {
-                background: black;
-
-                img {
-                    width: 10rem;
-                    float: right;
-                    background: #c9c9c9;
-                    border-top-left-radius: 20px;
-                    border-top-right-radius: 20px;
-                }
+            .MuiCircularProgress-indeterminate {
+                width: 1rem !important;
+                height: 1rem !important;
             }
 
-            button {
-                all: unset;
-                cursor: pointer;
-                width: 2rem;
+            > img {
+                width: 10rem;
+                float: right;
+                background: #c9c9c9;
+                border-top-left-radius: 20px;
+                border-top-right-radius: 20px;
+                background: var(--color-search-input);
+            }
+
+            label {
+                width: 1.5rem;
                 position: absolute;
                 top: 10px;
                 right: 10px;
                 display: flex;
                 border-radius: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
 
                 img {
                     width: 100%;
-                }
-                @media (max-width:465px){
-                    width: 1rem;
-                    top: 8px;
-                    right: 8px;
                 }
             }
         }
@@ -77,8 +73,8 @@ export const ProfilePlayerDiv = styled.div<any>`
                     margin-bottom: -5px;
                 }
             }
-            @media (max-width:465px){
-                h1{
+            @media (max-width: 465px) {
+                h1 {
                     font-size: 10px;
                 }
             }
@@ -88,9 +84,9 @@ export const ProfilePlayerDiv = styled.div<any>`
                 font-weight: var(--font500);
                 margin-bottom: 0.5rem;
             }
-            @media (max-width:465px){
+            @media (max-width: 465px) {
                 padding-right: 0;
-                p{
+                p {
                     font-size: 8px;
                 }
             }
@@ -99,21 +95,19 @@ export const ProfilePlayerDiv = styled.div<any>`
         > div:last-child {
             position: relative;
 
-            button {
-                all: unset;
-                cursor: pointer;
+            label {
                 position: absolute;
+                cursor: pointer;
                 bottom: 10px;
                 right: 5px;
                 width: 3rem;
                 display: flex;
+                align-items: center;
+                justify-content: center;
                 border-radius: 100%;
 
                 img {
                     width: 100%;
-                }
-                @media (max-width: 465px){
-                    font-size: 8px;
                 }
             }
         }
@@ -156,7 +150,7 @@ export const ProfileProgressDiv = styled.div<any>`
                 border-radius: 10px;
             }
         }
-        @media (max-width:465px){
+        @media (max-width: 465px) {
             width: 60%;
         }
     }

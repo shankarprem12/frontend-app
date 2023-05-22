@@ -1,5 +1,6 @@
 export interface ProfileCoachDivInterface {
-    addPadding?: boolean;
+    addPadding: boolean;
+    bannerUrl: string;
 }
 export interface ProfileProgressDivInterface {
     isProfileComplete?: boolean;
