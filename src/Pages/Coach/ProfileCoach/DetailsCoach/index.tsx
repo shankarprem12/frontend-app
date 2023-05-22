@@ -1,6 +1,6 @@
-import { Suspense } from "react";
-import { useSelector } from "react-redux";
+import { Suspense, useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router";
 
 import {
@@ -15,35 +15,159 @@ import TooltipCustom from "../../../../Components/Tooltip";
 import ButtonCustom from "../../../../Components/ButtonCustom";
 
 import verify from "../../../../Assets/verify.svg";
-import coachProfilePic from "../../../../Assets/coachProfilePic.png";
+import coachProfilePic from "../../../../Assets/coachProfilePic.svg";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
+import {
+    convertObjectToFormData,
+    openSnackbarFunction,
+} from "../../../../global";
+import { useUpdateProfilePicMutation } from "../../../../Redux/Api/api";
+import Urls from "../../../../utils/Urls";
 
 function DetailsCoach() {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const urlLocation = useLocation();
     const selector = useSelector((store: SelectorInterface) => store);
 
+    const [updateProfilePic, { isLoading }] = useUpdateProfilePicMutation();
+    const [userDpBlobUrl, setUserDpBlobUrl] = useState<string>("");
+    const [userBannerBlobUrl, setUserBannerBlobUrl] = useState<string>("");
+    const [type, setType] = useState<string>("");
+
     const data = selector.getUserDetailsSlice.userData;
     const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
+    const userAccessToken = selector.authSlice.userAccessToken;
     const progressValue = selector.getUserDetailsSlice.userData
         .isProfileComplete
         ? 100
         : 60;
 
-    const avatar = data?.profileImageUrl;
+    useEffect(() => {
+        if (data?.profileImageUrl) {
+            setUserDpBlobUrl(data?.profileImageUrl);
+        }
+        if (data?.bannerImageUrl) {
+            setUserBannerBlobUrl(data?.bannerImageUrl);
+        }
+    }, []);
+
+    const handleChangeDp = async (e: any, type: string) => {
+        e.preventDefault();
+        const profileImage = e.target.files[0];
+        const maxSize = 1048580;
+
+        if (profileImage.size > maxSize) {
+            openSnackbarFunction(dispatch, "Maximum file size is 1MB", "error");
+            e.target.value = null;
+            return;
+        }
+        const rawData = {
+            profileImage,
+            role: "coach",
+            coachId: data._id,
+            uploadType: type,
+        };
+        const finalFormData = convertObjectToFormData(rawData);
+        const reqObject = {
+            url: Urls.UPDATE_PROFILE_PIC,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: finalFormData,
+        };
+
+        try {
+            setType(type);
+            const response: any = await updateProfilePic(reqObject);
+            if (response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Profile pic updated",
+                    "success"
+                );
+                setUserDpBlobUrl(URL.createObjectURL(profileImage));
+            }
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, error as string, "error");
+        }
+    };
+
+    const handleChangeBanner = async (e: any, type: string) => {
+        e.preventDefault();
+        const bannerImage = e.target.files[0];
+        const maxSize = 1048580;
+
+        if (bannerImage.size > maxSize) {
+            openSnackbarFunction(dispatch, "Maximum file size is 1MB", "error");
+            e.target.value = null;
+            return;
+        }
+        const rawData = {
+            bannerImage,
+            role: "coach",
+            coachId: data._id,
+            uploadType: type,
+        };
+        const finalFormData = convertObjectToFormData(rawData);
+        const reqObject = {
+            url: Urls.UPDATE_PROFILE_PIC,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: finalFormData,
+        };
+
+        try {
+            setType(type);
+            const response: any = await updateProfilePic(reqObject);
+            if (response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Cover photo updated",
+                    "success"
+                );
+                setUserBannerBlobUrl(URL.createObjectURL(bannerImage));
+            }
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, error as string, "error");
+        }
+    };
 
     return (
-        <ProfileCoachDiv addPadding={pathIsProfile}>
+        <ProfileCoachDiv
+            addPadding={pathIsProfile}
+            bannerUrl={userBannerBlobUrl}
+        >
             <header>
                 <div>
-                    <img src={avatar || coachProfilePic} alt="coach" />
-                    <button type="button">
-                        <TooltipCustom
-                            title="Edit profile picture"
-                            placement="top"
-                            children={<img src={profileEditIcon} alt="edit" />}
-                        />
-                    </button>
+                    <img src={userDpBlobUrl || coachProfilePic} alt="coach" />
+                    <label
+                        htmlFor="update-dp"
+                        style={{ cursor: isLoading ? "default" : "pointer" }}
+                    >
+                        {isLoading && type === "profile" ? (
+                            <Loader minHeight="15px" color="inherit" />
+                        ) : (
+                            <TooltipCustom
+                                title="Edit profile picture"
+                                placement="top"
+                                children={
+                                    <img src={profileEditIcon} alt="edit" />
+                                }
+                            />
+                        )}
+                    </label>
+                    <input
+                        type="file"
+                        id="update-dp"
+                        accept="image/png, image/jpeg"
+                        disabled={isLoading}
+                        style={{ display: "none" }}
+                        onChange={(e) => handleChangeDp(e, "profile")}
+                    />
                 </div>
 
                 <div>
@@ -65,27 +189,28 @@ function DetailsCoach() {
                                     .isProfileComplete
                             }
                         >
-                            <div className="profile-progress-value">
-                                <p>{progressValue}%</p>
-                                <progress
-                                    id="file"
-                                    value={progressValue}
-                                    max="100"
-                                />
-                            </div>
-
                             {!data.isProfileComplete && (
-                                <ButtonCustom
-                                    type="button"
-                                    name="complete your profile"
-                                    padding="6px 12px 6px 8px"
-                                    disabled={false}
-                                    applyWidth={false}
-                                    fontSize="12px"
-                                    onClick={() =>
-                                        navigate(Paths.PERSONAL_DETAILS)
-                                    }
-                                />
+                                <>
+                                    <div className="profile-progress-value">
+                                        <p>{progressValue}%</p>
+                                        <progress
+                                            id="file"
+                                            value={progressValue}
+                                            max="100"
+                                        />
+                                    </div>
+                                    <ButtonCustom
+                                        type="button"
+                                        name="complete your profile"
+                                        padding="6px 12px 6px 8px"
+                                        disabled={false}
+                                        applyWidth={false}
+                                        fontSize="12px"
+                                        onClick={() =>
+                                            navigate(Paths.PERSONAL_DETAILS)
+                                        }
+                                    />
+                                </>
                             )}
                         </ProfileProgressDiv>
                     ) : (
@@ -101,13 +226,30 @@ function DetailsCoach() {
                 </div>
 
                 <div>
-                    <button>
-                        <TooltipCustom
-                            title="Edit cover photo"
-                            placement="top"
-                            children={<img src={profileEditIcon} alt="edit" />}
-                        />
-                    </button>
+                    <label
+                        htmlFor="update-banner"
+                        style={{ cursor: isLoading ? "default" : "pointer" }}
+                    >
+                        {isLoading && type === "banner" ? (
+                            <Loader minHeight="45px" color="inherit" />
+                        ) : (
+                            <TooltipCustom
+                                title="Edit cover photo"
+                                placement="top"
+                                children={
+                                    <img src={profileEditIcon} alt="edit" />
+                                }
+                            />
+                        )}
+                    </label>
+                    <input
+                        type="file"
+                        id="update-banner"
+                        accept="image/png, image/jpeg"
+                        disabled={isLoading}
+                        style={{ display: "none" }}
+                        onChange={(e) => handleChangeBanner(e, "banner")}
+                    />
                 </div>
             </header>
 

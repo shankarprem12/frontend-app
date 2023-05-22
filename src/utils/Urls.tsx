@@ -9,6 +9,7 @@ enum Urls {
     REGISTER_PLAYER = "players/register",
     GET_COACH_DETAILS = "coaches/profile",
     GET_PLAYER_DETAILS = "players/profile",
+    UPDATE_PROFILE_PIC = "users/profile-images",
     UPDATE_COACH_PROFILE = "coaches/update-profile",
     UPDATE_PLAYER_PROFILE = "players/update-profile",
 

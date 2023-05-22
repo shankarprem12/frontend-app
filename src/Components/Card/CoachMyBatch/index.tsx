@@ -1,9 +1,6 @@
-import { useSelector } from "react-redux";
-
 import { MyBatchesArticle } from "./style";
 import SportsChip from "../../SportsChip";
 import LocationChip from "../../LocationChip";
-import { SelectorInterface } from "../../..";
 
 import footballIcon from "../../../Assets/footballIcon.svg";
 import batchLocation from "../../../Assets/batchLocation.svg";
@@ -11,27 +8,18 @@ import batchCardBall from "../../../Assets/batchCardBall.svg";
 import batchCardPlayer from "../../../Assets/batchCardPlayer.svg";
 
 function CoachMyBatch({ batch }: any) {
-    const selector = useSelector((store: SelectorInterface) => store);
-    const allSports = selector.getUserDetailsSlice.allSports;
-
-    const gender = batch.gender[0].toUpperCase();
-    const sport = allSports.find(
-        (sport: any) => sport._id === batch.sport
-    ).name;
-    const venue = selector.selectOptionSlice.allTrainingLocationsArray.find(
-        (venue: any) => venue._id === batch.venue
-    ).title;
-    const days = Object.keys(batch.timeSlots);
+    const gender = batch?.gender[0]?.toUpperCase();
+    const days = Object.keys(batch?.timeSlots);
 
     return (
-        <MyBatchesArticle id={batch._id}>
+        <MyBatchesArticle id={batch?._id}>
             <header>
                 <div>
-                    <h3>{batch.batchName}</h3>
+                    <h3>{batch?.batchName}</h3>
                     <SportsChip
                         image={footballIcon}
-                        alt={sport}
-                        title={sport}
+                        alt={batch?.sport.name}
+                        title={batch?.sport.name}
                         borderColor="white"
                     />
                 </div>
@@ -54,7 +42,7 @@ function CoachMyBatch({ batch }: any) {
                 <LocationChip
                     image={batchLocation}
                     alt="location"
-                    location={venue}
+                    location={batch?.venue.title}
                     padding="5px 10px"
                     color="var(--color-primary)"
                 />

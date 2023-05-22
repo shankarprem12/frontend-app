@@ -58,7 +58,7 @@ function CoachRegisterForm({
     const userData = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
     const mode = userAccessToken ? "onChange" : undefined;
-    
+
     const trainingLocationsArray =
         selector.selectOptionSlice.trainingLocationsArray;
     const allTrainingLocationsArray =
@@ -105,7 +105,7 @@ function CoachRegisterForm({
         const [place] = inputRef?.current?.getPlaces();
         if (place) {
             const locationObj = {
-                formattdAddress: place.formatted_address,
+                formattedAddress: place.formatted_address,
                 latitude: place.geometry.location.lat(),
                 longitude: place.geometry.location.lng(),
             };

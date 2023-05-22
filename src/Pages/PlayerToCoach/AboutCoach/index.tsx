@@ -1,17 +1,7 @@
-import { useSelector } from "react-redux";
 import { SPACE_BAR } from "../../../global";
-import { SelectorInterface } from "../../..";
 import { DetailsSection } from "../../Coach/ProfileCoach/DetailsCoach/DetailsHomeCoach/style";
 
-function AboutCoach({ fullName, sportsExperties }: any) {
-    const selector = useSelector((store: SelectorInterface) => store);
-    const allSports = selector.getUserDetailsSlice.allSports;
-
-    const sportNames = sportsExperties.map((id: string) => {
-        const matchingItem = allSports.find((item: any) => item._id === id);
-        return matchingItem ? matchingItem.name : null;
-    });
-
+function AboutCoach({ fullName, sportsExperties, trainingLocations }: any) {
     return (
         <DetailsSection>
             <article>
@@ -28,12 +18,15 @@ function AboutCoach({ fullName, sportsExperties }: any) {
             </article>
             <article>
                 <h2>Sport Specialization</h2>
-                {sportNames.map((item: string) => (
-                    <p key={item}>&#x2022; {item}</p>
+                {sportsExperties?.map((item: any) => (
+                    <p key={item._id}>&#x2022; {item.name}</p>
                 ))}
             </article>
             <article>
                 <h2>Training Locations</h2>
+                {trainingLocations?.map((item: any) => (
+                    <p key={item._id}>&#x2022; {item.title}</p>
+                ))}
             </article>
         </DetailsSection>
     );

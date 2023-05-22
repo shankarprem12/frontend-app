@@ -60,7 +60,9 @@ function InputWithTypeFile({
     const handleFileChange = (e: any) => {
         e.preventDefault();
         const allFiles = e.target.files;
-        const maxSize = 1048576;
+        const maxSize = 1048580;
+
+        if (!allFiles.length) return;
 
         for (let i = 0; i < allFiles.length; i++) {
             const file = allFiles[i];
