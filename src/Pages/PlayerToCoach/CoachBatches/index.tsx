@@ -1,13 +1,29 @@
-import PlayerMyBatch from "../../../Components/Card/PlayerMyBatch";
+import { useState } from "react";
 import { CoachBatchesDiv } from "./style";
+import BatchDetails from "../BatchDetails";
+import PlayerMyBatch from "../../../Components/Card/PlayerMyBatch";
 
-function CoachBatches() {
+function CoachBatches({ batches, sportsName }: any) {
+    const [showBatchDetails, setShowBatchDetails] = useState<boolean>(false);
+
     return (
-        <CoachBatchesDiv>
-            <PlayerMyBatch bgColor="var(--color-primary)" showMoreDetails/>
-            <PlayerMyBatch bgColor="var(--color-primary)" showMoreDetails/>
-            <PlayerMyBatch bgColor="var(--color-primary)" showMoreDetails/>
-            <PlayerMyBatch bgColor="var(--color-primary)" showMoreDetails/>
+        <CoachBatchesDiv showBatchDetails={showBatchDetails}>
+            {showBatchDetails ? (
+                <BatchDetails />
+            ) : batches && batches.length ? (
+                batches?.map((batch: any) => (
+                    <PlayerMyBatch
+                        key={batch._id}
+                        bgColor="var(--color-primary)"
+                        showMoreDetails
+                        batch={batch}
+                        sportsName={sportsName}
+                        setShowBatchDetails={setShowBatchDetails}
+                    />
+                ))
+            ) : (
+                <p>No batches found !</p>
+            )}
         </CoachBatchesDiv>
     );
 }

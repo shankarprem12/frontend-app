@@ -63,7 +63,7 @@ export const SportsSection = styled.section`
         padding: 40px 60px;
         background-color: var(--color-third);
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        grid-template-columns: repeat(4, 1fr);
         column-gap: 1.5rem;
         row-gap: 2rem;
         @media (max-width:456px){

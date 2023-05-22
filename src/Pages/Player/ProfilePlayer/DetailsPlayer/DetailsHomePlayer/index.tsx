@@ -19,15 +19,6 @@ function DetailsHomePlayer() {
                     help them towards their fitness goal.
                 </p>
             </article>
-            {/* <article>
-                <h2>Sport Specialization</h2>
-                <p>&#x2022; Football</p>
-            </article>
-            <article>
-                <h2>Location</h2>
-                <p>&#x2022; Noida Stadium</p>
-                <p>&#x2022; Jawaharlal Nehru Stadium</p>
-            </article> */}
         </DetailsSection>
     );
 }

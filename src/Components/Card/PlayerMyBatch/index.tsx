@@ -1,7 +1,4 @@
-import { useNavigate } from "react-router";
 import { PlayerBatchArticle } from "./style";
-
-import Paths from "../../../utils/Paths";
 import SportsChip from "../../SportsChip";
 import LocationChip from "../../LocationChip";
 import ButtonCustom from "../../ButtonCustom";
@@ -13,30 +10,24 @@ import batchCardPlayer from "../../../Assets/batchCardPlayer.svg";
 import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon.svg";
 
 function PlayerMyBatch({
+    batch,
     bgColor,
+    sportsName,
     showMoreDetails,
+    setShowBatchDetails,
 }: PlayerMyBatchPropInterface) {
-    const navigate = useNavigate();
-
-    const batchDetailsRoute =
-        Paths.SPORTS_COACHES +
-        "/" +
-        Paths.COACH_PROFILE +
-        "/" +
-        Paths.COACH_BATCHES +
-        "/" +
-        Paths.BATCH_DETAILS;
+    const days = Object.keys(batch?.timeSlots);
 
     return (
         <PlayerBatchArticle bgColor={bgColor} showMoreDetails>
             <header>
                 <h3 style={{ display: showMoreDetails ? "block" : "none" }}>
-                    Batch 1
+                    {batch?.batchName}
                 </h3>
                 <SportsChip
                     image={footballIcon}
-                    alt="football"
-                    title="football"
+                    alt={sportsName}
+                    title={sportsName}
                 />
                 <LocationChip
                     image={playerMyBatchLocationIcon}
@@ -45,17 +36,22 @@ function PlayerMyBatch({
                     padding="0"
                 />
                 <p style={{ display: showMoreDetails ? "block" : "none" }}>
-                    male
+                    {batch?.gender}
                 </p>
             </header>
             <img src={batchCardPlayer} alt="bg-player" />
             <img src={batchCardBall} alt="bg-ball" />
             <footer>
                 <p>07:00 AM - 08:00 AM</p>
-                <div>
-                    <span>M</span>
-                    <span>W</span>
-                    <span>F</span>
+                <div
+                    style={{
+                        display: "flex",
+                        gap: days.length <= 5 ? "1rem" : "3px",
+                    }}
+                >
+                    {days.map((item: string) => (
+                        <span key={item}>{item[0]}</span>
+                    ))}
                 </div>
                 {showMoreDetails ? (
                     <ButtonCustom
@@ -65,7 +61,7 @@ function PlayerMyBatch({
                         disabled={false}
                         applyWidth={false}
                         fontSize="16px"
-                        onClick={() => navigate(batchDetailsRoute)}
+                        onClick={() => setShowBatchDetails(true)}
                     />
                 ) : null}
             </footer>

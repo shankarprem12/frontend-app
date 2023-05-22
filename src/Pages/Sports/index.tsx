@@ -1,9 +1,14 @@
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-import { scrollToTop } from "../../global";
+import Urls from "../../utils/Urls";
 import { SportsSection } from "./style";
+import { SelectorInterface } from "../..";
+import { scrollToTop } from "../../global";
+import Loader from "../../Components/Loader";
 import CoachBriefCard from "../../Components/Card/CoachBriefCard";
+import { useGetCoachBySportIdQuery } from "../../Redux/Api/api";
 
 function Sports() {
     useEffect(() => {
@@ -12,10 +17,21 @@ function Sports() {
 
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
+    const selector = useSelector((store: SelectorInterface) => store);
 
-    const sportsName = useMemo(() => {
+    const sportsId = useMemo(() => {
         return searchParams.get("sports");
     }, [searchParams]);
+
+    const { data, isLoading } = useGetCoachBySportIdQuery({
+        url: Urls.SPORTS + "/" + sportsId + "/" + Urls.GET_COACHES,
+    });
+
+    const allSports = selector.getUserDetailsSlice.allSports;
+    const allCoachesArray = data?.data;
+    const sportsName = allSports?.find(
+        (item: any) => item._id === sportsId
+    )?.name;
 
     return (
         <SportsSection>
@@ -26,18 +42,32 @@ function Sports() {
                     <span>{sportsName} coaches</span>
                 </p>
                 <h1>{sportsName} coaches</h1>
-                <h2>Results for 238 {sportsName} coaches</h2>
+                <h2>
+                    Results for {allCoachesArray?.length} {sportsName} coaches
+                </h2>
             </header>
 
             <section>
-                <CoachBriefCard />
-                <CoachBriefCard />
-                <CoachBriefCard />
-                <CoachBriefCard />
-                <CoachBriefCard />
-                <CoachBriefCard />
-                <CoachBriefCard />
-                <CoachBriefCard />
+                {isLoading ? (
+                    <Loader minHeight="30vh" width="85vw" />
+                ) : allCoachesArray.length ? (
+                    allCoachesArray.map((coach: any) => {
+                        const coachLocation =
+                            coach?.location?.formattdAddress?.split(",")[0];
+                        return (
+                            <CoachBriefCard
+                                key={coach._id}
+                                _id={coach._id}
+                                sportsId={sportsId}
+                                fullName={coach.fullName}
+                                location={coachLocation}
+                                experience={coach.experience}
+                            />
+                        );
+                    })
+                ) : (
+                    <p>Nothing to show</p>
+                )}
             </section>
         </SportsSection>
     );

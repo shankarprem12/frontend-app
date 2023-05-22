@@ -5,10 +5,10 @@ import { scrollToTop } from "../../../global";
 import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
 
-function Payment() {
-    // useEffect(() => {
-    //     scrollToTop();
-    // }, []);
+function BatchDetails() {
+    useEffect(() => {
+        scrollToTop();
+    }, []);
 
     const monthlyFeesPlan = {
         subscriptionDate: "10-04-2023",
@@ -187,4 +187,4 @@ function Payment() {
     );
 }
 
-export default Payment;
+export default BatchDetails;

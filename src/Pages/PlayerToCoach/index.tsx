@@ -1,54 +1,94 @@
-import { Suspense, useEffect } from "react";
-import { Outlet, useLocation } from "react-router";
+import { useState, useEffect, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useSelector } from "react-redux";
 
-import Paths from "../../utils/Paths";
+import Urls from "../../utils/Urls";
 import { scrollToTop } from "../../global";
+import { SelectorInterface } from "../..";
+import coachProfilePic from "../../Assets/coachProfilePic.png";
+import {
+    useGetBatchesByCoachIdQuery,
+    useGetCoachBySportIdQuery,
+} from "../../Redux/Api/api";
+
+import AboutCoach from "./AboutCoach";
+import CoachBatches from "./CoachBatches";
 import Loader from "../../Components/Loader";
 import ProfileTabination from "../../Components/ProfileTabination";
 import { ProfileCoachDiv } from "../Coach/ProfileCoach/DetailsCoach/style";
-import coachProfilePic from "../../Assets/coachProfilePic.png";
 
 function PlayerToCoach() {
     useEffect(() => {
         scrollToTop();
     }, []);
 
-    const location = useLocation();
-    const pathIsCoachBatch =
-        location.pathname === "/coaches/coach-profile/coach-batches";
-    const pathIsBatchDetails =
-        location.pathname ===
-        "/coaches/coach-profile/coach-batches/batch-details";
-    const pathIsCoachProfile = location.pathname === "/coaches/coach-profile";
+    const [searchParams] = useSearchParams();
+    const selector = useSelector((store: SelectorInterface) => store);
+    const [tabination, setTabination] = useState<string>("about coach");
+
+    const coachId = useMemo(() => {
+        return searchParams.get("coach-id");
+    }, [searchParams]);
+
+    const sportsId = useMemo(() => {
+        return searchParams.get("sport-id");
+    }, [searchParams]);
+
+    const { data, isLoading } = useGetCoachBySportIdQuery({
+        url: Urls.SPORTS + "/" + sportsId + "/" + Urls.GET_COACHES,
+    });
+    const coach = data?.data?.find((item: any) => item._id === coachId);
+
+    const { data: allBatches } = useGetBatchesByCoachIdQuery({
+        url: "coaches" + "/" + coachId + "/" + Urls.BATCHES,
+    });
+
+    const allSports = selector.getUserDetailsSlice.allSports;
+    const sportsName = allSports?.find(
+        (item: any) => item._id === sportsId
+    )?.name;
 
     return (
-        <ProfileCoachDiv addPadding={false}>
-            <header>
-                <div>
-                    <img src={coachProfilePic} alt="coach" />
-                </div>
+        <>
+            {isLoading ? (
+                <Loader />
+            ) : (
+                <ProfileCoachDiv addPadding={false}>
+                    <header>
+                        <div>
+                            <img src={coachProfilePic} alt="coach" />
+                        </div>
 
-                <div>
-                    <h1>Dharmendra Singh</h1>
-                    <p>Football Coach</p>
-                </div>
-            </header>
+                        <div>
+                            <h1>{coach?.fullName}</h1>
+                            <p>{sportsName} Coach</p>
+                        </div>
+                    </header>
 
-            <ProfileTabination
-                path1={Paths.SPORTS_COACHES + "/" + Paths.COACH_PROFILE}
-                path2={Paths.COACH_BATCHES}
-                link1="about coach"
-                link2="football batches"
-                addActive1={pathIsCoachProfile}
-                addActive2={pathIsCoachBatch || pathIsBatchDetails}
-            />
+                    <ProfileTabination
+                        link1="about coach"
+                        link2="batches"
+                        setTabination={setTabination}
+                        addActive1={tabination === "about coach"}
+                        addActive2={tabination === "batches"}
+                    />
 
-            <section>
-                <Suspense fallback={<Loader minHeight="45vh" />}>
-                    <Outlet />
-                </Suspense>
-            </section>
-        </ProfileCoachDiv>
+                    <section>
+                        {tabination === "about coach" ? (
+                            <AboutCoach
+                                fullName={coach.fullName}
+                                sportsExperties={coach.sportsExperties}
+                            />
+                        ) : tabination === "batches" ? (
+                            <CoachBatches
+                                batches={allBatches?.data}
+                                sportsName={sportsName}
+                            />
+                        ) : null}
+                    </section>
+                </ProfileCoachDiv>
+            )}
+        </>
     );
 }
 

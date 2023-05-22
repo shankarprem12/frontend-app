@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useSelector } from "react-redux";
 import { NavLink } from "react-router-dom";
 import { Outlet, useLocation, useNavigate } from "react-router";
@@ -10,23 +10,28 @@ import {
 } from "./style";
 import Paths from "../../../../utils/Paths";
 import { SelectorInterface } from "../../../..";
+import verify from "../../../../Assets/verify.svg";
 import playerProfile from "../../../../Assets/playerProfile.webp";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
 
-import Loader from "../../../../Components/Loader";
 import TooltipCustom from "../../../../Components/Tooltip";
 import ButtonCustom from "../../../../Components/ButtonCustom";
 import ProfileTabination from "../../../../Components/ProfileTabination";
+import MySession from "./MySession";
+import DetailsHomePlayer from "./DetailsHomePlayer";
+import Loader from "../../../../Components/Loader";
 
 function DetailsPlayer() {
     const navigate = useNavigate();
     const urlLocation = useLocation();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const progressValue = 60;
-    const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
-    const pathIsMySession =
-        urlLocation.pathname === Paths.PROFILE + "/" + Paths.MY_SESSION;
+    const [tabination, setTabination] = useState<string>("profile");
+
+    const progressValue = selector.getUserDetailsSlice.userData
+        .isProfileComplete
+        ? 100
+        : 60;
     const pathIsProfileDetails =
         urlLocation.pathname === Paths.PROFILE + "/" + Paths.PERSONAL_DETAILS;
     const data = selector.getUserDetailsSlice.userData;
@@ -52,28 +57,49 @@ function DetailsPlayer() {
                 </div>
 
                 <div className="col-span-2">
-                    <h1>{data.fullName}</h1>
+                    <h1>
+                        {data.fullName}
+                        {data?.isProfileComplete && (
+                            <TooltipCustom
+                                title="Profile Completed"
+                                placement="top"
+                                children={<img src={verify} alt="verified" />}
+                            />
+                        )}
+                    </h1>
                     <p>{sport.name} Player</p>
 
                     {!pathIsProfileDetails && (
-                        <ProfileProgressDiv>
-                            <div className="profile-progress-value">
-                                <p>{progressValue}%</p>
-                                <progress
-                                    id="file"
-                                    value={progressValue}
-                                    max="100"
-                                />
-                            </div>
-                            <ButtonCustom
-                                type="button"
-                                name="complete your profile"
-                                padding="6px 12px 6px 8px"
-                                disabled={false}
-                                applyWidth={false}
-                                fontSize="8px"
-                                onClick={() => navigate(Paths.PERSONAL_DETAILS)}
-                            />
+                        <ProfileProgressDiv
+                            isProfileComplete={
+                                selector.getUserDetailsSlice.userData
+                                    .isProfileComplete
+                            }
+                        >
+                            {!data.isProfileComplete && (
+                                <>
+                                    <div className="profile-progress-value">
+                                        <p>{progressValue}%</p>
+                                        <progress
+                                            id="file"
+                                            value={progressValue}
+                                            max="100"
+                                        />
+                                    </div>
+
+                                    <ButtonCustom
+                                        type="button"
+                                        name="complete your profile"
+                                        padding="6px 12px 6px 8px"
+                                        disabled={false}
+                                        applyWidth={false}
+                                        fontSize="12px"
+                                        onClick={() =>
+                                            navigate(Paths.PERSONAL_DETAILS)
+                                        }
+                                    />
+                                </>
+                            )}
                         </ProfileProgressDiv>
                     )}
 
@@ -99,18 +125,25 @@ function DetailsPlayer() {
 
             {pathIsProfileDetails ? null : (
                 <ProfileTabination
-                    path1={Paths.PROFILE}
-                    path2={Paths.MY_SESSION}
                     link1="profile"
                     link2="my session"
-                    addActive1={pathIsProfile}
-                    addActive2={pathIsMySession}
+                    addActive1={tabination === "profile"}
+                    addActive2={tabination === "my session"}
+                    setTabination={setTabination}
                 />
             )}
 
-            <Suspense fallback={<Loader minHeight="45vh" />}>
-                <Outlet />
-            </Suspense>
+            <section>
+                {pathIsProfileDetails ? (
+                    <Suspense fallback={<Loader minHeight="50vh" />}>
+                        <Outlet />
+                    </Suspense>
+                ) : tabination === "profile" ? (
+                    <DetailsHomePlayer />
+                ) : tabination === "my session" ? (
+                    <MySession />
+                ) : null}
+            </section>
         </ProfilePlayerDiv>
     );
 }

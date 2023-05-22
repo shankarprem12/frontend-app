@@ -22,6 +22,8 @@ export const CoachCardArticle = styled.article`
             margin-bottom: 2px;
             font-weight: var(--font700);
             font-size: 1.2rem;
+            text-transform: capitalize;
+            text-align: center;
         }
 
         p {

@@ -68,6 +68,14 @@ export const ProfilePlayerDiv = styled.div<any>`
                 font-size: 1.5rem;
                 font-weight: var(--font600);
                 text-transform: capitalize;
+                display: flex;
+                gap: 10px;
+                align-items: center;
+
+                img {
+                    width: 1.5rem;
+                    margin-bottom: -5px;
+                }
             }
             @media (max-width:465px){
                 h1{
@@ -112,7 +120,7 @@ export const ProfilePlayerDiv = styled.div<any>`
     }
 `;
 
-export const ProfileProgressDiv = styled.div`
+export const ProfileProgressDiv = styled.div<any>`
     display: flex;
     gap: 1.5rem;
 
@@ -137,7 +145,10 @@ export const ProfileProgressDiv = styled.div`
                 border-radius: 10px;
             }
             ::-webkit-progress-value {
-                background-color: var(--color-progress-bar);
+                background-color: ${({ isProfileComplete }) =>
+                    isProfileComplete
+                        ? "var(--color-payment-paid)"
+                        : "var(--color-progress-bar)"};
                 border-radius: 10px;
             }
             ::-moz-progress-bar {

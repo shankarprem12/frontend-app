@@ -44,6 +44,13 @@ export const api = createApi({
             }),
         }),
 
+        getCoachBySportId: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+            }),
+        }),
+
         registerPlayer: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -117,4 +124,5 @@ export const {
     useCreateBatchMutation,
     useGetAcademiesQuery,
     useGetBatchesByCoachIdQuery,
+    useGetCoachBySportIdQuery,
 } = api;
