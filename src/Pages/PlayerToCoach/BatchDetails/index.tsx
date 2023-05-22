@@ -130,6 +130,7 @@ function BatchDetails({ batchObject }: any) {
                 </footer>
             </article>
 
+            {/* <article className="hidden md:block"> */}
             <article>
                 <header>
                     <h3>Plan Summay</h3>

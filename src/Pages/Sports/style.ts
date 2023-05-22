@@ -42,6 +42,21 @@ export const SportsSection = styled.section`
             font-size: 1rem;
             font-weight: var(--font500);
         }
+
+        @media (max-width:465px){
+            padding: 30px 50px;
+            p{
+                font-size: 10px;
+                margin-bottom: 2rem;
+            }
+            h1{
+                font-size: 18px;
+                padding-bottom: 1rem;
+            }
+            h2{
+                font-size: 12px;
+            }
+        }
     }
 
     > section {
@@ -51,6 +66,11 @@ export const SportsSection = styled.section`
         grid-template-columns: repeat(4, 1fr);
         column-gap: 1.5rem;
         row-gap: 2rem;
-        min-height: 60vh;
+        @media (max-width:456px){
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            column-gap: 1rem;
+        }
     }
 `;
