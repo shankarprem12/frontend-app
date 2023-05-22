@@ -71,13 +71,13 @@ function ProfileButton({ top }: any) {
                         : "userProfile"
                 }
                 style={{
-                    visibility:
+                    display:
                         isProfilePage ||
                         isCompleteProfilePage ||
                         isCompleteKycPage ||
                         isMySessionPage
-                            ? "hidden"
-                            : "visible",
+                            ? "none"
+                            : "block",
                 }}
             />
 

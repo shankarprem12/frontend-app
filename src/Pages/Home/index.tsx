@@ -24,11 +24,15 @@ import taekwondo from "../../Assets/SportsCategory/taekwondo.svg";
 import basketball from "../../Assets/SportsCategory/basketball.svg";
 import sportsArrow from "../../Assets/SportsCategory/sportsArrow.svg";
 import homeSmallArrow from "../../Assets/homeSmallArrow.svg";
+import Urls from "../../utils/Urls";
+import { useGetUserDetailsQuery } from "../../Redux/Api/api";
 
 function Home() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
+
+    const isPlayer = selector.authSlice.userType === "player";
     const userAccessToken = selector.authSlice.userAccessToken;
     const allSports = selector.getUserDetailsSlice.allSports;
 
@@ -39,6 +43,16 @@ function Home() {
             dispatch(logoutAction(""));
         }
     }, []);
+
+    if (userAccessToken && isPlayer) {
+        const getUserDataReqObj = {
+            url: Urls.GET_PLAYER_DETAILS,
+            headers: {
+                Authorization: `Bearer ${selector.authSlice.userAccessToken}`,
+            },
+        };
+        useGetUserDetailsQuery(getUserDataReqObj);
+    }
 
     return (
         <HomeSection>
