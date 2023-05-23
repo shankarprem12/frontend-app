@@ -86,8 +86,10 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
             }
 
             p:last-child {
-                font-size: 10px;
-                font-weight: var(--font400);
+                font-size: 9px;
+                font-weight: var(--font300);
+                width: calc(100% + 80px);
+                margin-left: -40px;
 
                 a {
                     color: var(--color-primary);
@@ -112,7 +114,7 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
                 }
             }
             footer {
-                gap:1rem;
+                gap: 1rem;
                 button {
                     width: 232px;
                     padding: 0.75rem;

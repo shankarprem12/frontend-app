@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import userAbout from "../../../../../Assets/userAbout.svg";
 import userAward from "../../../../../Assets/userAward.svg";
+import userLocations from "../../../../../Assets/userLocations.svg";
 
 export const DetailsSection = styled.section`
     padding: 4rem 10rem;
@@ -51,7 +52,7 @@ export const DetailsSection = styled.section`
                 margin-bottom: 5px;
             }
             &::before {
-                background: url(${userAbout}) no-repeat center;
+                background: url(${userLocations}) no-repeat center;
             }
         }
     }

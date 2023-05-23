@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { NavbarHeaderInterface } from "./Navbar";
+
 export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
     width: 100%;
     padding: 12px 60px;
@@ -16,7 +17,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
 
     @media (max-width: 465px) {
         padding: 2px 5px;
-        border-bottom: 0.5px solid rgba(255,255,255,0.5);
+        border-bottom: 0.5px solid rgba(255, 255, 255, 0.5);
     }
     > div {
         > nav {
@@ -34,17 +35,17 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 div.burger-menu {
                     display: none;
                 }
-                @media (max-width:465px){
+                @media (max-width: 465px) {
                     div.burger-menu {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 6px;
-                    > div {
-                        width: 20px;
-                        height: 2px;
-                        background-color: gray;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 6px;
+                        > div {
+                            width: 20px;
+                            height: 2px;
+                            background-color: gray;
+                        }
                     }
-                }
                 }
 
                 img[alt="logo"] {
@@ -79,22 +80,19 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                         cursor: pointer;
                         object-fit: contain;
                     }
-                    
+                }
             }
 
             > div:last-child {
                 width: 35%;
                 display: flex;
                 align-items: center;
-                /* justify-content: space-between; */
-                gap: 2rem;
-
-            
+                gap: 0.5rem;
 
                 > div:first-child {
                     display: flex;
                     align-items: center;
-                    justify-content: end;
+                    justify-content: center;
                     width: 53%;
 
                     > a {
@@ -136,7 +134,6 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                             font-size: 10px;
                         }
                     }
-                }
                 }
             }
         }
