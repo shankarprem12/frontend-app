@@ -29,4 +29,9 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
             width: 0.9rem;
         }
     }
+    @media (max-width: 465px) {
+        width: auto;
+        font-size: 10px;
+        padding: 10px 25px;
+    }
 `;

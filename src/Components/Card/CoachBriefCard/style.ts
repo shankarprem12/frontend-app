@@ -57,4 +57,17 @@ export const CoachCardArticle = styled.article`
     :hover {
         transform: scale(1.05);
     }
+    @media (max-width:465px){
+       header{
+        h3{
+            font-size: 12px;
+        }
+        p,h4{
+            font-size: 10px;
+        }
+        >img{
+            width: 80%;
+        }
+       }
+    }
 `;

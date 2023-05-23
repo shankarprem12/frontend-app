@@ -32,6 +32,10 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 justify-content: space-between;
 
                 div.burger-menu {
+                    display: none;
+                }
+                @media (max-width:465px){
+                    div.burger-menu {
                     display: flex;
                     flex-direction: column;
                     gap: 6px;
@@ -40,6 +44,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                         height: 2px;
                         background-color: gray;
                     }
+                }
                 }
 
                 img[alt="logo"] {
@@ -74,27 +79,22 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                         cursor: pointer;
                         object-fit: contain;
                     }
-
-                    div:last-child {
-                        p {
-                            font-size: 10px;
-                        }
-                    }
-                }
+                    
             }
 
             > div:last-child {
                 width: 35%;
                 display: flex;
                 align-items: center;
-                justify-content: space-between;
+                /* justify-content: space-between; */
+                gap: 2rem;
 
             
 
                 > div:first-child {
                     display: flex;
                     align-items: center;
-                    justify-content: space-between;
+                    justify-content: end;
                     width: 53%;
 
                     > a {
@@ -130,9 +130,13 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                     width: auto;
                     gap: 1rem;
                     padding: 0.5rem 0;
-                    div:first-child {
-                        display: none;
+
+                    div:last-child {
+                        p {
+                            font-size: 10px;
+                        }
                     }
+                }
                 }
             }
         }
