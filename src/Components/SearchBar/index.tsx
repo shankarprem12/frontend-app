@@ -1,11 +1,96 @@
+import { ChangeEvent, useState } from "react";
+import { useNavigate } from "react-router";
+import { ClickAwayListener } from "@mui/base";
+
+import Loader from "../Loader";
+import Urls from "../../utils/Urls";
+import Paths from "../../utils/Paths";
 import { StyledSearchBar } from "./style";
-import searchFilter from "../../Assets/searchFilter.svg";
+import { useSearchUserOrSportMutation } from "../../Redux/Api/api";
 
 function SearchBar({ top }: any) {
+    const navigate = useNavigate();
+    const [searchUserOrSport] = useSearchUserOrSportMutation();
+
+    const [show, setShow] = useState<boolean>(false);
+    const [loading, setLoading] = useState<boolean>(false);
+    const [searchSportsArray, setSearchSportsArray] = useState<any[]>([]);
+
+    const handleSearch = async (params: string) => {
+        if (params.trim() === "" || !params.length) {
+            setShow(false);
+            setSearchSportsArray([]);
+            return;
+        }
+        setShow(true);
+        setLoading(true);
+        const reqObject = {
+            url: `${Urls.SEARCH_VALUE}?q=${params}`,
+        };
+        try {
+            const response = await searchUserOrSport(reqObject).unwrap();
+            setSearchSportsArray(response?.data?.sports);
+            setLoading(false);
+        } catch (error: any) {
+            console.log(error);
+        }
+    };
+
+    const handleClickAway = (e: any) => {
+        if (e.target.id === "search-input-id") {
+            return;
+        }
+        setShow(false);
+    };
+
     return (
-        <StyledSearchBar  top={top}>
-            <img className="" src={searchFilter} alt="filter" />
-            <input type="search" placeholder="search for sports" />
+        <StyledSearchBar top={top}>
+            <div>
+                {/* <img className="" src={searchFilter} alt="filter" /> */}
+                <input
+                    type="search"
+                    placeholder="search for sports"
+                    id="search-input-id"
+                    style={{
+                        borderBottom:
+                            searchSportsArray.length && show
+                                ? "1.5px solid white"
+                                : `1.5px solid ${top ? "white" : "black"}`,
+                        borderBottomLeftRadius:
+                            searchSportsArray.length && show ? 0 : "8px",
+                        borderBottomRightRadius:
+                            searchSportsArray.length && show ? 0 : "8px",
+                    }}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                        handleSearch(e.target.value)
+                    }
+                    onClick={() => setShow(true)}
+                />
+                {loading ? <Loader minHeight="15px" /> : null}
+            </div>
+
+            {searchSportsArray.length
+                ? show && (
+                      <ClickAwayListener onClickAway={handleClickAway}>
+                          <ul className="search-dropdown">
+                              {searchSportsArray.map((sport: any) => {
+                                  return (
+                                      <li
+                                          onClick={() =>
+                                              navigate(
+                                                  `${Paths.SPORTS_COACHES}?sports=${sport._id}`
+                                              )
+                                          }
+                                          key={sport._id}
+                                      >
+                                          {sport.name}
+                                      </li>
+                                  );
+                              })}
+                          </ul>
+                      </ClickAwayListener>
+                  )
+                : null}
         </StyledSearchBar>
     );
 }

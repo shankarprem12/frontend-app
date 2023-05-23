@@ -3,50 +3,78 @@ import searchIcon from "../../Assets/searchIcon.svg";
 
 export const StyledSearchBar = styled.div<any>`
     width: 60%;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
 
-    img {
-        position: absolute;
-        right: 0;
-        padding: 9px 10px;
-        cursor: pointer;
-    }
-
-    input[type="search"] {
+    > div:first-child {
+        position: relative;
+        display: flex;
         width: 100%;
-        color: black;
-        text-transform: capitalize;
-        padding: 10px 10px 10px 45px;
-        outline: none;
-        margin-bottom: 0;
-        border-radius: 8px;
-        transition: 400ms ease;
-        border: 1.5px solid ${({ top }) => (top ? "white" : "black")};
-        background: url(${searchIcon}) 10px center no-repeat white;
 
-        ::placeholder {
+        input[type="search"] {
+            z-index: 1;
+            width: 100%;
             color: black;
-            font-weight: var(--font300);
+            text-transform: capitalize;
+            padding: 10px 10px 10px 45px;
+            outline: none;
+            margin-bottom: 0;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            border: 1.5px solid ${({ top }) => (top ? "white" : "black")};
+            background: url(${searchIcon}) 10px center no-repeat white;
+
+            ::placeholder {
+                color: black;
+                font-weight: var(--font300);
+            }
+            :-ms-input-placeholder {
+                color: black;
+                font-weight: var(--font300);
+            }
+            ::-ms-input-placeholder {
+                color: black;
+                font-weight: var(--font300);
+            }
+            ::-webkit-search-cancel-button {
+                margin-right: 10px;
+            }
         }
-        :-ms-input-placeholder {
-            color: black;
-            font-weight: var(--font300);
-        }
-        ::-ms-input-placeholder {
-            color: black;
-            font-weight: var(--font300);
-        }
-        :focus {
-            border: 1.5px solid var(--color-primary);
-        }
-        ::-webkit-search-cancel-button {
-            margin-right: 35px;
+
+        .MuiCircularProgress-indeterminate {
+            width: 1rem !important;
+            height: 1rem !important;
+            position: absolute !important;
+            right: 45px !important;
+            z-index: 1 !important;
         }
     }
-    @media (max-width: 768px) {
-            display: none;
+
+    > ul.search-dropdown {
+        position: absolute;
+        top: 65%;
+        right: 0;
+        left: 0;
+        width: 100%;
+        background: white;
+        border-radius: 12px;
+        padding: 20px 0 0;
+        overflow: hidden;
+        border: 1.5px solid ${({ top }) => (top ? "white" : "black")};
+
+        li {
+            cursor: pointer;
+            padding: 3px 10px;
+
+            &:hover {
+                background: var(--color-third);
+            }
         }
+    }
+
+    @media (max-width: 768px) {
+        display: none;
+    }
 `;
