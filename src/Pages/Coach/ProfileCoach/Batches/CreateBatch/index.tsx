@@ -297,7 +297,7 @@ function CreateBatch() {
                         register={register}
                         registerWith="sportId"
                         errorMsg="* Please select sports"
-                        array={allSports}
+                        array={userData?.sportsExperties}
                         errors={errors.sportId?.message || ""}
                     />
                 </div>

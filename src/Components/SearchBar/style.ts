@@ -23,7 +23,7 @@ export const StyledSearchBar = styled.div<any>`
             margin-bottom: 0;
             border-top-left-radius: 8px;
             border-top-right-radius: 8px;
-            border: 1.5px solid ${({ top }) => (top ? "white" : "black")};
+            border: 1px solid ${({ top }) => (top ? "white" : "#979797")};
             background: url(${searchIcon}) 10px center no-repeat white;
 
             ::placeholder {
@@ -62,7 +62,7 @@ export const StyledSearchBar = styled.div<any>`
         border-radius: 12px;
         padding: 20px 0 0;
         overflow: hidden;
-        border: 1.5px solid ${({ top }) => (top ? "white" : "black")};
+        border: 1px solid ${({ top }) => (top ? "white" : "#979797")};
 
         li {
             cursor: pointer;
@@ -70,6 +70,9 @@ export const StyledSearchBar = styled.div<any>`
 
             &:hover {
                 background: var(--color-third);
+            }
+            &:last-child {
+                padding-bottom: 5px;
             }
         }
     }
