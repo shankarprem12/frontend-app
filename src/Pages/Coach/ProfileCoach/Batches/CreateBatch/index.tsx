@@ -90,8 +90,6 @@ function CreateBatch() {
     const userAccessToken = selector.authSlice.userAccessToken;
     const noTrainingLocation = "* No Training locations selected !";
 
-    // console.log("userData", userData.sportsExperties);
-
     const {
         watch,
         reset,
