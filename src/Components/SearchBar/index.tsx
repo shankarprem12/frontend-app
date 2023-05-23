@@ -14,9 +14,11 @@ function SearchBar({ top }: any) {
 
     const [show, setShow] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
+    const [searchValue, setSearchValue] = useState<string>("");
     const [searchSportsArray, setSearchSportsArray] = useState<any[]>([]);
 
     const handleSearch = async (params: string) => {
+        setSearchValue(params);
         if (params.trim() === "" || !params.length) {
             setShow(false);
             setSearchSportsArray([]);
@@ -24,6 +26,7 @@ function SearchBar({ top }: any) {
         }
         setShow(true);
         setLoading(true);
+
         const reqObject = {
             url: `${Urls.SEARCH_VALUE}?q=${params}`,
         };
@@ -43,6 +46,13 @@ function SearchBar({ top }: any) {
         setShow(false);
     };
 
+    const handleSportNavigate = (sport: any) => {
+        navigate(`${Paths.SPORTS_COACHES}?sports=${sport._id}`);
+        setSearchValue(sport.name);
+        setShow(false);
+        setSearchSportsArray([]);
+    };
+
     return (
         <StyledSearchBar top={top}>
             <div>
@@ -52,6 +62,7 @@ function SearchBar({ top }: any) {
                     placeholder="search for sports"
                     autoComplete="off"
                     id="search-input-id"
+                    value={searchValue}
                     style={{
                         borderBottom:
                             searchSportsArray.length && show
@@ -78,9 +89,7 @@ function SearchBar({ top }: any) {
                                   return (
                                       <li
                                           onClick={() =>
-                                              navigate(
-                                                  `${Paths.SPORTS_COACHES}?sports=${sport._id}`
-                                              )
+                                              handleSportNavigate(sport)
                                           }
                                           key={sport._id}
                                       >

@@ -37,7 +37,7 @@ function Sports() {
         <SportsSection>
             <header>
                 <p>
-                    <span onClick={() => navigate(-1)}>Home</span>
+                    <span onClick={() => navigate("/")}>Home</span>
                     <span>&gt;</span>
                     <span>{sportsName} coaches</span>
                 </p>
