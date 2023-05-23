@@ -71,6 +71,9 @@ export const StyledSearchBar = styled.div<any>`
             &:hover {
                 background: var(--color-third);
             }
+            &:last-child {
+                padding-bottom: 5px;
+            }
         }
     }
 
