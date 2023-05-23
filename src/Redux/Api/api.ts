@@ -120,6 +120,13 @@ export const api = createApi({
             }),
             invalidatesTags: ["getUserDataModule"],
         }),
+
+        searchUserOrSport: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+            }),
+        }),
     }),
 });
 
@@ -137,4 +144,5 @@ export const {
     useGetBatchesByCoachIdQuery,
     useGetCoachBySportIdQuery,
     useUpdateProfilePicMutation,
+    useSearchUserOrSportMutation,
 } = api;

@@ -72,7 +72,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                         setTimeout(() => {
                             openSnackbarFunction(
                                 dispatch,
-                                "OTP varified successfully",
+                                "OTP verified successfully",
                                 "success"
                             );
                         }, 300);

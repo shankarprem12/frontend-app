@@ -50,7 +50,9 @@ function Navbar() {
                             <div></div>
                             <div></div>
                         </div>
-                        <img className="mr-1 md:mr-8"
+                        <img
+                            alt="logo"
+                            className="mr-1 md:mr-8"
                             onClick={() =>
                                 isCoach
                                     ? navigate(
@@ -59,7 +61,6 @@ function Navbar() {
                                     : navigate("/")
                             }
                             src={mainLogo}
-                            alt="logo"
                         />
                         {!welcomePage &&
                         !registrationPage &&
@@ -81,16 +82,25 @@ function Navbar() {
                             <div>
                                 {!userAccessToken ? (
                                     <>
-                                      
-                                        <Link className="hidden md:block" to={Paths.ABOUT_US}>
+                                        <Link
+                                            className="hidden md:block"
+                                            to={Paths.ABOUT_US}
+                                        >
                                             About us
                                         </Link>
-                                        <img className=" block md:hidden" src={searchMobo} alt="search" />
+                                        <img
+                                            className=" block md:hidden"
+                                            src={searchMobo}
+                                            alt="search"
+                                        />
                                     </>
                                 ) : homePage ? (
-                                        <Link className="hidden md:block" to={Paths.ABOUT_US}>
-                                            About us
-                                        </Link>
+                                    <Link
+                                        className="hidden md:block"
+                                        to={Paths.ABOUT_US}
+                                    >
+                                        About us
+                                    </Link>
                                 ) : null}
                             </div>
                             {/* <div className="block md:hidden">
