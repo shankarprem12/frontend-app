@@ -12,7 +12,7 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
         grid-template-columns: 1fr 3fr 1fr;
         background: ${({ bannerUrl }) =>
             bannerUrl
-                ? `linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000000 300%), url(${bannerUrl})`
+                ? `linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000000 100%), url(${bannerUrl})`
                 : "linear-gradient(to bottom,var(--color-profile-header),black)"};
         align-items: end;
         color: white;

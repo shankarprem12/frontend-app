@@ -194,15 +194,6 @@ function CoachRegisterForm({
                     "Personal details updated",
                     "success"
                 );
-                if (!userData.isRegistered) {
-                    setTimeout(() => {
-                        openSnackbarFunction(
-                            dispatch,
-                            "Please complete your KYC details also",
-                            "info"
-                        );
-                    }, 4000);
-                }
             } else if (!response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,

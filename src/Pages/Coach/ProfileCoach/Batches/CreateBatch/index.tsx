@@ -90,6 +90,8 @@ function CreateBatch() {
     const userAccessToken = selector.authSlice.userAccessToken;
     const noTrainingLocation = "* No Training locations selected !";
 
+    // console.log("userData", userData.sportsExperties);
+
     const {
         watch,
         reset,
@@ -297,7 +299,7 @@ function CreateBatch() {
                         register={register}
                         registerWith="sportId"
                         errorMsg="* Please select sports"
-                        array={allSports}
+                        array={userData?.sportsExperties}
                         errors={errors.sportId?.message || ""}
                     />
                 </div>

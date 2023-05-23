@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
@@ -17,13 +18,15 @@ import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputWithTypeFile from "../../../../../Components/InputWithTypeFile";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
+import Paths from "../../../../../utils/Paths";
 
 function KycDetailsCoach() {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
-    const userData = selector.getUserDetailsSlice.userData;
     const [loading, setLoading] = useState<boolean>(false);
 
+    const userData = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
     const idProofType =
         userData.idProofType === "aadhaar"
@@ -87,6 +90,7 @@ function KycDetailsCoach() {
                     "KYC details updated",
                     "success"
                 );
+                navigate(`${Paths.PROFILE}/${Paths.BATCHES}`);
             } else if (!response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,

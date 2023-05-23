@@ -50,12 +50,13 @@ function SearchBar({ top }: any) {
                 <input
                     type="search"
                     placeholder="search for sports"
+                    autoComplete="off"
                     id="search-input-id"
                     style={{
                         borderBottom:
                             searchSportsArray.length && show
-                                ? "1.5px solid white"
-                                : `1.5px solid ${top ? "white" : "black"}`,
+                                ? "1px solid white"
+                                : `1px solid ${top ? "white" : "#979797"}`,
                         borderBottomLeftRadius:
                             searchSportsArray.length && show ? 0 : "8px",
                         borderBottomRightRadius:
