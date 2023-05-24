@@ -8,6 +8,7 @@ function InputSelectOption({
     errors,
     errorMsg,
     register,
+    isRequired,
     registerWith,
 }: SelectOptionInterface) {
     return (
@@ -16,11 +17,11 @@ function InputSelectOption({
             <div>
                 <select
                     {...register(registerWith, {
-                        required: errorMsg,
+                        required: isRequired ? errorMsg : false,
                     })}
                     defaultValue=""
                 >
-                    <option disabled></option>
+                    <option disabled={label !== "Bank Name"}></option>
                     {label === "sports" ? (
                         array ? (
                             array.map((item: SelectOptionChipsInterface) => (
