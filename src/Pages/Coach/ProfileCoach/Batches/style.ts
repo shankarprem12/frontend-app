@@ -11,7 +11,7 @@ export const StyledBatchSection = styled.section`
         flex-direction: column;
         justify-content: space-between;
 
-        > div {
+        /* > div {
             display: flex;
             z-index: 2;
             margin-bottom: -2px;
@@ -38,7 +38,7 @@ export const StyledBatchSection = styled.section`
                     background: var(--color-primary);
                 }
             }
-        }
+        } */
 
         h1 {
             font-size: 3rem;
