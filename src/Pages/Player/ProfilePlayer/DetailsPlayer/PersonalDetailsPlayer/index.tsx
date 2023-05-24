@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 
 import {
@@ -7,6 +8,7 @@ import {
     openSnackbarFunction,
 } from "../../../../../global";
 import Urls from "../../../../../utils/Urls";
+import Paths from "../../../../../utils/Paths";
 import { SelectorInterface } from "../../../../..";
 import { RadioButtonDiv, PersonalDetailSection } from "./style";
 import useDateValidate from "../../../../../Hooks/useDateValidate";
@@ -19,6 +21,7 @@ import InputWithTypeFile from "../../../../../Components/InputWithTypeFile";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
 
 function PersonalDetailsPlayer() {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
 
@@ -112,6 +115,7 @@ function PersonalDetailsPlayer() {
                 );
             }
             setLoading(false);
+            navigate(Paths.PROFILE);
         } catch (error: any) {
             console.log(error);
             openSnackbarFunction(dispatch, error as string, "error");
