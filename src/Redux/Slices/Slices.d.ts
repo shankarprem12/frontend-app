@@ -30,4 +30,8 @@ export interface GetUserDetailsInterface {
 
 export interface ModalSliceInterface {
     showModal: boolean;
+    showCongratulations: {
+        show: boolean;
+        content: string;
+    };
 }

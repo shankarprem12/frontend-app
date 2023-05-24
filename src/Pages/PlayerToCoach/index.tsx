@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 
@@ -51,14 +51,14 @@ function PlayerToCoach() {
     )?.name;
     const coach = data?.data?.find((item: any) => item._id === coachId);
 
-    useLayoutEffect(() => {
+    useEffect(() => {
         if (coach?.bannerImageUrl) {
             setUserBannerBlobUrl(coach?.bannerImageUrl);
         }
         if (coach?.profileImageUrl) {
             setUserDpBlobUrl(coach?.profileImageUrl);
         }
-    }, []);
+    }, [coach]);
 
     return (
         <>
@@ -99,10 +99,7 @@ function PlayerToCoach() {
                                 trainingLocations={coach?.trainingLocations}
                             />
                         ) : tabination === "batches" ? (
-                            <CoachBatches
-                                batches={allBatches?.data}
-                                sportsName={sportsName}
-                            />
+                            <CoachBatches batches={allBatches?.data} />
                         ) : null}
                     </section>
                 </ProfileCoachDiv>

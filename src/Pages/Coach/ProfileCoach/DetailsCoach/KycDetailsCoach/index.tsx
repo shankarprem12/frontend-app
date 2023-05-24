@@ -113,7 +113,10 @@ function KycDetailsCoach() {
             >
                 {/****** ID PROOF: AADHAR, PAN, DRIVING LICENSE ******/}
                 <div>
-                    <label className="label_for_input">ID Proof</label>
+                    <div className="label_bolder">
+                        <p>ID Proof</p>
+                        <span className="straight_line more_width"></span>
+                    </div>
                     <div className="radio_button_container">
                         <InputRadio
                             register={register}
@@ -177,6 +180,10 @@ function KycDetailsCoach() {
                 />
                 {/****** PAN CARD ENDS ******/}
 
+                <div className="label_bolder">
+                    <p>Bank Details</p> <span className="straight_line"></span>
+                </div>
+
                 {/****** BANK NAME ******/}
                 <InputSelectOption
                     label="Bank Name"
@@ -209,6 +216,8 @@ function KycDetailsCoach() {
                     type="text"
                 />
                 {/****** IFSC CODE ENDS ******/}
+
+                <div className="or_br">OR</div>
 
                 {/****** UPI ID ******/}
                 <InputTextAndEmail

@@ -13,6 +13,7 @@ enum Urls {
     UPDATE_PROFILE_PIC = "users/profile-images",
     UPDATE_COACH_PROFILE = "coaches/update-profile",
     UPDATE_PLAYER_PROFILE = "players/update-profile",
+    CREATE_ORDER_FOR_RAZORPAY = "orders/create",
 
     SPORTS = "sports",
     GET_COACHES = "get-coaches",

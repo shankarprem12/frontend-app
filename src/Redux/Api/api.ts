@@ -66,7 +66,7 @@ export const api = createApi({
                 url: `${apiRoot}${data.url}`,
                 method: "GET",
                 headers: data.headers,
-                skipCache: true,
+                // skipCache: true,
             }),
             providesTags: ["getUserDataModule"],
         }),
@@ -127,6 +127,16 @@ export const api = createApi({
                 method: "GET",
             }),
         }),
+
+        createOrderForRazorpay: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDataModule"],
+        }),
     }),
 });
 
@@ -145,4 +155,5 @@ export const {
     useGetCoachBySportIdQuery,
     useUpdateProfilePicMutation,
     useSearchUserOrSportMutation,
+    useCreateOrderForRazorpayMutation,
 } = api;

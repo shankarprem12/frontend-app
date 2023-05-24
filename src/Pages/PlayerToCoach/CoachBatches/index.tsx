@@ -3,7 +3,7 @@ import { CoachBatchesDiv } from "./style";
 import BatchDetails from "../BatchDetails";
 import PlayerMyBatch from "../../../Components/Card/PlayerMyBatch";
 
-function CoachBatches({ batches, sportsName }: any) {
+function CoachBatches({ batches }: any) {
     const [showBatchDetails, setShowBatchDetails] = useState<boolean>(false);
     const [batchObject, setBatchObject] = useState<any>({});
 
@@ -18,7 +18,6 @@ function CoachBatches({ batches, sportsName }: any) {
                         bgColor="var(--color-primary)"
                         showMoreDetails
                         batch={batch}
-                        sportsName={sportsName}
                         setShowBatchDetails={setShowBatchDetails}
                         setBatchObject={setBatchObject}
                     />

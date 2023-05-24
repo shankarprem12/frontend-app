@@ -1,9 +1,20 @@
 import { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
+import Urls from "../../../utils/Urls";
 import { BatchDetailsDiv } from "./style";
-import { scrollToTop } from "../../../global";
+import { SelectorInterface } from "../../..";
+import {
+    BATCH_ENROL_MESSAGE,
+    RAZORPAY_KEY,
+    openSnackbarFunction,
+    scrollToTop,
+} from "../../../global";
+import { useCreateOrderForRazorpayMutation } from "../../../Redux/Api/api";
+
 import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
+import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
 
 function BatchDetails({ batchObject }: any) {
     useEffect(() => {
@@ -19,29 +30,120 @@ function BatchDetails({ batchObject }: any) {
     };
     const quarterlyFeesPlan = {
         subscriptionDate: "10-04-2023",
-        plan: "quarterly",
+        plan: "quaterly",
         subTotal: batchObject?.quaterlyFee,
         platformFees: 600,
         taxes: 350,
     };
     const halfYearlyFeesPlan = {
         subscriptionDate: "10-04-2023",
-        plan: "half-yearly",
+        plan: "halfYearly",
         subTotal: batchObject?.halfYearlyFee,
         platformFees: 800,
         taxes: 500,
     };
 
+    const dispatch = useDispatch();
+    const selector = useSelector((store: SelectorInterface) => store);
+    const userAccessToken = selector.authSlice.userAccessToken;
+    const userData = selector.getUserDetailsSlice.userData;
+
     const [feesPlan, setFeesPlan] = useState(monthlyFeesPlan);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [createOrderForRazorpay] = useCreateOrderForRazorpayMutation();
 
     const handlePlanChange = (plan: string) => {
-        plan === "quarterly-fees"
+        plan === "quaterly"
             ? setFeesPlan(quarterlyFeesPlan)
-            : plan === "half-yearly-fees"
+            : plan === "halfYearly"
             ? setFeesPlan(halfYearlyFeesPlan)
-            : plan === "monthly-fees"
+            : plan === "monthly"
             ? setFeesPlan(monthlyFeesPlan)
             : null;
+    };
+
+    const loadScript = (src: string) => {
+        return new Promise((resolve) => {
+            const script = document.createElement("script");
+            script.src = src;
+            script.onload = () => {
+                resolve(true);
+            };
+            script.onerror = () => {
+                resolve(false);
+            };
+            document.body.appendChild(script);
+        });
+    };
+
+    const displayRazorpay = async (orderId: string) => {
+        const res = await loadScript(
+            "https://checkout.razorpay.com/v1/checkout.js"
+        );
+
+        if (!res) {
+            alert("Razorpay SDK failed to load. Are you online?");
+            return;
+        }
+
+        const options = {
+            key: RAZORPAY_KEY,
+            currency: "INR",
+            order_id: String(orderId),
+            handler: (response: any) => {
+                if (response.razorpay_payment_id) {
+                    dispatch(
+                        setShowCongratulations({
+                            show: true,
+                            content: BATCH_ENROL_MESSAGE,
+                        })
+                    );
+                }
+            },
+            prefill: {
+                name: userData?.fullName,
+                email: userData?.email,
+                phone_number: selector.authSlice.userMobileNo,
+            },
+        };
+        // @ts-ignore
+        const paymentObject = new window.Razorpay(options);
+        paymentObject.open();
+    };
+
+    const handlePayment = async () => {
+        const reqObject = {
+            url: Urls.CREATE_ORDER_FOR_RAZORPAY,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: {
+                orderType: "joinBatch",
+                batchId: String(batchObject._id),
+                planType: String(feesPlan.plan),
+                playerId: String(userData._id),
+            },
+        };
+        try {
+            setIsLoading(true);
+            const response: any = await createOrderForRazorpay(reqObject);
+
+            if (response?.data?.success) {
+                setIsLoading(false);
+                displayRazorpay(response.data.data.razorpayOrderId);
+            } else if (!response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    response?.error?.data.message,
+                    "error"
+                );
+                setIsLoading(false);
+            }
+        } catch (error: any) {
+            console.log(error);
+            setIsLoading(false);
+            openSnackbarFunction(dispatch, error?.message, "error");
+        }
     };
 
     return (
@@ -82,8 +184,8 @@ function BatchDetails({ batchObject }: any) {
                     <h5>Choose Your Plan</h5>
                     <div>
                         <article
-                            id="monthly-fees"
-                            onClick={() => handlePlanChange("monthly-fees")}
+                            id="monthly"
+                            onClick={() => handlePlanChange("monthly")}
                             className={
                                 feesPlan.plan === "monthly"
                                     ? "active-amount"
@@ -97,10 +199,10 @@ function BatchDetails({ batchObject }: any) {
                             </div>
                         </article>
                         <article
-                            id="quarterly-fees"
-                            onClick={() => handlePlanChange("quarterly-fees")}
+                            id="quaterly"
+                            onClick={() => handlePlanChange("quaterly")}
                             className={
-                                feesPlan.plan === "quarterly"
+                                feesPlan.plan === "quaterly"
                                     ? "active-amount"
                                     : ""
                             }
@@ -112,10 +214,10 @@ function BatchDetails({ batchObject }: any) {
                             </div>
                         </article>
                         <article
-                            id="half-yearly-fees"
-                            onClick={() => handlePlanChange("half-yearly-fees")}
+                            id="halfYearly"
+                            onClick={() => handlePlanChange("halfYearly")}
                             className={
-                                feesPlan.plan === "half-yearly"
+                                feesPlan.plan === "halfYearly"
                                     ? "active-amount"
                                     : ""
                             }
@@ -176,10 +278,11 @@ function BatchDetails({ batchObject }: any) {
                         type="button"
                         name="pay now"
                         padding="4px 20px"
-                        disabled={false}
+                        disabled={isLoading}
+                        isLoading={isLoading}
                         applyWidth={false}
                         fontSize="16px"
-                        onClick={() => null}
+                        onClick={handlePayment}
                     />
                 </footer>
             </article>

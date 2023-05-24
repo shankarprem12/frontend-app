@@ -9,11 +9,43 @@ export const KycDetailsSection = styled.section`
     form {
         width: var(--card-width);
         margin-left: 17%;
-        display: grid;
-        grid-template-columns: 1fr;
+        /* display: grid;
+        grid-template-columns: 1fr; */
 
         > div {
             margin-bottom: 2rem;
+        }
+
+        div.or_br {
+            font-size: 1.3rem;
+            text-align: center;
+            font-weight: var(--font500);
+        }
+
+        div.label_bolder {
+            width: 120%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 2rem 0 2rem -1rem;
+
+            p {
+                width: max-content;
+                font-weight: var(--font500);
+                font-size: 1.3rem;
+            }
+
+            span {
+                &.straight_line {
+                    display: inline-block;
+                    height: 0.5px;
+                    background-color: var(--color-input-border);
+                    width: 70%;
+                }
+                &.more_width {
+                    width: 80%;
+                }
+            }
         }
 
         div.radio_button_container {
@@ -38,8 +70,9 @@ export const KycDetailsSection = styled.section`
         }
 
         button[type="submit"] {
-            text-transform: capitalize;
+            text-transform: uppercase;
             width: 100px;
+            float: left;
         }
     }
 `;

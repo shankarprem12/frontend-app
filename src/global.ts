@@ -5,12 +5,14 @@ import { RootState } from "./Redux/Store/Store";
 import { openAlert } from "./Redux/Slices/SnackbarSlice";
 import { AuthInterface } from "./Redux/Slices/Slices";
 
-// SINGLE SPACE
 export const SPACE_BAR = " ";
+export const BATCH_ENROL_MESSAGE = "You have been enroled for this Batch.";
+export const BATCH_CREATE_MESSAGE = "Your batch has been created successfully.";
 
 // API ROOT
 export const apiRoot = import.meta.env.VITE_API_ROOT;
 export const GOOGLE_LOCATION_API_KEY = import.meta.env.VITE_GOOGLE_KEY;
+export const RAZORPAY_KEY = import.meta.env.VITE_RAZORPAY_KEY;
 
 // FUNCTION TO SCROOL TO TOP
 export const scrollToTop = () => window.scrollTo(0, 0);

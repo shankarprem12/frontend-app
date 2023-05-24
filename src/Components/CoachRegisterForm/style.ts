@@ -3,8 +3,8 @@ import styled from "styled-components";
 export const CoachRegForm = styled.form<{ token: string }>`
     padding: ${({ token }) => (token ? 0 : "1.5rem 2rem")};
     margin: 80px 0 8rem;
-    display: grid;
-    grid-template-columns: 1fr;
+    /* display: grid;
+    grid-template-columns: 1fr; */
     gap: ${({ token }) => (token ? 0 : "1.5rem")};
 
     h2 {
