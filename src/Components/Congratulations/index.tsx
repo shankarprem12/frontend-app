@@ -1,44 +1,94 @@
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 
+import Box from "@mui/material/Box";
+import Modal from "@mui/material/Modal";
+import Typography from "@mui/material/Typography";
+
+import {
+    boxDiv,
+    boxSpan,
+    customStyle,
+    typographyH1,
+    typographyH2,
+    CongratsArticle,
+} from "./style";
 import Paths from "../../utils/Paths";
 import tick from "../../Assets/tick.svg";
-import { CongratsArticle } from "./style";
+import { SelectorInterface } from "../..";
 import ButtonCustom from "../ButtonCustom";
+import { BATCH_ENROL_MESSAGE } from "../../global";
+import { setShowCongratulations } from "../../Redux/Slices/ModalSlice";
 
 function Congratulations() {
+    const dispatch = useDispatch();
     const navigate = useNavigate();
+    const selector = useSelector((store: SelectorInterface) => store);
+    const showCongratulations = selector.modalSlice.showCongratulations;
 
     const handleClick = () => {
-        navigate(
-            `${Paths.PROFILE + "/" + Paths.BATCHES + "/" + Paths.CREATE_BATCH}`
+        navigate(`${Paths.PROFILE}/${Paths.BATCHES}/${Paths.CREATE_BATCH}}`);
+        dispatch(setShowCongratulations(false));
+    };
+
+    const handleClose = () => {
+        dispatch(
+            setShowCongratulations({
+                show: false,
+                content: "",
+            })
         );
+        showCongratulations.content === BATCH_ENROL_MESSAGE
+            ? null
+            : navigate(`${Paths.PROFILE}/${Paths.BATCHES}`);
     };
 
     return (
-        <section>
-            <CongratsArticle>
-                <header>
-                    <div>
-                        <span>
-                            <img src={tick} alt="congratulations" />
-                        </span>
-                    </div>
-                    <h1>congratulations</h1>
-                    <h2>Your batch has been created successfully</h2>
-                </header>
-                <footer>
-                    <ButtonCustom
-                        type="button"
-                        name="CREATE ANOTHER BATCH"
-                        padding="10px 30px"
-                        disabled={false}
-                        applyWidth={false}
-                        fontSize="14px"
-                        onClick={handleClick}
-                    />
-                </footer>
-            </CongratsArticle>
-        </section>
+        <Modal
+            open={showCongratulations.show}
+            onClose={handleClose}
+            aria-labelledby="modal-modal-title"
+            aria-describedby="modal-modal-description"
+        >
+            <Box sx={customStyle}>
+                <CongratsArticle>
+                    <Box sx={boxDiv}>
+                        <Box component="span" sx={boxSpan}>
+                            <img
+                                src={tick}
+                                alt="congratulations"
+                                style={{ width: "35px" }}
+                            />
+                        </Box>
+                    </Box>
+                    <Typography
+                        id="modal-modal-title"
+                        component="h1"
+                        sx={typographyH1}
+                    >
+                        congratulations
+                    </Typography>
+                    <Typography
+                        id="modal-modal-title"
+                        component="h2"
+                        sx={typographyH2}
+                    >
+                        {showCongratulations.content}
+                    </Typography>
+                    {showCongratulations.content !== BATCH_ENROL_MESSAGE && (
+                        <ButtonCustom
+                            type="button"
+                            name="CREATE ANOTHER BATCH"
+                            padding="10px 30px"
+                            disabled={false}
+                            applyWidth={false}
+                            fontSize="12px"
+                            onClick={handleClick}
+                        />
+                    )}
+                </CongratsArticle>
+            </Box>
+        </Modal>
     );
 }
 

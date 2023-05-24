@@ -12,7 +12,6 @@ import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon
 function PlayerMyBatch({
     batch,
     bgColor,
-    sportsName,
     setBatchObject,
     showMoreDetails,
     setShowBatchDetails,
@@ -32,13 +31,13 @@ function PlayerMyBatch({
                 </h3>
                 <SportsChip
                     image={footballIcon}
-                    alt={sportsName}
-                    title={sportsName}
+                    alt={batch?.sport.name}
+                    title={batch?.sport.name}
                 />
                 <LocationChip
                     image={playerMyBatchLocationIcon}
                     alt="location"
-                    location="noida stadium"
+                    location={batch?.venue.title}
                     padding="0"
                 />
                 <p style={{ display: showMoreDetails ? "block" : "none" }}>

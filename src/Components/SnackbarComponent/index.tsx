@@ -34,7 +34,7 @@ function SnackbarComponent() {
         <Snackbar
             open={openAlert}
             autoHideDuration={3000}
-            anchorOrigin={{ vertical: "top", horizontal: "right" }}
+            anchorOrigin={{ vertical: "top", horizontal: "center" }}
             onClose={handleClose}
         >
             <Alert

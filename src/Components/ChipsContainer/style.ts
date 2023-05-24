@@ -5,7 +5,7 @@ export const ChipsStyledDiv = styled.div`
     flex-direction: row !important;
     flex-wrap: wrap;
     column-gap: 10px;
-    max-height: 80px;
+    max-height: 85px;
     overflow-y: auto;
 
     span {

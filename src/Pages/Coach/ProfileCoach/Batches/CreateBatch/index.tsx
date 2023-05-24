@@ -16,10 +16,12 @@ import { StyledInputDiv } from "../../../../../Style/style";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
 import { useCreateBatchMutation } from "../../../../../Redux/Api/api";
 import deleteBatchDays from "../../../../../Assets/deleteBatchDays.svg";
+import { setShowCongratulations } from "../../../../../Redux/Slices/ModalSlice";
 import {
     scrollToTop,
     loopThroughObject,
     openSnackbarFunction,
+    BATCH_CREATE_MESSAGE,
 } from "../../../../../global";
 import {
     BatchTimeDiv,
@@ -210,7 +212,6 @@ function CreateBatch() {
             halfYearlyFee: Number(data.halfYearlyFee),
             batchStrength: Number(data.batchStrength),
         };
-        // console.log(finalObject);
         const reqObject = {
             url: Urls.CREATE_BATCH,
             headers: {
@@ -222,10 +223,11 @@ function CreateBatch() {
         try {
             const response: any = await createBatch(reqObject);
             if (response?.data?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    "Batch Created successfully",
-                    "success"
+                dispatch(
+                    setShowCongratulations({
+                        show: true,
+                        content: BATCH_CREATE_MESSAGE,
+                    })
                 );
                 reset();
                 setBatchVenue("");

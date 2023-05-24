@@ -155,18 +155,18 @@ export const BatchDetailsDiv = styled.div`
                     margin-top: 1rem;
                     text-align: center;
                 }
-                    div {
-                        border-top: 1px solid var(--hr-border);
-                        border-bottom: 1px solid var(--hr-border);
-                        padding: 1.5rem 0;
+                div {
+                    border-top: 1px solid var(--hr-border);
+                    border-bottom: 1px solid var(--hr-border);
+                    padding: 1.5rem 0;
 
-                        p {
-                            &:first-child {
-                                color: #999999;
-                                margin-bottom: 5px;
-                            }
+                    p {
+                        &:first-child {
+                            color: #999999;
+                            margin-bottom: 5px;
                         }
                     }
+                }
             }
 
             > div {
@@ -188,7 +188,7 @@ export const BatchDetailsDiv = styled.div`
                             text-transform: capitalize;
                         }
                     }
-                    @media (max-width:465px){
+                    @media (max-width: 465px) {
                         font-size: 12px;
                     }
                 }
@@ -208,7 +208,7 @@ export const BatchDetailsDiv = styled.div`
                         font-weight: var(--font600);
                     }
                 }
-                @media (max-width:465px){
+                @media (max-width: 465px) {
                     font-size: 12px;
                 }
             }
@@ -217,20 +217,23 @@ export const BatchDetailsDiv = styled.div`
                 display: flex;
                 button {
                     width: 100%;
+
+                    .MuiCircularProgress-indeterminate {
+                        width: 1.4rem !important;
+                        height: 1.6rem !important;
+                    }
                 }
             }
             @media (max-width: 465px) {
                 header {
                     h3 {
                         font-size: 16px;
-                       
                     }
                     div {
-
                         p {
                             font-size: 12px;
                             &:first-child {
-                              font-size: 12px;
+                                font-size: 12px;
                             }
                         }
                     }
