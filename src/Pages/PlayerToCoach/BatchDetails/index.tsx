@@ -129,8 +129,8 @@ function BatchDetails({ batchObject }: any) {
             const response: any = await createOrderForRazorpay(reqObject);
 
             if (response?.data?.success) {
+                await displayRazorpay(response.data.data.razorpayOrderId);
                 setIsLoading(false);
-                displayRazorpay(response.data.data.razorpayOrderId);
             } else if (!response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,

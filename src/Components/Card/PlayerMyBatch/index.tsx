@@ -10,38 +10,36 @@ import batchCardPlayer from "../../../Assets/batchCardPlayer.svg";
 import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon.svg";
 
 function PlayerMyBatch({
+    days,
     batch,
+    venue,
+    gender,
     bgColor,
+    batchName,
+    sportName,
     setBatchObject,
     showMoreDetails,
     setShowBatchDetails,
 }: PlayerMyBatchPropInterface) {
-    const days = Object.keys(batch?.timeSlots);
-
-    const handleJoinBatchClick = () => {
-        setShowBatchDetails(true);
-        setBatchObject(batch);
-    };
-
     return (
         <PlayerBatchArticle bgColor={bgColor} showMoreDetails>
             <header>
                 <h3 style={{ display: showMoreDetails ? "block" : "none" }}>
-                    {batch?.batchName}
+                    {batchName}
                 </h3>
                 <SportsChip
                     image={footballIcon}
-                    alt={batch?.sport.name}
-                    title={batch?.sport.name}
+                    alt={sportName}
+                    title={sportName}
                 />
                 <LocationChip
                     image={playerMyBatchLocationIcon}
                     alt="location"
-                    location={batch?.venue.title}
+                    location={venue}
                     padding="0"
                 />
                 <p style={{ display: showMoreDetails ? "block" : "none" }}>
-                    {batch?.gender}
+                    {gender}
                 </p>
             </header>
             <img src={batchCardPlayer} alt="bg-player" />
@@ -51,22 +49,25 @@ function PlayerMyBatch({
                 <div
                     style={{
                         display: "flex",
-                        gap: days.length <= 5 ? "1rem" : "3px",
+                        gap: days?.length <= 5 ? "1rem" : "3px",
                     }}
                 >
-                    {days.map((item: string) => (
+                    {days?.map((item: string) => (
                         <span key={item}>{item[0]}</span>
                     ))}
                 </div>
                 {showMoreDetails ? (
                     <ButtonCustom
                         type="button"
-                        name="join batch"
+                        name="view details"
                         padding="10px 20px"
                         disabled={false}
                         applyWidth={false}
                         fontSize="16px"
-                        onClick={handleJoinBatchClick}
+                        onClick={() => {
+                            setShowBatchDetails(true);
+                            setBatchObject(batch);
+                        }}
                     />
                 ) : null}
             </footer>
