@@ -49,9 +49,6 @@ function DetailsPlayer() {
         urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}`;
     const data = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
-    const sport = selector.getUserDetailsSlice.allSports.find(
-        (item: any) => item._id === data.preferredSports[0]
-    );
 
     useEffect(() => {
         if (data?.profileImageUrl) {
@@ -191,7 +188,7 @@ function DetailsPlayer() {
                             />
                         )}
                     </h1>
-                    <p>{sport.name} Player</p>
+                    <p>{data?.preferredSports[0].name} Player</p>
 
                     {!pathIsProfileDetails && (
                         <ProfileProgressDiv

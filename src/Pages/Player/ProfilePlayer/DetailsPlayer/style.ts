@@ -30,7 +30,9 @@ export const ProfilePlayerDiv = styled.div<any>`
 
             > img {
                 width: 10rem;
+                height: 9rem;
                 float: right;
+                object-fit: cover;
                 background: #c9c9c9;
                 border-top-left-radius: 20px;
                 border-top-right-radius: 20px;

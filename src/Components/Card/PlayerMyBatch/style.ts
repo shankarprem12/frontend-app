@@ -1,7 +1,6 @@
 import styled from "styled-components";
-import { PlayerMyBatchPropInterface } from "./PlayerMyBatch";
 
-export const PlayerBatchArticle = styled.article<PlayerMyBatchPropInterface>`
+export const PlayerBatchArticle = styled.article<any>`
     border-radius: 12px;
     padding: 1rem 1.5rem;
     position: relative;
