@@ -48,6 +48,10 @@ export const KycDetailsSection = styled.section`
             }
         }
 
+        div.bank_details_br {
+            margin-top: 4rem;
+        }
+
         div.radio_button_container {
             display: flex;
             gap: 20px;
@@ -70,7 +74,7 @@ export const KycDetailsSection = styled.section`
         }
 
         button[type="submit"] {
-            text-transform: uppercase;
+            text-transform: capitalize;
             width: 100px;
             float: left;
         }

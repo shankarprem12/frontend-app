@@ -46,7 +46,7 @@ function DetailsPlayer() {
         ? 100
         : 60;
     const pathIsProfileDetails =
-        urlLocation.pathname === Paths.PROFILE + "/" + Paths.PERSONAL_DETAILS;
+        urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}`;
     const data = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
     const sport = selector.getUserDetailsSlice.allSports.find(

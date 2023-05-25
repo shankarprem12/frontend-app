@@ -246,6 +246,7 @@ function CoachRegisterForm({
             {/****** NAME, DOB ******/}
             <InputTextAndEmail
                 register={register}
+                isRequired={true}
                 errors={errors.fullName?.message || ""}
                 label="Full Name"
                 id="fullName"
@@ -425,19 +426,21 @@ function CoachRegisterForm({
             )}
             {/****** TRAINING LOCATION ENDS ******/}
 
-            <ButtonCustom
-                type="submit"
-                name={userAccessToken ? "save" : "continue"}
-                padding={isLoading ? "6px 8px 1px 8px" : "8px"}
-                disabled={
-                    userAccessToken
-                        ? isLoading || isErrorExist || !chipsArray?.length
-                        : false
-                }
-                applyWidth={false}
-                isLoading={isLoading}
-                fontSize="14px"
-            />
+            <div>
+                <ButtonCustom
+                    type="submit"
+                    name={userAccessToken ? "save" : "continue"}
+                    padding={isLoading ? "6px 8px 1px 8px" : "8px"}
+                    disabled={
+                        userAccessToken
+                            ? isLoading || isErrorExist || !chipsArray?.length
+                            : false
+                    }
+                    applyWidth={false}
+                    isLoading={isLoading}
+                    fontSize="14px"
+                />
+            </div>
         </CoachRegForm>
     );
 }

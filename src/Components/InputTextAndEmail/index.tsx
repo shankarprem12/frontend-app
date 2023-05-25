@@ -10,6 +10,7 @@ function InputTextAndEmail({
     register,
     errorMsg,
     className,
+    isRequired,
     textLength,
     placeholder,
 }: InputTextAndEmailInterface) {
@@ -48,7 +49,7 @@ function InputTextAndEmail({
                         id={id}
                         placeholder={placeholder}
                         {...register(id, {
-                            required: errorMsg,
+                            required: isRequired ? errorMsg : false,
                             validate:
                                 label === "Experience"
                                     ? (value: string) =>
@@ -58,18 +59,18 @@ function InputTextAndEmail({
                                       label === "quarterly" ||
                                       label === "half yearly"
                                     ? null
-                                    : label === "Account Number"
+                                    : isRequired && label === "Account Number"
                                     ? (value: string) =>
                                           /^[\w\W]{5,}$/.test(value) ||
                                           "* Account Number must have 5 digits"
-                                    : label === "IFSC Code"
+                                    : isRequired && label === "IFSC Code"
                                     ? (value: string) =>
                                           /^[\w\W]{11}$/.test(value) ||
                                           "* IFSC Code must have 11 digits"
                                     : // : label === "Full Name"
                                     // ? (value: string) =>
                                     //       /^[\w\W]{8,}$/.test(value) ||
-                                    //       "* Name must have atleast 8 letters"
+                                    //       "* Name must have at least 8 letters"
                                     type === "email"
                                     ? (value: string) =>
                                           /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(
@@ -86,7 +87,7 @@ function InputTextAndEmail({
                                       label === "venue"
                                     ? (value: string) =>
                                           /^[\w\W]{4,}$/.test(value) ||
-                                          "* This field must have atleast 4 letters"
+                                          "* This field must have at least 4 letters"
                                     : null,
                         })}
                     />
