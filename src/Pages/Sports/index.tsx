@@ -5,7 +5,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import Urls from "../../utils/Urls";
 import { SportsSection } from "./style";
 import { SelectorInterface } from "../..";
-import { scrollToTop } from "../../global";
+import { SPACE_BAR, scrollToTop } from "../../global";
 import Loader from "../../Components/Loader";
 import CoachBriefCard from "../../Components/Card/CoachBriefCard";
 import { useGetCoachBySportIdQuery } from "../../Redux/Api/api";
@@ -23,12 +23,12 @@ function Sports() {
         return searchParams.get("sports");
     }, [searchParams]);
 
-    const { data, isLoading } = useGetCoachBySportIdQuery({
+    const { isLoading, currentData } = useGetCoachBySportIdQuery({
         url: Urls.SPORTS + "/" + sportsId + "/" + Urls.GET_COACHES,
     });
 
     const allSports = selector.getUserDetailsSlice.allSports;
-    const allCoachesArray = data?.data;
+    const allCoachesArray = currentData?.data;
     const sportsName = allSports?.find(
         (item: any) => item._id === sportsId
     )?.name;
@@ -39,18 +39,20 @@ function Sports() {
                 <p>
                     <span onClick={() => navigate("/")}>Home</span>
                     <span>&gt;</span>
-                    <span>{sportsName} coaches</span>
+                    <span>{sportsName ? sportsName : sportsId} coaches</span>
                 </p>
-                <h1>{sportsName} coaches</h1>
+                <h1>{sportsName ? sportsName : sportsId} coaches</h1>
                 <h2>
-                    Results for {allCoachesArray?.length} {sportsName} coaches
+                    Results for {allCoachesArray?.length}
+                    {SPACE_BAR}
+                    {sportsName ? sportsName : sportsId} coaches
                 </h2>
             </header>
 
             <section>
                 {isLoading ? (
                     <Loader minHeight="30vh" width="85vw" />
-                ) : allCoachesArray.length ? (
+                ) : allCoachesArray && allCoachesArray.length ? (
                     allCoachesArray.map((coach: any) => {
                         return (
                             <CoachBriefCard

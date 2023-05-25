@@ -1,21 +1,46 @@
 import { ChangeEvent, useState } from "react";
 import { useNavigate } from "react-router";
 import { ClickAwayListener } from "@mui/base";
+import { useDispatch, useSelector } from "react-redux";
 
 import Loader from "../Loader";
 import Urls from "../../utils/Urls";
 import Paths from "../../utils/Paths";
 import { StyledSearchBar } from "./style";
+import { SelectorInterface } from "../..";
+import { openSnackbarFunction } from "../../global";
 import { useSearchUserOrSportMutation } from "../../Redux/Api/api";
 
 function SearchBar({ top }: any) {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const selector = useSelector((store: SelectorInterface) => store);
     const [searchUserOrSport] = useSearchUserOrSportMutation();
 
     const [show, setShow] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
     const [searchValue, setSearchValue] = useState<string>("");
     const [searchSportsArray, setSearchSportsArray] = useState<any[]>([]);
+
+    const allSports = selector.getUserDetailsSlice.allSports;
+
+    const handleKeyDown = (key: string) => {
+        if (searchValue.trim() === "" || !searchValue.length) return;
+
+        if (key === "Enter" || key === "enter") {
+            const sport: string = allSports.find(
+                (item: any) =>
+                    item.name.toLowerCase() === searchValue.toLowerCase()
+            )?._id;
+
+            if (sport) {
+                navigate(`${Paths.SPORTS_COACHES}?sports=${sport}`);
+            } else {
+                navigate(`${Paths.SPORTS_COACHES}?sports=${searchValue}`);
+            }
+            setSearchSportsArray([]);
+        }
+    };
 
     const handleSearch = async (params: string) => {
         setSearchValue(params);
@@ -36,6 +61,13 @@ function SearchBar({ top }: any) {
             setLoading(false);
         } catch (error: any) {
             console.log(error);
+            openSnackbarFunction(
+                dispatch,
+                "Please enter valid search value",
+                "error"
+            );
+            setLoading(false);
+            setSearchValue("");
         }
     };
 
@@ -73,9 +105,10 @@ function SearchBar({ top }: any) {
                         borderBottomRightRadius:
                             searchSportsArray.length && show ? 0 : "8px",
                     }}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                        handleSearch(e.target.value)
-                    }
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                        handleSearch(e.target.value);
+                    }}
+                    onKeyDown={(e: any) => handleKeyDown(e.key)}
                     onClick={() => setShow(true)}
                 />
                 {loading ? <Loader minHeight="15px" /> : null}
