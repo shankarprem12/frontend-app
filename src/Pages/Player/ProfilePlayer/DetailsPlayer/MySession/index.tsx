@@ -1,8 +1,47 @@
-import PlayerMyBatch from "../../../../../Components/Card/PlayerMyBatch";
+import { useSelector } from "react-redux";
+
 import { MySessionSection } from "./style";
+import Urls from "../../../../../utils/Urls";
+import { SelectorInterface } from "../../../../..";
+
+import Loader from "../../../../../Components/Loader";
+import PlayerMyBatch from "../../../../../Components/Card/PlayerMyBatch";
+import { useGetPlayerSessionsQuery } from "../../../../../Redux/Api/api";
 
 function MySession() {
-    return <MySessionSection>Nothing to show !</MySessionSection>;
+    const selector = useSelector((store: SelectorInterface) => store);
+
+    const reqObj = {
+        url: Urls.PLAYER_SESSIONS,
+        headers: {
+            Authorization: `Bearer ${selector.authSlice.userAccessToken}`,
+        },
+    };
+    const { data, isLoading } = useGetPlayerSessionsQuery(reqObj);
+
+    return (
+        <MySessionSection>
+            {isLoading ? (
+                <Loader minHeight="40vh" />
+            ) : (
+                <>
+                    {data?.data.length ? (
+                        data?.data.map((batch: any) => (
+                            <PlayerMyBatch
+                                key={batch._id}
+                                sportName={batch?.batch.sport}
+                                venue={batch?.batch.venue}
+                                gender={batch?.batch.gender}
+                                days={Object.keys(batch?.batch.timeSlots)}
+                            />
+                        ))
+                    ) : (
+                        <p>Nothing to show !</p>
+                    )}
+                </>
+            )}
+        </MySessionSection>
+    );
 }
 
 export default MySession;

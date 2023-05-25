@@ -128,6 +128,14 @@ export const api = createApi({
             }),
         }),
 
+        getPlayerSessions: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
+
         createOrderForRazorpay: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -155,5 +163,6 @@ export const {
     useGetCoachBySportIdQuery,
     useUpdateProfilePicMutation,
     useSearchUserOrSportMutation,
+    useGetPlayerSessionsQuery,
     useCreateOrderForRazorpayMutation,
 } = api;
