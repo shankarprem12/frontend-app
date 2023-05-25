@@ -80,6 +80,9 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                         cursor: pointer;
                         object-fit: contain;
                     }
+                    > div:last-child {
+                        display: none;
+                    }
                 }
             }
 
@@ -125,7 +128,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                     }
                 }
                 @media (max-width: 465px) {
-                    width: auto;
+                    width: 100%;
                     gap: 1rem;
                     padding: 0.5rem 0;
 

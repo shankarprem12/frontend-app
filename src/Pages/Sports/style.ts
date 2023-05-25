@@ -66,7 +66,7 @@ export const SportsSection = styled.section`
         grid-template-columns: repeat(4, 1fr);
         column-gap: 1.5rem;
         row-gap: 2rem;
-        min-height: 60vh;
+        min-height: 40vh;
 
         @media (max-width:456px){
             padding: 40px 20px;

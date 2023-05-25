@@ -21,7 +21,9 @@ const CoachBriefCard = ({
     return (
         <CoachCardArticle>
             <header>
+                <div>
                 <img src={profileImage || small_default_dp} alt="coach" />
+                </div>
                 <h3>{fullName}</h3>
                 <p>
                     <img src={mapPin} alt="location" />

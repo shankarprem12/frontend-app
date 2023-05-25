@@ -8,17 +8,19 @@ export const CoachCardArticle = styled.article`
     gap: 1rem;
     border-radius: 12px;
     transition: 200ms ease;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 
     header {
         display: flex;
         flex-direction: column;
         align-items: center;
+        
 
-        > img {
+        div> img {
             margin-bottom: 16px;
-            border-radius: 100%;
+            border-radius: 50%;
             height: 10rem;
-            width: 75%;
+            width: 10rem;
             object-fit: cover;
         }
 
@@ -55,7 +57,8 @@ export const CoachCardArticle = styled.article`
     }
 
     :hover {
-        transform: scale(1.05);
+        transform: scale(1.01);
+         box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
     }
     @media (max-width:465px){
        header{
@@ -65,8 +68,10 @@ export const CoachCardArticle = styled.article`
         p,h4{
             font-size: 10px;
         }
-        >img{
-            width: 80%;
+        div>img{
+            width: 6rem;
+            height: 6rem;
+            border-radius: 50%;
         }
        }
     }
