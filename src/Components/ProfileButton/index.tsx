@@ -98,7 +98,7 @@ function ProfileButton({ top }: any) {
                 </button>
                 <button
                     onClick={() =>
-                        navigate(Paths.PROFILE + "/" + Paths.PERSONAL_DETAILS)
+                        navigate(`${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}`)
                     }
                 >
                     Edit Profile
@@ -108,11 +108,7 @@ function ProfileButton({ top }: any) {
                         id="coach-create-batch-button"
                         onClick={() =>
                             navigate(
-                                Paths.PROFILE +
-                                    "/" +
-                                    Paths.BATCHES +
-                                    "/" +
-                                    Paths.CREATE_BATCH
+                                `${Paths.PROFILE}/${Paths.BATCHES}/${Paths.CREATE_BATCH}`
                             )
                         }
                     >

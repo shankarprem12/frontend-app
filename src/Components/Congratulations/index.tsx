@@ -27,8 +27,12 @@ function Congratulations() {
     const showCongratulations = selector.modalSlice.showCongratulations;
 
     const handleClick = () => {
-        navigate(`${Paths.PROFILE}/${Paths.BATCHES}/${Paths.CREATE_BATCH}}`);
-        dispatch(setShowCongratulations(false));
+        dispatch(
+            setShowCongratulations({
+                show: false,
+                content: "",
+            })
+        );
     };
 
     const handleClose = () => {

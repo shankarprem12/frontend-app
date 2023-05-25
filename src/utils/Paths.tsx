@@ -8,7 +8,7 @@ enum Paths {
     AUTHENTICATION = "/authentication",
 
     BATCHES = "batches",
-    STUDENTS = "my-students",
+    STUDENTS = "my-players",
     MY_SESSION = "my-session",
     KYC_DETAILS = "kyc-details",
     CREATE_BATCH = "create-batch",

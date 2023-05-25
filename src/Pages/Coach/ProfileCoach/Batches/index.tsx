@@ -1,24 +1,37 @@
 import { useSelector } from "react-redux";
-import { Suspense, useEffect } from "react";
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Suspense, useEffect, useState } from "react";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import Paths from "../../../../utils/Paths";
 import { StyledBatchSection } from "./style";
 import { SelectorInterface } from "../../../..";
 import { scrollToTop } from "../../../../global";
 import Loader from "../../../../Components/Loader";
+import ProfileTabination from "../../../../Components/ProfileTabination";
 
 function Batches() {
     useEffect(() => {
         scrollToTop();
     }, []);
 
+    const navigate = useNavigate();
     const url = useLocation();
     const selector = useSelector((store: SelectorInterface) => store);
+    const [tabination, setTabination] = useState<string>(
+        `${Paths.PROFILE}/${Paths.BATCHES}`
+    );
 
     const data = selector.getUserDetailsSlice.userData;
-    const isMyBatchesPage = url.pathname === "/profile/batches";
-    const isMyStudentsPage = url.pathname === "/profile/batches/my-students";
+
+    useEffect(() => {
+        navigate(tabination);
+    }, [tabination]);
+
+    useEffect(() => {
+        if (url.pathname === `${Paths.PROFILE}/${Paths.BATCHES}`) {
+            setTabination(`${Paths.PROFILE}/${Paths.BATCHES}`);
+        }
+    }, [url.pathname]);
 
     return (
         <StyledBatchSection>
@@ -26,7 +39,7 @@ function Batches() {
                 <h1>
                     <span>Hello</span> {data?.fullName?.split(" ")[0]}
                 </h1>
-                <div>
+                {/* <div>
                     <Link
                         className={isMyBatchesPage ? "active" : ""}
                         to={Paths.PROFILE + "/" + Paths.BATCHES}
@@ -41,8 +54,15 @@ function Batches() {
                     >
                         my players
                     </Link>
-                </div>
+                </div> */}
             </header>
+            <ProfileTabination
+                link1={`${Paths.PROFILE}/${Paths.BATCHES}`}
+                link2={Paths.STUDENTS}
+                addActive1={tabination === `${Paths.PROFILE}/${Paths.BATCHES}`}
+                addActive2={tabination === Paths.STUDENTS}
+                setTabination={setTabination}
+            />
             <section>
                 <Suspense fallback={<Loader minHeight="40vh" />}>
                     <Outlet />

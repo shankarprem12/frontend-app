@@ -1,3 +1,4 @@
+import Paths from "../../utils/Paths";
 import { ProfileTabinationDiv } from "./style";
 
 function ProfileTabination({
@@ -13,13 +14,15 @@ function ProfileTabination({
                 className={addActive1 ? "active" : ""}
                 onClick={() => setTabination(link1)}
             >
-                {link1}
+                {link1 === `${Paths.PROFILE}/${Paths.BATCHES}`
+                    ? "My Batches"
+                    : link1}
             </p>
             <p
                 className={addActive2 ? "active" : ""}
                 onClick={() => setTabination(link2)}
             >
-                {link2}
+                {link2 === Paths.STUDENTS ? "My Players" : link2}
             </p>
         </ProfileTabinationDiv>
     );

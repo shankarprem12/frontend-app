@@ -3,8 +3,9 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 
-import Urls from "../../../../../utils/Urls";
 import { KycDetailsSection } from "./style";
+import Urls from "../../../../../utils/Urls";
+import Paths from "../../../../../utils/Paths";
 import { SelectorInterface } from "../../../../..";
 import { KycCoachInterface } from "./KycDetailsCoach";
 import { useUpdateCoachKycMutation } from "../../../../../Redux/Api/api";
@@ -18,7 +19,6 @@ import ButtonCustom from "../../../../../Components/ButtonCustom";
 import InputWithTypeFile from "../../../../../Components/InputWithTypeFile";
 import InputSelectOption from "../../../../../Components/InputSelectOption";
 import InputTextAndEmail from "../../../../../Components/InputTextAndEmail";
-import Paths from "../../../../../utils/Paths";
 
 function KycDetailsCoach() {
     const navigate = useNavigate();
@@ -48,6 +48,7 @@ function KycDetailsCoach() {
     };
 
     const {
+        watch,
         trigger,
         register,
         clearErrors,
@@ -55,12 +56,25 @@ function KycDetailsCoach() {
         formState: { errors },
     } = useForm<KycCoachInterface>({ defaultValues, mode: "onChange" });
 
+    const [updateCoachKyc] = useUpdateCoachKycMutation();
+    const isErrorExist = Object.keys(errors).length >= 1;
+
+    const upiId = watch("upiId");
+    const bankName = watch("bankName");
+    const ifscCode = watch("ifscCode");
+    const accountNumber = watch("accountNumber");
+
     useEffect(() => {
         if (userAccessToken) trigger();
     }, []);
 
-    const [updateCoachKyc] = useUpdateCoachKycMutation();
-    const isErrorExist = Object.keys(errors).length >= 1;
+    useEffect(() => {
+        if (upiId) clearErrors(["bankName", "ifscCode", "accountNumber"]);
+        else trigger(["bankName", "ifscCode", "accountNumber"]);
+
+        if (bankName || ifscCode || accountNumber) clearErrors("upiId");
+        else trigger("upiId");
+    }, [upiId, bankName, ifscCode, accountNumber]);
 
     const onSubmit = async (data: KycCoachInterface) => {
         setLoading(true);
@@ -72,6 +86,14 @@ function KycDetailsCoach() {
         if (userData?.idProofUrls?.length && !data.idProofs?.length) {
             delete rawData["idProofType"];
             delete rawData["idProofs"];
+        }
+        if (!bankName && !ifscCode && !accountNumber) {
+            delete rawData["bankName"];
+            delete rawData["ifscCode"];
+            delete rawData["accountNumber"];
+        }
+        if (!upiId) {
+            delete rawData["upiId"];
         }
         const finalFormData = convertObjectToFormData(rawData);
         const reqObject = {
@@ -111,7 +133,7 @@ function KycDetailsCoach() {
                     onSubmit(data)
                 )}
             >
-                {/****** ID PROOF: AADHAR, PAN, DRIVING LICENSE ******/}
+                {/****** ID PROOF: AADHAAR, PAN, DRIVING LICENSE ******/}
                 <div>
                     <div className="label_bolder">
                         <p>ID Proof</p>
@@ -164,7 +186,7 @@ function KycDetailsCoach() {
                         </p>
                     ) : null}
                 </div>
-                {/****** ID PROOF: AADHAR, PAN, DRIVING LICENSE ENDS ******/}
+                {/****** ID PROOF: AADHAAR, PAN, DRIVING LICENSE ENDS ******/}
 
                 {/****** PAN CARD ******/}
                 <InputWithTypeFile
@@ -180,7 +202,7 @@ function KycDetailsCoach() {
                 />
                 {/****** PAN CARD ENDS ******/}
 
-                <div className="label_bolder">
+                <div className="label_bolder bank_details_br">
                     <p>Bank Details</p> <span className="straight_line"></span>
                 </div>
 
@@ -188,6 +210,7 @@ function KycDetailsCoach() {
                 <InputSelectOption
                     label="Bank Name"
                     register={register}
+                    isRequired={!upiId}
                     registerWith="bankName"
                     errorMsg="* Please select your Bank"
                     array={bankNames}
@@ -198,6 +221,7 @@ function KycDetailsCoach() {
                 {/****** ACCOUNT NUMBER ENDS ******/}
                 <InputTextAndEmail
                     register={register}
+                    isRequired={!upiId}
                     errors={errors.accountNumber?.message || ""}
                     label="Account Number"
                     id="accountNumber"
@@ -209,6 +233,7 @@ function KycDetailsCoach() {
                 {/****** IFSC CODE ******/}
                 <InputTextAndEmail
                     register={register}
+                    isRequired={!upiId}
                     errors={errors.ifscCode?.message || ""}
                     label="IFSC Code"
                     id="ifscCode"
@@ -222,6 +247,7 @@ function KycDetailsCoach() {
                 {/****** UPI ID ******/}
                 <InputTextAndEmail
                     register={register}
+                    isRequired={!bankName || !ifscCode || !accountNumber}
                     errors={errors.upiId?.message || ""}
                     label="UPI ID"
                     id="upiId"
