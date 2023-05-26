@@ -100,6 +100,22 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
                 }
             }
         }
+        @media (max-width: 465px) {
+            padding: 10rem 2rem 0rem 2rem;
+            > div:first-child {
+                > img {
+                    height: 4rem;
+                    width: 6rem;
+                }
+            }
+            > div:nth-child(2) {
+            h1 {
+                font-size: 10px;
+            }
+            p{
+                font-size:8px;
+            }
+        }
     }
 `;
 
