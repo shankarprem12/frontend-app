@@ -37,7 +37,7 @@ function Batches() {
         <StyledBatchSection>
             <header>
                 <h1>
-                    <span>Hello</span> {data?.fullName?.split(" ")[0]}
+                    <span>hello</span> {data?.fullName?.split(" ")[0]}
                 </h1>
                 {/* <div>
                     <Link

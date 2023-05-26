@@ -38,10 +38,11 @@ export const StyledBatchSection = styled.section`
         } */
 
         h1 {
-            font-size: 4rem;
+            font-size: 3.5rem;
             color: white;
             font-weight: var(--font600);
             margin-top: 1rem;
+            text-transform: capitalize;
 
             span {
                 color: var(--color-primary);
