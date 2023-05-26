@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ClickAwayListener } from "@mui/material";
 
 import { MyStudentsDiv, SortingDiv } from "./style";
 import up_arrow_sort from "../../../../../Assets/up_arrow_sort.svg";
@@ -16,10 +17,20 @@ function MyStudents() {
                             <th className="sort_button_th">
                                 <button
                                     onClick={() => setShowSort((prev) => !prev)}
+                                    style={{
+                                        background: showSort
+                                            ? "var(--color-button-hover)"
+                                            : "",
+                                        color: showSort ? "black" : "",
+                                    }}
                                 >
                                     Player Name
                                 </button>
-                                {showSort && <SortingComponent />}
+                                {showSort && (
+                                    <SortingComponent
+                                        setShowSort={setShowSort}
+                                    />
+                                )}
                             </th>
                             <th>Batch Name</th>
                             <th>Joining Date</th>
@@ -53,17 +64,19 @@ function MyStudents() {
 
 export default MyStudents;
 
-export function SortingComponent() {
+export function SortingComponent({ setShowSort }: any) {
     return (
-        <SortingDiv>
-            <button>
-                <img src={up_arrow_sort} alt="sort ascending" />
-                Sort By Name - Ascending
-            </button>
-            <button>
-                <img src={up_arrow_sort} alt="sort ascending" />
-                Sort By Name - Descending
-            </button>
-        </SortingDiv>
+        <ClickAwayListener onClickAway={() => setShowSort(false)}>
+            <SortingDiv>
+                <button>
+                    <img src={up_arrow_sort} alt="sort ascending" />
+                    Sort By Name - Ascending
+                </button>
+                <button>
+                    <img src={up_arrow_sort} alt="sort ascending" />
+                    Sort By Name - Descending
+                </button>
+            </SortingDiv>
+        </ClickAwayListener>
     );
 }

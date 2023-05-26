@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import sort_arrow_down from "../../../../../Assets/sort_arrow_down.svg";
+import sort_arrow from "../../../../../Assets/sort_arrow.svg";
 
 export const MyStudentsDiv = styled.div`
     padding: 20px;
@@ -28,16 +28,16 @@ export const MyStudentsDiv = styled.div`
                         transition: 100ms ease all;
 
                         &:hover {
-                            background-color: rgb(240, 240, 240);
+                            background-color: rgb(249 249 249);
                             color: black;
                         }
 
                         &::after {
                             content: "";
                             position: absolute;
-                            background: url(${sort_arrow_down}) no-repeat center;
+                            background: url(${sort_arrow}) no-repeat center;
                             width: 8px;
-                            height: 8px;
+                            height: 20px;
                             top: 50%;
                             right: 9px;
                             transform: translateY(-50%);
@@ -91,7 +91,7 @@ export const MyStudentsDiv = styled.div`
                 }
 
                 :hover {
-                    background: rgb(240, 240, 240);
+                    background: var(--color-button-hover);
                 }
             }
         }
@@ -135,7 +135,7 @@ export const SortingDiv = styled.div`
         }
 
         :hover {
-            background-color: rgb(240, 240, 240);
+            background-color: var(--color-button-hover);
         }
     }
 `;

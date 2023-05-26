@@ -3,7 +3,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
 * {
     margin: 0;
     padding: 0;
@@ -49,6 +48,7 @@ html {
     --color-file-button-bg: #f4f9fa;
     --color-profile-header: #676767;
     --color-batch-unactive-link: #303030;
+    --color-button-hover: rgb(240, 240, 240);
     --hr-border: rgba(0, 0, 0, 0.1);
 
     --color-payment-paid: #1ebb54;
@@ -73,7 +73,7 @@ html {
     --padding-top-right-left: 100px 60px;
     --all-hero-height: 20.5rem;
 
-    --mobile-media:768px;
+    --mobile-media: 768px;
 }
 
 ::-webkit-scrollbar {
@@ -104,7 +104,7 @@ label {
 }
 
 /* OTP INPUT LIBRARY */
-.otp-input-class-container>input:focus {
+.otp-input-class-container > input:focus {
     border: 1px solid var(--color-primary) !important;
 }
 

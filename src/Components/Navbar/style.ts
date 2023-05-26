@@ -90,6 +90,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 width: 35%;
                 display: flex;
                 align-items: center;
+                justify-content: flex-end;
                 gap: 0.5rem;
 
                 > div:first-child {

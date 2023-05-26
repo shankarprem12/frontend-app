@@ -39,20 +39,20 @@ function Sports() {
                 <p>
                     <span onClick={() => navigate("/")}>Home</span>
                     <span>&gt;</span>
-                    <span>{sportsName ? sportsName : sportsId} coaches</span>
+                    <span>{sportsName || sportsId} coaches</span>
                 </p>
-                <h1>{sportsName ? sportsName : sportsId} coaches</h1>
+                <h1>{sportsName || sportsId} coaches</h1>
                 <h2>
                     Results for {allCoachesArray?.length}
                     {SPACE_BAR}
-                    {sportsName ? sportsName : sportsId} coaches
+                    {sportsName || sportsId} coaches
                 </h2>
             </header>
 
             <section>
                 {isLoading ? (
                     <Loader minHeight="30vh" width="85vw" />
-                ) : allCoachesArray && allCoachesArray.length ? (
+                ) : allCoachesArray?.length ? (
                     allCoachesArray.map((coach: any) => {
                         return (
                             <CoachBriefCard
