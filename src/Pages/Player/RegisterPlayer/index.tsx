@@ -124,6 +124,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
 
                         {/****** NAME, DOB ******/}
                         <InputTextAndEmail
+                            isRequired={true}
                             register={register}
                             errors={errors.fullName?.message || ""}
                             label="Full Name"
@@ -132,6 +133,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                             type="text"
                         />
                         <InputTextAndEmail
+                            isRequired={true}
                             register={register}
                             errors={
                                 customFieldError
@@ -175,6 +177,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
 
                         {/****** E-MAIL ******/}
                         <InputTextAndEmail
+                            isRequired={true}
                             register={register}
                             errors={errors.email?.message || ""}
                             label="Email"

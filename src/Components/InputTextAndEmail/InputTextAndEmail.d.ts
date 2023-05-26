@@ -6,7 +6,7 @@ export interface InputTextAndEmailInterface {
     errorMsg: string;
     className?: string;
     textLength?: number;
-    isRequired?: boolean;
+    isRequired: boolean;
     placeholder?: string;
     register: UseFormRegister<TFieldValues>;
 }

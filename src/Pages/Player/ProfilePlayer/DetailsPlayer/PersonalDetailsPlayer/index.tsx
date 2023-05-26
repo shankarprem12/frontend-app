@@ -156,6 +156,7 @@ function PersonalDetailsPlayer() {
             >
                 {/****** FULL NAME ******/}
                 <InputTextAndEmail
+                    isRequired={true}
                     register={register}
                     errors={errors.fullName?.message || ""}
                     label="Full Name"
@@ -167,6 +168,7 @@ function PersonalDetailsPlayer() {
 
                 {/****** DOB ******/}
                 <InputTextAndEmail
+                    isRequired={true}
                     register={register}
                     errors={
                         customFieldError
@@ -209,6 +211,7 @@ function PersonalDetailsPlayer() {
 
                 {/****** EMAIL ******/}
                 <InputTextAndEmail
+                    isRequired={true}
                     register={register}
                     errors={errors.email?.message || ""}
                     label="Email"
@@ -272,6 +275,7 @@ function PersonalDetailsPlayer() {
 
                 {/****** GOALS ******/}
                 <InputTextAndEmail
+                    isRequired={true}
                     register={register}
                     errors={errors.goals?.message || ""}
                     label="GOALS"
@@ -349,6 +353,7 @@ function PersonalDetailsPlayer() {
 
                 {injuries === VALUE_IS_YES ? (
                     <InputTextAndEmail
+                        isRequired={true}
                         register={register}
                         errors={errors.injuriesDescription?.message || ""}
                         label="What are your Past Injury / Injuries?"
@@ -428,6 +433,7 @@ function PersonalDetailsPlayer() {
 
                 {healthIssues === VALUE_IS_YES ? (
                     <InputTextAndEmail
+                        isRequired={true}
                         register={register}
                         errors={errors.healthIssuesDescription?.message || ""}
                         label="Briefly describe your health issues"

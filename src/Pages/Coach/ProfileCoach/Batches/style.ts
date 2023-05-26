@@ -7,9 +7,6 @@ export const StyledBatchSection = styled.section`
         padding: var(--padding-top-right-left) 0;
         background: url(${batchesHero}) center bottom no-repeat black;
         background-size: cover;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
 
         /* > div {
             display: flex;
@@ -41,8 +38,11 @@ export const StyledBatchSection = styled.section`
         } */
 
         h1 {
-            font-size: 3rem;
+            font-size: 3.5rem;
             color: white;
+            font-weight: var(--font600);
+            margin-top: 1rem;
+            text-transform: capitalize;
 
             span {
                 color: var(--color-primary);

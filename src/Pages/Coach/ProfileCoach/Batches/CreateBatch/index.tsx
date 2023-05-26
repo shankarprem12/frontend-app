@@ -96,9 +96,8 @@ function CreateBatch() {
         watch,
         reset,
         register,
-        formState,
         handleSubmit,
-        formState: { errors },
+        formState: { errors, isSubmitting, isDirty, isValid },
     } = useForm<CreateBatchInterface>({ defaultValues });
 
     // ASK USER FOR CONFIRMATION BEFORE PAGE RELOAD IF ANY FIELD IS FILLED
@@ -263,6 +262,7 @@ function CreateBatch() {
                 {/******* BATCH NAME ***** div:first-child *******/}
                 <InputTextAndEmail
                     register={register}
+                    isRequired={true}
                     errors={errors.batchName?.message || ""}
                     label="Batch Name"
                     id="batchName"
@@ -308,6 +308,7 @@ function CreateBatch() {
                 {/******* BATCH STRENGTH *******/}
                 <div className="batch_sports">
                     <InputTextAndEmail
+                        isRequired={true}
                         register={register}
                         errors={errors.batchStrength?.message || ""}
                         label="Batch Strength"
@@ -365,6 +366,7 @@ function CreateBatch() {
                 <div className="coach_batch_fees">
                     <label>Fees</label>
                     <InputTextAndEmail
+                        isRequired={true}
                         register={register}
                         errors={errors.monthlyFee?.message || ""}
                         label="monthly"
@@ -373,6 +375,7 @@ function CreateBatch() {
                         type="number"
                     />
                     <InputTextAndEmail
+                        isRequired={true}
                         register={register}
                         errors={errors.quaterlyFee?.message || ""}
                         label="quarterly"
@@ -381,6 +384,7 @@ function CreateBatch() {
                         type="number"
                     />
                     <InputTextAndEmail
+                        isRequired={true}
                         register={register}
                         errors={errors.halfYearlyFee?.message || ""}
                         label="half yearly"
@@ -406,7 +410,7 @@ function CreateBatch() {
                         type="submit"
                         name="continue"
                         padding="8px 3rem"
-                        disabled={loading || !formState.isValid}
+                        disabled={loading || !isDirty || !isValid}
                         isLoading={loading}
                         applyWidth={false}
                         fontSize="14px"

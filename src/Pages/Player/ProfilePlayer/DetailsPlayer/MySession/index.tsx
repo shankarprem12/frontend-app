@@ -26,15 +26,17 @@ function MySession() {
             ) : (
                 <>
                     {data?.data.length ? (
-                        data?.data.map((batch: any) => (
-                            <PlayerMyBatch
-                                key={batch._id}
-                                sportName={batch?.batch.sport}
-                                venue={batch?.batch.venue}
-                                gender={batch?.batch.gender}
-                                days={Object.keys(batch?.batch.timeSlots)}
-                            />
-                        ))
+                        data?.data.map((batch: any) => {
+                            return (
+                                <PlayerMyBatch
+                                    key={batch._id}
+                                    sportName={batch?.batch.sport.name}
+                                    venue={batch?.batch.venue.title}
+                                    gender={batch?.batch.gender}
+                                    days={Object.keys(batch?.batch.timeSlots)}
+                                />
+                            );
+                        })
                     ) : (
                         <p>Nothing to show !</p>
                     )}

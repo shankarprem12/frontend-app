@@ -254,6 +254,7 @@ function CoachRegisterForm({
                 type="text"
             />
             <InputTextAndEmail
+                isRequired={true}
                 register={register}
                 errors={
                     customFieldError
@@ -297,6 +298,7 @@ function CoachRegisterForm({
 
             {/****** E-MAIL ******/}
             <InputTextAndEmail
+                isRequired={true}
                 register={register}
                 errors={errors.email?.message || ""}
                 label="Email ID"
@@ -361,6 +363,7 @@ function CoachRegisterForm({
             ) : (
                 // ****** EXPERIENCE ******
                 <InputTextAndEmail
+                    isRequired={true}
                     register={register}
                     errors={errors.experience?.message || ""}
                     label="Experience"

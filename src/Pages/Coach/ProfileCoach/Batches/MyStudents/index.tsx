@@ -1,18 +1,32 @@
-import { MyStudentsDiv } from "./style";
+import { useState } from "react";
+
+import { MyStudentsDiv, SortingDiv } from "./style";
+import up_arrow_sort from "../../../../../Assets/up_arrow_sort.svg";
 import studentTableDp from "../../../../../Assets/studentTableDp.svg";
 
 function MyStudents() {
+    const [showSort, setShowSort] = useState<boolean>(false);
+
     return (
         <>
             <MyStudentsDiv>
                 <table>
                     <thead>
                         <tr>
-                            <th>Player Name</th>
+                            <th className="sort_button_th">
+                                <button
+                                    onClick={() => setShowSort((prev) => !prev)}
+                                >
+                                    Player Name
+                                </button>
+                                {showSort && <SortingComponent />}
+                            </th>
                             <th>Batch Name</th>
                             <th>Joining Date</th>
                             <th>Plan Type</th>
-                            <th>Status</th>
+                            <th className="sort_button_th">
+                                <button>Status</button>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
@@ -38,3 +52,18 @@ function MyStudents() {
 }
 
 export default MyStudents;
+
+export function SortingComponent() {
+    return (
+        <SortingDiv>
+            <button>
+                <img src={up_arrow_sort} alt="sort ascending" />
+                Sort By Name - Ascending
+            </button>
+            <button>
+                <img src={up_arrow_sort} alt="sort ascending" />
+                Sort By Name - Descending
+            </button>
+        </SortingDiv>
+    );
+}
