@@ -6,7 +6,11 @@ export const ProfileTabinationDiv = styled.div`
     padding: 0 60px 0;
     gap: 20px;
 
+    @media (max-width:465px){
+        padding: 0 30px 0;
+    }
     p {
+        font-size: 12px;
         text-transform: capitalize;
         color: var(--color-dark-dull);
         padding: 20px 10px 10px;

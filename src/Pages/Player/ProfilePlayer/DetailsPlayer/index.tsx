@@ -219,22 +219,8 @@ function DetailsPlayer() {
                                             navigate(Paths.PERSONAL_DETAILS)
                                         }
                                     />
-                                </>
-                            )}
-                        </ProfileProgressDiv>
-                    )}
-
-                    {pathIsProfileDetails && (
-                        <CompleteProfileDiv>
-                            <NavLink replace to={Paths.PERSONAL_DETAILS}>
-                                personal details
-                            </NavLink>
-                        </CompleteProfileDiv>
-                    )}
-                </div>
-
-                <div className="hidden md:block">
-                    <label
+                                                 <div className="hidden md:block">
+                    <label className="md:col-start-4 md:col-end-6 "
                         htmlFor="update-banner"
                         style={{ cursor: isLoading ? "default" : "pointer" }}
                     >
@@ -259,6 +245,20 @@ function DetailsPlayer() {
                         onChange={(e) => handleChangeBanner(e, "banner")}
                     />
                 </div>
+                                </>
+                            )}
+                        </ProfileProgressDiv>
+                    )}
+
+                    {pathIsProfileDetails && (
+                        <CompleteProfileDiv>
+                            <NavLink replace to={Paths.PERSONAL_DETAILS}>
+                                personal details
+                            </NavLink>
+                        </CompleteProfileDiv>
+                    )}
+                </div>
+
             </header>
 
             {pathIsProfileDetails ? null : (

@@ -65,10 +65,12 @@ export const WelcomeSection = styled.section`
                     border-radius: 100%;
 
                     &[alt="coach"] {
+                        padding:1rem;
                         width: 6rem;
                     }
                     &[alt="player"] {
                         width: 6rem;
+                        padding: 1rem;
                     }
                 }
 

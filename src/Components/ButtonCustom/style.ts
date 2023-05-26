@@ -17,7 +17,7 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
     display: ${({ hasImage }) => (hasImage ? "flex" : "")};
     gap: 6px;
     align-items: center;
-    width: 10rem;
+    width: 100%;
     margin: 0 auto;
 
     span {
@@ -30,8 +30,9 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
         }
     }
     @media (max-width: 465px) {
-        width: auto;
+        width: 70%;
         font-size: 10px;
-        padding: 10px 25px;
+        padding: 10px 5px;
+        margin: 0 auto;
     }
 `;

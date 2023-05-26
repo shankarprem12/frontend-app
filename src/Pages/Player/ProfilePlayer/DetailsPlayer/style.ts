@@ -117,12 +117,13 @@ export const ProfilePlayerDiv = styled.div<any>`
 `;
 
 export const ProfileProgressDiv = styled.div<any>`
-    display: flex;
+    display: grid;
+    grid-template-columns:repeat(5,1fr);
     gap: 1.5rem;
 
     div.profile-progress-value {
         position: relative;
-        width: 40%;
+        width: 100%;
 
         p {
             position: absolute;
@@ -155,6 +156,9 @@ export const ProfileProgressDiv = styled.div<any>`
         @media (max-width: 465px) {
             width: 60%;
         }
+    }
+    @media (max-width:465px){
+        display: flex;
     }
 `;
 
