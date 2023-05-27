@@ -66,7 +66,7 @@ export const CoachCardArticle = styled.article`
             font-size: 12px;
         }
         p,h4{
-            font-size: 10px;
+            font-size: 9px;
         }
         div>img{
             width: 6rem;

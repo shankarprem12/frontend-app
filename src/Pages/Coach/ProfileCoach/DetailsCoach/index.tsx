@@ -8,6 +8,7 @@ import {
     ProfileCoachDiv,
     ProfileProgressDiv,
 } from "./style";
+import Urls from "../../../../utils/Urls";
 import Paths from "../../../../utils/Paths";
 import { SelectorInterface } from "../../../..";
 import Loader from "../../../../Components/Loader";
@@ -18,11 +19,11 @@ import verify from "../../../../Assets/verify.svg";
 import coachProfilePic from "../../../../Assets/coachProfilePic.svg";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
 import {
+    ACCEPT_IMAGE_TYPE,
     convertObjectToFormData,
     openSnackbarFunction,
 } from "../../../../global";
 import { useUpdateProfilePicMutation } from "../../../../Redux/Api/api";
-import Urls from "../../../../utils/Urls";
 
 function DetailsCoach() {
     const navigate = useNavigate();
@@ -163,7 +164,7 @@ function DetailsCoach() {
                     <input
                         type="file"
                         id="update-dp"
-                        accept="image/png, image/jpeg"
+                        accept={ACCEPT_IMAGE_TYPE}
                         disabled={isLoading}
                         style={{ display: "none" }}
                         onChange={(e) => handleChangeDp(e, "profile")}
@@ -245,7 +246,7 @@ function DetailsCoach() {
                     <input
                         type="file"
                         id="update-banner"
-                        accept="image/png, image/jpeg"
+                        accept={ACCEPT_IMAGE_TYPE}
                         disabled={isLoading}
                         style={{ display: "none" }}
                         onChange={(e) => handleChangeBanner(e, "banner")}

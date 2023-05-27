@@ -19,6 +19,8 @@ export const ProfilePlayerDiv = styled.div<any>`
 
         @media (max-width: 465px) {
             padding: 0 1.5rem;
+            display: flex;
+            justify-content: flex-start;
         }
         > div:first-child {
             position: relative;
@@ -52,6 +54,13 @@ export const ProfilePlayerDiv = styled.div<any>`
 
                 img {
                     width: 100%;
+                }
+            }
+
+            @media (max-width: 465px) {
+                width: 40%;
+                > img {
+                    height: 8rem;
                 }
             }
         }
@@ -118,7 +127,7 @@ export const ProfilePlayerDiv = styled.div<any>`
 
 export const ProfileProgressDiv = styled.div<any>`
     display: grid;
-    grid-template-columns:repeat(5,1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 1.5rem;
 
     div.profile-progress-value {
@@ -157,7 +166,7 @@ export const ProfileProgressDiv = styled.div<any>`
             width: 60%;
         }
     }
-    @media (max-width:465px){
+    @media (max-width: 465px) {
         display: flex;
     }
 `;

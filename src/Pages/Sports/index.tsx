@@ -6,9 +6,11 @@ import Urls from "../../utils/Urls";
 import { SportsSection } from "./style";
 import { SelectorInterface } from "../..";
 import { SPACE_BAR, scrollToTop } from "../../global";
-import Loader from "../../Components/Loader";
-import CoachBriefCard from "../../Components/Card/CoachBriefCard";
 import { useGetCoachBySportIdQuery } from "../../Redux/Api/api";
+
+import Loader from "../../Components/Loader";
+import NothingToShow from "../../Components/NothingToShow";
+import CoachBriefCard from "../../Components/Card/CoachBriefCard";
 
 function Sports() {
     useEffect(() => {
@@ -71,7 +73,7 @@ function Sports() {
                         );
                     })
                 ) : (
-                    <p>Nothing to show</p>
+                    <NothingToShow sport={sportsName || sportsId} />
                 )}
             </section>
         </SportsSection>

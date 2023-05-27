@@ -179,6 +179,7 @@ export const CreateBatchStyledSection = styled.section`
             button[type="submit"] {
                 width: 100px;
                 text-transform: uppercase;
+                margin: initial;
 
                 .MuiCircularProgress-indeterminate {
                     width: 1.4rem !important;

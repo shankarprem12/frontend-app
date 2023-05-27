@@ -171,8 +171,8 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                                     </p>
                                 )}
                                 <p>
-                                    By clicking on Activate Now, you are
-                                    agreeing to our {SPACE_BAR}
+                                    By clicking on Continue, you are agreeing to
+                                    our {SPACE_BAR}
                                     <a href="#">Terms & Conditions</a>
                                     <span> and </span>
                                     <a href="#">Privacy Policy.</a>

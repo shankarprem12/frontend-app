@@ -43,17 +43,17 @@ export const SportsSection = styled.section`
             font-weight: var(--font500);
         }
 
-        @media (max-width:465px){
+        @media (max-width: 465px) {
             padding: 30px 50px;
-            p{
+            p {
                 font-size: 10px;
                 margin-bottom: 2rem;
             }
-            h1{
+            h1 {
                 font-size: 18px;
                 padding-bottom: 1rem;
             }
-            h2{
+            h2 {
                 font-size: 12px;
             }
         }
@@ -62,13 +62,14 @@ export const SportsSection = styled.section`
     > section {
         padding: 40px 60px;
         background-color: var(--color-third);
+        position: relative;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         column-gap: 1.5rem;
         row-gap: 2rem;
-        min-height: 40vh;
+        min-height: 75vh;
 
-        @media (max-width:456px){
+        @media (max-width: 456px) {
             padding: 40px 20px;
             display: grid;
             grid-template-columns: repeat(2, 1fr);

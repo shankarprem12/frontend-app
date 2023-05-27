@@ -34,7 +34,7 @@ function Batches() {
     }, [url.pathname]);
 
     return (
-        <StyledBatchSection>
+        <StyledBatchSection backgroundImage={data?.bannerImageUrl}>
             <header>
                 <h1>
                     <span>hello</span> {data?.fullName?.split(" ")[0]}

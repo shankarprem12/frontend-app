@@ -112,7 +112,7 @@ export const PlayerBatchArticle = styled.article<any>`
         padding: 15px;
         header {
             h3 {
-                font-size: 12px;
+                font-size: 14px;
             }
             p {
                 &:nth-child(2) {
@@ -137,16 +137,17 @@ export const PlayerBatchArticle = styled.article<any>`
                 }
             }
             > button {
-            position: relative;
-            background: white;
-            color: var(--color-primary);
-            cursor: pointer;
-            z-index: 1;
-            width: calc(100% - 3rem);
-            height: 1.75rem;
-            margin: 1rem auto 0.5rem;
-            font-weight: var(--font400);
-        }
+                position: relative;
+                background: white;
+                color: var(--color-primary);
+                cursor: pointer;
+                z-index: 1;
+                width: calc(100% - 3rem);
+                height: 1.75rem;
+                margin: 1rem auto 0.5rem;
+                font-weight: var(--font400);
+                font-size: 12px;
+            }
         }
     }
 `;

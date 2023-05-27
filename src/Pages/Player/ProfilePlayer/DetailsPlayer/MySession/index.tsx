@@ -22,7 +22,7 @@ function MySession() {
     return (
         <MySessionSection>
             {isLoading ? (
-                <Loader minHeight="40vh" />
+                <Loader minHeight="40vh" width="85vw" />
             ) : (
                 <>
                     {data?.data.length ? (

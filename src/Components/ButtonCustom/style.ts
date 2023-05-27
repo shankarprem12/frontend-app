@@ -29,10 +29,10 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
             width: 0.9rem;
         }
     }
-    @media (max-width: 465px) {
+    /* @media (max-width: 465px) {
         width: 70%;
         font-size: 10px;
         padding: 10px 5px;
         margin: 0 auto;
-    }
+    } */
 `;

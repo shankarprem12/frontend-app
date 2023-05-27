@@ -1,47 +1,22 @@
 import styled from "styled-components";
-import batchesHero from "../../../../Assets/batchesHero.webp";
 
-export const StyledBatchSection = styled.section`
+export const StyledBatchSection = styled.section<any>`
     > header {
-        height: var(--all-hero-height);
+        width: 100%;
         padding: var(--padding-top-right-left) 0;
-        background: url(${batchesHero}) center bottom no-repeat black;
+        background: ${({ backgroundImage }) =>
+            backgroundImage
+                ? `linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000000 100%), url(${backgroundImage})`
+                : "linear-gradient(to bottom,var(--color-profile-header),black)"};
         background-size: cover;
-
-        /* > div {
-            display: flex;
-            z-index: 2;
-            margin-bottom: -2px;
-
-            a {
-                color: var(--color-dull);
-                text-transform: capitalize;
-                font-size: 18px;
-                border: 2px solid transparent;
-                border-bottom: 2px solid white;
-                padding: 7px 30px;
-                border-top-left-radius: 1.5rem;
-                border-top-right-radius: 1.5rem;
-                background: var(--color-batch-unactive-link);
-                
-                :first-child {
-                    margin-right: -12px;
-                }
-                
-                &.active {
-                    z-index: 1;
-                    color: white;
-                    border: 2px solid white;
-                    background: var(--color-primary);
-                }
-            }
-        } */
+        background-position: center;
+        background-repeat: no-repeat;
 
         h1 {
             font-size: 3.5rem;
             color: white;
             font-weight: var(--font600);
-            margin-top: 1rem;
+            height: 9rem;
             text-transform: capitalize;
 
             span {

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
 import Urls from "../../../utils/Urls";
@@ -10,11 +11,12 @@ import {
     openSnackbarFunction,
     scrollToTop,
 } from "../../../global";
+import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
 import { useCreateOrderForRazorpayMutation } from "../../../Redux/Api/api";
 
 import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
-import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
+import Paths from "../../../utils/Paths";
 
 function BatchDetails({ batchObject }: any) {
     useEffect(() => {
@@ -44,6 +46,7 @@ function BatchDetails({ batchObject }: any) {
     };
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
     const userAccessToken = selector.authSlice.userAccessToken;
     const userData = selector.getUserDetailsSlice.userData;
@@ -98,6 +101,7 @@ function BatchDetails({ batchObject }: any) {
                             content: BATCH_ENROL_MESSAGE,
                         })
                     );
+                    navigate(Paths.PROFILE);
                 }
             },
             prefill: {

@@ -45,11 +45,15 @@ function Navbar() {
             <Container>
                 <nav>
                     <div>
-                        <div className="burger-menu">
-                            <div></div>
-                            <div></div>
-                            <div></div>
-                        </div>
+                        {!welcomePage &&
+                            !registrationPage &&
+                            !authenticationPage && (
+                                <div className="burger-menu">
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                            )}
                         <img
                             alt="logo"
                             className="mr-1 md:mr-8"
@@ -81,19 +85,12 @@ function Navbar() {
                         <div className="flex md:inline-flex items-center gap-6 text-white">
                             <div>
                                 {!userAccessToken ? (
-                                    <>
-                                        <Link
-                                            className="hidden md:block"
-                                            to={Paths.ABOUT_US}
-                                        >
-                                            About us
-                                        </Link>
-                                        <img
-                                            className=" block md:hidden"
-                                            src={searchMobo}
-                                            alt="search"
-                                        />
-                                    </>
+                                    <Link
+                                        className="hidden md:block"
+                                        to={Paths.ABOUT_US}
+                                    >
+                                        About us
+                                    </Link>
                                 ) : homePage ? (
                                     <Link
                                         className="hidden md:block"
@@ -102,10 +99,10 @@ function Navbar() {
                                         About us
                                     </Link>
                                 ) : null}
+                                <div className="block md:hidden">
+                                    <img src={searchMobo} alt="search_icon" />
+                                </div>
                             </div>
-                            {/* <div className="block md:hidden">
-                                <img src={searchMobo} alt="" />
-                            </div> */}
                             {userAccessToken ? (
                                 <ProfileButton top={top} />
                             ) : (
