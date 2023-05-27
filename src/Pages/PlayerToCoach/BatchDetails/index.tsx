@@ -17,6 +17,8 @@ import { useCreateOrderForRazorpayMutation } from "../../../Redux/Api/api";
 import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
 import Paths from "../../../utils/Paths";
+import { setUserTabination } from "../../../Redux/Slices/GetUserDetails";
+import { MY_SESSION } from "../../../global";
 
 function BatchDetails({ batchObject }: any) {
     useEffect(() => {
@@ -101,6 +103,7 @@ function BatchDetails({ batchObject }: any) {
                             content: BATCH_ENROL_MESSAGE,
                         })
                     );
+                    dispatch(setUserTabination(MY_SESSION));
                     navigate(Paths.PROFILE);
                 }
             },

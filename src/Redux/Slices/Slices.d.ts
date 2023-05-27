@@ -26,6 +26,7 @@ export interface SelectOptionInterface {
 export interface GetUserDetailsInterface {
     userData: any;
     allSports: any[];
+    userTabination: string;
 }
 
 export interface ModalSliceInterface {

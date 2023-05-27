@@ -16,6 +16,8 @@ import DetailsHomePlayer from "./DetailsHomePlayer";
 import { useUpdateProfilePicMutation } from "../../../../Redux/Api/api";
 
 import {
+    MY_SESSION,
+    PROFILE,
     convertObjectToFormData,
     openSnackbarFunction,
 } from "../../../../global";
@@ -27,6 +29,7 @@ import Loader from "../../../../Components/Loader";
 import TooltipCustom from "../../../../Components/Tooltip";
 import ButtonCustom from "../../../../Components/ButtonCustom";
 import ProfileTabination from "../../../../Components/ProfileTabination";
+import { setUserTabination } from "../../../../Redux/Slices/GetUserDetails";
 
 function DetailsPlayer() {
     const navigate = useNavigate();
@@ -37,7 +40,7 @@ function DetailsPlayer() {
     const [updateProfilePic, { isLoading }] = useUpdateProfilePicMutation();
 
     const [type, setType] = useState<string>("");
-    const [tabination, setTabination] = useState<string>("profile");
+    const [tabination, setTabination] = useState<string>(PROFILE);
     const [userDpBlobUrl, setUserDpBlobUrl] = useState<string>("");
     const [userBannerBlobUrl, setUserBannerBlobUrl] = useState<string>("");
 
@@ -49,6 +52,16 @@ function DetailsPlayer() {
         urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}`;
     const data = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
+    const userTabination = selector.getUserDetailsSlice.userTabination;
+
+    // @ts-ignore
+    useEffect(() => {
+        if (userTabination) {
+            setTabination(userTabination);
+        }
+
+        return () => dispatch(setUserTabination(""));
+    }, []);
 
     useEffect(() => {
         if (data?.profileImageUrl) {
@@ -155,7 +168,7 @@ function DetailsPlayer() {
                         htmlFor="update-dp"
                         style={{ cursor: isLoading ? "default" : "pointer" }}
                     >
-                        {isLoading && type === "profile" ? (
+                        {isLoading && type === PROFILE ? (
                             <Loader minHeight="15px" color="inherit" />
                         ) : (
                             <TooltipCustom
@@ -173,7 +186,7 @@ function DetailsPlayer() {
                         accept="image/png, image/jpeg"
                         disabled={isLoading}
                         style={{ display: "none" }}
-                        onChange={(e) => handleChangeDp(e, "profile")}
+                        onChange={(e) => handleChangeDp(e, PROFILE)}
                     />
                 </div>
 
@@ -275,10 +288,10 @@ function DetailsPlayer() {
 
             {pathIsProfileDetails ? null : (
                 <ProfileTabination
-                    link1="profile"
-                    link2="my session"
-                    addActive1={tabination === "profile"}
-                    addActive2={tabination === "my session"}
+                    link1={PROFILE}
+                    link2={MY_SESSION}
+                    addActive1={tabination === PROFILE}
+                    addActive2={tabination === MY_SESSION}
                     setTabination={setTabination}
                 />
             )}
@@ -288,9 +301,9 @@ function DetailsPlayer() {
                     <Suspense fallback={<Loader minHeight="50vh" />}>
                         <Outlet />
                     </Suspense>
-                ) : tabination === "profile" ? (
+                ) : tabination === PROFILE ? (
                     <DetailsHomePlayer />
-                ) : tabination === "my session" ? (
+                ) : tabination === MY_SESSION ? (
                     <MySession />
                 ) : null}
             </section>
