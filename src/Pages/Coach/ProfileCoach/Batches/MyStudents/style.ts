@@ -142,7 +142,7 @@ export const MyStudentsDiv = styled.div<any>`
 export const SortingDiv = styled.div<any>`
     position: absolute;
     top: 75%;
-    ${({ position }) => position}: 10%;
+    ${({ position }) => position}: 8%;
     min-width: max-content;
     background: white;
     z-index: 5;

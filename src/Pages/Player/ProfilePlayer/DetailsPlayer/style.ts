@@ -126,13 +126,13 @@ export const ProfilePlayerDiv = styled.div<any>`
 `;
 
 export const ProfileProgressDiv = styled.div<any>`
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    display: flex;
     gap: 1.5rem;
+    width: 70%;
 
     div.profile-progress-value {
         position: relative;
-        width: 100%;
+        width: 40%;
 
         p {
             position: absolute;
@@ -166,6 +166,10 @@ export const ProfileProgressDiv = styled.div<any>`
             width: 60%;
         }
     }
+    button[type="button"] {
+        width: max-content;
+        margin: initial;
+    }
     @media (max-width: 465px) {
         display: flex;
     }
@@ -175,6 +179,7 @@ export const CompleteProfileDiv = styled.div`
     display: flex;
     justify-content: space-evenly;
     text-transform: capitalize;
+    width: 80%;
 
     a {
         color: black;

@@ -10,8 +10,8 @@ import { SelectorInterface } from "../../..";
 import Loader from "../../../Components/Loader";
 import { SectionWrapper } from "../../../Style/style";
 import {
-    openSnackbarFunction,
     setUpRecaptcha,
+    openSnackbarFunction,
     setUserAuthDetailsInLocalStorage,
 } from "../../../global";
 import {
@@ -61,21 +61,17 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                 const firebaseToken = request.user.accessToken;
                 if (firebaseToken) {
                     // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
-                    // console.log("firebaseToken", firebaseToken);
-
                     if (!isUserRegistered) {
                         dispatch(storeUserFirebaseToken(firebaseToken));
                         setIsSubmitting(false);
                         setOtpError(false);
                         setIsNumberEntered(false);
                         navigate(Paths.REGISTRATION, { replace: true });
-                        setTimeout(() => {
-                            openSnackbarFunction(
-                                dispatch,
-                                "OTP verified successfully",
-                                "success"
-                            );
-                        }, 300);
+                        openSnackbarFunction(
+                            dispatch,
+                            "OTP verified successfully",
+                            "success"
+                        );
                     } else {
                         // WHILE LOGGING-IN, 'isUserRegistered' IS TRUE
                         const reqObject = {

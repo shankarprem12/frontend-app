@@ -4,6 +4,7 @@ export const StyledBatchSection = styled.section<any>`
     > header {
         width: 100%;
         padding: var(--padding-top-right-left) 0;
+        height: var(--all-hero-height);
         background: ${({ backgroundImage }) =>
             backgroundImage
                 ? `linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000000 100%), url(${backgroundImage})`
@@ -15,8 +16,8 @@ export const StyledBatchSection = styled.section<any>`
         h1 {
             font-size: 3.5rem;
             color: white;
+            margin-top: 3%;
             font-weight: var(--font600);
-            height: 9rem;
             text-transform: capitalize;
 
             span {

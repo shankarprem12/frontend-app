@@ -1,6 +1,7 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
+import Slide from "@material-ui/core/Slide";
 import Snackbar from "@mui/material/Snackbar";
 import MuiAlert, { AlertProps } from "@mui/material/Alert";
 
@@ -10,10 +11,12 @@ import { closeAlert } from "../../Redux/Slices/SnackbarSlice";
 function SnackbarComponent() {
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
+    const [showSnackbar, setShowSnackbar] = useState<boolean>(false);
 
-    const openAlert = selector.snackbarSlice.showAlert;
-    const alertMessage = selector.snackbarSlice.message;
+    const message = selector.snackbarSlice.message;
     const severity = selector.snackbarSlice.severity;
+    const showAlert = selector.snackbarSlice.showAlert;
+    const alertMessage = selector.snackbarSlice.message;
 
     const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
         props,
@@ -27,15 +30,28 @@ function SnackbarComponent() {
         reason?: string
     ) => {
         if (reason === "clickaway") return;
-        dispatch(closeAlert(false));
+        dispatch(closeAlert({ message, severity }));
     };
+
+    useEffect(() => {
+        if (showAlert) {
+            setTimeout(() => {
+                setShowSnackbar(true);
+            }, 100);
+        } else setShowSnackbar(false);
+    }, [showAlert]);
 
     return (
         <Snackbar
-            open={openAlert}
-            autoHideDuration={3000}
-            anchorOrigin={{ vertical: "top", horizontal: "center" }}
+            open={showSnackbar}
             onClose={handleClose}
+            autoHideDuration={3000}
+            TransitionComponent={slideTransition}
+            anchorOrigin={{ vertical: "top", horizontal: "center" }}
+            transitionDuration={{
+                enter: 200,
+                exit: 200,
+            }}
         >
             <Alert
                 onClose={handleClose}
@@ -49,3 +65,7 @@ function SnackbarComponent() {
 }
 
 export default SnackbarComponent;
+
+const slideTransition = (props: any) => {
+    return <Slide {...props} direction="down" />;
+};

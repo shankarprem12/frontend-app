@@ -42,7 +42,7 @@ function DetailsCoach() {
     const progressValue = selector.getUserDetailsSlice.userData
         .isProfileComplete
         ? 100
-        : 60;
+        : 40;
 
     useEffect(() => {
         if (data?.profileImageUrl) {
@@ -171,7 +171,7 @@ function DetailsCoach() {
                     />
                 </div>
 
-                <div>
+                <div className="col-span-2">
                     <h1>
                         {data?.fullName}
                         {data?.isProfileComplete && (
@@ -183,7 +183,8 @@ function DetailsCoach() {
                         )}
                     </h1>
                     <p>{data?.sportsExperties[0]?.name} Coach</p>
-                    {pathIsProfile ? (
+
+                    {pathIsProfile && (
                         <ProfileProgressDiv
                             isProfileComplete={
                                 selector.getUserDetailsSlice.userData
@@ -214,7 +215,38 @@ function DetailsCoach() {
                                 </>
                             )}
                         </ProfileProgressDiv>
-                    ) : (
+                    )}
+
+                    <div className="hidden md:block">
+                        <label
+                            htmlFor="update-banner"
+                            style={{
+                                cursor: isLoading ? "default" : "pointer",
+                            }}
+                        >
+                            {isLoading && type === "banner" ? (
+                                <Loader minHeight="45px" color="inherit" />
+                            ) : (
+                                <TooltipCustom
+                                    title="Edit cover photo"
+                                    placement="top"
+                                    children={
+                                        <img src={profileEditIcon} alt="edit" />
+                                    }
+                                />
+                            )}
+                        </label>
+                        <input
+                            type="file"
+                            id="update-banner"
+                            accept={ACCEPT_IMAGE_TYPE}
+                            disabled={isLoading}
+                            style={{ display: "none" }}
+                            onChange={(e) => handleChangeBanner(e, "banner")}
+                        />
+                    </div>
+
+                    {!pathIsProfile && (
                         <CompleteProfileDiv>
                             <NavLink replace to={Paths.PERSONAL_DETAILS}>
                                 personal details
@@ -224,33 +256,6 @@ function DetailsCoach() {
                             </NavLink>
                         </CompleteProfileDiv>
                     )}
-                </div>
-
-                <div>
-                    <label
-                        htmlFor="update-banner"
-                        style={{ cursor: isLoading ? "default" : "pointer" }}
-                    >
-                        {isLoading && type === "banner" ? (
-                            <Loader minHeight="45px" color="inherit" />
-                        ) : (
-                            <TooltipCustom
-                                title="Edit cover photo"
-                                placement="top"
-                                children={
-                                    <img src={profileEditIcon} alt="edit" />
-                                }
-                            />
-                        )}
-                    </label>
-                    <input
-                        type="file"
-                        id="update-banner"
-                        accept={ACCEPT_IMAGE_TYPE}
-                        disabled={isLoading}
-                        style={{ display: "none" }}
-                        onChange={(e) => handleChangeBanner(e, "banner")}
-                    />
                 </div>
             </header>
 

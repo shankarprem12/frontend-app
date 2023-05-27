@@ -9,12 +9,10 @@ import { useGetAllSportsQuery, useGetUserDetailsQuery } from "./Redux/Api/api";
 
 import Loader from "./Components/Loader";
 import Navbar from "./Components/Navbar";
-import SnackbarComponent from "./Components/SnackbarComponent";
 
 function App() {
     const selector = useSelector((store: SelectorInterface) => store);
     const userAccessToken = selector.authSlice.userAccessToken;
-    const showAlert = selector.snackbarSlice.showAlert;
     const isPlayer = selector.authSlice.userType === "player";
 
     useGetAllSportsQuery({ url: Urls.GET_SPORTS });
@@ -35,7 +33,6 @@ function App() {
                     {userAccessToken ? <LoggedInRoute /> : <LoggedOutRoute />}
                 </Suspense>
             </main>
-            {showAlert ? <SnackbarComponent /> : null}
         </>
     );
 }

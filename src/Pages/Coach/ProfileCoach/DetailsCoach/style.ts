@@ -7,6 +7,7 @@ import {
 export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
     > header {
         padding: var(--padding-top-right-left) 0;
+        height: var(--all-hero-height);
         width: 100%;
         display: grid;
         grid-template-columns: 1fr 3fr 1fr;
@@ -171,6 +172,7 @@ export const CompleteProfileDiv = styled.div`
     display: flex;
     justify-content: space-evenly;
     text-transform: capitalize;
+    width: 85%;
 
     a {
         color: var(--color-dull);

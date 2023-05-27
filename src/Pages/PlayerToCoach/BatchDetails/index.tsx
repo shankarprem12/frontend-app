@@ -139,7 +139,7 @@ function BatchDetails({ batchObject }: any) {
                 await displayRazorpay(response.data.data.razorpayOrderId);
                 setIsLoading(false);
             } else if (!response?.data?.success) {
-                if (response?.error.status === 400) {
+                if ([400, 403].includes(response?.error.status)) {
                     openSnackbarFunction(
                         dispatch,
                         response?.error?.data.message,

@@ -234,47 +234,38 @@ function DetailsPlayer() {
                                     />
                                 </>
                             )}
-                            <div className="hidden md:block">
-                                <label
-                                    className="md:col-start-4 md:col-end-6 "
-                                    htmlFor="update-banner"
-                                    style={{
-                                        cursor: isLoading
-                                            ? "default"
-                                            : "pointer",
-                                    }}
-                                >
-                                    {isLoading && type === "banner" ? (
-                                        <Loader
-                                            minHeight="45px"
-                                            color="inherit"
-                                        />
-                                    ) : (
-                                        <TooltipCustom
-                                            title="Edit cover photo"
-                                            placement="top"
-                                            children={
-                                                <img
-                                                    src={profileEditIcon}
-                                                    alt="edit"
-                                                />
-                                            }
-                                        />
-                                    )}
-                                </label>
-                                <input
-                                    type="file"
-                                    id="update-banner"
-                                    accept="image/png, image/jpeg"
-                                    disabled={isLoading}
-                                    style={{ display: "none" }}
-                                    onChange={(e) =>
-                                        handleChangeBanner(e, "banner")
-                                    }
-                                />
-                            </div>
                         </ProfileProgressDiv>
                     )}
+
+                    <div className="hidden md:block">
+                        <label
+                            className="md:col-start-4 md:col-end-6 "
+                            htmlFor="update-banner"
+                            style={{
+                                cursor: isLoading ? "default" : "pointer",
+                            }}
+                        >
+                            {isLoading && type === "banner" ? (
+                                <Loader minHeight="45px" color="inherit" />
+                            ) : (
+                                <TooltipCustom
+                                    title="Edit cover photo"
+                                    placement="top"
+                                    children={
+                                        <img src={profileEditIcon} alt="edit" />
+                                    }
+                                />
+                            )}
+                        </label>
+                        <input
+                            type="file"
+                            id="update-banner"
+                            accept="image/png, image/jpeg"
+                            disabled={isLoading}
+                            style={{ display: "none" }}
+                            onChange={(e) => handleChangeBanner(e, "banner")}
+                        />
+                    </div>
 
                     {pathIsProfileDetails && (
                         <CompleteProfileDiv>

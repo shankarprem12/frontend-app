@@ -30,105 +30,109 @@ function MyStudents() {
 
     return (
         <>
-            <MyStudentsDiv
-                showSort={showSort}
-                showSortJoinDate={showSortJoinDate}
-            >
-                <table>
-                    <thead>
-                        <tr>
-                            <th className="sort_button_th">
-                                <button
-                                    className="sort_player_name"
-                                    onClick={() => setShowSort((prev) => !prev)}
-                                >
-                                    Player Name
-                                </button>
-                                {showSort && (
-                                    <SortingComponent
-                                        func={setShowSort}
-                                        imgWidth="10px"
-                                        position="left"
+            {data?.data.length ? (
+                <MyStudentsDiv
+                    showSort={showSort}
+                    showSortJoinDate={showSortJoinDate}
+                >
+                    <table>
+                        <thead>
+                            <tr>
+                                <th className="sort_button_th">
+                                    <button
+                                        className="sort_player_name"
+                                        onClick={() =>
+                                            setShowSort((prev) => !prev)
+                                        }
                                     >
-                                        <button>
-                                            <img
-                                                src={up_arrow_sort}
-                                                alt="sort ascending"
-                                            />
-                                            Sort By Name - Ascending
-                                        </button>
-                                        <button>
-                                            <img
-                                                src={up_arrow_sort}
-                                                alt="sort ascending"
-                                            />
-                                            Sort By Name - Descending
-                                        </button>
-                                    </SortingComponent>
-                                )}
-                            </th>
-                            <th>Batch Name</th>
-                            <th>Status</th>
-                            <th>Plan Type</th>
-                            <th className="sort_button_th">
-                                <button
-                                    className="sort_player_join_date"
-                                    onClick={() =>
-                                        setShowSortJoinDate((prev) => !prev)
-                                    }
-                                >
-                                    Joining Date
-                                </button>
-                                {showSortJoinDate && (
-                                    <SortingComponent
-                                        func={setShowSortJoinDate}
-                                        imgWidth="1rem"
-                                        position="right"
+                                        Player Name
+                                    </button>
+                                    {showSort && (
+                                        <SortingComponent
+                                            func={setShowSort}
+                                            imgWidth="10px"
+                                            position="left"
+                                        >
+                                            <button>
+                                                <img
+                                                    src={up_arrow_sort}
+                                                    alt="sort ascending"
+                                                />
+                                                Sort By Name - Ascending
+                                            </button>
+                                            <button>
+                                                <img
+                                                    src={up_arrow_sort}
+                                                    alt="sort ascending"
+                                                />
+                                                Sort By Name - Descending
+                                            </button>
+                                        </SortingComponent>
+                                    )}
+                                </th>
+                                <th>Batch Name</th>
+                                <th>Status</th>
+                                <th>Plan Type</th>
+                                <th className="sort_button_th">
+                                    <button
+                                        className="sort_player_join_date"
+                                        onClick={() =>
+                                            setShowSortJoinDate((prev) => !prev)
+                                        }
                                     >
-                                        <button>
-                                            <img
-                                                src={renew_sort}
-                                                alt="sort ascending"
-                                            />
-                                            Renew Date
-                                        </button>
-                                    </SortingComponent>
-                                )}
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {data?.data.map((item: any, index: number) => {
-                            const joiningDate = item?.joiningDate
-                                .split("T")[0]
-                                .split("-");
+                                        Joining Date
+                                    </button>
+                                    {showSortJoinDate && (
+                                        <SortingComponent
+                                            func={setShowSortJoinDate}
+                                            imgWidth="1rem"
+                                            position="right"
+                                        >
+                                            <button>
+                                                <img
+                                                    src={renew_sort}
+                                                    alt="sort ascending"
+                                                />
+                                                Renew Date
+                                            </button>
+                                        </SortingComponent>
+                                    )}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {data?.data.map((item: any, index: number) => {
+                                const joiningDate = item?.joiningDate
+                                    .split("T")[0]
+                                    .split("-");
 
-                            console.log(item);
-
-                            return (
-                                <tr key={index}>
-                                    <td>
-                                        <span>
-                                            <img
-                                                src={studentTableDp}
-                                                alt="player"
-                                            />
-                                            <span>{item?.playerName}</span>
-                                        </span>
-                                    </td>
-                                    <td>{item?.batchName}</td>
-                                    <td className="payment-status">
-                                        <span>{item?.status}</span>
-                                    </td>
-                                    <td>{item?.planType}</td>
-                                    <td>{`${joiningDate[2]}-${joiningDate[1]}-${joiningDate[0]}`}</td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
-                {isLoading && <Loader minHeight="40vh" />}
-            </MyStudentsDiv>
+                                return (
+                                    <tr key={index}>
+                                        <td>
+                                            <span>
+                                                <img
+                                                    src={studentTableDp}
+                                                    alt="player"
+                                                />
+                                                <span>{item?.playerName}</span>
+                                            </span>
+                                        </td>
+                                        <td>{item?.batchName}</td>
+                                        <td className="payment-status">
+                                            <span>{item?.status}</span>
+                                        </td>
+                                        <td>{item?.planType}</td>
+                                        <td>{`${joiningDate[2]}-${joiningDate[1]}-${joiningDate[0]}`}</td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                    {isLoading && <Loader minHeight="40vh" />}
+                </MyStudentsDiv>
+            ) : (
+                <p>Nothing to show !</p>
+            )}
         </>
     );
 }
