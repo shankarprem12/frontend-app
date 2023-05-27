@@ -1,14 +1,32 @@
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import { ClickAwayListener } from "@mui/material";
 
+import Urls from "../../../../../utils/Urls";
+import { SelectorInterface } from "../../../../..";
 import { MyStudentsDiv, SortingDiv } from "./style";
+import { useGetSubscribedPlayersQuery } from "../../../../../Redux/Api/api";
+
+import Loader from "../../../../../Components/Loader";
 import renew_sort from "../../../../../Assets/renew_sort.svg";
 import up_arrow_sort from "../../../../../Assets/up_arrow_sort.svg";
 import studentTableDp from "../../../../../Assets/studentTableDp.svg";
 
 function MyStudents() {
+    const selector = useSelector((store: SelectorInterface) => store);
+
     const [showSort, setShowSort] = useState<boolean>(false);
     const [showSortJoinDate, setShowSortJoinDate] = useState<boolean>(false);
+    const userAccessToken = selector.authSlice.userAccessToken;
+
+    const reqObject = {
+        url: Urls.GET_SUBSCRIBED_PLAYERS,
+        headers: {
+            Authorization: `Bearer ${userAccessToken}`,
+        },
+        body: {},
+    };
+    const { data, isLoading } = useGetSubscribedPlayersQuery(reqObject);
 
     return (
         <>
@@ -80,22 +98,36 @@ function MyStudents() {
                         </tr>
                     </thead>
                     <tbody>
-                        {Array.from(Array(10).keys()).map((item: number) => (
-                            <tr key={item}>
-                                <td>
-                                    <img src={studentTableDp} alt="player" />
-                                    Sarthak
-                                </td>
-                                <td>Batch - 1</td>
-                                <td className="payment-status">
-                                    <span>Paid</span>
-                                </td>
-                                <td>Monthly Plan</td>
-                                <td>20-05-23</td>
-                            </tr>
-                        ))}
+                        {data?.data.map((item: any, index: number) => {
+                            const joiningDate = item?.joiningDate
+                                .split("T")[0]
+                                .split("-");
+
+                            console.log(item);
+
+                            return (
+                                <tr key={index}>
+                                    <td>
+                                        <span>
+                                            <img
+                                                src={studentTableDp}
+                                                alt="player"
+                                            />
+                                            <span>{item?.playerName}</span>
+                                        </span>
+                                    </td>
+                                    <td>{item?.batchName}</td>
+                                    <td className="payment-status">
+                                        <span>{item?.status}</span>
+                                    </td>
+                                    <td>{item?.planType}</td>
+                                    <td>{`${joiningDate[2]}-${joiningDate[1]}-${joiningDate[0]}`}</td>
+                                </tr>
+                            );
+                        })}
                     </tbody>
                 </table>
+                {isLoading && <Loader minHeight="40vh" />}
             </MyStudentsDiv>
         </>
     );

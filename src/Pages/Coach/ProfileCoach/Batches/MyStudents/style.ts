@@ -9,6 +9,7 @@ export const MyStudentsDiv = styled.div<any>`
         border-collapse: collapse;
         width: 90%;
         margin: auto;
+        table-layout: fixed;
 
         thead {
             color: var(--color-dark-dull);
@@ -77,12 +78,6 @@ export const MyStudentsDiv = styled.div<any>`
                         }
                     }
                 }
-
-                &:first-child {
-                    > button {
-                        margin-right: -25px;
-                    }
-                }
             }
         }
 
@@ -96,20 +91,33 @@ export const MyStudentsDiv = styled.div<any>`
             tr {
                 border-bottom: 1px solid var(--color-batch-text);
                 text-align: center;
+                text-transform: capitalize;
 
                 td {
                     padding: 20px 0;
 
                     &:nth-child(1) {
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        gap: 10px;
+                        display: block;
+                        width: 105%;
 
-                        img {
-                            width: 2.2rem;
-                            background: gray;
-                            border-radius: 100%;
+                        > span {
+                            display: flex;
+                            align-items: center;
+                            justify-content: flex-start;
+                            width: 100%;
+                            gap: 10px;
+
+                            span {
+                                white-space: nowrap;
+                                overflow: hidden;
+                                text-overflow: ellipsis;
+                            }
+
+                            img {
+                                width: 2.2rem;
+                                background: gray;
+                                border-radius: 100%;
+                            }
                         }
                     }
 
@@ -134,7 +142,7 @@ export const MyStudentsDiv = styled.div<any>`
 export const SortingDiv = styled.div<any>`
     position: absolute;
     top: 75%;
-    ${({ position }) => position}: 20%;
+    ${({ position }) => position}: 10%;
     min-width: max-content;
     background: white;
     z-index: 5;

@@ -66,7 +66,6 @@ export const api = createApi({
                 url: `${apiRoot}${data.url}`,
                 method: "GET",
                 headers: data.headers,
-                // skipCache: true,
             }),
             providesTags: ["getUserDataModule"],
         }),
@@ -145,6 +144,14 @@ export const api = createApi({
             }),
             invalidatesTags: ["getUserDataModule"],
         }),
+
+        getSubscribedPlayers: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
     }),
 });
 
@@ -165,4 +172,5 @@ export const {
     useSearchUserOrSportMutation,
     useGetPlayerSessionsQuery,
     useCreateOrderForRazorpayMutation,
+    useGetSubscribedPlayersQuery,
 } = api;

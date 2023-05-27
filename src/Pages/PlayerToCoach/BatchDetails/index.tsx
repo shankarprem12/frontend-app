@@ -139,11 +139,19 @@ function BatchDetails({ batchObject }: any) {
                 await displayRazorpay(response.data.data.razorpayOrderId);
                 setIsLoading(false);
             } else if (!response?.data?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    response?.error?.data.message,
-                    "error"
-                );
+                if (response?.error.status === 400) {
+                    openSnackbarFunction(
+                        dispatch,
+                        response?.error?.data.message,
+                        "info"
+                    );
+                } else {
+                    openSnackbarFunction(
+                        dispatch,
+                        response?.error?.data.message,
+                        "error"
+                    );
+                }
                 setIsLoading(false);
             }
         } catch (error: any) {
