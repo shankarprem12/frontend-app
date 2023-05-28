@@ -145,6 +145,12 @@ function BatchDetails({ batchObject }: any) {
                         response?.error?.data.message,
                         "info"
                     );
+                } else if ([401].includes(response?.error.status)) {
+                    openSnackbarFunction(
+                        dispatch,
+                        "Please login to continue",
+                        "info"
+                    );
                 } else {
                     openSnackbarFunction(
                         dispatch,

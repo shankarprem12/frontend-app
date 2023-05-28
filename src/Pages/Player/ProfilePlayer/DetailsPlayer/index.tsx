@@ -103,7 +103,7 @@ function DetailsPlayer() {
             if (response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,
-                    "Profile pic updated",
+                    "Profile picture updated",
                     "success"
                 );
                 setUserDpBlobUrl(URL.createObjectURL(profileImage));

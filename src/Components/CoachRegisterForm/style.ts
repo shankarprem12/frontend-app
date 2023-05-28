@@ -70,8 +70,9 @@ export const CoachRegForm = styled.form<{ token: string }>`
         display: block;
 
         button[type="submit"] {
-            margin-top: 2rem;
+            margin: 1rem 0;
             display: block;
+            height: 25px;
             width: ${({ token }) => (token ? "100px" : "calc(100% - 1rem)")};
             text-transform: ${({ token }) =>
                 token ? "capitalize" : "uppercase"};

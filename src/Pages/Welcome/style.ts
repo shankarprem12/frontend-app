@@ -36,7 +36,7 @@ export const WelcomeSection = styled.section`
         grid-template-columns: 1fr;
 
         > section {
-            padding: 2rem;
+            padding: 2rem 0 0.5rem;
             width: 90%;
             margin: auto;
 
@@ -49,8 +49,8 @@ export const WelcomeSection = styled.section`
             div {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
-                margin-bottom: 3rem;
-                /* gap: 1rem; */
+                width: 90%;
+                margin: 0 auto 3rem;
 
                 button {
                     all: unset;
@@ -89,7 +89,7 @@ export const WelcomeSection = styled.section`
             }
 
             > button {
-                width: calc(100% - 1rem);
+                width: calc(100% - 4rem);
                 margin-bottom: 1rem;
 
                 @media (max-width: 465px) {

@@ -37,7 +37,7 @@ function SnackbarComponent() {
         if (showAlert) {
             setTimeout(() => {
                 setShowSnackbar(true);
-            }, 100);
+            }, 150);
         } else setShowSnackbar(false);
     }, [showAlert]);
 

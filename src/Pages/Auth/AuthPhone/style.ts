@@ -64,6 +64,7 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
             button {
                 text-transform: uppercase;
                 margin-bottom: 0.8rem;
+                width: calc(100% - 20px);
             }
 
             p:nth-child(2) {

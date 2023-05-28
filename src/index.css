@@ -71,7 +71,8 @@ html {
 
     --card-width: 450px;
     --padding-top-right-left: 100px 60px;
-    --all-hero-height: 20.5rem;
+    --all-hero-height: 16rem;
+    --landing-page-banner: 20.5rem;
 
     --mobile-media: 768px;
 }

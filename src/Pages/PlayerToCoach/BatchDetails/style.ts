@@ -217,6 +217,7 @@ export const BatchDetailsDiv = styled.div`
                 display: flex;
                 button {
                     width: 100%;
+                    height: 30px;
 
                     .MuiCircularProgress-indeterminate {
                         width: 1.4rem !important;

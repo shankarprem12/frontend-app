@@ -433,7 +433,7 @@ function CoachRegisterForm({
                 <ButtonCustom
                     type="submit"
                     name={userAccessToken ? "save" : "continue"}
-                    padding={isLoading ? "6px 8px 1px 8px" : "8px"}
+                    padding="8px"
                     disabled={
                         userAccessToken
                             ? isLoading || isErrorExist || !chipsArray?.length

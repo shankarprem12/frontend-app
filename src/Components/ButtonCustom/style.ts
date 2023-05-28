@@ -19,6 +19,8 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
     align-items: center;
     width: 100%;
     margin: 0 auto;
+    transition: 150ms ease background-color;
+    letter-spacing: 1px;
 
     span {
         display: flex;
@@ -29,10 +31,22 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
             width: 0.9rem;
         }
     }
-    /* @media (max-width: 465px) {
-        width: 70%;
-        font-size: 10px;
-        padding: 10px 5px;
-        margin: 0 auto;
-    } */
+
+    &:hover {
+        background-color: ${({ disabled, name }) =>
+            disabled
+                ? ""
+                : name === "view details"
+                ? "#f2fcff"
+                : "rgb(0 138 181)"};
+    }
+
+    &:active {
+        background-color: ${({ disabled, name }) =>
+            disabled
+                ? ""
+                : name === "view details"
+                ? "#e6f9ff"
+                : "rgb(0 126 164)"};
+    }
 `;

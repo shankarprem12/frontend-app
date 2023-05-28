@@ -26,11 +26,14 @@ function MyStudents() {
         },
         body: {},
     };
-    const { data, isLoading } = useGetSubscribedPlayersQuery(reqObject);
+    const { data, isLoading, isFetching } =
+        useGetSubscribedPlayersQuery(reqObject);
 
     return (
         <>
-            {data?.data.length ? (
+            {isLoading ? (
+                <Loader minHeight="40vh" />
+            ) : (
                 <MyStudentsDiv
                     showSort={showSort}
                     showSortJoinDate={showSortJoinDate}
@@ -128,10 +131,8 @@ function MyStudents() {
                             })}
                         </tbody>
                     </table>
-                    {isLoading && <Loader minHeight="40vh" />}
+                    {isFetching && <Loader minHeight="40vh" />}
                 </MyStudentsDiv>
-            ) : (
-                <p>Nothing to show !</p>
             )}
         </>
     );

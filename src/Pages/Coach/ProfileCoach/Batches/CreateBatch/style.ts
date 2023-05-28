@@ -178,6 +178,7 @@ export const CreateBatchStyledSection = styled.section`
 
             button[type="submit"] {
                 width: 100px;
+                height: 22px;
                 text-transform: uppercase;
                 margin: initial;
 

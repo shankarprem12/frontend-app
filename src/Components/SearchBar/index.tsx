@@ -38,7 +38,9 @@ function SearchBar({ top }: any) {
             } else {
                 navigate(`${Paths.SPORTS_COACHES}?sports=${searchValue}`);
             }
-            setSearchSportsArray([]);
+            setTimeout(() => {
+                setSearchSportsArray([]);
+            }, 100);
         }
     };
 
