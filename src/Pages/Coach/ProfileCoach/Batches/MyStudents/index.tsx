@@ -33,7 +33,7 @@ function MyStudents() {
         <>
             {isLoading ? (
                 <Loader minHeight="40vh" />
-            ) : (
+            ) : data?.data.length ? (
                 <MyStudentsDiv
                     showSort={showSort}
                     showSortJoinDate={showSortJoinDate}
@@ -133,6 +133,8 @@ function MyStudents() {
                     </table>
                     {isFetching && <Loader minHeight="40vh" />}
                 </MyStudentsDiv>
+            ) : (
+                <p>Nothing to show !</p>
             )}
         </>
     );
