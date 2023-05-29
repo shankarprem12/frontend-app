@@ -317,7 +317,7 @@ function CoachRegisterForm({
                 errors={errors?.sportsExperties}
                 register={register}
                 registerWith="sportsExperties"
-                label="Sports Experties"
+                label="Sports Expertise"
                 errorMsg="* This field is required"
             />
             {errors?.sportsExperties && (
