@@ -1,23 +1,27 @@
-import { Suspense, useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { Suspense, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 import Urls from "./utils/Urls";
+import { SelectorInterface } from ".";
 import LoggedInRoute from "./Routes/LoggedInRoute";
 import LoggedOutRoute from "./Routes/LoggedOutRoute";
-import { SelectorInterface, UserLocationIntreface } from ".";
+import { setUserLocation } from "./Redux/Slices/GetUserDetails";
 import { useGetAllSportsQuery, useGetUserDetailsQuery } from "./Redux/Api/api";
 
-import Loader from "./Components/Loader";
+import {
+    DEFAULT_LATITUDE,
+    DEFAULT_LONGITUDE,
+    GOOGLE_LOCATION_API_KEY,
+    DEFAULT_FORMATTED_ADDRESS,
+} from "./global";
 import Navbar from "./Components/Navbar";
+import Loader from "./Components/Loader";
 
 function App() {
+    const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
     const userAccessToken = selector.authSlice.userAccessToken;
     const isPlayer = selector.authSlice.userType === "player";
-    const [userLocation, setUserLocation] =
-        useState<UserLocationIntreface | null>(null);
-
-    useGetAllSportsQuery({ url: Urls.GET_SPORTS });
 
     const getUserDataReqObj = {
         url: Urls.GET_PLAYER_DETAILS,
@@ -26,22 +30,66 @@ function App() {
         },
     };
     useGetUserDetailsQuery(getUserDataReqObj, { skip: !isPlayer });
+    useGetAllSportsQuery({ url: Urls.GET_SPORTS });
 
     useEffect(() => {
         setTimeout(() => {
             navigator.geolocation.getCurrentPosition(
                 (position) => {
                     const { latitude, longitude } = position.coords;
-                    setUserLocation({ latitude, longitude });
+                    getGeolocationData(latitude, longitude);
                 },
                 (error) => {
-                    console.log("Error getting user location:", error);
+                    const locationObj = {
+                        formattedAddress: DEFAULT_FORMATTED_ADDRESS,
+                        lat: Number(DEFAULT_LATITUDE),
+                        long: Number(DEFAULT_LONGITUDE),
+                    };
+                    dispatch(setUserLocation(locationObj));
                 }
             );
-        }, 4000);
+        }, 1000);
     }, []);
 
-    console.log(userLocation);
+    const getGeolocationData = async (latitude: number, longitude: number) => {
+        const url = `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=${GOOGLE_LOCATION_API_KEY}`;
+
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (data.status === "OK" && data.results.length > 0) {
+                let city = "";
+                let state = "";
+                const result = data.results[0];
+                const { lat, lng } = result.geometry.location;
+                const addressComponents = result.address_components;
+
+                for (const component of addressComponents) {
+                    const componentTypes = component.types;
+                    if (componentTypes.includes("locality")) {
+                        city = component.long_name;
+                    }
+                    if (
+                        componentTypes.includes("administrative_area_level_1")
+                    ) {
+                        state = component.long_name;
+                    }
+                }
+
+                const locationObj = {
+                    formattedAddress: `${city}, ${state}`,
+                    lat,
+                    long: lng,
+                };
+                dispatch(setUserLocation(locationObj));
+            } else {
+                console.log("No results found");
+            }
+        } catch (error) {
+            console.error("Error:", error);
+        }
+    };
 
     return (
         <>

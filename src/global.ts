@@ -15,6 +15,10 @@ export const RAZORPAY_KEY = import.meta.env.VITE_RAZORPAY_KEY;
 export const GOOGLE_LOCATION_API_KEY = import.meta.env.VITE_GOOGLE_KEY;
 export const ACCEPT_IMAGE_TYPE = "image/png, image/jpeg, image/webp";
 
+export const DEFAULT_LATITUDE = import.meta.env.VITE_LATITUDE;
+export const DEFAULT_LONGITUDE = import.meta.env.VITE_LONGITUDE;
+export const DEFAULT_FORMATTED_ADDRESS = import.meta.env.VITE_FORMATTED_ADDRESS;
+
 // FUNCTION TO SCROOL TO TOP
 export const scrollToTop = () => window.scrollTo(0, 0);
 
