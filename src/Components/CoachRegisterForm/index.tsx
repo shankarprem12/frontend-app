@@ -369,6 +369,7 @@ function CoachRegisterForm({
                     label="Experience"
                     id="experience"
                     errorMsg="* Please enter your Experience"
+                    placeholder="Experience in years"
                     type="tel"
                 />
                 // ****** EXPERIENCE ENDS ******
