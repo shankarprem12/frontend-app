@@ -47,8 +47,10 @@ function DetailsPlayer() {
     const progressValue = selector.getUserDetailsSlice.userData
         .isProfileComplete
         ? 100
-        : 60;
+        : 40;
     const pathIsProfileDetails =
+        urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}`;
+    const isEditingPage =
         urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}`;
     const data = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
@@ -164,22 +166,26 @@ function DetailsPlayer() {
             <header>
                 <div>
                     <img src={userDpBlobUrl || coachProfilePic} alt="player" />
-                    <label
-                        htmlFor="update-dp"
-                        style={{ cursor: isLoading ? "default" : "pointer" }}
-                    >
-                        {isLoading && type === PROFILE ? (
-                            <Loader minHeight="15px" color="inherit" />
-                        ) : (
-                            <TooltipCustom
-                                title="Edit profile picture"
-                                placement="top"
-                                children={
-                                    <img src={profileEditIcon} alt="edit" />
-                                }
-                            />
-                        )}
-                    </label>
+                    {isEditingPage && (
+                        <label
+                            htmlFor="update-dp"
+                            style={{
+                                cursor: isLoading ? "default" : "pointer",
+                            }}
+                        >
+                            {isLoading && type === PROFILE ? (
+                                <Loader minHeight="15px" color="inherit" />
+                            ) : (
+                                <TooltipCustom
+                                    title="Edit profile picture"
+                                    placement="top"
+                                    children={
+                                        <img src={profileEditIcon} alt="edit" />
+                                    }
+                                />
+                            )}
+                        </label>
+                    )}
                     <input
                         type="file"
                         id="update-dp"
@@ -238,25 +244,30 @@ function DetailsPlayer() {
                     )}
 
                     <div className="hidden md:block">
-                        <label
-                            className="md:col-start-4 md:col-end-6 "
-                            htmlFor="update-banner"
-                            style={{
-                                cursor: isLoading ? "default" : "pointer",
-                            }}
-                        >
-                            {isLoading && type === "banner" ? (
-                                <Loader minHeight="45px" color="inherit" />
-                            ) : (
-                                <TooltipCustom
-                                    title="Edit cover photo"
-                                    placement="top"
-                                    children={
-                                        <img src={profileEditIcon} alt="edit" />
-                                    }
-                                />
-                            )}
-                        </label>
+                        {isEditingPage && (
+                            <label
+                                className="md:col-start-4 md:col-end-6 "
+                                htmlFor="update-banner"
+                                style={{
+                                    cursor: isLoading ? "default" : "pointer",
+                                }}
+                            >
+                                {isLoading && type === "banner" ? (
+                                    <Loader minHeight="45px" color="inherit" />
+                                ) : (
+                                    <TooltipCustom
+                                        title="Edit cover photo"
+                                        placement="top"
+                                        children={
+                                            <img
+                                                src={profileEditIcon}
+                                                alt="edit"
+                                            />
+                                        }
+                                    />
+                                )}
+                            </label>
+                        )}
                         <input
                             type="file"
                             id="update-banner"

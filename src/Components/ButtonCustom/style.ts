@@ -49,13 +49,4 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
                 ? "#e6f9ff"
                 : "rgb(0 126 164)"};
     }
-
-    &:focus {
-        background-color: ${({ disabled, name }) =>
-            disabled
-                ? ""
-                : name === "view details"
-                ? "#f2fcff"
-                : "rgb(0 138 181)"};
-    }
 `;

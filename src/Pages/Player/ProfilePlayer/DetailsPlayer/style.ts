@@ -151,6 +151,7 @@ export const ProfileProgressDiv = styled.div<any>`
                 border-radius: 10px;
             }
             ::-webkit-progress-value {
+                transition: 500ms ease;
                 background-color: ${({ isProfileComplete }) =>
                     isProfileComplete
                         ? "var(--color-payment-paid)"

@@ -37,11 +37,18 @@ function DetailsCoach() {
     const [type, setType] = useState<string>("");
 
     const data = selector.getUserDetailsSlice.userData;
-    const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
     const userAccessToken = selector.authSlice.userAccessToken;
+    const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
+
+    const isEditingPage =
+        urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}` ||
+        urlLocation.pathname === `${Paths.PROFILE}/${Paths.KYC_DETAILS}`;
+
     const progressValue = selector.getUserDetailsSlice.userData
         .isProfileComplete
         ? 100
+        : data?.trainingLocations.length && data?.academicCertificateUrls.length
+        ? 60
         : 40;
 
     useEffect(() => {
@@ -145,22 +152,26 @@ function DetailsCoach() {
             <header>
                 <div>
                     <img src={userDpBlobUrl || coachProfilePic} alt="coach" />
-                    <label
-                        htmlFor="update-dp"
-                        style={{ cursor: isLoading ? "default" : "pointer" }}
-                    >
-                        {isLoading && type === "profile" ? (
-                            <Loader minHeight="15px" color="inherit" />
-                        ) : (
-                            <TooltipCustom
-                                title="Edit profile picture"
-                                placement="top"
-                                children={
-                                    <img src={profileEditIcon} alt="edit" />
-                                }
-                            />
-                        )}
-                    </label>
+                    {isEditingPage && (
+                        <label
+                            htmlFor="update-dp"
+                            style={{
+                                cursor: isLoading ? "default" : "pointer",
+                            }}
+                        >
+                            {isLoading && type === "profile" ? (
+                                <Loader minHeight="15px" color="inherit" />
+                            ) : (
+                                <TooltipCustom
+                                    title="Edit profile picture"
+                                    placement="top"
+                                    children={
+                                        <img src={profileEditIcon} alt="edit" />
+                                    }
+                                />
+                            )}
+                        </label>
+                    )}
                     <input
                         type="file"
                         id="update-dp"
@@ -218,24 +229,29 @@ function DetailsCoach() {
                     )}
 
                     <div className="hidden md:block">
-                        <label
-                            htmlFor="update-banner"
-                            style={{
-                                cursor: isLoading ? "default" : "pointer",
-                            }}
-                        >
-                            {isLoading && type === "banner" ? (
-                                <Loader minHeight="45px" color="inherit" />
-                            ) : (
-                                <TooltipCustom
-                                    title="Edit cover photo"
-                                    placement="top"
-                                    children={
-                                        <img src={profileEditIcon} alt="edit" />
-                                    }
-                                />
-                            )}
-                        </label>
+                        {isEditingPage && (
+                            <label
+                                htmlFor="update-banner"
+                                style={{
+                                    cursor: isLoading ? "default" : "pointer",
+                                }}
+                            >
+                                {isLoading && type === "banner" ? (
+                                    <Loader minHeight="45px" color="inherit" />
+                                ) : (
+                                    <TooltipCustom
+                                        title="Edit cover photo"
+                                        placement="top"
+                                        children={
+                                            <img
+                                                src={profileEditIcon}
+                                                alt="edit"
+                                            />
+                                        }
+                                    />
+                                )}
+                            </label>
+                        )}
                         <input
                             type="file"
                             id="update-banner"

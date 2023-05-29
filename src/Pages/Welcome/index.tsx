@@ -44,7 +44,7 @@ function Welcome() {
         if (!user) {
             openSnackbarFunction(
                 dispatch,
-                "Please select your Role before continue!",
+                "Please select your Role before you continue!",
                 "error"
             );
             return;

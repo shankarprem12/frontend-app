@@ -81,6 +81,7 @@ export const PersonalDetailSection = styled.section`
 
         > button:last-child {
             width: 50px;
+            height: 25px;
             display: block;
             float: left;
         }

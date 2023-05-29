@@ -2,6 +2,7 @@ import styled from "styled-components";
 
 export const SportsSection = styled.section`
     padding: 80px 0 0;
+    position: relative;
 
     > header {
         padding: 30px 60px;
@@ -69,11 +70,25 @@ export const SportsSection = styled.section`
         row-gap: 2rem;
         min-height: 75vh;
 
+        div.nothing-to-show {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
         @media (max-width: 456px) {
             padding: 40px 20px;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             column-gap: 1rem;
         }
+    }
+
+    div.nothing-to-show {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, 50%);
     }
 `;

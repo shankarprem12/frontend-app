@@ -13,7 +13,10 @@ export interface OpenSnackbarFunctionInterface {
     alertType: ({ message: string, severity: string }) => void;
 }
 
-export {};
+export interface UserLocationIntreface {
+    latitude: number;
+    longitude: number;
+}
 
 declare global {
     interface Window {
