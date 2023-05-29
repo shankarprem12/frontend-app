@@ -27,10 +27,16 @@ export interface GetUserDetailsInterface {
     userData: any;
     allSports: any[];
     userTabination: string;
+    userLocation: {
+        formattedAddress: string;
+        lat: number;
+        long: number;
+    };
 }
 
 export interface ModalSliceInterface {
     showModal: boolean;
+    showLocation: boolean;
     showCongratulations: {
         show: boolean;
         content: string;

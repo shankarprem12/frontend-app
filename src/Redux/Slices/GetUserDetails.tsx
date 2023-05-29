@@ -6,6 +6,11 @@ const initialState: GetUserDetailsInterface = {
     userData: {},
     allSports: [],
     userTabination: "",
+    userLocation: {
+        formattedAddress: "",
+        lat: 0,
+        long: 0,
+    },
 };
 
 const getUserDetailsSlice: Slice = createSlice({
@@ -17,6 +22,9 @@ const getUserDetailsSlice: Slice = createSlice({
         },
         setUserTabination: (state, action) => {
             state.userTabination = action.payload;
+        },
+        setUserLocation: (state, action) => {
+            state.userLocation = action.payload;
         },
     },
     extraReducers: (builder) => {
@@ -35,5 +43,6 @@ const getUserDetailsSlice: Slice = createSlice({
     },
 });
 
-export const { emptyUserData, setUserTabination } = getUserDetailsSlice.actions;
+export const { emptyUserData, setUserTabination, setUserLocation } =
+    getUserDetailsSlice.actions;
 export default getUserDetailsSlice.reducer;

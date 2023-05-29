@@ -1,4 +1,4 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Container } from "@mui/material";
@@ -13,9 +13,12 @@ import Paths from "../../utils/Paths";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
 import searchMobo from "../../Assets/searchquery.svg";
+import location_circle from "../../Assets/location_circle.svg";
+import { setLocationModal } from "../../Redux/Slices/ModalSlice";
 
 function Navbar() {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const urlLocation = useLocation();
     const selector = useSelector((store: SelectorInterface) => store);
 
@@ -28,6 +31,9 @@ function Navbar() {
     const authenticationPage = urlLocation.pathname === Paths.AUTHENTICATION;
 
     const userAccessToken = selector.authSlice.userAccessToken;
+    const userLocation =
+        // selector.getUserDetailsSlice.userLocation.formattedAddress.split(",");
+        selector.getUserDetailsSlice.userLocation.formattedAddress;
 
     // NAVBAR SHADOW AND COLOR CHANGE
     useEffect(() => {
@@ -44,7 +50,7 @@ function Navbar() {
         <NavbarMainHeader top={!top}>
             <Container>
                 <nav>
-                    <div>
+                    <div className="first-child-div">
                         {!welcomePage &&
                             !registrationPage &&
                             !authenticationPage && (
@@ -56,7 +62,7 @@ function Navbar() {
                             )}
                         <img
                             alt="logo"
-                            className="mr-1 md:mr-8"
+                            className="mr-1"
                             onClick={() =>
                                 isCoach
                                     ? navigate(
@@ -72,9 +78,15 @@ function Navbar() {
                         !isCoach ? (
                             <>
                                 <SearchBar top={top} />
-                                <div className="hidden">
+                                <div
+                                    className="hidden"
+                                    onClick={() =>
+                                        dispatch(setLocationModal(true))
+                                    }
+                                >
                                     <img src={location} alt="location" />
-                                    <p>Delhi, India</p>
+                                    <p>{userLocation || "Loading..."}</p>
+                                    <img src={location_circle} alt="location" />
                                 </div>
                             </>
                         ) : null}
@@ -82,16 +94,9 @@ function Navbar() {
                     {!welcomePage &&
                     !registrationPage &&
                     !authenticationPage ? (
-                        <div className="flex md:inline-flex items-center gap-6 text-white">
+                        <div className="flex md:inline-flex items-center gap-6 text-white last-child-div">
                             <div>
-                                {!userAccessToken ? (
-                                    <Link
-                                        className="hidden md:block"
-                                        to={Paths.ABOUT_US}
-                                    >
-                                        About us
-                                    </Link>
-                                ) : homePage ? (
+                                {!userAccessToken || homePage ? (
                                     <Link
                                         className="hidden md:block"
                                         to={Paths.ABOUT_US}

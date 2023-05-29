@@ -26,8 +26,8 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
             align-items: center;
             justify-content: space-between;
 
-            > div:first-child {
-                width: 55%;
+            > div.first-child-div {
+                width: 60%;
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
@@ -56,20 +56,35 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 > div:last-child {
                     display: flex;
                     align-items: center;
-                    justify-content: center;
-                    gap: 5px;
+                    justify-content: space-evenly;
+                    width: 23%;
+                    height: 45px;
+                    cursor: pointer;
+                    padding: 0px 6px;
+                    border-radius: 12px;
+                    background-color: transparent;
+                    transition: 150ms ease;
+
+                    &:hover {
+                        background: ${({ top }) =>
+                            top
+                                ? "rgba(175, 175, 175, 0.3)"
+                                : "rgba(255, 255, 255, 0.3)"};
+                        backdrop-filter: blur(2px);
+                    }
 
                     img {
                         transition: 400ms ease;
                         filter: ${({ top }) => (top ? "invert(100%)" : "none")};
-                        width: 21px;
+                        width: 19px;
                     }
 
                     p {
                         transition: 400ms ease;
                         color: ${({ top }) => (top ? "black" : "white")};
-                        font-size: 1rem;
-                        cursor: default;
+                        text-align: center;
+                        font-size: 13px;
+                        width: 100px;
                     }
                 }
                 @media (max-width: 465px) {
@@ -86,18 +101,17 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 }
             }
 
-            > div:last-child {
-                width: 35%;
+            > div.last-child-div {
+                width: 40%;
                 display: flex;
                 align-items: center;
-                justify-content: space-between;
+                justify-content: flex-end;
                 gap: 0.5rem;
 
                 > div:first-child {
                     display: flex;
                     align-items: center;
-                    justify-content: center;
-                    width: 53%;
+                    justify-content: flex-end;
 
                     > a {
                         transition: 400ms ease;
@@ -107,6 +121,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                         font-weight: var(--font300);
                         border-bottom: 1px solid transparent;
                         position: relative;
+                        margin-right: 2rem;
 
                         &::after {
                             content: "";
@@ -137,6 +152,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
 
                 > button {
                     width: 130px;
+                    margin: 0;
                 }
                 @media (max-width: 465px) {
                     width: 100%;
@@ -151,8 +167,5 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 }
             }
         }
-    }
-
-    @media (max-width: 768px) {
     }
 `;
