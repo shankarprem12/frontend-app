@@ -9,10 +9,18 @@ import {
     ProfileProgressDiv,
 } from "./style";
 import MySession from "./MySession";
+import Urls from "../../../../utils/Urls";
 import Paths from "../../../../utils/Paths";
 import { SelectorInterface } from "../../../..";
 import DetailsHomePlayer from "./DetailsHomePlayer";
+import { useUpdateProfilePicMutation } from "../../../../Redux/Api/api";
 
+import {
+    MY_SESSION,
+    PROFILE,
+    convertObjectToFormData,
+    openSnackbarFunction,
+} from "../../../../global";
 import verify from "../../../../Assets/verify.svg";
 import coachProfilePic from "../../../../Assets/coachProfilePic.svg";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
@@ -21,12 +29,7 @@ import Loader from "../../../../Components/Loader";
 import TooltipCustom from "../../../../Components/Tooltip";
 import ButtonCustom from "../../../../Components/ButtonCustom";
 import ProfileTabination from "../../../../Components/ProfileTabination";
-import {
-    convertObjectToFormData,
-    openSnackbarFunction,
-} from "../../../../global";
-import Urls from "../../../../utils/Urls";
-import { useUpdateProfilePicMutation } from "../../../../Redux/Api/api";
+import { setUserTabination } from "../../../../Redux/Slices/GetUserDetails";
 
 function DetailsPlayer() {
     const navigate = useNavigate();
@@ -37,18 +40,30 @@ function DetailsPlayer() {
     const [updateProfilePic, { isLoading }] = useUpdateProfilePicMutation();
 
     const [type, setType] = useState<string>("");
-    const [tabination, setTabination] = useState<string>("profile");
+    const [tabination, setTabination] = useState<string>(PROFILE);
     const [userDpBlobUrl, setUserDpBlobUrl] = useState<string>("");
     const [userBannerBlobUrl, setUserBannerBlobUrl] = useState<string>("");
 
     const progressValue = selector.getUserDetailsSlice.userData
         .isProfileComplete
         ? 100
-        : 60;
+        : 40;
     const pathIsProfileDetails =
+        urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}`;
+    const isEditingPage =
         urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}`;
     const data = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
+    const userTabination = selector.getUserDetailsSlice.userTabination;
+
+    // @ts-ignore
+    useEffect(() => {
+        if (userTabination) {
+            setTabination(userTabination);
+        }
+
+        return () => dispatch(setUserTabination(""));
+    }, []);
 
     useEffect(() => {
         if (data?.profileImageUrl) {
@@ -90,7 +105,7 @@ function DetailsPlayer() {
             if (response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,
-                    "Profile pic updated",
+                    "Profile picture updated",
                     "success"
                 );
                 setUserDpBlobUrl(URL.createObjectURL(profileImage));
@@ -151,29 +166,33 @@ function DetailsPlayer() {
             <header>
                 <div>
                     <img src={userDpBlobUrl || coachProfilePic} alt="player" />
-                    <label
-                        htmlFor="update-dp"
-                        style={{ cursor: isLoading ? "default" : "pointer" }}
-                    >
-                        {isLoading && type === "profile" ? (
-                            <Loader minHeight="15px" color="inherit" />
-                        ) : (
-                            <TooltipCustom
-                                title="Edit profile picture"
-                                placement="top"
-                                children={
-                                    <img src={profileEditIcon} alt="edit" />
-                                }
-                            />
-                        )}
-                    </label>
+                    {isEditingPage && (
+                        <label
+                            htmlFor="update-dp"
+                            style={{
+                                cursor: isLoading ? "default" : "pointer",
+                            }}
+                        >
+                            {isLoading && type === PROFILE ? (
+                                <Loader minHeight="15px" color="inherit" />
+                            ) : (
+                                <TooltipCustom
+                                    title="Edit profile picture"
+                                    placement="top"
+                                    children={
+                                        <img src={profileEditIcon} alt="edit" />
+                                    }
+                                />
+                            )}
+                        </label>
+                    )}
                     <input
                         type="file"
                         id="update-dp"
                         accept="image/png, image/jpeg"
                         disabled={isLoading}
                         style={{ display: "none" }}
-                        onChange={(e) => handleChangeDp(e, "profile")}
+                        onChange={(e) => handleChangeDp(e, PROFILE)}
                     />
                 </div>
 
@@ -219,36 +238,45 @@ function DetailsPlayer() {
                                             navigate(Paths.PERSONAL_DETAILS)
                                         }
                                     />
-                                                 <div className="hidden md:block">
-                    <label className="md:col-start-4 md:col-end-6 "
-                        htmlFor="update-banner"
-                        style={{ cursor: isLoading ? "default" : "pointer" }}
-                    >
-                        {isLoading && type === "banner" ? (
-                            <Loader minHeight="45px" color="inherit" />
-                        ) : (
-                            <TooltipCustom
-                                title="Edit cover photo"
-                                placement="top"
-                                children={
-                                    <img src={profileEditIcon} alt="edit" />
-                                }
-                            />
-                        )}
-                    </label>
-                    <input
-                        type="file"
-                        id="update-banner"
-                        accept="image/png, image/jpeg"
-                        disabled={isLoading}
-                        style={{ display: "none" }}
-                        onChange={(e) => handleChangeBanner(e, "banner")}
-                    />
-                </div>
                                 </>
                             )}
                         </ProfileProgressDiv>
                     )}
+
+                    <div className="hidden md:block">
+                        {isEditingPage && (
+                            <label
+                                className="md:col-start-4 md:col-end-6 "
+                                htmlFor="update-banner"
+                                style={{
+                                    cursor: isLoading ? "default" : "pointer",
+                                }}
+                            >
+                                {isLoading && type === "banner" ? (
+                                    <Loader minHeight="45px" color="inherit" />
+                                ) : (
+                                    <TooltipCustom
+                                        title="Edit cover photo"
+                                        placement="top"
+                                        children={
+                                            <img
+                                                src={profileEditIcon}
+                                                alt="edit"
+                                            />
+                                        }
+                                    />
+                                )}
+                            </label>
+                        )}
+                        <input
+                            type="file"
+                            id="update-banner"
+                            accept="image/png, image/jpeg"
+                            disabled={isLoading}
+                            style={{ display: "none" }}
+                            onChange={(e) => handleChangeBanner(e, "banner")}
+                        />
+                    </div>
 
                     {pathIsProfileDetails && (
                         <CompleteProfileDiv>
@@ -258,15 +286,14 @@ function DetailsPlayer() {
                         </CompleteProfileDiv>
                     )}
                 </div>
-
             </header>
 
             {pathIsProfileDetails ? null : (
                 <ProfileTabination
-                    link1="profile"
-                    link2="my session"
-                    addActive1={tabination === "profile"}
-                    addActive2={tabination === "my session"}
+                    link1={PROFILE}
+                    link2={MY_SESSION}
+                    addActive1={tabination === PROFILE}
+                    addActive2={tabination === MY_SESSION}
                     setTabination={setTabination}
                 />
             )}
@@ -276,9 +303,9 @@ function DetailsPlayer() {
                     <Suspense fallback={<Loader minHeight="50vh" />}>
                         <Outlet />
                     </Suspense>
-                ) : tabination === "profile" ? (
+                ) : tabination === PROFILE ? (
                     <DetailsHomePlayer />
-                ) : tabination === "my session" ? (
+                ) : tabination === MY_SESSION ? (
                     <MySession />
                 ) : null}
             </section>

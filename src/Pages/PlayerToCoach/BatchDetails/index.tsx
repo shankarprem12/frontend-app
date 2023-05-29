@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
 import Urls from "../../../utils/Urls";
@@ -10,11 +11,14 @@ import {
     openSnackbarFunction,
     scrollToTop,
 } from "../../../global";
+import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
 import { useCreateOrderForRazorpayMutation } from "../../../Redux/Api/api";
 
 import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
-import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
+import Paths from "../../../utils/Paths";
+import { setUserTabination } from "../../../Redux/Slices/GetUserDetails";
+import { MY_SESSION } from "../../../global";
 
 function BatchDetails({ batchObject }: any) {
     useEffect(() => {
@@ -44,6 +48,7 @@ function BatchDetails({ batchObject }: any) {
     };
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
     const userAccessToken = selector.authSlice.userAccessToken;
     const userData = selector.getUserDetailsSlice.userData;
@@ -98,6 +103,8 @@ function BatchDetails({ batchObject }: any) {
                             content: BATCH_ENROL_MESSAGE,
                         })
                     );
+                    dispatch(setUserTabination(MY_SESSION));
+                    navigate(Paths.PROFILE);
                 }
             },
             prefill: {
@@ -132,11 +139,25 @@ function BatchDetails({ batchObject }: any) {
                 await displayRazorpay(response.data.data.razorpayOrderId);
                 setIsLoading(false);
             } else if (!response?.data?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    response?.error?.data.message,
-                    "error"
-                );
+                if ([400, 403].includes(response?.error.status)) {
+                    openSnackbarFunction(
+                        dispatch,
+                        response?.error?.data.message,
+                        "info"
+                    );
+                } else if ([401].includes(response?.error.status)) {
+                    openSnackbarFunction(
+                        dispatch,
+                        "Please login to continue",
+                        "info"
+                    );
+                } else {
+                    openSnackbarFunction(
+                        dispatch,
+                        response?.error?.data.message,
+                        "error"
+                    );
+                }
                 setIsLoading(false);
             }
         } catch (error: any) {

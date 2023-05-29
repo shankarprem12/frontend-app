@@ -6,11 +6,11 @@ export const ProfileTabinationDiv = styled.div`
     padding: 0 60px 0;
     gap: 20px;
 
-    @media (max-width:465px){
+    @media (max-width: 465px) {
         padding: 0 30px 0;
     }
     p {
-        font-size: 12px;
+        font-size: 1rem;
         text-transform: capitalize;
         color: var(--color-dark-dull);
         padding: 20px 10px 10px;
@@ -19,6 +19,10 @@ export const ProfileTabinationDiv = styled.div`
         &.active {
             border-bottom: 1.5px solid black;
             color: black;
+        }
+
+        @media (max-width: 465px) {
+            font-size: 12px;
         }
     }
 `;

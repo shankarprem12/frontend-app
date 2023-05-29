@@ -8,6 +8,7 @@ import {
     ProfileCoachDiv,
     ProfileProgressDiv,
 } from "./style";
+import Urls from "../../../../utils/Urls";
 import Paths from "../../../../utils/Paths";
 import { SelectorInterface } from "../../../..";
 import Loader from "../../../../Components/Loader";
@@ -18,11 +19,11 @@ import verify from "../../../../Assets/verify.svg";
 import coachProfilePic from "../../../../Assets/coachProfilePic.svg";
 import profileEditIcon from "../../../../Assets/profileEditIcon.svg";
 import {
+    ACCEPT_IMAGE_TYPE,
     convertObjectToFormData,
     openSnackbarFunction,
 } from "../../../../global";
 import { useUpdateProfilePicMutation } from "../../../../Redux/Api/api";
-import Urls from "../../../../utils/Urls";
 
 function DetailsCoach() {
     const navigate = useNavigate();
@@ -36,12 +37,19 @@ function DetailsCoach() {
     const [type, setType] = useState<string>("");
 
     const data = selector.getUserDetailsSlice.userData;
-    const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
     const userAccessToken = selector.authSlice.userAccessToken;
+    const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
+
+    const isEditingPage =
+        urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}` ||
+        urlLocation.pathname === `${Paths.PROFILE}/${Paths.KYC_DETAILS}`;
+
     const progressValue = selector.getUserDetailsSlice.userData
         .isProfileComplete
         ? 100
-        : 60;
+        : data?.trainingLocations.length && data?.academicCertificateUrls.length
+        ? 60
+        : 40;
 
     useEffect(() => {
         if (data?.profileImageUrl) {
@@ -83,7 +91,7 @@ function DetailsCoach() {
             if (response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,
-                    "Profile pic updated",
+                    "Profile picture updated",
                     "success"
                 );
                 setUserDpBlobUrl(URL.createObjectURL(profileImage));
@@ -144,33 +152,37 @@ function DetailsCoach() {
             <header>
                 <div>
                     <img src={userDpBlobUrl || coachProfilePic} alt="coach" />
-                    <label
-                        htmlFor="update-dp"
-                        style={{ cursor: isLoading ? "default" : "pointer" }}
-                    >
-                        {isLoading && type === "profile" ? (
-                            <Loader minHeight="15px" color="inherit" />
-                        ) : (
-                            <TooltipCustom
-                                title="Edit profile picture"
-                                placement="top"
-                                children={
-                                    <img src={profileEditIcon} alt="edit" />
-                                }
-                            />
-                        )}
-                    </label>
+                    {isEditingPage && (
+                        <label
+                            htmlFor="update-dp"
+                            style={{
+                                cursor: isLoading ? "default" : "pointer",
+                            }}
+                        >
+                            {isLoading && type === "profile" ? (
+                                <Loader minHeight="15px" color="inherit" />
+                            ) : (
+                                <TooltipCustom
+                                    title="Edit profile picture"
+                                    placement="top"
+                                    children={
+                                        <img src={profileEditIcon} alt="edit" />
+                                    }
+                                />
+                            )}
+                        </label>
+                    )}
                     <input
                         type="file"
                         id="update-dp"
-                        accept="image/png, image/jpeg"
+                        accept={ACCEPT_IMAGE_TYPE}
                         disabled={isLoading}
                         style={{ display: "none" }}
                         onChange={(e) => handleChangeDp(e, "profile")}
                     />
                 </div>
 
-                <div>
+                <div className="col-span-2">
                     <h1>
                         {data?.fullName}
                         {data?.isProfileComplete && (
@@ -182,7 +194,8 @@ function DetailsCoach() {
                         )}
                     </h1>
                     <p>{data?.sportsExperties[0]?.name} Coach</p>
-                    {pathIsProfile ? (
+
+                    {pathIsProfile && (
                         <ProfileProgressDiv
                             isProfileComplete={
                                 selector.getUserDetailsSlice.userData
@@ -213,7 +226,43 @@ function DetailsCoach() {
                                 </>
                             )}
                         </ProfileProgressDiv>
-                    ) : (
+                    )}
+
+                    <div className="hidden md:block">
+                        {isEditingPage && (
+                            <label
+                                htmlFor="update-banner"
+                                style={{
+                                    cursor: isLoading ? "default" : "pointer",
+                                }}
+                            >
+                                {isLoading && type === "banner" ? (
+                                    <Loader minHeight="45px" color="inherit" />
+                                ) : (
+                                    <TooltipCustom
+                                        title="Edit cover photo"
+                                        placement="top"
+                                        children={
+                                            <img
+                                                src={profileEditIcon}
+                                                alt="edit"
+                                            />
+                                        }
+                                    />
+                                )}
+                            </label>
+                        )}
+                        <input
+                            type="file"
+                            id="update-banner"
+                            accept={ACCEPT_IMAGE_TYPE}
+                            disabled={isLoading}
+                            style={{ display: "none" }}
+                            onChange={(e) => handleChangeBanner(e, "banner")}
+                        />
+                    </div>
+
+                    {!pathIsProfile && (
                         <CompleteProfileDiv>
                             <NavLink replace to={Paths.PERSONAL_DETAILS}>
                                 personal details
@@ -223,33 +272,6 @@ function DetailsCoach() {
                             </NavLink>
                         </CompleteProfileDiv>
                     )}
-                </div>
-
-                <div>
-                    <label
-                        htmlFor="update-banner"
-                        style={{ cursor: isLoading ? "default" : "pointer" }}
-                    >
-                        {isLoading && type === "banner" ? (
-                            <Loader minHeight="45px" color="inherit" />
-                        ) : (
-                            <TooltipCustom
-                                title="Edit cover photo"
-                                placement="top"
-                                children={
-                                    <img src={profileEditIcon} alt="edit" />
-                                }
-                            />
-                        )}
-                    </label>
-                    <input
-                        type="file"
-                        id="update-banner"
-                        accept="image/png, image/jpeg"
-                        disabled={isLoading}
-                        style={{ display: "none" }}
-                        onChange={(e) => handleChangeBanner(e, "banner")}
-                    />
                 </div>
             </header>
 

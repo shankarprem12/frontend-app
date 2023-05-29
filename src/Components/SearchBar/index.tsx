@@ -25,9 +25,9 @@ function SearchBar({ top }: any) {
     const allSports = selector.getUserDetailsSlice.allSports;
 
     const handleKeyDown = (key: string) => {
-        if (searchValue.trim() === "" || !searchValue.length) return;
+        if (!searchValue.trim()) return;
 
-        if (key === "Enter" || key === "enter") {
+        if (key.toLowerCase() === "enter") {
             const sport: string = allSports.find(
                 (item: any) =>
                     item.name.toLowerCase() === searchValue.toLowerCase()
@@ -38,7 +38,9 @@ function SearchBar({ top }: any) {
             } else {
                 navigate(`${Paths.SPORTS_COACHES}?sports=${searchValue}`);
             }
-            setSearchSportsArray([]);
+            setTimeout(() => {
+                setSearchSportsArray([]);
+            }, 100);
         }
     };
 

@@ -5,6 +5,7 @@ import { api } from "../Api/api";
 const initialState: GetUserDetailsInterface = {
     userData: {},
     allSports: [],
+    userTabination: "",
 };
 
 const getUserDetailsSlice: Slice = createSlice({
@@ -13,6 +14,9 @@ const getUserDetailsSlice: Slice = createSlice({
     reducers: {
         emptyUserData: (state) => {
             state.userData = {};
+        },
+        setUserTabination: (state, action) => {
+            state.userTabination = action.payload;
         },
     },
     extraReducers: (builder) => {
@@ -31,5 +35,5 @@ const getUserDetailsSlice: Slice = createSlice({
     },
 });
 
-export const { emptyUserData } = getUserDetailsSlice.actions;
+export const { emptyUserData, setUserTabination } = getUserDetailsSlice.actions;
 export default getUserDetailsSlice.reducer;

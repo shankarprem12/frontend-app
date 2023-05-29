@@ -1,13 +1,15 @@
 import styled from "styled-components";
-import sort_arrow_down from "../../../../../Assets/sort_arrow_down.svg";
+import sort_arrow_light from "../../../../../Assets/sort_arrow_light.svg";
+import sort_arrow_dark from "../../../../../Assets/sort_arrow_dark.svg";
 
-export const MyStudentsDiv = styled.div`
+export const MyStudentsDiv = styled.div<any>`
     padding: 20px;
 
     table {
         border-collapse: collapse;
         width: 90%;
         margin: auto;
+        table-layout: fixed;
 
         thead {
             color: var(--color-dark-dull);
@@ -15,7 +17,7 @@ export const MyStudentsDiv = styled.div`
             th {
                 font-weight: var(--font400);
                 font-size: 1.1rem;
-                padding-bottom: 2rem;
+                padding-bottom: 1.5rem;
                 cursor: default;
 
                 &.sort_button_th {
@@ -25,29 +27,55 @@ export const MyStudentsDiv = styled.div`
                         border-radius: 12px;
                         position: relative;
                         padding: 10px 25px 10px 12px;
-                        transition: 100ms ease all;
 
                         &:hover {
-                            background-color: rgb(240, 240, 240);
-                            color: black;
+                            background-color: rgb(249 249 249);
                         }
 
-                        &::after {
-                            content: "";
-                            position: absolute;
-                            background: url(${sort_arrow_down}) no-repeat center;
-                            width: 8px;
-                            height: 8px;
-                            top: 50%;
-                            right: 9px;
-                            transform: translateY(-50%);
-                        }
-                    }
-                }
+                        &.sort_player_name {
+                            background-color: ${({ showSort }) =>
+                                showSort ? "var(--color-button-hover)" : ""};
+                            color: ${({ showSort }) =>
+                                showSort ? "black" : ""};
 
-                &:first-child {
-                    > button.sort_button {
-                        margin-right: -45px;
+                            &::after {
+                                content: "";
+                                position: absolute;
+                                background: ${({ showSort }) =>
+                                        showSort
+                                            ? `url(${sort_arrow_dark})`
+                                            : `url(${sort_arrow_light})`}
+                                    no-repeat center;
+                                width: 8px;
+                                height: 20px;
+                                top: 50%;
+                                right: 9px;
+                                transform: translateY(-50%);
+                            }
+                        }
+
+                        &.sort_player_join_date {
+                            background-color: ${({ showSortJoinDate }) =>
+                                showSortJoinDate
+                                    ? "var(--color-button-hover)"
+                                    : ""};
+                            color: ${({ showSortJoinDate }) =>
+                                showSortJoinDate ? "black" : ""};
+                            &::after {
+                                content: "";
+                                position: absolute;
+                                background: ${({ showSortJoinDate }) =>
+                                        showSortJoinDate
+                                            ? `url(${sort_arrow_dark})`
+                                            : `url(${sort_arrow_light})`}
+                                    no-repeat center;
+                                width: 8px;
+                                height: 20px;
+                                top: 50%;
+                                right: 9px;
+                                transform: translateY(-50%);
+                            }
+                        }
                     }
                 }
             }
@@ -63,20 +91,33 @@ export const MyStudentsDiv = styled.div`
             tr {
                 border-bottom: 1px solid var(--color-batch-text);
                 text-align: center;
+                text-transform: capitalize;
 
                 td {
                     padding: 20px 0;
 
                     &:nth-child(1) {
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        gap: 10px;
+                        display: block;
+                        width: 105%;
 
-                        img {
-                            width: 2.2rem;
-                            background: gray;
-                            border-radius: 100%;
+                        > span {
+                            display: flex;
+                            align-items: center;
+                            justify-content: flex-start;
+                            width: 100%;
+                            gap: 10px;
+
+                            span {
+                                white-space: nowrap;
+                                overflow: hidden;
+                                text-overflow: ellipsis;
+                            }
+
+                            img {
+                                width: 2.2rem;
+                                background: gray;
+                                border-radius: 100%;
+                            }
                         }
                     }
 
@@ -91,19 +132,18 @@ export const MyStudentsDiv = styled.div`
                 }
 
                 :hover {
-                    background: rgb(240, 240, 240);
+                    background: var(--color-button-hover);
                 }
             }
         }
     }
 `;
 
-export const SortingDiv = styled.div`
+export const SortingDiv = styled.div<any>`
     position: absolute;
-    top: 65%;
-    left: 20%;
-    width: 100%;
-    min-width: 250px;
+    top: 75%;
+    ${({ position }) => position}: 8%;
+    min-width: max-content;
     background: white;
     z-index: 5;
     display: flex;
@@ -125,7 +165,7 @@ export const SortingDiv = styled.div`
         border-radius: 8px;
 
         img {
-            width: 10px;
+            width: ${({ imgWidth }) => imgWidth};
         }
 
         &:last-child {
@@ -135,7 +175,7 @@ export const SortingDiv = styled.div`
         }
 
         :hover {
-            background-color: rgb(240, 240, 240);
+            background-color: var(--color-button-hover);
         }
     }
 `;

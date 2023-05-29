@@ -12,9 +12,10 @@ enum Urls {
     GET_PLAYER_DETAILS = "players/profile",
     PLAYER_SESSIONS = "players/get-sessions",
     UPDATE_PROFILE_PIC = "users/profile-images",
+    CREATE_ORDER_FOR_RAZORPAY = "orders/create",
     UPDATE_COACH_PROFILE = "coaches/update-profile",
     UPDATE_PLAYER_PROFILE = "players/update-profile",
-    CREATE_ORDER_FOR_RAZORPAY = "orders/create",
+    GET_SUBSCRIBED_PLAYERS = "coaches/joined-players",
 
     SPORTS = "sports",
     GET_COACHES = "get-coaches",

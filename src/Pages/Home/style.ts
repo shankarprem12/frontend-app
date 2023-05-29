@@ -10,9 +10,9 @@ export const HomeSection = styled.section`
         color: white;
         padding: var(--padding-top-right-left) 60px;
         text-align: center;
-        height: var(--all-hero-height);
+        height: var(--landing-page-banner);
         position: relative;
- 
+
         p {
             position: absolute;
             bottom: 0;
@@ -36,19 +36,17 @@ export const HomeSection = styled.section`
                 }
             }
         }
-        @media (max-width:465px){
-        height: 16rem;
-        p{
-            font-size: 8px;
-            a {
-
-                img {
-                    width: 1rem;
+        @media (max-width: 465px) {
+            height: 16rem;
+            p {
+                font-size: 8px;
+                a {
+                    img {
+                        width: 1rem;
+                    }
                 }
             }
         }
-    }
-
     }
 
     > section {
@@ -57,7 +55,7 @@ export const HomeSection = styled.section`
         // background-color: var(--color-four);
         background-color: white;
 
-        @media (max-width: 465px){
+        @media (max-width: 465px) {
             padding: 30px 30px;
         }
         > div {
@@ -66,7 +64,7 @@ export const HomeSection = styled.section`
             // grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             grid-template-columns: repeat(6, 1fr);
 
-            @media (max-width:465px){
+            @media (max-width: 465px) {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 2rem;
             }
@@ -106,8 +104,8 @@ export const HomeSection = styled.section`
                         text-transform: capitalize;
                         transition: 200ms ease all;
                     }
-                    @media (max-width: 465px){
-                        span{
+                    @media (max-width: 465px) {
+                        span {
                             font-size: 8px;
                         }
                     }

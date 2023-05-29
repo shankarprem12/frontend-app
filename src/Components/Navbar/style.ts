@@ -90,6 +90,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 width: 35%;
                 display: flex;
                 align-items: center;
+                justify-content: space-between;
                 gap: 0.5rem;
 
                 > div:first-child {
@@ -126,6 +127,16 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                             visibility: visible;
                         }
                     }
+                    > div > img[alt="search_icon"] {
+                        filter: ${({ top }) => (top ? "invert(100%)" : "")};
+                    }
+                    @media (max-width: 465px) {
+                        justify-content: flex-end;
+                    }
+                }
+
+                > button {
+                    width: 130px;
                 }
                 @media (max-width: 465px) {
                     width: 100%;

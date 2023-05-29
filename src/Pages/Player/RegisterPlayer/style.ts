@@ -6,16 +6,15 @@ export const RegisterPlayerForm = styled.form`
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
-  
 
     h2 {
         text-align: center;
         margin-bottom: 1rem;
     }
-    @media (max-width:465px){
+    @media (max-width: 465px) {
         gap: 21px;
         margin: 141px 0 0rem;
-        h2{
+        h2 {
             font-size: 16px;
         }
     }
@@ -55,18 +54,20 @@ export const RegisterPlayerForm = styled.form`
     }
 
     button[type="submit"] {
-        margin-top: 2rem;
+        margin: 1rem 0;
+        display: block;
+        width: calc(100% - 1rem);
         text-transform: uppercase;
     }
-    @media (max-width:465px){
-        label{
+    @media (max-width: 465px) {
+        label {
             font-size: 12px;
         }
-        label.label_for_input{
+        label.label_for_input {
             font-size: 12px;
         }
         .label_for_radio {
-        font-size: 12px;
-    }
+            font-size: 12px;
+        }
     }
 `;

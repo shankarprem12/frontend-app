@@ -34,27 +34,11 @@ function Batches() {
     }, [url.pathname]);
 
     return (
-        <StyledBatchSection>
+        <StyledBatchSection backgroundImage={data?.bannerImageUrl}>
             <header>
                 <h1>
                     <span>hello</span> {data?.fullName?.split(" ")[0]}
                 </h1>
-                {/* <div>
-                    <Link
-                        className={isMyBatchesPage ? "active" : ""}
-                        to={Paths.PROFILE + "/" + Paths.BATCHES}
-                        replace
-                    >
-                        my batches
-                    </Link>
-                    <Link
-                        className={isMyStudentsPage ? "active" : ""}
-                        to={Paths.STUDENTS}
-                        replace
-                    >
-                        my players
-                    </Link>
-                </div> */}
             </header>
             <ProfileTabination
                 link1={`${Paths.PROFILE}/${Paths.BATCHES}`}

@@ -24,6 +24,7 @@ function ButtonCustom({
                 fontSize={fontSize}
                 hasImage={name === "complete your profile" ? true : false}
                 onClick={onClick}
+                name={name}
             >
                 {name === "complete your profile" ? (
                     <TooltipCustom

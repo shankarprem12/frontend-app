@@ -42,7 +42,7 @@ export const ProfileIconsContainer = styled.div<any>`
         justify-content: center;
         position: absolute;
         top: 110%;
-        right: -20%;
+        right: -22px;
         background: white;
         border-radius: 14px;
         transition: 300ms ease;
@@ -83,6 +83,10 @@ export const ProfileIconsContainer = styled.div<any>`
                     transform: translate(-50%, -50%) rotate(45deg);
                     border-top: 1px solid var(--profile-button-hover);
                     border-left: 1px solid var(--profile-button-hover);
+
+                    @media (max-width: 465px) {
+                        right: 8px;
+                    }
                 }
 
                 :hover::after {
@@ -94,6 +98,9 @@ export const ProfileIconsContainer = styled.div<any>`
                 background: var(--profile-button-hover);
                 z-index: 2;
             }
+        }
+        @media (max-width: 465px) {
+            right: -17px;
         }
     }
 `;

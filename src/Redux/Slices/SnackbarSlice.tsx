@@ -18,9 +18,9 @@ const snackbarSlice: Slice = createSlice({
         },
 
         closeAlert: (state, action) => {
-            state.showAlert = action.payload;
-            state.message = "";
-            state.severity = "";
+            state.showAlert = false;
+            state.message = action.payload.message;
+            state.severity = action.payload.severity;
         },
     },
 });

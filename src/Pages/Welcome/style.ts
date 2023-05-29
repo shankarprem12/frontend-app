@@ -20,7 +20,7 @@ export const WelcomeSection = styled.section`
         }
         @media (max-width: 465px) {
             h2 {
-                margin: 6rem 0 2rem;
+                margin: 6rem 0 1rem;
                 font-size: 24px;
             }
             h3 {
@@ -31,56 +31,70 @@ export const WelcomeSection = styled.section`
     }
 
     section {
-        padding: 2rem 2rem;
+        padding: 2rem 0 0;
         display: grid;
         grid-template-columns: 1fr;
 
         > section {
-            padding: 2rem;
+            padding: 2rem 0 0.5rem;
+            width: 90%;
+            margin: auto;
+
             @media (max-width: 465px) {
+                width: 80%;
                 padding: 0;
-                margin: 2rem 1rem 1rem;
+                margin: 2rem auto 1rem;
             }
-        }
 
-        div {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            margin-bottom: 3rem;
-            gap: 1rem;
+            div {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                width: 90%;
+                margin: 0 auto 3rem;
 
-            button {
-                all: unset;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                font-size: 14px;
-                cursor: pointer;
+                button {
+                    all: unset;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    font-size: 14px;
+                    cursor: pointer;
 
-                img {
-                    margin-bottom: 1rem;
-                    transition: 200ms ease all;
-                    background: white;
-                    border-radius: 100%;
+                    img {
+                        margin-bottom: 1rem;
+                        transition: 200ms ease all;
+                        background: white;
+                        border-radius: 100%;
 
-                    &[alt="coach"] {
-                        padding:1rem;
-                        width: 6rem;
+                        &[alt="coach"] {
+                            padding: 1rem;
+                            width: 7rem;
+                        }
+                        &[alt="player"] {
+                            width: 7rem;
+                            padding: 1rem;
+                        }
                     }
-                    &[alt="player"] {
-                        width: 6rem;
-                        padding: 1rem;
+
+                    :hover img {
+                        filter: drop-shadow(0 0 5px var(--color-welcome));
+                    }
+
+                    span {
+                        border-bottom: 1.5px solid transparent;
+                        transition: 200ms ease all;
                     }
                 }
+            }
 
-                :hover img {
-                    filter: drop-shadow(0 0 5px var(--color-welcome));
-                }
+            > button {
+                width: calc(100% - 4rem);
+                margin-bottom: 1rem;
 
-                span {
-                    border-bottom: 1.5px solid transparent;
-                    transition: 200ms ease all;
+                @media (max-width: 465px) {
+                    width: 232px;
+                    padding: 0.75rem;
                 }
             }
         }

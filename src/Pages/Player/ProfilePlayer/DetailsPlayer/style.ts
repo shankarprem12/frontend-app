@@ -19,6 +19,8 @@ export const ProfilePlayerDiv = styled.div<any>`
 
         @media (max-width: 465px) {
             padding: 0 1.5rem;
+            display: flex;
+            justify-content: flex-start;
         }
         > div:first-child {
             position: relative;
@@ -52,6 +54,13 @@ export const ProfilePlayerDiv = styled.div<any>`
 
                 img {
                     width: 100%;
+                }
+            }
+
+            @media (max-width: 465px) {
+                width: 40%;
+                > img {
+                    height: 8rem;
                 }
             }
         }
@@ -117,13 +126,13 @@ export const ProfilePlayerDiv = styled.div<any>`
 `;
 
 export const ProfileProgressDiv = styled.div<any>`
-    display: grid;
-    grid-template-columns:repeat(5,1fr);
+    display: flex;
     gap: 1.5rem;
+    width: 70%;
 
     div.profile-progress-value {
         position: relative;
-        width: 100%;
+        width: 40%;
 
         p {
             position: absolute;
@@ -142,6 +151,7 @@ export const ProfileProgressDiv = styled.div<any>`
                 border-radius: 10px;
             }
             ::-webkit-progress-value {
+                transition: 500ms ease;
                 background-color: ${({ isProfileComplete }) =>
                     isProfileComplete
                         ? "var(--color-payment-paid)"
@@ -157,7 +167,11 @@ export const ProfileProgressDiv = styled.div<any>`
             width: 60%;
         }
     }
-    @media (max-width:465px){
+    button[type="button"] {
+        width: max-content;
+        margin: initial;
+    }
+    @media (max-width: 465px) {
         display: flex;
     }
 `;
@@ -166,6 +180,7 @@ export const CompleteProfileDiv = styled.div`
     display: flex;
     justify-content: space-evenly;
     text-transform: capitalize;
+    width: 80%;
 
     a {
         color: black;

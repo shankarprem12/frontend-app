@@ -178,7 +178,9 @@ export const CreateBatchStyledSection = styled.section`
 
             button[type="submit"] {
                 width: 100px;
+                height: 22px;
                 text-transform: uppercase;
+                margin: initial;
 
                 .MuiCircularProgress-indeterminate {
                     width: 1.4rem !important;
@@ -241,7 +243,7 @@ export const BatchTimeDiv = styled.div<BatchTimeDivStyledInterface>`
         margin-bottom: 0 !important;
         width: 75px;
         position: relative;
-        padding: 4px;
+        padding: 3px;
 
         &::-webkit-calendar-picker-indicator {
             background: none;
@@ -253,8 +255,8 @@ export const BatchTimeDiv = styled.div<BatchTimeDivStyledInterface>`
             color: black;
             height: 20px;
             width: 20px;
-            right: 5px;
-            bottom: 4px;
+            right: 2px;
+            bottom: 5px;
             font-size: 12px;
             pointer-events: all;
         }

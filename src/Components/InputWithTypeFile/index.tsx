@@ -6,7 +6,7 @@ import TooltipCustom from "../Tooltip";
 import pdf from "../../Assets/pdf.webp";
 import { SelectorInterface } from "../..";
 import { StyledInputDiv } from "../../Style/style";
-import { openSnackbarFunction } from "../../global";
+import { ACCEPT_IMAGE_TYPE, openSnackbarFunction } from "../../global";
 import { InputFileInterface } from "./InputWithTypeFile";
 import { FileInput, InputFileLabel, PreviewImageDiv } from "./style";
 
@@ -174,7 +174,7 @@ function InputWithTypeFile({
                 id={id}
                 type="file"
                 multiple
-                accept="image/png, image/jpeg, application/pdf"
+                accept={`${ACCEPT_IMAGE_TYPE}, application/pdf`}
                 {...register(registerWith, {
                     required: !urls.length
                         ? errorMsg

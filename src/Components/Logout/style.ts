@@ -20,6 +20,14 @@ export const LogoutButton = styled.button`
     width: 120px;
     height: 40px;
 
+    &:hover {
+        background-color: rgb(0 138 181);
+    }
+
+    &:active {
+        background-color: rgb(0 126 164);
+    }
+
     .MuiCircularProgress-indeterminate {
         width: 1.4rem !important;
         height: 1.4rem !important;

@@ -9,8 +9,6 @@ export const KycDetailsSection = styled.section`
     form {
         width: var(--card-width);
         margin-left: 17%;
-        /* display: grid;
-        grid-template-columns: 1fr; */
 
         > div {
             margin-bottom: 2rem;
@@ -77,6 +75,7 @@ export const KycDetailsSection = styled.section`
             text-transform: capitalize;
             width: 100px;
             float: left;
+            height: 25px;
         }
     }
 `;

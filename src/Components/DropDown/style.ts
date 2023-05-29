@@ -55,6 +55,7 @@ export const DropDownStyledDiv = styled.div<any>`
 
         p {
             padding: 2px 10px;
+            text-transform: capitalize;
             :hover {
                 background: var(--color-third);
             }

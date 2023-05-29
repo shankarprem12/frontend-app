@@ -7,15 +7,16 @@ import {
 export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
     > header {
         padding: var(--padding-top-right-left) 0;
+        height: var(--all-hero-height);
         width: 100%;
         display: grid;
         grid-template-columns: 1fr 3fr 1fr;
+        align-items: end;
+        color: white;
         background: ${({ bannerUrl }) =>
             bannerUrl
                 ? `linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000000 100%), url(${bannerUrl})`
                 : "linear-gradient(to bottom,var(--color-profile-header),black)"};
-        align-items: end;
-        color: white;
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
@@ -106,14 +107,17 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
                 > img {
                     height: 4rem;
                     width: 6rem;
+                    border-top-right-radius: 12px;
+                    border-top-left-radius: 12px;
                 }
             }
             > div:nth-child(2) {
-            h1 {
-                font-size: 10px;
-            }
-            p{
-                font-size:8px;
+                h1 {
+                    font-size: 10px;
+                }
+                p {
+                    font-size: 8px;
+                }
             }
         }
     }
@@ -122,6 +126,7 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
 export const ProfileProgressDiv = styled.div<ProfileProgressDivInterface>`
     display: flex;
     gap: 1.5rem;
+    width: 70%;
 
     div.profile-progress-value {
         position: relative;
@@ -144,6 +149,7 @@ export const ProfileProgressDiv = styled.div<ProfileProgressDivInterface>`
                 border-radius: 10px;
             }
             ::-webkit-progress-value {
+                transition: 500ms ease;
                 background-color: ${({ isProfileComplete }) =>
                     isProfileComplete
                         ? "var(--color-payment-paid)"
@@ -156,12 +162,18 @@ export const ProfileProgressDiv = styled.div<ProfileProgressDivInterface>`
             }
         }
     }
+
+    > button {
+        width: max-content;
+        margin: initial;
+    }
 `;
 
 export const CompleteProfileDiv = styled.div`
     display: flex;
     justify-content: space-evenly;
     text-transform: capitalize;
+    width: 85%;
 
     a {
         color: var(--color-dull);

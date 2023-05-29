@@ -5,6 +5,10 @@ export const CongratsArticle = styled.article`
     justify-content: center;
     align-items: center;
     flex-direction: column;
+
+    > button[type="button"] {
+        width: max-content;
+    }
 `;
 
 export const customStyle = {
