@@ -33,16 +33,17 @@ export const MyStudentsDiv = styled.div<any>`
                         }
 
                         &.sort_player_name {
-                            background-color: ${({ showSort }) =>
-                                showSort ? "var(--color-button-hover)" : ""};
-                            color: ${({ showSort }) =>
-                                showSort ? "black" : ""};
-
+                            background-color: ${({ showSortPlayerName }) =>
+                                showSortPlayerName
+                                    ? "var(--color-button-hover)"
+                                    : ""};
+                            color: ${({ showSortPlayerName }) =>
+                                showSortPlayerName ? "black" : ""};
                             &::after {
                                 content: "";
                                 position: absolute;
-                                background: ${({ showSort }) =>
-                                        showSort
+                                background: ${({ showSortPlayerName }) =>
+                                        showSortPlayerName
                                             ? `url(${sort_arrow_dark})`
                                             : `url(${sort_arrow_light})`}
                                     no-repeat center;
@@ -54,18 +55,41 @@ export const MyStudentsDiv = styled.div<any>`
                             }
                         }
 
-                        &.sort_player_join_date {
-                            background-color: ${({ showSortJoinDate }) =>
-                                showSortJoinDate
+                        &.sort_plan_type {
+                            background-color: ${({ showSortPlanType }) =>
+                                showSortPlanType
                                     ? "var(--color-button-hover)"
                                     : ""};
-                            color: ${({ showSortJoinDate }) =>
-                                showSortJoinDate ? "black" : ""};
+                            color: ${({ showSortPlanType }) =>
+                                showSortPlanType ? "black" : ""};
                             &::after {
                                 content: "";
                                 position: absolute;
-                                background: ${({ showSortJoinDate }) =>
-                                        showSortJoinDate
+                                background: ${({ showSortPlanType }) =>
+                                        showSortPlanType
+                                            ? `url(${sort_arrow_dark})`
+                                            : `url(${sort_arrow_light})`}
+                                    no-repeat center;
+                                width: 8px;
+                                height: 20px;
+                                top: 50%;
+                                right: 9px;
+                                transform: translateY(-50%);
+                            }
+                        }
+
+                        &.sort_status {
+                            background-color: ${({ showSortStatus }) =>
+                                showSortStatus
+                                    ? "var(--color-button-hover)"
+                                    : ""};
+                            color: ${({ showSortStatus }) =>
+                                showSortStatus ? "black" : ""};
+                            &::after {
+                                content: "";
+                                position: absolute;
+                                background: ${({ showSortStatus }) =>
+                                        showSortStatus
                                             ? `url(${sort_arrow_dark})`
                                             : `url(${sort_arrow_light})`}
                                     no-repeat center;
@@ -166,6 +190,27 @@ export const SortingDiv = styled.div<any>`
 
         img {
             width: ${({ imgWidth }) => imgWidth};
+        }
+
+        span#active_span {
+            height: 10px;
+            width: 10px;
+            background-color: var(--color-payment-paid);
+            border-radius: 50%;
+        }
+
+        span#inactive_span {
+            height: 10px;
+            width: 10px;
+            background-color: var(--color-payment-unpaid);
+            border-radius: 50%;
+        }
+
+        span#both_span {
+            height: 10px;
+            width: 10px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
         }
 
         &:last-child {

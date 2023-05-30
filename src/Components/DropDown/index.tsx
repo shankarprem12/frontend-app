@@ -67,7 +67,7 @@ function DropDown({
         <>
             <DropDownStyledDiv errors={errors} ref={ref}>
                 <label>{label}</label>
-                {label === "Sports Experties" ||
+                {label === "Sports Expertise" ||
                 label === "Preferred Sports" ? (
                     <ChipsContainer />
                 ) : (
@@ -83,7 +83,7 @@ function DropDown({
                             return;
                         }}
                         value={
-                            label === "Sports Experties" ||
+                            label === "Sports Expertise" ||
                             label === "Preferred Sports"
                                 ? sportsName
                                 : locationName
@@ -98,7 +98,7 @@ function DropDown({
                 {show && (
                     <ClickAwayListener onClickAway={() => setShow(false)}>
                         <div className="dropdown-list">
-                            {label === "Sports Experties" ||
+                            {label === "Sports Expertise" ||
                             label === "Preferred Sports" ? (
                                 <div>
                                     {dropdownOptions?.length ? (
