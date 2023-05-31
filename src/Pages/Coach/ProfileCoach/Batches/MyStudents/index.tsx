@@ -200,6 +200,9 @@ function MyStudents() {
                                     const joiningDate = item?.joiningDate
                                         .split("T")[0]
                                         .split("-");
+                                    const renewDate = item?.renewDate
+                                        .split("T")[0]
+                                        .split("-");
 
                                     return (
                                         <tr key={index}>
@@ -217,10 +220,20 @@ function MyStudents() {
                                             <td>{item?.batchName}</td>
                                             <td>{item?.planType} Plan</td>
                                             <td className="payment-status">
-                                                <span>{item?.status}</span>
+                                                <span
+                                                    style={{
+                                                        background:
+                                                            item?.status.toLowerCase() ===
+                                                            "active"
+                                                                ? "var(--color-payment-paid)"
+                                                                : "var(--color-payment-unpaid)",
+                                                    }}
+                                                >
+                                                    {item?.status}
+                                                </span>
                                             </td>
                                             <td>{`${joiningDate[2]}-${joiningDate[1]}-${joiningDate[0]}`}</td>
-                                            <td>Renew Date</td>
+                                            <td>{`${renewDate[2]}-${renewDate[1]}-${renewDate[0]}`}</td>
                                         </tr>
                                     );
                                 })}

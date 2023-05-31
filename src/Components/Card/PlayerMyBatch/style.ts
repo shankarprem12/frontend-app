@@ -2,15 +2,15 @@ import styled from "styled-components";
 
 export const PlayerBatchArticle = styled.article<any>`
     border-radius: 12px;
-    padding: 1rem 1.5rem;
+    padding: 1rem 1.5rem 0;
     position: relative;
-    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.1);
-    transition: 200ms ease all;
+    transition: 200ms ease;
     cursor: default;
     overflow: hidden;
     background-color: ${({ bgColor }) => (bgColor ? bgColor : "white")};
 
     :hover {
+        transform: scale(1.01);
         box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
     }
 
@@ -97,7 +97,7 @@ export const PlayerBatchArticle = styled.article<any>`
             }
         }
 
-        > button {
+        /* > button {
             position: relative;
             background: white;
             color: var(--color-primary);
@@ -106,8 +106,24 @@ export const PlayerBatchArticle = styled.article<any>`
             width: calc(100% - 3rem);
             margin: 1rem auto 0.5rem;
             font-weight: var(--font400);
+        } */
+    }
+
+    div.view-details-button-container {
+        margin: 0 0 0 -1.5rem;
+        width: calc(100% + 3rem);
+    }
+
+    &:hover {
+        div.view-details-button-container {
+            button {
+                visibility: visible;
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     }
+
     @media (max-width: 465px) {
         padding: 15px;
         header {

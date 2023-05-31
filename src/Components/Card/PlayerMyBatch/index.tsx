@@ -57,18 +57,20 @@ function PlayerMyBatch({
                     ))}
                 </div>
                 {showMoreDetails ? (
-                    <ButtonCustom
-                        type="button"
-                        name="view details"
-                        padding="10px 20px"
-                        disabled={false}
-                        applyWidth={false}
-                        fontSize="16px"
-                        onClick={() => {
-                            setShowBatchDetails(true);
-                            setBatchObject(batch);
-                        }}
-                    />
+                    <div className="view-details-button-container">
+                        <ButtonCustom
+                            type="button"
+                            name="view details"
+                            padding="0"
+                            disabled={false}
+                            applyWidth={false}
+                            fontSize="16px"
+                            onClick={() => {
+                                setShowBatchDetails(true);
+                                setBatchObject(batch);
+                            }}
+                        />
+                    </div>
                 ) : null}
             </footer>
         </PlayerBatchArticle>

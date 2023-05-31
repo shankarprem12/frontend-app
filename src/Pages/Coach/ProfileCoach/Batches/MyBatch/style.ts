@@ -8,9 +8,9 @@ export const MyBatchDiv = styled.div`
 
     > a.create_batch_large {
         all: unset;
+        height: 25rem;
         font-size: 1.3rem;
         font-weight: var(--font400);
-        height: 365px;
         color: var(--color-primary);
         display: flex;
         flex-direction: column;
@@ -37,7 +37,7 @@ export const MyBatchDiv = styled.div`
         }
     }
 
-    button[type="button"] {
+    /* button[type="button"] {
         all: unset;
         background: var(--color-bg-light);
         color: var(--color-primary);
@@ -50,5 +50,5 @@ export const MyBatchDiv = styled.div`
         :hover {
             box-shadow: 0 0 5px rgba(255, 255, 255, 0.9);
         }
-    }
+    } */
 `;

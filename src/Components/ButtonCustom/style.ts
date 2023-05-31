@@ -37,7 +37,7 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
             disabled
                 ? ""
                 : name === "view details"
-                ? "#f2fcff"
+                ? ""
                 : "rgb(0 138 181)"};
     }
 
@@ -46,7 +46,7 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
             disabled
                 ? ""
                 : name === "view details"
-                ? "#e6f9ff"
+                ? ""
                 : "rgb(0 126 164)"};
     }
 `;
