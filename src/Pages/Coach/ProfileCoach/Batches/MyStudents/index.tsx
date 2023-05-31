@@ -18,12 +18,14 @@ function MyStudents() {
         useState<boolean>(false);
     const [showSortPlanType, setShowSortPlanType] = useState<boolean>(false);
     const [showSortStatus, setShowSortStatus] = useState<boolean>(false);
-    const [params, setParams] = useState<string>("");
+    const [playerNameParam, setPlayerNameParam] = useState<string>("");
+    const [planTypeParam, setPlanTypeParam] = useState<string>("");
+    const [statusParam, setStatusParam] = useState<string>("");
 
     const userAccessToken = selector.authSlice.userAccessToken;
 
     const reqObject = {
-        url: `${Urls.GET_SUBSCRIBED_PLAYERS}?${params}`,
+        url: `${Urls.GET_SUBSCRIBED_PLAYERS}?${playerNameParam}${planTypeParam}${statusParam}`,
         headers: {
             Authorization: `Bearer ${userAccessToken}`,
         },
@@ -32,15 +34,15 @@ function MyStudents() {
         useGetSubscribedPlayersQuery(reqObject);
 
     const handlePlayerNameSort = (order: string) => {
-        setParams(`sortColumn=playerName&sortOrder=${order}`);
+        setPlayerNameParam(`sortColumn=playerName&sortOrder=${order}&`);
     };
 
     const handlePlanTypeSort = (plan: string) => {
-        setParams(`planType=${plan}`);
+        setPlanTypeParam(`planType=${plan}&`);
     };
 
     const handleStatusSort = (status: string) => {
-        setParams(`status=${status}`);
+        setStatusParam(`status=${status}&`);
     };
 
     return (
@@ -91,7 +93,7 @@ function MyStudents() {
                                             >
                                                 <img
                                                     src={up_arrow_sort}
-                                                    alt="sort ascending"
+                                                    alt="sort descending"
                                                 />
                                                 Sort By Name - Descending
                                             </button>

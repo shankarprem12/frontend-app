@@ -32,7 +32,6 @@ function Navbar() {
 
     const userAccessToken = selector.authSlice.userAccessToken;
     const userLocation =
-        // selector.getUserDetailsSlice.userLocation.formattedAddress.split(",");
         selector.getUserDetailsSlice.userLocation.formattedAddress;
 
     // NAVBAR SHADOW AND COLOR CHANGE

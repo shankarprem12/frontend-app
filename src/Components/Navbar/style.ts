@@ -64,6 +64,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                     border-radius: 12px;
                     background-color: transparent;
                     transition: 150ms ease;
+                    gap: 5px;
 
                     &:hover {
                         background: ${({ top }) =>
@@ -85,6 +86,9 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                         text-align: center;
                         font-size: 13px;
                         width: 100px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
                     }
                 }
                 @media (max-width: 465px) {

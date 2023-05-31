@@ -25,6 +25,14 @@ const getUserDetailsSlice: Slice = createSlice({
         },
         setUserLocation: (state, action) => {
             state.userLocation = action.payload;
+            localStorage.setItem(
+                "userLocation",
+                JSON.stringify({
+                    formattedAddress: action.payload.formattedAddress,
+                    lat: action.payload.lat,
+                    long: action.payload.long,
+                })
+            );
         },
     },
     extraReducers: (builder) => {
