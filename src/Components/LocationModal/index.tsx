@@ -48,27 +48,6 @@ function LocationModal() {
             if (lastElement && secondLastElement) {
                 lastElement.classList.add("pac-custom-style");
                 secondLastElement.classList.add("pac-custom-style");
-
-                // for (
-                //     let i = 0;
-                //     i < lastElement.getElementsByClassName("pac-item").length;
-                //     i++
-                // ) {
-                //     const element =
-                //         lastElement.getElementsByClassName("pac-item")[i];
-                //     element.classList.add("pac-custom-span");
-                // }
-
-                // for (
-                //     let i = 0;
-                //     i <
-                //     secondLastElement.getElementsByClassName("pac-item").length;
-                //     i++
-                // ) {
-                //     const element =
-                //         secondLastElement.getElementsByClassName("pac-item")[i];
-                //     element.classList.add("pac-custom-span");
-                // }
             }
         }
     }, [value]);
