@@ -134,6 +134,11 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                                     onChange={(phoneNumber: string) =>
                                         handlePhoneNoChange(phoneNumber)
                                     }
+                                    onKeyDown={(e: any) => {
+                                        if (e.keyCode === 13) {
+                                            handleFormSubmit(e);
+                                        }
+                                    }}
                                     countryCodeEditable={false}
                                 />
                                 <p className="invalid_form_error">

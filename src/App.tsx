@@ -33,22 +33,25 @@ function App() {
     useGetAllSportsQuery({ url: Urls.GET_SPORTS });
 
     useEffect(() => {
-        setTimeout(() => {
-            navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    const { latitude, longitude } = position.coords;
-                    getGeolocationData(latitude, longitude);
-                },
-                (error) => {
-                    const locationObj = {
-                        formattedAddress: DEFAULT_FORMATTED_ADDRESS,
-                        lat: Number(DEFAULT_LATITUDE),
-                        long: Number(DEFAULT_LONGITUDE),
-                    };
-                    dispatch(setUserLocation(locationObj));
-                }
-            );
-        }, 1000);
+        const userLocation = localStorage.getItem("userLocation");
+        if (userLocation === null) {
+            setTimeout(() => {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const { latitude, longitude } = position.coords;
+                        getGeolocationData(latitude, longitude);
+                    },
+                    (error) => {
+                        const locationObj = {
+                            formattedAddress: DEFAULT_FORMATTED_ADDRESS,
+                            lat: Number(DEFAULT_LATITUDE),
+                            long: Number(DEFAULT_LONGITUDE),
+                        };
+                        dispatch(setUserLocation(locationObj));
+                    }
+                );
+            }, 1000);
+        } else dispatch(setUserLocation(JSON.parse(userLocation)));
     }, []);
 
     const getGeolocationData = async (latitude: number, longitude: number) => {

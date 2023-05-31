@@ -8,9 +8,9 @@ import App from "./App";
 import store from "./Redux/Store/Store";
 
 import LogoutModal from "./Components/Logout";
+import LocationModal from "./Components/LocationModal";
 import Congratulations from "./Components/Congratulations";
 import SnackbarComponent from "./Components/SnackbarComponent";
-import LocationModal from "./Components/LocationModal";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     <React.StrictMode>

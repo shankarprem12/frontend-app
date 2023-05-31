@@ -20,6 +20,7 @@ function Sports() {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const selector = useSelector((store: SelectorInterface) => store);
+    const userLocation = selector.getUserDetailsSlice.userLocation;
 
     const sportsId = useMemo(() => {
         return searchParams.get("sports");
@@ -27,7 +28,7 @@ function Sports() {
 
     const { isLoading, currentData, isError, error } =
         useGetCoachBySportIdQuery({
-            url: Urls.SPORTS + "/" + sportsId + "/" + Urls.GET_COACHES,
+            url: `${Urls.SPORTS}/${sportsId}/${Urls.GET_COACHES}?latitude=${userLocation.lat}&longitude=${userLocation.long}`,
         });
 
     const allSports = selector.getUserDetailsSlice.allSports;
@@ -43,7 +44,7 @@ function Sports() {
                 error?.status === 422 ? (
                     <NothingToShow sport="this sport" />
                 ) : isError ? (
-                    <p>Something went wrong !</p>
+                    <p id="something-went-wrong">Something went wrong !</p>
                 ) : (
                     <>
                         <header>

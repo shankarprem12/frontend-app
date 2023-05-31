@@ -92,9 +92,6 @@ function KycDetailsCoach() {
             delete rawData["ifscCode"];
             delete rawData["accountNumber"];
         }
-        if (!upiId) {
-            delete rawData["upiId"];
-        }
         const finalFormData = convertObjectToFormData(rawData);
         const reqObject = {
             url: Urls.UPDATE_COACH_PROFILE,
