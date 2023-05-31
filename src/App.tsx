@@ -34,7 +34,7 @@ function App() {
 
     useEffect(() => {
         const userLocation = localStorage.getItem("userLocation");
-        if (userLocation === null) {
+        if (!userLocation) {
             setTimeout(() => {
                 navigator.geolocation.getCurrentPosition(
                     (position) => {

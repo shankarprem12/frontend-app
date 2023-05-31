@@ -1,9 +1,9 @@
 import styled from "styled-components";
 
 export const MyBatchesArticle = styled.article`
-    height: 370px;
+    height: 25rem;
     position: relative;
-    padding: 1rem 1.5rem;
+    padding: 1rem 1.5rem 0;
     color: white;
     border-radius: 20px;
     background: var(--color-primary);
@@ -11,6 +11,12 @@ export const MyBatchesArticle = styled.article`
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
+    transition: 200ms ease;
+
+    &:hover {
+        transform: scale(1.01);
+        box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
+    }
 
     > img {
         position: absolute;
@@ -29,20 +35,32 @@ export const MyBatchesArticle = styled.article`
         display: flex;
         justify-content: space-between;
         z-index: 1;
+        margin-bottom: 4rem;
 
-        h3 {
-            font-size: 1.5rem;
-            font-weight: var(--font600);
-            margin-bottom: 5px;
-            text-transform: capitalize;
+        > div {
+            width: 70%;
+
+            h3 {
+                font-size: 1.5rem;
+                font-weight: var(--font600);
+                margin-bottom: 5px;
+                text-transform: capitalize;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+                overflow: hidden;
+            }
         }
 
         > p:last-child {
-            background: white;
-            color: var(--color-primary);
-            width: 2.5rem;
-            height: 2.5rem;
-            border-radius: 100%;
+            width: 25%;
+            height: 2rem;
+            font-size: 16px;
+            text-transform: capitalize;
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -58,7 +76,7 @@ export const MyBatchesArticle = styled.article`
             margin-bottom: 10px;
         }
 
-        > div {
+        > div.days-div {
             display: flex;
             justify-content: flex-start;
             margin-bottom: 1rem;
@@ -75,5 +93,14 @@ export const MyBatchesArticle = styled.article`
             }
         }
     }
-`;
 
+    &:hover {
+        div.view-details-button-container {
+            button {
+                visibility: visible;
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    }
+`;

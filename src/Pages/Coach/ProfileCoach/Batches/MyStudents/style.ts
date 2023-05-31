@@ -149,7 +149,6 @@ export const MyStudentsDiv = styled.div<any>`
                         span {
                             padding: 1px 12px;
                             border-radius: 20px;
-                            background: var(--color-payment-paid);
                             color: white;
                         }
                     }

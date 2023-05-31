@@ -6,9 +6,10 @@ import footballIcon from "../../../Assets/footballIcon.svg";
 import batchLocation from "../../../Assets/batchLocation.svg";
 import batchCardBall from "../../../Assets/batchCardBall.svg";
 import batchCardPlayer from "../../../Assets/batchCardPlayer.svg";
+import ButtonCustom from "../../ButtonCustom";
 
 function CoachMyBatch({ batch }: any) {
-    const gender = batch?.gender[0]?.toUpperCase();
+    const gender = batch?.gender;
     const days = Object.keys(batch?.timeSlots);
 
     return (
@@ -34,6 +35,7 @@ function CoachMyBatch({ batch }: any) {
                         display: "flex",
                         gap: days.length <= 5 ? "1rem" : "3px",
                     }}
+                    className="days-div"
                 >
                     {days.map((day: string) => (
                         <span key={day}>{day[0].toUpperCase()}</span>
@@ -46,6 +48,17 @@ function CoachMyBatch({ batch }: any) {
                     padding="5px 10px"
                     color="var(--color-primary)"
                 />
+                <div className="view-details-button-container">
+                    <ButtonCustom
+                        type="button"
+                        name="view details"
+                        padding="0"
+                        disabled={false}
+                        applyWidth={false}
+                        fontSize="16px"
+                        onClick={() => ""}
+                    />
+                </div>
             </footer>
         </MyBatchesArticle>
     );

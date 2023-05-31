@@ -14,9 +14,8 @@ export const CoachCardArticle = styled.article`
         display: flex;
         flex-direction: column;
         align-items: center;
-        
 
-        div> img {
+        div > img {
             margin-bottom: 16px;
             border-radius: 50%;
             height: 10rem;
@@ -58,21 +57,22 @@ export const CoachCardArticle = styled.article`
 
     :hover {
         transform: scale(1.01);
-         box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
+        box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
     }
-    @media (max-width:465px){
-       header{
-        h3{
-            font-size: 12px;
+    @media (max-width: 465px) {
+        header {
+            h3 {
+                font-size: 12px;
+            }
+            p,
+            h4 {
+                font-size: 9px;
+            }
+            div > img {
+                width: 6rem;
+                height: 6rem;
+                border-radius: 50%;
+            }
         }
-        p,h4{
-            font-size: 9px;
-        }
-        div>img{
-            width: 6rem;
-            height: 6rem;
-            border-radius: 50%;
-        }
-       }
     }
 `;
