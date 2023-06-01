@@ -1,4 +1,4 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import { MySessionSection } from "./style";
 import Urls from "../../../../../utils/Urls";
@@ -7,8 +7,10 @@ import { SelectorInterface } from "../../../../..";
 import Loader from "../../../../../Components/Loader";
 import PlayerMyBatch from "../../../../../Components/Card/PlayerMyBatch";
 import { useGetPlayerSessionsQuery } from "../../../../../Redux/Api/api";
+import { setBatchDetailsModal } from "../../../../../Redux/Slices/ModalSlice";
 
 function MySession() {
+    const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
 
     const reqObj = {
@@ -34,6 +36,14 @@ function MySession() {
                                     venue={batch?.batch.venue.title}
                                     gender={batch?.batch.gender}
                                     days={Object.keys(batch?.batch.timeSlots)}
+                                    func={() =>
+                                        dispatch(
+                                            setBatchDetailsModal({
+                                                show: true,
+                                                batch: batch.batch,
+                                            })
+                                        )
+                                    }
                                 />
                             );
                         })

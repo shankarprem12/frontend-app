@@ -214,7 +214,7 @@ function PersonalDetailsPlayer() {
                     isRequired={true}
                     register={register}
                     errors={errors.email?.message || ""}
-                    label="Email"
+                    label="Email ID"
                     id="email"
                     errorMsg="* Please enter your Email"
                     type="email"

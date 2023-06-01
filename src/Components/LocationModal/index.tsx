@@ -35,7 +35,7 @@ function LocationModal() {
             dispatch(setUserLocation(locationObj));
             setTimeout(() => {
                 dispatch(setLocationModal(false));
-            }, 1000);
+            }, 700);
         }
     };
 

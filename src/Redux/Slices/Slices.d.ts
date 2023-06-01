@@ -41,4 +41,8 @@ export interface ModalSliceInterface {
         show: boolean;
         content: string;
     };
+    showBatchModal: {
+        show: boolean;
+        batch: any;
+    };
 }

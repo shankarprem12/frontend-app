@@ -3,11 +3,15 @@ import { ModalSliceInterface } from "./Slices";
 
 const initialState: ModalSliceInterface = {
     showModal: false,
+    showLocation: false,
     showCongratulations: {
         show: false,
         content: "",
     },
-    showLocation: false,
+    showBatchModal: {
+        show: false,
+        batch: {},
+    },
 };
 
 const modalSlice: Slice = createSlice({
@@ -20,6 +24,9 @@ const modalSlice: Slice = createSlice({
         setLocationModal: (state, action) => {
             state.showLocation = action.payload;
         },
+        setBatchDetailsModal: (state, action) => {
+            state.showBatchModal = action.payload;
+        },
         setShowCongratulations: (state, action) => {
             state.showCongratulations.show = action.payload.show;
             state.showCongratulations.content = action.payload.content;
@@ -27,6 +34,10 @@ const modalSlice: Slice = createSlice({
     },
 });
 
-export const { setShowModal, setShowCongratulations, setLocationModal } =
-    modalSlice.actions;
+export const {
+    setShowModal,
+    setLocationModal,
+    setBatchDetailsModal,
+    setShowCongratulations,
+} = modalSlice.actions;
 export default modalSlice.reducer;

@@ -7,7 +7,8 @@ export const PlayerBatchArticle = styled.article<any>`
     transition: 200ms ease;
     cursor: default;
     overflow: hidden;
-    background-color: ${({ bgColor }) => (bgColor ? bgColor : "white")};
+    /* background-color: ${({ bgColor }) => (bgColor ? bgColor : "white")}; */
+    background-color: var(--color-primary);
 
     :hover {
         transform: scale(1.01);
@@ -28,14 +29,18 @@ export const PlayerBatchArticle = styled.article<any>`
 
         p {
             &:nth-child(2) {
-                color: ${({ bgColor }) => (bgColor ? "white" : "black")};
-                border: 1.5px solid
-                    ${({ bgColor }) => (bgColor ? "white" : "black")};
+                /* color: ${({ bgColor }) => (bgColor ? "white" : "black")};
+                border: 1.5px solid ${({ bgColor }) =>
+                    bgColor ? "white" : "black"}; */
+                color: white;
+                border: 1.5px solid white;
             }
             &:nth-child(3) {
-                color: ${({ bgColor }) => (bgColor ? "white" : "black")};
+                /* color: ${({ bgColor }) => (bgColor ? "white" : "black")};
                 background: ${({ bgColor }) =>
-                    bgColor ? "transparent" : "white"};
+                    bgColor ? "transparent" : "white"}; */
+                color: white;
+                background: transparent;
             }
             &:last-child {
                 color: white;
@@ -43,11 +48,14 @@ export const PlayerBatchArticle = styled.article<any>`
             }
 
             img[alt="football"] {
-                filter: ${({ bgColor }) => (bgColor ? "" : "invert(100%)")};
+                /* filter: ${({ bgColor }) =>
+                    bgColor ? "" : "invert(100%)"}; */
                 width: 1rem;
             }
             img[alt="location"] {
-                filter: ${({ bgColor }) => (bgColor ? "invert(100%)" : "")};
+                /* filter: ${({ bgColor }) =>
+                    bgColor ? "invert(100%)" : ""}; */
+                filter: invert(100%);
                 width: 1.1rem;
             }
         }
@@ -69,7 +77,8 @@ export const PlayerBatchArticle = styled.article<any>`
 
     footer {
         > p {
-            color: ${({ bgColor }) => (bgColor ? "white" : "black")};
+            /* color: ${({ bgColor }) => (bgColor ? "white" : "black")}; */
+            color: white;
             font-size: 14px;
             font-weight: var(--font400);
             margin-bottom: 10px;
@@ -85,9 +94,11 @@ export const PlayerBatchArticle = styled.article<any>`
             span {
                 width: 2.5rem;
                 height: 2.5rem;
-                border: 1.5px solid
-                    ${({ bgColor }) => (bgColor ? "white" : "black")};
-                color: ${({ bgColor }) => (bgColor ? "white" : "black")};
+                /* border: 1.5px solid ${({ bgColor }) =>
+                    bgColor ? "white" : "black"};
+                color: ${({ bgColor }) => (bgColor ? "white" : "black")}; */
+                border: 1.5px solid white;
+                color: white;
                 border-radius: 100%;
                 font-size: 14px;
                 display: flex;
@@ -96,17 +107,6 @@ export const PlayerBatchArticle = styled.article<any>`
                 text-transform: capitalize;
             }
         }
-
-        /* > button {
-            position: relative;
-            background: white;
-            color: var(--color-primary);
-            cursor: pointer;
-            z-index: 1;
-            width: calc(100% - 3rem);
-            margin: 1rem auto 0.5rem;
-            font-weight: var(--font400);
-        } */
     }
 
     div.view-details-button-container {

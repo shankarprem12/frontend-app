@@ -16,16 +16,16 @@ function CoachBatches({ batches }: any) {
                     return (
                         <PlayerMyBatch
                             showMoreDetails
-                            batch={batch}
                             key={batch._id}
                             gender={batch?.gender}
                             venue={batch?.venue.title}
                             batchName={batch?.batchName}
                             sportName={batch?.sport.name}
-                            bgColor="var(--color-primary)"
                             days={Object.keys(batch?.timeSlots)}
-                            setBatchObject={setBatchObject}
-                            setShowBatchDetails={setShowBatchDetails}
+                            func={() => {
+                                setShowBatchDetails(true);
+                                setBatchObject(batch);
+                            }}
                         />
                     );
                 })

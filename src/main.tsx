@@ -8,6 +8,7 @@ import App from "./App";
 import store from "./Redux/Store/Store";
 
 import LogoutModal from "./Components/Logout";
+import BatchModal from "./Components/BatchModal";
 import LocationModal from "./Components/LocationModal";
 import Congratulations from "./Components/Congratulations";
 import SnackbarComponent from "./Components/SnackbarComponent";
@@ -17,10 +18,11 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
         <BrowserRouter>
             <Provider store={store}>
                 <App />
+                <BatchModal />
                 <LogoutModal />
+                <LocationModal />
                 <Congratulations />
                 <SnackbarComponent />
-                <LocationModal />
             </Provider>
         </BrowserRouter>
     </React.StrictMode>
