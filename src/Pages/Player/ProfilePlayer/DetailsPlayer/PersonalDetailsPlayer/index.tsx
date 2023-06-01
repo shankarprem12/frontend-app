@@ -281,6 +281,7 @@ function PersonalDetailsPlayer() {
                     label="GOALS"
                     id="goals"
                     errorMsg="* Please enter your goals"
+                    placeholder="Tell us what do you want to achieve?"
                     type="text"
                 />
                 {/****** GOALS ENDS ******/}
