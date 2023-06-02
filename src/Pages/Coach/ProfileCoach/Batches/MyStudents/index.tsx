@@ -100,7 +100,7 @@ function MyStudents() {
                                         </SortingComponent>
                                     )}
                                 </th>
-                                <th>Batch Name</th>
+                                <th id="th-batch-name">Batch Name</th>
                                 <th className="sort_button_th">
                                     <button
                                         className="sort_plan_type"
@@ -190,6 +190,7 @@ function MyStudents() {
                                 </th>
                                 <th>Joining Date</th>
                                 <th>Renew Date</th>
+                                <th>Fees</th>
                             </tr>
                         </thead>
                         {isFetching ? (
@@ -212,13 +213,22 @@ function MyStudents() {
                                                         src={studentTableDp}
                                                         alt="player"
                                                     />
-                                                    <span>
+                                                    <span id="player-name">
                                                         {item?.playerName}
                                                     </span>
+                                                    {item?.isNewMember && (
+                                                        <span id="is-new-member"></span>
+                                                    )}
                                                 </span>
                                             </td>
-                                            <td>{item?.batchName}</td>
-                                            <td>{item?.planType} Plan</td>
+                                            <td>
+                                                <span>{item?.batchName}</span>
+                                            </td>
+                                            <td>
+                                                <span>
+                                                    {item?.planType} Plan
+                                                </span>
+                                            </td>
                                             <td className="payment-status">
                                                 <span
                                                     style={{
@@ -234,6 +244,7 @@ function MyStudents() {
                                             </td>
                                             <td>{`${joiningDate[2]}-${joiningDate[1]}-${joiningDate[0]}`}</td>
                                             <td>{`${renewDate[2]}-${renewDate[1]}-${renewDate[0]}`}</td>
+                                            <td>₹ {item?.paidAmount}</td>
                                         </tr>
                                     );
                                 })}

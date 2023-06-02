@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { Container } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
@@ -10,6 +10,7 @@ import { scrollToTop } from "../../global";
 import Loader from "../../Components/Loader";
 import { logoutAction } from "../../Redux/Slices/AuthSlice";
 
+import line from "../../Assets/line.svg";
 import chess from "../../Assets/SportsCategory/chess.svg";
 import hockey from "../../Assets/SportsCategory/hockey.svg";
 import boxing from "../../Assets/SportsCategory/boxing.svg";
@@ -30,6 +31,7 @@ function Home() {
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
 
+    // const [top, setTop] = useState<number>(0);
     const userAccessToken = selector.authSlice.userAccessToken;
     const allSports = selector.getUserDetailsSlice.allSports;
 
@@ -41,16 +43,37 @@ function Home() {
         }
     }, []);
 
+    // useEffect(() => {
+    //     const scrollHandler = () => {
+    //         setTop(window.scrollY);
+    //     };
+    //     window.addEventListener("scroll", scrollHandler);
+    //     return () => window.removeEventListener("scroll", scrollHandler);
+    // }, [top]);
+
     return (
+        // <HomeSection value={top >= 86}>
         <HomeSection>
-            <header>
-                <p>
-                    Looking to hire a coach?
-                    <a href="#all-sports-home">
+            <header />
+            <div id="discover-links-container">
+                <div>
+                    <a href="#">
+                        Discover Academies
                         <img src={homeSmallArrow} alt="arrow" />
                     </a>
-                </p>
-            </header>
+                    <img src={line} alt="line" />
+                    <a href="#">
+                        Book your Coach
+                        <img src={homeSmallArrow} alt="arrow" />
+                    </a>
+                    <img src={line} alt="line" />
+                    <a href="#">
+                        Create a batch
+                        <img src={homeSmallArrow} alt="arrow" />
+                    </a>
+                </div>
+            </div>
+
             <section id="all-sports-home">
                 <Container>
                     {!allSports.length ? (

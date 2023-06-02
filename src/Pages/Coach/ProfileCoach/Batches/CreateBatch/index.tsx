@@ -295,7 +295,7 @@ function CreateBatch() {
                 {/******* SPORTS ***** div.batch_sports *******/}
                 <div className="batch_sports">
                     <InputSelectOption
-                        label="sports"
+                        label="select sports"
                         register={register}
                         registerWith="sportId"
                         errorMsg="* Please select sports"

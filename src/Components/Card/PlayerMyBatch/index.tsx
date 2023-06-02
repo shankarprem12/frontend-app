@@ -11,18 +11,15 @@ import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon
 
 function PlayerMyBatch({
     days,
-    batch,
+    func,
     venue,
     gender,
-    bgColor,
     batchName,
     sportName,
-    setBatchObject,
     showMoreDetails,
-    setShowBatchDetails,
 }: PlayerMyBatchPropInterface) {
     return (
-        <PlayerBatchArticle bgColor={bgColor} showMoreDetails>
+        <PlayerBatchArticle showMoreDetails>
             <header>
                 <h3 style={{ display: showMoreDetails ? "block" : "none" }}>
                     {batchName}
@@ -56,22 +53,17 @@ function PlayerMyBatch({
                         <span key={item}>{item[0]}</span>
                     ))}
                 </div>
-                {showMoreDetails ? (
-                    <div className="view-details-button-container">
-                        <ButtonCustom
-                            type="button"
-                            name="view details"
-                            padding="0"
-                            disabled={false}
-                            applyWidth={false}
-                            fontSize="16px"
-                            onClick={() => {
-                                setShowBatchDetails(true);
-                                setBatchObject(batch);
-                            }}
-                        />
-                    </div>
-                ) : null}
+                <div className="view-details-button-container">
+                    <ButtonCustom
+                        type="button"
+                        name="view details"
+                        padding="0"
+                        disabled={false}
+                        applyWidth={false}
+                        fontSize="16px"
+                        onClick={() => func()}
+                    />
+                </div>
             </footer>
         </PlayerBatchArticle>
     );

@@ -1,59 +1,68 @@
 import styled from "styled-components";
-import homeHero from "../../Assets/homeHero.webp";
+import hero from "../../Assets/hero.webp";
 
-export const HomeSection = styled.section`
+export const HomeSection = styled.section<any>`
     > header {
-        background: url(${homeHero});
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-position: center;
-        color: white;
-        padding: var(--padding-top-right-left) 60px;
-        text-align: center;
-        height: var(--landing-page-banner);
-        position: relative;
+        /* background: url(${hero}) center ${({ value }) =>
+            value ? "-26px" : "top"} / contain no-repeat; */
 
-        p {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            z-index: 3;
-            width: 100%;
-            background: rgba(212, 212, 212, 0.4);
-            backdrop-filter: blur(20px);
-            padding: 3px;
+        /* height: ${({ value }) => (value ? "18rem" : "22rem")};
+        background-attachment: fixed;
+        position: sticky;
+        top: 0;
+        z-index: ${({ value }) => (value ? 10 : 0)}; */
+
+        background: url(${hero}) center top / contain no-repeat;
+        padding: var(--padding-top-right-left) 60px;
+        height: 22rem;
+        color: white;
+        text-align: center;
+        width: 100%;
+    }
+
+    div#discover-links-container {
+        width: 100%;
+        background: var(--color-discover-links);
+        color: white;
+        /* z-index: 15;
+        position: sticky;
+        top: 16rem; */
+
+        div {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 10px;
-            cursor: default;
+            justify-content: space-between;
+            width: 80%;
+            margin: auto;
+
+            > img {
+                width: 1.5px;
+            }
 
             a {
                 display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                padding: 1rem 3rem;
 
                 img {
                     width: 1.5rem;
+                    transition: 150ms ease-in;
                 }
-            }
-        }
-        @media (max-width: 465px) {
-            height: 16rem;
-            p {
-                font-size: 8px;
-                a {
-                    img {
-                        width: 1rem;
-                    }
+
+                :hover img {
+                    transform: translateX(10px);
                 }
             }
         }
     }
 
-    > section {
+    section {
         padding: 30px 60px;
-        place-content: center;
-        // background-color: var(--color-four);
         background-color: white;
+        position: relative;
+        z-index: 5;
 
         @media (max-width: 465px) {
             padding: 30px 30px;
@@ -61,7 +70,6 @@ export const HomeSection = styled.section`
         > div {
             display: grid;
             row-gap: 2rem;
-            // grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             grid-template-columns: repeat(6, 1fr);
 
             @media (max-width: 465px) {
@@ -113,7 +121,7 @@ export const HomeSection = styled.section`
                     img {
                         margin-left: 7px;
                         width: 1rem;
-                        transition: 200ms ease all;
+                        transition: 200ms ease-in all;
                     }
                 }
 

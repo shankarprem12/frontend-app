@@ -3,13 +3,25 @@ import sort_arrow_light from "../../../../../Assets/sort_arrow_light.svg";
 import sort_arrow_dark from "../../../../../Assets/sort_arrow_dark.svg";
 
 export const MyStudentsDiv = styled.div<any>`
-    padding: 20px;
+    min-width: 1000px;
+    max-width: 1200px;
+    margin: auto;
 
     table {
         border-collapse: collapse;
-        width: 90%;
+        width: 100%;
         margin: auto;
-        table-layout: fixed;
+
+        tr {
+            display: grid;
+            grid-template-columns: 1.1fr 1.5fr 1fr 1fr 1fr 1fr 1fr;
+            align-items: center;
+        }
+
+        td {
+            max-width: 150px;
+            white-space: nowrap;
+        }
 
         thead {
             color: var(--color-dark-dull);
@@ -18,7 +30,13 @@ export const MyStudentsDiv = styled.div<any>`
                 font-weight: var(--font400);
                 font-size: 1.1rem;
                 padding-bottom: 1.5rem;
+                white-space: nowrap;
                 cursor: default;
+
+                &#th-batch-name {
+                    text-align: left;
+                    padding-left: 3rem;
+                }
 
                 &.sort_button_th {
                     position: relative;
@@ -121,20 +139,29 @@ export const MyStudentsDiv = styled.div<any>`
                     padding: 20px 0;
 
                     &:nth-child(1) {
-                        display: block;
-                        width: 105%;
-
                         > span {
                             display: flex;
                             align-items: center;
                             justify-content: flex-start;
                             width: 100%;
                             gap: 10px;
+                            position: relative;
 
-                            span {
+                            span#player-name {
                                 white-space: nowrap;
                                 overflow: hidden;
                                 text-overflow: ellipsis;
+                            }
+
+                            span#is-new-member {
+                                height: 7px;
+                                width: 7px;
+                                border-radius: 50%;
+                                background-color: var(--color-payment-paid);
+                                position: absolute;
+                                top: 50%;
+                                right: -10px;
+                                transform: translateY(-50%);
                             }
 
                             img {
@@ -142,6 +169,19 @@ export const MyStudentsDiv = styled.div<any>`
                                 background: gray;
                                 border-radius: 100%;
                             }
+                        }
+                    }
+
+                    &:nth-child(2) {
+                        text-align: left;
+                        padding-left: 3rem;
+
+                        > span {
+                            display: inline-block;
+                            text-overflow: ellipsis;
+                            width: 150px;
+                            white-space: nowrap;
+                            overflow: hidden;
                         }
                     }
 

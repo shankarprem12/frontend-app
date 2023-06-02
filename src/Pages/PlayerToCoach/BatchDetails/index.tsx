@@ -3,22 +3,23 @@ import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
 import Urls from "../../../utils/Urls";
+import Paths from "../../../utils/Paths";
 import { BatchDetailsDiv } from "./style";
 import { SelectorInterface } from "../../..";
 import {
-    BATCH_ENROL_MESSAGE,
-    RAZORPAY_KEY,
-    openSnackbarFunction,
+    MY_SESSION,
     scrollToTop,
+    RAZORPAY_KEY,
+    BATCH_ENROL_MESSAGE,
+    openSnackbarFunction,
 } from "../../../global";
 import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
 import { useCreateOrderForRazorpayMutation } from "../../../Redux/Api/api";
 
 import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
-import Paths from "../../../utils/Paths";
 import { setUserTabination } from "../../../Redux/Slices/GetUserDetails";
-import { MY_SESSION } from "../../../global";
+import BatchDetailsComponent from "../../../Components/BatchDetailsComponent";
 
 function BatchDetails({ batchObject }: any) {
     useEffect(() => {
@@ -148,7 +149,7 @@ function BatchDetails({ batchObject }: any) {
                 } else if ([401].includes(response?.error.status)) {
                     openSnackbarFunction(
                         dispatch,
-                        "Please login to continue",
+                        "Please login or sign-up in order to continue",
                         "info"
                     );
                 } else {
@@ -169,38 +170,7 @@ function BatchDetails({ batchObject }: any) {
 
     return (
         <BatchDetailsDiv>
-            <article>
-                <header>
-                    <img src={sportLogo} alt="sport-logo" />
-                    <div>
-                        <h3>{batchObject?.batchName}</h3>
-                        <h4>{batchObject?.sport.name}</h4>
-                    </div>
-                </header>
-
-                <div>
-                    <div>
-                        <p>Gender</p>
-                        <p>{batchObject?.gender}</p>
-                    </div>
-                    <div>
-                        <p>Age Group</p>
-                        <p>{`${batchObject?.minAge}-${batchObject?.maxAge}`}</p>
-                    </div>
-                    <div>
-                        <p>Time Slot</p>
-                        <p>Morning 07:00 AM - 08:00 AM</p>
-                    </div>
-                    <div>
-                        <p>Venue</p>
-                        <p>{batchObject?.venue.title}</p>
-                    </div>
-                    <div>
-                        <p>Batch Strength</p>
-                        <p>{batchObject?.batchStrength}</p>
-                    </div>
-                </div>
-
+            <BatchDetailsComponent sportLogo={sportLogo} batch={batchObject}>
                 <footer>
                     <h5>Choose Your Plan</h5>
                     <div>
@@ -251,9 +221,8 @@ function BatchDetails({ batchObject }: any) {
                         </article>
                     </div>
                 </footer>
-            </article>
+            </BatchDetailsComponent>
 
-            {/* <article className="hidden md:block"> */}
             <article>
                 <header>
                     <h3>Plan Summay</h3>

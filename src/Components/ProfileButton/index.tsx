@@ -81,7 +81,7 @@ function ProfileButton({ top }: any) {
                 }}
             />
 
-            <TooltipCustom
+            {/* <TooltipCustom
                 title="Notifications"
                 placement="bottom"
                 children={
@@ -91,7 +91,7 @@ function ProfileButton({ top }: any) {
                         id="notification-icon"
                     />
                 }
-            />
+            /> */}
             <div className="dropdown-menu">
                 <button onClick={() => navigate(Paths.PROFILE)}>
                     View Profile

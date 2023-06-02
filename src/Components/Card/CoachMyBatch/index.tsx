@@ -1,14 +1,18 @@
-import { MyBatchesArticle } from "./style";
+import { useDispatch } from "react-redux";
+
 import SportsChip from "../../SportsChip";
+import { MyBatchesArticle } from "./style";
 import LocationChip from "../../LocationChip";
+import ButtonCustom from "../../ButtonCustom";
+import { setBatchDetailsModal } from "../../../Redux/Slices/ModalSlice";
 
 import footballIcon from "../../../Assets/footballIcon.svg";
 import batchLocation from "../../../Assets/batchLocation.svg";
 import batchCardBall from "../../../Assets/batchCardBall.svg";
 import batchCardPlayer from "../../../Assets/batchCardPlayer.svg";
-import ButtonCustom from "../../ButtonCustom";
 
 function CoachMyBatch({ batch }: any) {
+    const dispatch = useDispatch();
     const gender = batch?.gender;
     const days = Object.keys(batch?.timeSlots);
 
@@ -56,7 +60,11 @@ function CoachMyBatch({ batch }: any) {
                         disabled={false}
                         applyWidth={false}
                         fontSize="16px"
-                        onClick={() => ""}
+                        onClick={() =>
+                            dispatch(
+                                setBatchDetailsModal({ show: true, batch })
+                            )
+                        }
                     />
                 </div>
             </footer>

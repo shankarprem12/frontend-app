@@ -22,7 +22,7 @@ function InputSelectOption({
                     defaultValue=""
                 >
                     <option disabled={label !== "Bank Name"}></option>
-                    {label === "sports" ? (
+                    {label === "select sports" ? (
                         array ? (
                             array.map((item: SelectOptionChipsInterface) => (
                                 <option
