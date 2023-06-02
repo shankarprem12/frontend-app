@@ -39,56 +39,66 @@ function Sports() {
 
     return (
         <SportsSection>
-            {
-                // @ts-ignore
-                error?.status === 422 ? (
-                    <NothingToShow sport="this sport" />
-                ) : isError ? (
-                    <p id="something-went-wrong">Something went wrong !</p>
-                ) : (
-                    <>
-                        <header>
-                            <p>
-                                <span onClick={() => navigate("/")}>Home</span>
-                                <span>&gt;</span>
-                                <span>{sportsName || sportsId} coaches</span>
-                            </p>
-                            <h1>{sportsName || sportsId} coaches</h1>
-                            <h2>
-                                Results for {allCoachesArray?.length}
-                                {SPACE_BAR}
-                                {sportsName || sportsId} coaches
-                            </h2>
-                        </header>
+            {(error as any)?.status === 422 ? (
+                <NothingToShow>
+                    <h3>
+                        No coaches found for <span>this sport</span>
+                    </h3>
+                    <h4>Nothing to show</h4>
+                </NothingToShow>
+            ) : isError ? (
+                <p id="something-went-wrong">Something went wrong !</p>
+            ) : (
+                <>
+                    <header>
+                        <p>
+                            <span onClick={() => navigate("/")}>Home</span>
+                            <span>&gt;</span>
+                            <span>{sportsName} coaches</span>
+                        </p>
+                        <h1>{sportsName} coaches</h1>
+                        <h2>
+                            Results for {allCoachesArray?.length}
+                            {SPACE_BAR}
+                            {sportsName} coaches
+                        </h2>
+                    </header>
 
-                        <section>
-                            {isLoading ? (
-                                <Loader minHeight="30vh" width="85vw" />
-                            ) : allCoachesArray?.length ? (
-                                allCoachesArray.map((coach: any) => {
-                                    return (
-                                        <CoachBriefCard
-                                            key={coach._id}
-                                            _id={coach._id}
-                                            sportsId={sportsId}
-                                            profileImage={coach.profileImageUrl}
-                                            fullName={coach.fullName}
-                                            location={
-                                                coach.location.formattedAddress.split(
-                                                    ","
-                                                )[0]
-                                            }
-                                            experience={coach.experience}
-                                        />
-                                    );
-                                })
-                            ) : (
-                                <NothingToShow sport={sportsName || sportsId} />
-                            )}
-                        </section>
-                    </>
-                )
-            }
+                    <section>
+                        {isLoading ? (
+                            <Loader minHeight="30vh" width="85vw" />
+                        ) : allCoachesArray?.length ? (
+                            allCoachesArray.map((coach: any) => {
+                                return (
+                                    <CoachBriefCard
+                                        key={coach._id}
+                                        _id={coach._id}
+                                        sportsId={sportsId}
+                                        profileImage={coach.profileImageUrl}
+                                        fullName={coach.fullName}
+                                        location={
+                                            coach.location.formattedAddress.split(
+                                                ","
+                                            )[0]
+                                        }
+                                        experience={coach.experience}
+                                    />
+                                );
+                            })
+                        ) : (
+                            <NothingToShow>
+                                <h3>
+                                    No coaches found for{" "}
+                                    <span>{sportsName}</span>
+                                </h3>
+                                <h4>
+                                    No results for <span>{sportsName}</span>
+                                </h4>
+                            </NothingToShow>
+                        )}
+                    </section>
+                </>
+            )}
         </SportsSection>
     );
 }

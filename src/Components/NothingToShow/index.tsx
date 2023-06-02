@@ -4,7 +4,7 @@ import { NothingToShowDiv } from "./style";
 import { boxDiv, boxSpan } from "../Congratulations/style";
 import no_coach_found from "../../Assets/no_coach_found.svg";
 
-function NothingToShow({ sport }: { sport: string }) {
+function NothingToShow({ children }: any) {
     return (
         <NothingToShowDiv className="nothing-to-show">
             <Box sx={boxDiv}>
@@ -12,12 +12,7 @@ function NothingToShow({ sport }: { sport: string }) {
                     <img src={no_coach_found} alt="nothing to show" />
                 </Box>
             </Box>
-            <h3>
-                No coaches found for <span>{sport}</span>
-            </h3>
-            <h4>
-                No results for <span>{sport}</span>
-            </h4>
+            {children}
         </NothingToShowDiv>
     );
 }

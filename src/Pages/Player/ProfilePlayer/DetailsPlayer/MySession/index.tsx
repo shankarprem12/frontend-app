@@ -3,11 +3,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { MySessionSection } from "./style";
 import Urls from "../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../..";
-
-import Loader from "../../../../../Components/Loader";
-import PlayerMyBatch from "../../../../../Components/Card/PlayerMyBatch";
 import { useGetPlayerSessionsQuery } from "../../../../../Redux/Api/api";
 import { setBatchDetailsModal } from "../../../../../Redux/Slices/ModalSlice";
+
+import Loader from "../../../../../Components/Loader";
+import NothingToShow from "../../../../../Components/NothingToShow";
+import PlayerMyBatch from "../../../../../Components/Card/PlayerMyBatch";
 
 function MySession() {
     const dispatch = useDispatch();
@@ -31,7 +32,7 @@ function MySession() {
                         data?.data.map((batch: any) => {
                             return (
                                 <PlayerMyBatch
-                                    key={batch._id}
+                                    key={batch?._id}
                                     sportName={batch?.batch.sport.name}
                                     venue={batch?.batch.venue.title}
                                     gender={batch?.batch.gender}
@@ -40,7 +41,7 @@ function MySession() {
                                         dispatch(
                                             setBatchDetailsModal({
                                                 show: true,
-                                                batch: batch.batch,
+                                                batch: batch?.batch,
                                             })
                                         )
                                     }
@@ -48,7 +49,10 @@ function MySession() {
                             );
                         })
                     ) : (
-                        <p>Nothing to show !</p>
+                        <NothingToShow>
+                            <h3>No sessions found</h3>
+                            <h4>Nothing to show !</h4>
+                        </NothingToShow>
                     )}
                 </>
             )}

@@ -6,19 +6,19 @@ function BatchDetailsComponent({ batch, children, sportLogo }: any) {
             <header>
                 <img src={sportLogo} alt="sport-logo" />
                 <div>
-                    <h3>{batch.batchName}</h3>
-                    <h4>{batch.sport.name}</h4>
+                    <h3>{batch?.batchName}</h3>
+                    <h4>{batch?.sport.name}</h4>
                 </div>
             </header>
 
             <div>
                 <div>
                     <p>Gender</p>
-                    <p>{batch.gender}</p>
+                    <p>{batch?.gender}</p>
                 </div>
                 <div>
                     <p>Age Group</p>
-                    <p>{`${batch.minAge}-${batch.maxAge}`}</p>
+                    <p>{`${batch?.minAge}-${batch?.maxAge}`}</p>
                 </div>
                 <div>
                     <p>Time Slot</p>
@@ -26,11 +26,11 @@ function BatchDetailsComponent({ batch, children, sportLogo }: any) {
                 </div>
                 <div>
                     <p>Venue</p>
-                    <p>{batch.venue.title}</p>
+                    <p>{batch?.venue.title}</p>
                 </div>
                 <div>
                     <p>Batch Strength</p>
-                    <p>{batch.batchStrength}</p>
+                    <p>{batch?.batchStrength}</p>
                 </div>
             </div>
             {children}

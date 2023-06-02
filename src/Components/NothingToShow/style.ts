@@ -13,14 +13,12 @@ export const NothingToShowDiv = styled.div`
 
     h3 {
         font-weight: var(--font500);
-        text-transform: capitalize;
         margin-bottom: 6px;
         font-size: 1.5rem;
     }
 
     h4 {
         font-weight: var(--font500);
-        text-transform: capitalize;
         font-size: 1rem;
     }
 `;

@@ -61,6 +61,10 @@ function BatchModal() {
                     ) : (
                         <div style={{ paddingTop: "0", marginTop: "-1rem" }}>
                             <div>
+                                <p>Coach</p>
+                                <p>********</p>
+                            </div>
+                            <div>
                                 <p>Fees</p>
                                 <p>********</p>
                             </div>
