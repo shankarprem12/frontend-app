@@ -5,8 +5,26 @@ export const CoachBatchesDiv = styled.div<any>`
     display: ${({ showBatchDetails }) => (showBatchDetails ? "" : "grid")};
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
+    position: relative;
 
-    @media (max-width:465px){
+    div.nothing-to-show {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, 0%);
+        padding-bottom: 3rem;
+
+        > div {
+            width: 100px;
+            height: 100px;
+
+            img {
+                width: 2rem;
+            }
+        }
+    }
+
+    @media (max-width: 465px) {
         padding: 4rem 2rem;
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;

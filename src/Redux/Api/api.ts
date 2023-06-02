@@ -52,6 +52,13 @@ export const api = createApi({
             }),
         }),
 
+        getCoachByCoachId: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+            }),
+        }),
+
         registerPlayer: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -173,4 +180,5 @@ export const {
     useGetPlayerSessionsQuery,
     useCreateOrderForRazorpayMutation,
     useGetSubscribedPlayersQuery,
+    useGetCoachByCoachIdQuery,
 } = api;

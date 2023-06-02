@@ -47,7 +47,7 @@ function Sports() {
                     <h4>Nothing to show</h4>
                 </NothingToShow>
             ) : isError ? (
-                <p id="something-went-wrong">Something went wrong !</p>
+                <p className="something-went-wrong">Something went wrong !</p>
             ) : (
                 <>
                     <header>

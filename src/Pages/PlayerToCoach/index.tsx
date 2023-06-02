@@ -2,14 +2,10 @@ import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-import Urls from "../../utils/Urls";
-import { scrollToTop } from "../../global";
 import { SelectorInterface } from "../..";
+import { scrollToTop } from "../../global";
 import coachProfilePic from "../../Assets/coachProfilePic.svg";
-import {
-    useGetBatchesByCoachIdQuery,
-    useGetCoachBySportIdQuery,
-} from "../../Redux/Api/api";
+import { useGetCoachByCoachIdQuery } from "../../Redux/Api/api";
 
 import AboutCoach from "./AboutCoach";
 import CoachBatches from "./CoachBatches";
@@ -22,11 +18,12 @@ function PlayerToCoach() {
         scrollToTop();
     }, []);
 
-    const [searchParams] = useSearchParams();
     const selector = useSelector((store: SelectorInterface) => store);
+    const [searchParams] = useSearchParams();
+    const allSports = selector.getUserDetailsSlice.allSports;
 
-    const [tabination, setTabination] = useState<string>("about coach");
     const [userDpBlobUrl, setUserDpBlobUrl] = useState<string>("");
+    const [tabination, setTabination] = useState<string>("about coach");
     const [userBannerBlobUrl, setUserBannerBlobUrl] = useState<string>("");
 
     const coachId = useMemo(() => {
@@ -37,19 +34,14 @@ function PlayerToCoach() {
         return searchParams.get("sport-id");
     }, [searchParams]);
 
-    const { data, isLoading } = useGetCoachBySportIdQuery({
-        url: Urls.SPORTS + "/" + sportsId + "/" + Urls.GET_COACHES,
-    });
-    const { data: allBatches, isLoading: batchesIsLoading } =
-        useGetBatchesByCoachIdQuery({
-            url: "coaches" + "/" + coachId + "/" + Urls.BATCHES,
-        });
-
-    const allSports = selector.getUserDetailsSlice.allSports;
     const sportsName = allSports?.find(
         (item: any) => item._id === sportsId
     )?.name;
-    const coach = data?.data?.find((item: any) => item._id === coachId);
+
+    const { data, isLoading } = useGetCoachByCoachIdQuery({
+        url: `coaches/${coachId}/profile`,
+    });
+    const coach = data?.data;
 
     useEffect(() => {
         if (coach?.bannerImageUrl) {
@@ -62,7 +54,7 @@ function PlayerToCoach() {
 
     return (
         <>
-            {isLoading || batchesIsLoading ? (
+            {isLoading ? (
                 <Loader />
             ) : (
                 <ProfileCoachDiv
@@ -99,7 +91,7 @@ function PlayerToCoach() {
                                 trainingLocations={coach?.trainingLocations}
                             />
                         ) : tabination === "batches" ? (
-                            <CoachBatches batches={allBatches?.data} />
+                            <CoachBatches coachId={coachId} />
                         ) : null}
                     </section>
                 </ProfileCoachDiv>

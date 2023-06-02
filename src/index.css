@@ -132,6 +132,11 @@ div.view-details-button-container button {
     transform: translateY(100%);
 }
 
+.something-went-wrong {
+    margin: 2rem 60px;
+    font-size: 1.5rem;
+}
+
 /* OTP INPUT LIBRARY */
 .otp-input-class-container > input:focus {
     border: 1px solid var(--color-primary) !important;
@@ -215,7 +220,7 @@ div.view-details-button-container button {
     margin-left: -2rem;
     border: 0;
     box-shadow: none;
-    background-color: var(--color-third);
+    background: var(--color-third);
 }
 .pac-custom-style div {
     padding: 5px 0;
