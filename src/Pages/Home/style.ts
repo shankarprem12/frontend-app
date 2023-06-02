@@ -12,12 +12,8 @@ export const HomeSection = styled.section<any>`
         top: 0;
         z-index: ${({ value }) => (value ? 10 : 0)}; */
 
-        background: url(${hero}) center top / contain no-repeat;
-        padding: var(--padding-top-right-left) 60px;
+        background: url(${hero}) center top / cover no-repeat;
         height: 22rem;
-        color: white;
-        text-align: center;
-        width: 100%;
     }
 
     div#discover-links-container {
