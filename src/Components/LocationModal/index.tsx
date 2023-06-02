@@ -41,13 +41,13 @@ function LocationModal() {
 
     const elements: any = document.querySelectorAll("body .pac-container");
     const lastElement = elements[elements.length - 1];
-    const secondLastElement = elements[elements.length - 2];
+    // const secondLastElement = elements[elements.length - 2];
 
     useLayoutEffect(() => {
         if (url.pathname !== Paths.REGISTRATION) {
-            if (lastElement && secondLastElement) {
+            if (lastElement) {
                 lastElement.classList.add("pac-custom-style");
-                secondLastElement.classList.add("pac-custom-style");
+                // secondLastElement.classList.add("pac-custom-style");
             }
         }
     }, [value]);
