@@ -25,6 +25,7 @@ export const scrollToTop = () => window.scrollTo(0, 0);
 // GLOBAL VARIABLES
 export const MY_SESSION = "my session";
 export const PROFILE = "profile";
+export const BANNER = "banner";
 
 // OPEN SNACKBAR FUNCTION
 export const openSnackbarFunction = (

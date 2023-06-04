@@ -16,6 +16,7 @@ import DetailsHomePlayer from "./DetailsHomePlayer";
 import { useUpdateProfilePicMutation } from "../../../../Redux/Api/api";
 
 import {
+    BANNER,
     MY_SESSION,
     PROFILE,
     convertObjectToFormData,
@@ -74,22 +75,30 @@ function DetailsPlayer() {
         }
     }, []);
 
-    const handleChangeDp = async (e: any, type: string) => {
+    const handleChangeProfileImages = async (
+        e: any,
+        type: string,
+        msg: string
+    ) => {
         e.preventDefault();
-        const profileImage = e.target.files[0];
+        const image = e.target.files[0];
         const maxSize = 1048580;
 
-        if (profileImage.size > maxSize) {
+        if (image.size > maxSize) {
             openSnackbarFunction(dispatch, "Maximum file size is 1MB", "error");
             e.target.value = null;
             return;
         }
+
         const rawData = {
-            profileImage,
             role: "player",
             playerId: data._id,
             uploadType: type,
+            ...(type === PROFILE
+                ? { profileImage: image }
+                : { bannerImage: image }),
         };
+
         const finalFormData = convertObjectToFormData(rawData);
         const reqObject = {
             url: Urls.UPDATE_PROFILE_PIC,
@@ -103,54 +112,10 @@ function DetailsPlayer() {
             setType(type);
             const response: any = await updateProfilePic(reqObject);
             if (response?.data?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    "Profile picture updated",
-                    "success"
-                );
-                setUserDpBlobUrl(URL.createObjectURL(profileImage));
-            }
-        } catch (error: any) {
-            console.log(error);
-            openSnackbarFunction(dispatch, error as string, "error");
-        }
-    };
-
-    const handleChangeBanner = async (e: any, type: string) => {
-        e.preventDefault();
-        const bannerImage = e.target.files[0];
-        const maxSize = 1048580;
-
-        if (bannerImage.size > maxSize) {
-            openSnackbarFunction(dispatch, "Maximum file size is 1MB", "error");
-            e.target.value = null;
-            return;
-        }
-        const rawData = {
-            bannerImage,
-            role: "player",
-            playerId: data._id,
-            uploadType: type,
-        };
-        const finalFormData = convertObjectToFormData(rawData);
-        const reqObject = {
-            url: Urls.UPDATE_PROFILE_PIC,
-            headers: {
-                Authorization: `Bearer ${userAccessToken}`,
-            },
-            body: finalFormData,
-        };
-
-        try {
-            setType(type);
-            const response: any = await updateProfilePic(reqObject);
-            if (response?.data?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    "Cover photo updated",
-                    "success"
-                );
-                setUserBannerBlobUrl(URL.createObjectURL(bannerImage));
+                type === PROFILE
+                    ? setUserDpBlobUrl(URL.createObjectURL(image))
+                    : setUserBannerBlobUrl(URL.createObjectURL(image));
+                openSnackbarFunction(dispatch, msg, "success");
             }
         } catch (error: any) {
             console.log(error);
@@ -192,7 +157,13 @@ function DetailsPlayer() {
                         accept="image/png, image/jpeg"
                         disabled={isLoading}
                         style={{ display: "none" }}
-                        onChange={(e) => handleChangeDp(e, PROFILE)}
+                        onChange={(e) =>
+                            handleChangeProfileImages(
+                                e,
+                                PROFILE,
+                                "Profile picture updated"
+                            )
+                        }
                     />
                 </div>
 
@@ -252,7 +223,7 @@ function DetailsPlayer() {
                                     cursor: isLoading ? "default" : "pointer",
                                 }}
                             >
-                                {isLoading && type === "banner" ? (
+                                {isLoading && type === BANNER ? (
                                     <Loader minHeight="45px" color="inherit" />
                                 ) : (
                                     <TooltipCustom
@@ -274,7 +245,13 @@ function DetailsPlayer() {
                             accept="image/png, image/jpeg"
                             disabled={isLoading}
                             style={{ display: "none" }}
-                            onChange={(e) => handleChangeBanner(e, "banner")}
+                            onChange={(e) =>
+                                handleChangeProfileImages(
+                                    e,
+                                    BANNER,
+                                    "Cover photo updated"
+                                )
+                            }
                         />
                     </div>
 
