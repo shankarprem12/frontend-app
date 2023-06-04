@@ -4,7 +4,7 @@ import { apiRoot, baseQuery } from "../../global";
 export const api = createApi({
     reducerPath: "api",
     baseQuery: baseQuery,
-    tagTypes: ["getUserDataModule", "getBatch"],
+    tagTypes: ["getUserDataModule", "getPlayerSession", "getBatch"],
 
     endpoints: (builder) => ({
         userSignUpAndLogin: builder.mutation<any, any>({
@@ -140,6 +140,7 @@ export const api = createApi({
                 headers: data.headers,
                 method: "GET",
             }),
+            providesTags: ["getPlayerSession"],
         }),
 
         createOrderForRazorpay: builder.mutation<any, any>({

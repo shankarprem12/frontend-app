@@ -14,7 +14,7 @@ import {
     openSnackbarFunction,
 } from "../../../global";
 import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
-import { useCreateOrderForRazorpayMutation } from "../../../Redux/Api/api";
+import { api, useCreateOrderForRazorpayMutation } from "../../../Redux/Api/api";
 
 import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
@@ -104,8 +104,11 @@ function BatchDetails({ batchObject }: any) {
                             content: BATCH_ENROL_MESSAGE,
                         })
                     );
+                    api.util.invalidateTags(["getPlayerSession"]);
                     dispatch(setUserTabination(MY_SESSION));
                     navigate(Paths.PROFILE);
+                } else {
+                    console.log("payment not done !!!");
                 }
             },
             prefill: {

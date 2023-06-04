@@ -194,7 +194,7 @@ function MyStudents() {
                             </tr>
                         </thead>
                         {isFetching ? (
-                            <Loader minHeight="40vh" width="70vw" />
+                            <Loader minHeight="40vh" width="80vw" />
                         ) : (
                             <tbody>
                                 {data?.data.map((item: any, index: number) => {

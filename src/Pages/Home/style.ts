@@ -3,26 +3,29 @@ import hero from "../../Assets/hero.webp";
 
 export const HomeSection = styled.section<any>`
     > header {
-        /* background: url(${hero}) center ${({ value }) =>
-            value ? "-26px" : "top"} / contain no-repeat; */
-
-        /* height: ${({ value }) => (value ? "18rem" : "22rem")};
-        background-attachment: fixed;
+        height: 22rem;
+        z-index: ${({ value }) => (value ? 10 : 0)};
         position: sticky;
         top: 0;
-        z-index: ${({ value }) => (value ? 10 : 0)}; */
 
-        background: url(${hero}) center top / cover no-repeat;
-        height: 22rem;
+        div#banner-image-div {
+            background: url(${hero});
+            background: url(${hero}) center
+                ${({ value }) => (value ? "-26px" : "top")} no-repeat;
+            transition: 200ms ease background-position;
+            background-repeat: no-repeat;
+            width: 100%;
+            height: ${({ value }) => (value ? "18rem" : "100%")};
+        }
     }
 
     div#discover-links-container {
         width: 100%;
         background: var(--color-discover-links);
         color: white;
-        /* z-index: 15;
+        z-index: 15;
         position: sticky;
-        top: 16rem; */
+        top: 16rem;
 
         div {
             display: flex;
