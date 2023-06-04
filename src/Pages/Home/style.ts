@@ -9,11 +9,9 @@ export const HomeSection = styled.section<any>`
         top: 0;
 
         div#banner-image-div {
-            background: url(${hero});
             background: url(${hero}) center
                 ${({ value }) => (value ? "-26px" : "top")} no-repeat;
             transition: 200ms ease background-position;
-            background-repeat: no-repeat;
             width: 100%;
             height: ${({ value }) => (value ? "18rem" : "100%")};
         }
