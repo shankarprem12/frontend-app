@@ -539,23 +539,31 @@ const BatchTime = ({
 
     return (
         <BatchTimeDiv am={am} pm={pm} id={id} error="">
-            <input
-                type="time"
-                value={batchStartTime}
-                onChange={(e) => setBatchStartTime(e.target.value)}
+            <span
+                id="start-time"
                 onClick={() => (am === "AM" ? setAm("PM") : setAm("AM"))}
-                min="00:00"
-                max="12:00"
-            />
+            >
+                <input
+                    type="time"
+                    value={batchStartTime}
+                    onChange={(e) => setBatchStartTime(e.target.value)}
+                    min="00:00"
+                    max="12:00"
+                />
+            </span>
             <span className="right-arrow">&rarr;</span>
-            <input
-                type="time"
-                value={batchEndTime}
-                onChange={(e) => setBatchEndTime(e.target.value)}
+            <span
+                id="end-time"
                 onClick={() => (pm === "PM" ? setPm("AM") : setPm("PM"))}
-                min="00:00"
-                max="12:00"
-            />
+            >
+                <input
+                    type="time"
+                    value={batchEndTime}
+                    onChange={(e) => setBatchEndTime(e.target.value)}
+                    min="00:00"
+                    max="12:00"
+                />
+            </span>
             <img
                 src={deleteBatchDays}
                 alt="delete"
