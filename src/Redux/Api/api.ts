@@ -1,9 +1,9 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { apiRoot, baseQuery } from "../../global";
+import { apiRoot, baseQueryWithReAuth } from "../../global";
 
 export const api = createApi({
     reducerPath: "api",
-    baseQuery: baseQuery,
+    baseQuery: baseQueryWithReAuth,
     tagTypes: ["getUserDataModule", "getPlayerSession", "getBatch"],
 
     endpoints: (builder) => ({

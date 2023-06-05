@@ -33,6 +33,8 @@ function LocationModal() {
     };
 
     const handlePlaceChanged = () => {
+        if (!autoComplete) return;
+
         const place = autoComplete.getPlace();
         if (place) {
             const locationObj = {

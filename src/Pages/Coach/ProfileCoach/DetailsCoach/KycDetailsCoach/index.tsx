@@ -118,8 +118,10 @@ function KycDetailsCoach() {
                 );
             }
             setLoading(false);
-        } catch (error) {
+        } catch (error: any) {
+            setLoading(false);
             console.log(error);
+            openSnackbarFunction(dispatch, String(error), "error");
         }
     };
 

@@ -1,9 +1,20 @@
-import { fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import {
+    FetchArgs,
+    BaseQueryFn,
+    fetchBaseQuery,
+    FetchBaseQueryError,
+} from "@reduxjs/toolkit/query/react";
 import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
+
+import {
+    storeIsRefreshRefetching,
+    storeUserAccessToken,
+} from "./Redux/Slices/AuthSlice";
+import Urls from "./utils/Urls";
 import { auth } from "./Lib/firebase";
 import { RootState } from "./Redux/Store/Store";
-import { openAlert } from "./Redux/Slices/SnackbarSlice";
 import { AuthInterface } from "./Redux/Slices/Slices";
+import { openAlert } from "./Redux/Slices/SnackbarSlice";
 
 export const SPACE_BAR = " ";
 export const BATCH_ENROL_MESSAGE = "You have been enroled for this Batch.";
@@ -83,6 +94,60 @@ export const setUserAuthDetailsInLocalStorage = (
         "userAuthDetails",
         JSON.stringify({ ...obj, [key]: value })
     );
+};
+
+export const baseQueryWithReAuth: BaseQueryFn<
+    string | FetchArgs,
+    unknown,
+    FetchBaseQueryError
+> = async (args: any, api: any, extraOptions: any) => {
+    const result = await baseQuery(args, api, extraOptions);
+    const userAccessToken = api.getState().authSlice.userAccessToken;
+
+    if (result.error) {
+        const response: any = result.error;
+
+        if (
+            userAccessToken &&
+            response?.data.message === "INVALID_ACCESS_TOKEN"
+        ) {
+            api.dispatch(storeIsRefreshRefetching(true));
+            (async () => {
+                const refreshToken: any =
+                    (await Promise.resolve(
+                        JSON.parse(
+                            localStorage.getItem("userAuthDetails") ?? ""
+                        ).userRefreshToken
+                    )) || "";
+                try {
+                    const request = await fetch(`${apiRoot}${Urls.REFRESH}`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ refreshToken }),
+                    });
+                    const response = await request.json();
+                    if (response.success) {
+                        api.dispatch(
+                            storeUserAccessToken(
+                                response?.data.accessToken || ""
+                            )
+                        );
+                        setUserAuthDetailsInLocalStorage(
+                            "userRefreshToken",
+                            response?.data.refreshToken
+                        );
+                        api.dispatch(storeIsRefreshRefetching(false));
+                    }
+                } catch (error) {
+                    console.log(error);
+                    api.dispatch(storeIsRefreshRefetching(false));
+                }
+            })();
+        }
+    }
+    return result;
 };
 
 // FUNCTION FOR LOOPING THROUGH AN OBJECT

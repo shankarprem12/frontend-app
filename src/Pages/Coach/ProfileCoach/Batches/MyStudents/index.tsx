@@ -8,8 +8,10 @@ import { MyStudentsDiv, SortingDiv } from "./style";
 import { useGetSubscribedPlayersQuery } from "../../../../../Redux/Api/api";
 
 import Loader from "../../../../../Components/Loader";
+import reset_sort from "../../../../../Assets/reset_sort.svg";
 import up_arrow_sort from "../../../../../Assets/up_arrow_sort.svg";
 import studentTableDp from "../../../../../Assets/studentTableDp.svg";
+import NothingToShow from "../../../../../Components/NothingToShow";
 
 function MyStudents() {
     const selector = useSelector((store: SelectorInterface) => store);
@@ -18,6 +20,8 @@ function MyStudents() {
         useState<boolean>(false);
     const [showSortPlanType, setShowSortPlanType] = useState<boolean>(false);
     const [showSortStatus, setShowSortStatus] = useState<boolean>(false);
+    const [rotateImage, setRotateImage] = useState<boolean>(false);
+
     const [playerNameParam, setPlayerNameParam] = useState<string>("");
     const [planTypeParam, setPlanTypeParam] = useState<string>("");
     const [statusParam, setStatusParam] = useState<string>("");
@@ -45,16 +49,38 @@ function MyStudents() {
         setStatusParam(`status=${status}&`);
     };
 
+    const handleReset = () => {
+        setRotateImage(true);
+        setPlayerNameParam("");
+        setPlanTypeParam("");
+        setStatusParam("");
+        setTimeout(() => {
+            setRotateImage(false);
+        }, 1000);
+    };
+
     return (
         <>
             {isLoading ? (
                 <Loader minHeight="40vh" />
+            ) : data?.data.message === "No joined players" ? (
+                <NothingToShow>
+                    <h3>
+                        No player has enrolled <span>the batch</span>
+                    </h3>
+                    <h4>Nothing to show</h4>
+                </NothingToShow>
             ) : (
                 <MyStudentsDiv
                     showSortPlayerName={showSortPlayerName}
                     showSortPlanType={showSortPlanType}
                     showSortStatus={showSortStatus}
+                    rotateImage={rotateImage}
                 >
+                    <button id="reset-sort" onClick={handleReset}>
+                        Reset
+                        <img src={reset_sort} alt="reset" />
+                    </button>
                     <table>
                         <thead>
                             <tr>
@@ -195,9 +221,11 @@ function MyStudents() {
                         </thead>
                         {isFetching ? (
                             <Loader minHeight="40vh" width="80vw" />
+                        ) : !data?.data.length ? (
+                            <span id="nothing-to-show">Nothing to show !</span>
                         ) : (
                             <tbody>
-                                {data?.data.map((item: any, index: number) => {
+                                {data?.data?.map((item: any, index: number) => {
                                     const joiningDate = item?.joiningDate
                                         .split("T")[0]
                                         .split("-");

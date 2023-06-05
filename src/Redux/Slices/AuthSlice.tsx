@@ -12,6 +12,7 @@ const initialState: AuthInterface = {
     userAccessToken: userAuthDetails?.userAccessToken || "",
     userFirebaseToken: userAuthDetails?.userFirebaseToken || "",
     isUserRegistered: false,
+    isRefreshRefetching: null,
 };
 
 const authSlice: Slice = createSlice({
@@ -52,15 +53,20 @@ const authSlice: Slice = createSlice({
         storeIsUserRegistered: (state, action) => {
             state.isUserRegistered = action.payload;
         },
+
+        storeIsRefreshRefetching: (state, action) => {
+            state.isRefreshRefetching = action.payload;
+        },
     },
 });
 
 export const {
     storeUserType,
     storeUserMobileNo,
-    storeUserFirebaseToken,
     storeUserAccessToken,
     storeIsUserRegistered,
+    storeUserFirebaseToken,
+    storeIsRefreshRefetching,
     logoutAction,
 } = authSlice.actions;
 export default authSlice.reducer;

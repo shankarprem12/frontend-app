@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -23,6 +23,7 @@ export default function LogoutModal() {
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
     const showModal = selector.modalSlice.showModal;
+    const isRefreshRefetching = selector.authSlice.isRefreshRefetching;
 
     const [userLogOut] = useUserLogOutMutation();
     const userAccessToken = selector.authSlice.userAccessToken;
@@ -52,18 +53,18 @@ export default function LogoutModal() {
             navigate("/");
         } catch (error: any) {
             console.log(error);
-            if (error.status === 401) {
-                openSnackbarFunction(
-                    dispatch,
-                    String(error.data.message),
-                    "error"
-                );
+            if (error.data.message === "INVALID_ACCESS_TOKEN") {
+                return;
             } else {
                 openSnackbarFunction(dispatch, String(error), "error");
             }
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        if (isRefreshRefetching === false) handleLogout();
+    }, [isRefreshRefetching]);
 
     return (
         <div>
