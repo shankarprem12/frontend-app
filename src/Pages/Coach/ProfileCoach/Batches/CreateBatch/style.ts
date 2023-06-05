@@ -238,20 +238,12 @@ export const BatchTimeDiv = styled.div<BatchTimeDivStyledInterface>`
         padding: 0 5px;
     }
 
-    input[type="time"] {
-        color: black;
-        margin-bottom: 0 !important;
-        width: 75px;
+    span#start-time {
         position: relative;
-        padding: 3px;
-
-        &::-webkit-calendar-picker-indicator {
-            background: none;
-            display: none;
-        }
 
         &::after {
             position: absolute;
+            background-color: white;
             color: black;
             height: 20px;
             width: 20px;
@@ -259,17 +251,50 @@ export const BatchTimeDiv = styled.div<BatchTimeDivStyledInterface>`
             bottom: 5px;
             font-size: 12px;
             pointer-events: all;
+            content: "${({ am }) => am}";
         }
+    }
+    span#end-time {
+        position: relative;
 
-        :first-child {
+        &::after {
+            position: absolute;
+            background-color: white;
+            color: black;
+            height: 20px;
+            width: 20px;
+            right: 2px;
+            bottom: 5px;
+            font-size: 12px;
+            pointer-events: all;
+            content: "${({ pm }) => pm}";
+        }
+    }
+
+    input[type="time"] {
+        color: black;
+        margin-bottom: 0 !important;
+        width: 75px;
+        padding: 3px;
+
+        &::-webkit-calendar-picker-indicator {
+            background: none;
+            display: none;
+        }
+    }
+
+    @-moz-document url-prefix() {
+        input[type="time"] {
+            width: 85px;
+        }
+        span#start-time {
             &::after {
-                content: "${({ am }) => am}";
+                width: 22px;
             }
         }
-
-        :nth-child(3) {
+        span#end-time {
             &::after {
-                content: "${({ pm }) => pm}";
+                width: 22px;
             }
         }
     }

@@ -1,13 +1,12 @@
-import { useForm } from "react-hook-form";
-import { useDispatch, useSelector } from "react-redux";
 import {
-    useRef,
     useState,
     useEffect,
     useLayoutEffect,
     BaseSyntheticEvent,
 } from "react";
-import { LoadScript, StandaloneSearchBox } from "@react-google-maps/api";
+import { useForm } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
+import { Autocomplete, useJsApiLoader } from "@react-google-maps/api";
 
 import {
     storeDeleteSelectItem,
@@ -37,7 +36,7 @@ import { CoachRegisterFormPropsInterface } from "./CoachRegisterForm";
 import { SelectOptionChipsInterface } from "../ChipsContainer/ChipsContainer";
 import { storeDeleteTrainingLocations } from "../../Redux/Slices/SelectOption";
 
-const placeLibraries = ["places"];
+const placeLibraries: any = ["places"];
 
 function CoachRegisterForm({
     defaultValues,
@@ -45,13 +44,13 @@ function CoachRegisterForm({
     setLoading,
 }: CoachRegisterFormPropsInterface) {
     const dispatch = useDispatch();
-    const inputRef = useRef<HTMLInputElement>();
 
     const selector = useSelector((store: SelectorInterface) => store);
     const [updateCoachProfile] = useUpdateCoachProfileMutation();
 
     const [locationObj, setLocationObj] = useState<object>({});
     const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [autoComplete, setAutoComplete] = useState<any>(null);
 
     const chipsArray = selector.selectOptionSlice.array;
     const data = selector.getUserDetailsSlice.allSports;
@@ -100,9 +99,18 @@ function CoachRegisterForm({
         }
     }, [chipsArray, trainingLocationsArray]);
 
+    const { isLoaded } = useJsApiLoader({
+        googleMapsApiKey: GOOGLE_LOCATION_API_KEY,
+        libraries: placeLibraries,
+    });
+
+    const onLoad = (map: any) => {
+        setAutoComplete(map);
+    };
+
     const handlePlaceChanged = () => {
-        // @ts-ignore
-        const [place] = inputRef?.current?.getPlaces();
+        const place = autoComplete.getPlace();
+
         if (place) {
             const locationObj = {
                 formattedAddress: place.formatted_address,
@@ -401,25 +409,22 @@ function CoachRegisterForm({
                 >
                     <div className="location-div">
                         <label>Location</label>
-                        <LoadScript
-                            googleMapsApiKey={GOOGLE_LOCATION_API_KEY}
-                            // @ts-ignore
-                            libraries={placeLibraries}
-                        >
-                            <StandaloneSearchBox
-                                onLoad={(ref) => (inputRef.current = ref)}
-                                onPlacesChanged={handlePlaceChanged}
+                        {isLoaded ? (
+                            <Autocomplete
+                                onPlaceChanged={handlePlaceChanged}
+                                onLoad={onLoad}
                             >
                                 <input
                                     type="text"
-                                    className="form-control"
                                     placeholder=""
                                     {...register("location", {
                                         required: "* Location is required",
                                     })}
                                 />
-                            </StandaloneSearchBox>
-                        </LoadScript>
+                            </Autocomplete>
+                        ) : (
+                            "Loading..."
+                        )}
                     </div>
                     {errors && (
                         <p className="invalid_form_error">

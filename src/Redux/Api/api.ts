@@ -4,7 +4,7 @@ import { apiRoot, baseQuery } from "../../global";
 export const api = createApi({
     reducerPath: "api",
     baseQuery: baseQuery,
-    tagTypes: ["getUserDataModule", "getBatch"],
+    tagTypes: ["getUserDataModule", "getPlayerSession", "getBatch"],
 
     endpoints: (builder) => ({
         userSignUpAndLogin: builder.mutation<any, any>({
@@ -46,6 +46,13 @@ export const api = createApi({
         }),
 
         getCoachBySportId: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+            }),
+        }),
+
+        getCoachByCoachId: builder.query<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
                 method: "GET",
@@ -133,6 +140,7 @@ export const api = createApi({
                 headers: data.headers,
                 method: "GET",
             }),
+            providesTags: ["getPlayerSession"],
         }),
 
         createOrderForRazorpay: builder.mutation<any, any>({
@@ -173,4 +181,5 @@ export const {
     useGetPlayerSessionsQuery,
     useCreateOrderForRazorpayMutation,
     useGetSubscribedPlayersQuery,
+    useGetCoachByCoachIdQuery,
 } = api;

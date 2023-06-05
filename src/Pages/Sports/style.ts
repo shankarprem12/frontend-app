@@ -4,11 +4,6 @@ export const SportsSection = styled.section`
     padding: 80px 0 0;
     position: relative;
 
-    p#something-went-wrong {
-        margin: 2rem 60px;
-        font-size: 1.5rem;
-    }
-
     > header {
         padding: 30px 60px;
 

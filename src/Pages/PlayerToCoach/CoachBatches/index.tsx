@@ -1,38 +1,59 @@
 import { useState } from "react";
+
+import Urls from "../../../utils/Urls";
 import { CoachBatchesDiv } from "./style";
 import BatchDetails from "../BatchDetails";
-import PlayerMyBatch from "../../../Components/Card/PlayerMyBatch";
+import { useGetBatchesByCoachIdQuery } from "../../../Redux/Api/api";
 
-function CoachBatches({ batches }: any) {
+import Loader from "../../../Components/Loader";
+import PlayerMyBatch from "../../../Components/Card/PlayerMyBatch";
+import NothingToShow from "../../../Components/NothingToShow";
+
+function CoachBatches({ coachId }: any) {
     const [showBatchDetails, setShowBatchDetails] = useState<boolean>(false);
     const [batchObject, setBatchObject] = useState<any>({});
 
+    const { data, isLoading, isError } = useGetBatchesByCoachIdQuery({
+        url: `coaches/${coachId}/${Urls.BATCHES}`,
+    });
+
     return (
-        <CoachBatchesDiv showBatchDetails={showBatchDetails}>
-            {showBatchDetails ? (
-                <BatchDetails batchObject={batchObject} />
-            ) : batches && batches.length ? (
-                batches?.map((batch: any) => {
-                    return (
-                        <PlayerMyBatch
-                            showMoreDetails
-                            key={batch._id}
-                            gender={batch?.gender}
-                            venue={batch?.venue.title}
-                            batchName={batch?.batchName}
-                            sportName={batch?.sport.name}
-                            days={Object.keys(batch?.timeSlots)}
-                            func={() => {
-                                setShowBatchDetails(true);
-                                setBatchObject(batch);
-                            }}
-                        />
-                    );
-                })
+        <>
+            {isLoading ? (
+                <Loader minHeight="45vh" />
+            ) : isError ? (
+                <p className="something-went-wrong">Something went wrong !</p>
             ) : (
-                <p>No batches found !</p>
+                <CoachBatchesDiv showBatchDetails={showBatchDetails}>
+                    {showBatchDetails ? (
+                        <BatchDetails batchObject={batchObject} />
+                    ) : data?.data?.length ? (
+                        data?.data?.map((batch: any) => {
+                            return (
+                                <PlayerMyBatch
+                                    showMoreDetails
+                                    key={batch?._id}
+                                    gender={batch?.gender}
+                                    venue={batch?.venue.title}
+                                    batchName={batch?.batchName}
+                                    sportName={batch?.sport.name}
+                                    days={Object.keys(batch?.timeSlots)}
+                                    func={() => {
+                                        setShowBatchDetails(true);
+                                        setBatchObject(batch);
+                                    }}
+                                />
+                            );
+                        })
+                    ) : (
+                        <NothingToShow>
+                            <h3>No batches found</h3>
+                            <h4>Nothing to show !</h4>
+                        </NothingToShow>
+                    )}
+                </CoachBatchesDiv>
             )}
-        </CoachBatchesDiv>
+        </>
     );
 }
 

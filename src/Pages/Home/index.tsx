@@ -31,7 +31,7 @@ function Home() {
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    // const [top, setTop] = useState<number>(0);
+    const [top, setTop] = useState<number>(0);
     const userAccessToken = selector.authSlice.userAccessToken;
     const allSports = selector.getUserDetailsSlice.allSports;
 
@@ -43,18 +43,19 @@ function Home() {
         }
     }, []);
 
-    // useEffect(() => {
-    //     const scrollHandler = () => {
-    //         setTop(window.scrollY);
-    //     };
-    //     window.addEventListener("scroll", scrollHandler);
-    //     return () => window.removeEventListener("scroll", scrollHandler);
-    // }, [top]);
+    useEffect(() => {
+        const scrollHandler = () => {
+            setTop(window.scrollY);
+        };
+        window.addEventListener("scroll", scrollHandler);
+        return () => window.removeEventListener("scroll", scrollHandler);
+    }, [top]);
 
     return (
-        // <HomeSection value={top >= 86}>
-        <HomeSection>
-            <header />
+        <HomeSection value={top >= 86}>
+            <header>
+                <div id="banner-image-div" />
+            </header>
             <div id="discover-links-container">
                 <div>
                     <a href="#">

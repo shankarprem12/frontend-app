@@ -1,9 +1,9 @@
-import { useRef, useState, useLayoutEffect } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router";
 import { Box } from "@mui/material";
 import Modal from "@mui/material/Modal";
-import { LoadScript, StandaloneSearchBox } from "@react-google-maps/api";
+import { useJsApiLoader, Autocomplete } from "@react-google-maps/api";
 
 import Paths from "../../utils/Paths";
 import { SelectorInterface } from "../..";
@@ -12,20 +12,28 @@ import { LocationDivCustom, boxCustomStyle } from "./style";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
 import { setUserLocation } from "../../Redux/Slices/GetUserDetails";
 
-const placeLibraries = ["places"];
+const placeLibraries: any = ["places"];
 
 function LocationModal() {
     const dispatch = useDispatch();
     const url = useLocation();
-    const inputRef = useRef<HTMLInputElement>();
     const selector = useSelector((store: SelectorInterface) => store);
 
     const showLocation = selector.modalSlice.showLocation;
     const [value, setValue] = useState<string>("");
+    const [autoComplete, setAutoComplete] = useState<any>(null);
+
+    const { isLoaded } = useJsApiLoader({
+        googleMapsApiKey: GOOGLE_LOCATION_API_KEY,
+        libraries: placeLibraries,
+    });
+
+    const onLoad = (map: any) => {
+        setAutoComplete(map);
+    };
 
     const handlePlaceChanged = () => {
-        // @ts-ignore
-        const [place] = inputRef?.current?.getPlaces();
+        const place = autoComplete.getPlace();
         if (place) {
             const locationObj = {
                 formattedAddress: place.formatted_address,
@@ -35,19 +43,17 @@ function LocationModal() {
             dispatch(setUserLocation(locationObj));
             setTimeout(() => {
                 dispatch(setLocationModal(false));
-            }, 700);
+            }, 300);
         }
     };
 
     const elements: any = document.querySelectorAll("body .pac-container");
     const lastElement = elements[elements.length - 1];
-    // const secondLastElement = elements[elements.length - 2];
 
-    useLayoutEffect(() => {
+    useEffect(() => {
         if (url.pathname !== Paths.REGISTRATION) {
             if (lastElement) {
                 lastElement.classList.add("pac-custom-style");
-                // secondLastElement.classList.add("pac-custom-style");
             }
         }
     }, [value]);
@@ -61,27 +67,23 @@ function LocationModal() {
         >
             <Box sx={boxCustomStyle}>
                 <LocationDivCustom>
-                    <LoadScript
-                        googleMapsApiKey={GOOGLE_LOCATION_API_KEY}
-                        // @ts-ignore
-                        libraries={placeLibraries}
-                    >
-                        <StandaloneSearchBox
-                            onLoad={(ref) => {
-                                inputRef.current = ref;
-                            }}
-                            onPlacesChanged={handlePlaceChanged}
+                    {isLoaded ? (
+                        <Autocomplete
+                            onPlaceChanged={handlePlaceChanged}
+                            onLoad={onLoad}
                         >
                             <input
+                                autoFocus
                                 type="text"
                                 className="form-control"
                                 placeholder="Enter your Location"
-                                autoFocus
                                 onChange={(e: any) => setValue(e.target.value)}
                                 onClick={() => setValue(String(Math.random()))}
                             />
-                        </StandaloneSearchBox>
-                    </LoadScript>
+                        </Autocomplete>
+                    ) : (
+                        "Loading..."
+                    )}
                 </LocationDivCustom>
             </Box>
         </Modal>
