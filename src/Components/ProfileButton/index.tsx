@@ -9,7 +9,7 @@ import { ProfileIconsContainer } from "./style";
 import { setShowModal } from "../../Redux/Slices/ModalSlice";
 
 import small_default_dp from "../../Assets/small_default_dp.svg";
-import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
+// import ProfileButtonBell from "../../Assets/ProfileButtonBell.svg";
 import ProfileButtonDownArrow from "../../Assets/ProfileButtonDownArrow.svg";
 
 function ProfileButton({ top }: any) {
@@ -23,13 +23,10 @@ function ProfileButton({ top }: any) {
 
     const data = selector.getUserDetailsSlice.userData;
     const isCoach = selector.authSlice.userType === "coach";
-    const isProfilePage = urlLocation.pathname === Paths.PROFILE;
-    const isMySessionPage =
-        urlLocation.pathname === Paths.PROFILE + "/" + Paths.MY_SESSION;
-    const isCompleteProfilePage =
-        urlLocation.pathname === Paths.PROFILE + "/" + Paths.PERSONAL_DETAILS;
-    const isCompleteKycPage =
-        urlLocation.pathname === Paths.PROFILE + "/" + Paths.KYC_DETAILS;
+    // const isProfilePage = urlLocation.pathname === Paths.PROFILE;
+    // const isMySessionPage = urlLocation.pathname === Paths.PROFILE + "/" + Paths.MY_SESSION;
+    // const isCompleteProfilePage = urlLocation.pathname === Paths.PROFILE + "/" + Paths.PERSONAL_DETAILS;
+    // const isCompleteKycPage = urlLocation.pathname === Paths.PROFILE + "/" + Paths.KYC_DETAILS;
 
     useEffect(() => {
         const handleClickOutside = (event: any) => {
@@ -54,31 +51,8 @@ function ProfileButton({ top }: any) {
             <img
                 onClick={handleProfileClick}
                 id="userDp"
-                src={
-                    isProfilePage ||
-                    isCompleteProfilePage ||
-                    isCompleteKycPage ||
-                    isMySessionPage
-                        ? ""
-                        : data?.profileImageUrl || small_default_dp
-                }
-                alt={
-                    isProfilePage ||
-                    isCompleteProfilePage ||
-                    isCompleteKycPage ||
-                    isMySessionPage
-                        ? ""
-                        : "userProfile"
-                }
-                style={{
-                    display:
-                        isProfilePage ||
-                        isCompleteProfilePage ||
-                        isCompleteKycPage ||
-                        isMySessionPage
-                            ? "none"
-                            : "block",
-                }}
+                src={data?.profileImageUrl || small_default_dp}
+                alt={"userProfile"}
             />
 
             {/* <TooltipCustom

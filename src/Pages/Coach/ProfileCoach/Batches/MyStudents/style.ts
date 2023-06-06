@@ -38,7 +38,7 @@ export const MyStudentsDiv = styled.div<any>`
         width: 100%;
         margin: auto;
 
-        span#nothing-to-show{
+        span#nothing-to-show {
             margin-left: 12px;
         }
 
@@ -196,6 +196,8 @@ export const MyStudentsDiv = styled.div<any>`
 
                             img {
                                 width: 2.2rem;
+                                height: 2.2rem;
+                                object-fit: cover;
                                 background: gray;
                                 border-radius: 100%;
                             }

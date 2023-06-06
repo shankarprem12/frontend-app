@@ -7,6 +7,7 @@ import {
 import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 
 import {
+    logoutAction,
     storeIsRefreshRefetching,
     storeUserAccessToken,
 } from "./Redux/Slices/AuthSlice";
@@ -15,6 +16,7 @@ import { auth } from "./Lib/firebase";
 import { RootState } from "./Redux/Store/Store";
 import { AuthInterface } from "./Redux/Slices/Slices";
 import { openAlert } from "./Redux/Slices/SnackbarSlice";
+import { emptyUserData } from "./Redux/Slices/GetUserDetails";
 
 export const SPACE_BAR = " ";
 export const BATCH_ENROL_MESSAGE = "You have been enroled for this Batch.";
@@ -144,6 +146,16 @@ export const baseQueryWithReAuth: BaseQueryFn<
                             response?.data.refreshToken
                         );
                         api.dispatch(storeIsRefreshRefetching(false));
+                    } else if (response.message === "INVALID_REFRESH_TOKEN") {
+                        openSnackbarFunction(
+                            api.dispatch,
+                            "Your session has expired, please login to continue",
+                            "info"
+                        );
+                        localStorage.removeItem("userAuthDetails");
+                        api.dispatch(logoutAction(""));
+                        api.dispatch(emptyUserData(""));
+                        api.dispatch(storeIsRefreshRefetching(null));
                     }
                 } catch (error) {
                     console.log(error);

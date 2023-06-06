@@ -8,10 +8,11 @@ import { MyStudentsDiv, SortingDiv } from "./style";
 import { useGetSubscribedPlayersQuery } from "../../../../../Redux/Api/api";
 
 import Loader from "../../../../../Components/Loader";
+import NothingToShow from "../../../../../Components/NothingToShow";
+
 import reset_sort from "../../../../../Assets/reset_sort.svg";
 import up_arrow_sort from "../../../../../Assets/up_arrow_sort.svg";
-import studentTableDp from "../../../../../Assets/studentTableDp.svg";
-import NothingToShow from "../../../../../Components/NothingToShow";
+import small_default_dp from "../../../../../Assets/small_default_dp.svg";
 
 function MyStudents() {
     const selector = useSelector((store: SelectorInterface) => store);
@@ -238,7 +239,10 @@ function MyStudents() {
                                             <td>
                                                 <span>
                                                     <img
-                                                        src={studentTableDp}
+                                                        src={
+                                                            item?.playerProfileUrl ||
+                                                            small_default_dp
+                                                        }
                                                         alt="player"
                                                     />
                                                     <span id="player-name">
