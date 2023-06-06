@@ -80,7 +80,7 @@ html {
 
 ::-webkit-scrollbar {
     width: 8px;
-    background: var(--color-congrats);
+    background: transparent;
     border-radius: 12px;
 }
 

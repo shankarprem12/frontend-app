@@ -28,6 +28,7 @@ export default function LogoutModal() {
     const [userLogOut] = useUserLogOutMutation();
     const userAccessToken = selector.authSlice.userAccessToken;
     const [loading, setLoading] = useState<boolean>(false);
+    const [willLogout, setWillLogout] = useState<boolean>(false);
 
     const handleLogout = async () => {
         setLoading(true);
@@ -46,6 +47,7 @@ export default function LogoutModal() {
                 "success"
             );
             setLoading(false);
+            setWillLogout(false);
             localStorage.removeItem("userAuthDetails");
             dispatch(logoutAction(""));
             dispatch(setShowModal(false));
@@ -54,16 +56,17 @@ export default function LogoutModal() {
         } catch (error: any) {
             console.log(error);
             if (error.data.message === "INVALID_ACCESS_TOKEN") {
-                return;
+                setWillLogout(true);
             } else {
                 openSnackbarFunction(dispatch, String(error), "error");
             }
             setLoading(false);
+            setWillLogout(false);
         }
     };
 
     useEffect(() => {
-        if (isRefreshRefetching === false) handleLogout();
+        if (willLogout && isRefreshRefetching === false) handleLogout();
     }, [isRefreshRefetching]);
 
     return (
@@ -92,7 +95,13 @@ export default function LogoutModal() {
                     >
                         Are you sure you want to logout?
                     </Typography>
-                    <LogoutButton onClick={handleLogout} disabled={loading}>
+                    <LogoutButton
+                        onClick={() => {
+                            setWillLogout(true);
+                            handleLogout();
+                        }}
+                        disabled={loading}
+                    >
                         {loading ? (
                             <Loader color="inherit" minHeight="20px" />
                         ) : (

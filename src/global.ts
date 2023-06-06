@@ -142,7 +142,7 @@ export const baseQueryWithReAuth: BaseQueryFn<
                     }
                 } catch (error) {
                     console.log(error);
-                    api.dispatch(storeIsRefreshRefetching(false));
+                    api.dispatch(storeIsRefreshRefetching(null));
                 }
             })();
         }
