@@ -112,6 +112,11 @@ export const baseQueryWithReAuth: BaseQueryFn<
             response?.data.message === "INVALID_ACCESS_TOKEN"
         ) {
             api.dispatch(storeIsRefreshRefetching(true));
+            openSnackbarFunction(
+                api.dispatch,
+                "Session expired, Refetching...",
+                "info"
+            );
             (async () => {
                 const refreshToken: any =
                     (await Promise.resolve(
