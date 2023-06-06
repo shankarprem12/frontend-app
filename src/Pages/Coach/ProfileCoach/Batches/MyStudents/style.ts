@@ -1,16 +1,46 @@
 import styled from "styled-components";
-import sort_arrow_light from "../../../../../Assets/sort_arrow_light.svg";
 import sort_arrow_dark from "../../../../../Assets/sort_arrow_dark.svg";
+import sort_arrow_light from "../../../../../Assets/sort_arrow_light.svg";
 
 export const MyStudentsDiv = styled.div<any>`
     min-width: 1000px;
     max-width: 1200px;
     margin: auto;
+    position: relative;
+    padding-top: 2rem;
+
+    > button#reset-sort {
+        padding: 5px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border-radius: 12px;
+        background: var(--color-button-hover);
+        position: absolute;
+        top: 0;
+        right: 0;
+        transform: translateY(-100%);
+
+        img {
+            width: 1rem;
+            animation: ${({ rotateImage }) =>
+                rotateImage && "rotate 1s infinite linear"};
+        }
+
+        &:active {
+            background-color: rgb(222 222 222);
+        }
+    }
 
     table {
         border-collapse: collapse;
         width: 100%;
         margin: auto;
+
+        span#nothing-to-show {
+            margin-left: 12px;
+        }
 
         tr {
             display: grid;
@@ -166,6 +196,8 @@ export const MyStudentsDiv = styled.div<any>`
 
                             img {
                                 width: 2.2rem;
+                                height: 2.2rem;
+                                object-fit: cover;
                                 background: gray;
                                 border-radius: 100%;
                             }
@@ -198,6 +230,15 @@ export const MyStudentsDiv = styled.div<any>`
                     background: var(--color-button-hover);
                 }
             }
+        }
+    }
+
+    @keyframes rotate {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
         }
     }
 `;

@@ -22,6 +22,7 @@ function App() {
     const selector = useSelector((store: SelectorInterface) => store);
     const userAccessToken = selector.authSlice.userAccessToken;
     const isPlayer = selector.authSlice.userType === "player";
+    const isRefreshRefetching = selector.authSlice.isRefreshRefetching;
 
     const getUserDataReqObj = {
         url: Urls.GET_PLAYER_DETAILS,
@@ -96,12 +97,22 @@ function App() {
 
     return (
         <>
-            <Navbar />
-            <main>
-                <Suspense fallback={<Loader />}>
-                    {userAccessToken ? <LoggedInRoute /> : <LoggedOutRoute />}
-                </Suspense>
-            </main>
+            {isRefreshRefetching ? (
+                <Loader />
+            ) : (
+                <>
+                    <Navbar />
+                    <main>
+                        <Suspense fallback={<Loader />}>
+                            {userAccessToken ? (
+                                <LoggedInRoute />
+                            ) : (
+                                <LoggedOutRoute />
+                            )}
+                        </Suspense>
+                    </main>
+                </>
+            )}
         </>
     );
 }

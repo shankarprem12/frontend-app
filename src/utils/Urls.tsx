@@ -2,6 +2,7 @@ enum Urls {
     AUTH = "auth",
     BATCHES = "batches",
     SEARCH_VALUE = "search",
+    REFRESH = "auth/refresh",
     USER_LOGOUT = "auth/logout",
     GET_ACADEMIES = "academies",
     GET_SPORTS = "sports/getSports",

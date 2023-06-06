@@ -4,6 +4,7 @@ export interface AuthInterface {
     userAccessToken: string;
     userFirebaseToken: string;
     isUserRegistered: boolean;
+    isRefreshRefetching: boolean | null;
 }
 
 export interface SnackbarInterface {
