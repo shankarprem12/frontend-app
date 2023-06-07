@@ -289,12 +289,24 @@ export const BatchTimeDiv = styled.div<BatchTimeDivStyledInterface>`
         }
         span#start-time {
             &::after {
-                width: 22px;
+                width: 27px;
+                height: 95%;
+                bottom: 1px;
+                display: flex;
+                text-align: center;
+                align-items: center;
+                justify-content: center;
             }
         }
         span#end-time {
             &::after {
-                width: 22px;
+                width: 27px;
+                height: 95%;
+                bottom: 1px;
+                display: flex;
+                text-align: center;
+                align-items: center;
+                justify-content: center;
             }
         }
     }
