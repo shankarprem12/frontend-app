@@ -9,8 +9,9 @@ const Home = lazy(() => import("../Pages/Home"));
 const About = lazy(() => import("../Pages/About"));
 const Sports = lazy(() => import("../Pages/Sports"));
 const Profile = lazy(() => import("../Pages/Profile"));
-const HowItWorks = lazy(() => import("../Pages/HowItWorks"));
+const PrivacyPolicy = lazy(() => import("../Pages/PrivacyPolicy"));
 const PlayerToCoach = lazy(() => import("../Pages/PlayerToCoach"));
+const TermsOfServices = lazy(() => import("../Pages/TermsOfServices"));
 const Batches = lazy(() => import("../Pages/Coach/ProfileCoach/Batches"));
 
 const DetailsHomeCoach = lazy(
@@ -58,6 +59,14 @@ const CoachRoutes = () => {
         {
             path: "*",
             element: <Navigate replace to={Paths.PROFILE} />,
+        },
+        {
+            path: Paths.TERMS_OF_SERVICES,
+            element: <TermsOfServices />,
+        },
+        {
+            path: Paths.PRIVACY_POLICY,
+            element: <PrivacyPolicy />,
         },
         {
             path: Paths.PROFILE,
@@ -130,8 +139,12 @@ const PlayerRoutes = () => {
                     element: <About />,
                 },
                 {
-                    path: Paths.HOW_IT_WORKS,
-                    element: <HowItWorks />,
+                    path: Paths.TERMS_OF_SERVICES,
+                    element: <TermsOfServices />,
+                },
+                {
+                    path: Paths.PRIVACY_POLICY,
+                    element: <PrivacyPolicy />,
                 },
                 {
                     path: Paths.SPORTS_COACHES,

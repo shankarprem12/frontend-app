@@ -149,17 +149,13 @@ function BatchDetails({ batchObject }: any) {
                         response?.error?.data.message,
                         "info"
                     );
-                } else if ([401].includes(response?.error.status)) {
+                } else if (
+                    response?.error.data.message === "access token missing"
+                ) {
                     openSnackbarFunction(
                         dispatch,
                         "Please login or sign-up in order to continue",
                         "info"
-                    );
-                } else {
-                    openSnackbarFunction(
-                        dispatch,
-                        response?.error?.data.message,
-                        "error"
                     );
                 }
                 setIsLoading(false);

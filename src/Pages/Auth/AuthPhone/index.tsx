@@ -1,6 +1,6 @@
 import { FormEvent, useState } from "react";
 import RPI from "react-phone-input-2";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import "react-phone-input-2/lib/style.css";
@@ -178,9 +178,13 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                                 <p>
                                     By clicking on Continue, you are agreeing to
                                     our {SPACE_BAR}
-                                    <a href="#">Terms & Conditions</a>
+                                    <Link to={Paths.TERMS_OF_SERVICES}>
+                                        Terms & Conditions
+                                    </Link>
                                     <span> and </span>
-                                    <a href="#">Privacy Policy.</a>
+                                    <Link to={Paths.PRIVACY_POLICY}>
+                                        Privacy Policy.
+                                    </Link>
                                 </p>
                             </footer>
                         </form>
