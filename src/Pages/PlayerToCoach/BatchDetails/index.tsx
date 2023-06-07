@@ -16,7 +16,6 @@ import {
 import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
 import { api, useCreateOrderForRazorpayMutation } from "../../../Redux/Api/api";
 
-import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
 import { setUserTabination } from "../../../Redux/Slices/GetUserDetails";
 import BatchDetailsComponent from "../../../Components/BatchDetailsComponent";
@@ -169,7 +168,7 @@ function BatchDetails({ batchObject }: any) {
 
     return (
         <BatchDetailsDiv>
-            <BatchDetailsComponent sportLogo={sportLogo} batch={batchObject}>
+            <BatchDetailsComponent batch={batchObject}>
                 <footer>
                     <h5>Choose Your Plan</h5>
                     <div>
@@ -239,10 +238,6 @@ function BatchDetails({ batchObject }: any) {
                     <div>
                         <p>Subtotal</p>
                         <p>{feesPlan.subTotal}</p>
-                    </div>
-                    <div>
-                        <p>Platform Fee</p>
-                        <p>{feesPlan.platformFees}</p>
                     </div>
                     <div>
                         <p>Taxes</p>

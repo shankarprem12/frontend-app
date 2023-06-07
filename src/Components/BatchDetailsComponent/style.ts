@@ -13,6 +13,7 @@ export const BatchDetailsArticle = styled.article`
         img {
             background: var(--color-congrats);
             border-radius: 12px;
+            width: 4rem;
         }
 
         > div {

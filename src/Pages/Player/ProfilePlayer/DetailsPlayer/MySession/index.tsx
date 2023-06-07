@@ -33,7 +33,7 @@ function MySession() {
                             return (
                                 <PlayerMyBatch
                                     key={batch?._id}
-                                    sportName={batch?.batch.sport.name}
+                                    sportName={batch?.batch.sport.name.toLowerCase()}
                                     venue={batch?.batch.venue.title}
                                     gender={batch?.batch.gender}
                                     days={Object.keys(batch?.batch.timeSlots)}
@@ -41,7 +41,7 @@ function MySession() {
                                         dispatch(
                                             setBatchDetailsModal({
                                                 show: true,
-                                                batch: batch,
+                                                batch: batch?.batch,
                                             })
                                         )
                                     }

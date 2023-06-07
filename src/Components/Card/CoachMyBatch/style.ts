@@ -18,24 +18,11 @@ export const MyBatchesArticle = styled.article`
         box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
     }
 
-    > img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 180px;
-
-        &[alt="bg-ball"] {
-            width: 70px;
-            left: 70%;
-            top: 30%;
-        }
-    }
-
     header {
         display: flex;
         justify-content: space-between;
         z-index: 1;
-        margin-bottom: 4rem;
+        margin-bottom: 3rem;
 
         > div {
             width: 70%;

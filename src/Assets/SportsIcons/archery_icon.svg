@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke: #fff;
+      }
+
+      .cls-3 {
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <rect x="-.44" y="-.17" width="100.48" height="100.48"/>
+  <line class="cls-2" x1="35.56" y1="60.27" x2="58.01" y2="37.83"/>
+  <path class="cls-1" d="m35.53,60.31l-4.09-.7,4.19-4.19,4.15.62s-4.29,4.3-4.25,4.26Z"/>
+  <path class="cls-1" d="m35.61,60.35l.7,4.09,4.19-4.19-.62-4.15s-4.3,4.29-4.26,4.25Z"/>
+  <line class="cls-3" x1="33.1" y1="35.07" x2="35.71" y2="55.43"/>
+  <line class="cls-3" x1="40.63" y1="60.25" x2="60.68" y2="62.73"/>
+  <path class="cls-1" d="m61.42,64.45s-1.8-3.03-.35-11.2-5.64-12.84-5.64-12.84"/>
+  <path class="cls-1" d="m31.44,34.41s3.03,1.8,11.2.35,12.84,5.64,12.84,5.64"/>
+  <polygon class="cls-1" points="57.27 36.6 59.22 38.55 60.73 35.07 57.27 36.6"/>
+</svg>

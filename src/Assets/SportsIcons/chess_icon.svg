@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <rect x="-.12" y="-.17" width="100.24" height="100.48"/>
+  <rect class="cls-1" x="37.42" y="66.31" width="25.22" height="4.59" rx=".66" ry=".66"/>
+  <rect class="cls-1" x="40.23" y="41.09" width="19.58" height="3.94" rx=".54" ry=".54"/>
+  <polygon class="cls-1" points="59.81 66.31 40.23 66.31 41.63 60.62 58.4 60.62 59.81 66.31"/>
+  <line class="cls-1" x1="55.42" y1="44.82" x2="56.57" y2="60.35"/>
+  <line class="cls-1" x1="44.41" y1="44.82" x2="43.38" y2="60.62"/>
+  <polyline class="cls-1" points="42.01 40.78 42.01 33.75 43.61 33.75 44.87 36.41 47.61 36.41 48.5 33.75 51.41 33.75 52.02 36.35 55.26 36.36 56.18 33.75 57.91 33.75 57.91 40.71"/>
+</svg>
