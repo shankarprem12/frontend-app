@@ -4,8 +4,9 @@ enum Paths {
     ABOUT_US = "/about-us",
     SPORTS_COACHES = "/coaches",
     REGISTRATION = "/registration",
-    HOW_IT_WORKS = "/how-it-works",
+    PRIVACY_POLICY = "/privacy-policy",
     AUTHENTICATION = "/authentication",
+    TERMS_OF_SERVICES = "/terms-of-services",
 
     BATCHES = "batches",
     STUDENTS = "my-players",

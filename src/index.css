@@ -52,6 +52,9 @@ html {
     --color-discover-links: #2b549f;
     --hr-border: rgba(0, 0, 0, 0.1);
 
+    --color-terms-side-link: #737375;
+    --color-terms-side-bg: #f6f6f6;
+
     --color-payment-paid: #1ebb54;
     --color-payment-unpaid: #da8a13;
     --profile-button-hover: #dbdbdb;
@@ -92,6 +95,11 @@ html {
 .invalid_form_error {
     color: red;
     font-size: 10px !important;
+}
+
+.active-link {
+    color: var(--color-primary) !important;
+    text-decoration: underline;
 }
 
 input[type="number"]::-webkit-inner-spin-button {

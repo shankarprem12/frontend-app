@@ -41,7 +41,7 @@ function MySession() {
                                         dispatch(
                                             setBatchDetailsModal({
                                                 show: true,
-                                                batch: batch?.batch,
+                                                batch: batch,
                                             })
                                         )
                                     }

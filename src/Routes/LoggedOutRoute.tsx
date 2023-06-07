@@ -7,9 +7,10 @@ const Home = lazy(() => import("../Pages/Home"));
 const About = lazy(() => import("../Pages/About"));
 const Sports = lazy(() => import("../Pages/Sports"));
 const Welcome = lazy(() => import("../Pages/Welcome"));
-const HowItWorks = lazy(() => import("../Pages/HowItWorks"));
 const Registration = lazy(() => import("../Pages/Registration"));
+const PrivacyPolicy = lazy(() => import("../Pages/PrivacyPolicy"));
 const PlayerToCoach = lazy(() => import("../Pages/PlayerToCoach"));
+const TermsOfServices = lazy(() => import("../Pages/TermsOfServices"));
 const AboutCoach = lazy(() => import("../Pages/PlayerToCoach/AboutCoach"));
 const CoachBatches = lazy(() => import("../Pages/PlayerToCoach/CoachBatches"));
 const BatchDetails = lazy(() => import("../Pages/PlayerToCoach/BatchDetails"));
@@ -33,8 +34,12 @@ function LoggedOutRoute() {
                     element: <About />,
                 },
                 {
-                    path: Paths.HOW_IT_WORKS,
-                    element: <HowItWorks />,
+                    path: Paths.TERMS_OF_SERVICES,
+                    element: <TermsOfServices />,
+                },
+                {
+                    path: Paths.PRIVACY_POLICY,
+                    element: <PrivacyPolicy />,
                 },
                 {
                     path: Paths.WELCOME,

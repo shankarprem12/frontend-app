@@ -27,8 +27,10 @@ function Navbar() {
     const isCoach = selector.authSlice.userType === "coach";
     const homePage = urlLocation.pathname === "/";
     const welcomePage = urlLocation.pathname === Paths.WELCOME;
+    const termsPage = urlLocation.pathname === Paths.TERMS_OF_SERVICES;
     const registrationPage = urlLocation.pathname === Paths.REGISTRATION;
     const authenticationPage = urlLocation.pathname === Paths.AUTHENTICATION;
+    const privacyPolicyPage = urlLocation.pathname === Paths.PRIVACY_POLICY;
 
     const userAccessToken = selector.authSlice.userAccessToken;
     const userLocation =
@@ -44,6 +46,12 @@ function Navbar() {
         window.addEventListener("scroll", scrollHandler);
         return () => window.removeEventListener("scroll", scrollHandler);
     }, [top, selector]);
+
+    useEffect(() => {
+        if (termsPage || privacyPolicyPage) {
+            setTop(false);
+        } else setTop(true);
+    }, [termsPage, privacyPolicyPage]);
 
     return (
         <NavbarMainHeader top={!top}>
