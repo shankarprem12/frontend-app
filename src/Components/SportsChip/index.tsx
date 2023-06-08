@@ -16,32 +16,22 @@ import archery_icon from "../../Assets/SportsIcons/archery_icon.svg";
 import horse_riding_icon from "../../Assets/SportsIcons/horse_riding_icon.svg";
 
 function SportsChip({ alt, title, borderColor }: SportsChipPropInterface) {
-    const image =
-        title === "badminton"
-            ? badminton_icon
-            : title === "athletics"
-            ? athletics_icon
-            : title === "basketball"
-            ? basketball_icon
-            : title === "cricket"
-            ? cricket_icon
-            : title === "football"
-            ? footballIcon
-            : title === "skating"
-            ? skating_icon
-            : title === "wrestling"
-            ? ""
-            : title === "taekwondo"
-            ? ""
-            : title === "swimming"
-            ? swimming_icon
-            : title === "chess"
-            ? chess_icon
-            : title === "boxing"
-            ? boxing_icon
-            : title === "hockey"
-            ? hockey_icon
-            : "";
+    const imageData: any = {
+        badminton: badminton_icon,
+        athletics: athletics_icon,
+        basketball: basketball_icon,
+        cricket: cricket_icon,
+        football: footballIcon,
+        skating: skating_icon,
+        wrestling: "",
+        taekwondo: "",
+        swimming: swimming_icon,
+        chess: chess_icon,
+        boxing: boxing_icon,
+        hockey: hockey_icon,
+    };
+
+    const image = imageData[title];
 
     return (
         <SportsChipPara borderColor={borderColor}>

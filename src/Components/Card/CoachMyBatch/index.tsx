@@ -27,7 +27,6 @@ function CoachMyBatch({ batch }: any) {
                 <p>{gender}</p>
             </header>
             <footer>
-                <p>07:00 AM - 08:00 AM</p>
                 <div
                     style={{
                         display: "flex",

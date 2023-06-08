@@ -25,6 +25,8 @@ function BatchDetails({ batchObject }: any) {
         scrollToTop();
     }, []);
 
+    const razorpayCheckoutUrl = "https://checkout.razorpay.com/v1/checkout.js";
+
     const monthlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "monthly",
@@ -82,9 +84,7 @@ function BatchDetails({ batchObject }: any) {
     };
 
     const displayRazorpay = async (orderId: string) => {
-        const res = await loadScript(
-            "https://checkout.razorpay.com/v1/checkout.js"
-        );
+        const res = await loadScript(razorpayCheckoutUrl);
 
         if (!res) {
             alert("Razorpay SDK failed to load. Are you online?");
@@ -119,6 +119,9 @@ function BatchDetails({ batchObject }: any) {
         // @ts-ignore
         const paymentObject = new window.Razorpay(options);
         paymentObject.open();
+        paymentObject.on("payment.failed", (res: any) =>
+            console.log("error error error error", res)
+        );
     };
 
     const handlePayment = async () => {
