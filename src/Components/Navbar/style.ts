@@ -170,6 +170,17 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                     }
                 }
             }
+
+            p#effective-date-para {
+                color: var(--color-terms-side-link);
+                font-weight: var(--font500);
+                font-size: 1rem;
+
+                span#effective-date {
+                    color: #a8a8a8;
+                    font-weight: var(--font400);
+                }
+            }
         }
     }
 `;

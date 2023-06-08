@@ -14,6 +14,8 @@ export const SportsChipPara = styled.p<SportsChipParaInterface>`
     padding: 4px 12px;
 
     img {
-        width: 1rem;
+        width: 2rem;
+        filter: invert(100%);
+        border-radius: 10px;
     }
 `;

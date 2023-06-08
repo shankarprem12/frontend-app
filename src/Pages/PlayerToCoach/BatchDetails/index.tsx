@@ -16,7 +16,6 @@ import {
 import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
 import { api, useCreateOrderForRazorpayMutation } from "../../../Redux/Api/api";
 
-import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
 import { setUserTabination } from "../../../Redux/Slices/GetUserDetails";
 import BatchDetailsComponent from "../../../Components/BatchDetailsComponent";
@@ -25,6 +24,8 @@ function BatchDetails({ batchObject }: any) {
     useEffect(() => {
         scrollToTop();
     }, []);
+
+    const razorpayCheckoutUrl = "https://checkout.razorpay.com/v1/checkout.js";
 
     const monthlyFeesPlan = {
         subscriptionDate: "10-04-2023",
@@ -83,9 +84,7 @@ function BatchDetails({ batchObject }: any) {
     };
 
     const displayRazorpay = async (orderId: string) => {
-        const res = await loadScript(
-            "https://checkout.razorpay.com/v1/checkout.js"
-        );
+        const res = await loadScript(razorpayCheckoutUrl);
 
         if (!res) {
             alert("Razorpay SDK failed to load. Are you online?");
@@ -120,6 +119,9 @@ function BatchDetails({ batchObject }: any) {
         // @ts-ignore
         const paymentObject = new window.Razorpay(options);
         paymentObject.open();
+        paymentObject.on("payment.failed", (res: any) =>
+            console.log("error error error error", res)
+        );
     };
 
     const handlePayment = async () => {
@@ -169,7 +171,7 @@ function BatchDetails({ batchObject }: any) {
 
     return (
         <BatchDetailsDiv>
-            <BatchDetailsComponent sportLogo={sportLogo} batch={batchObject}>
+            <BatchDetailsComponent batch={batchObject}>
                 <footer>
                     <h5>Choose Your Plan</h5>
                     <div>
@@ -239,10 +241,6 @@ function BatchDetails({ batchObject }: any) {
                     <div>
                         <p>Subtotal</p>
                         <p>{feesPlan.subTotal}</p>
-                    </div>
-                    <div>
-                        <p>Platform Fee</p>
-                        <p>{feesPlan.platformFees}</p>
                     </div>
                     <div>
                         <p>Taxes</p>

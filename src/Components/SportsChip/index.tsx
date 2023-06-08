@@ -1,12 +1,38 @@
 import { SportsChipPropInterface } from "./SportsChip";
 import { SportsChipPara } from "./style";
 
-function SportsChip({
-    image,
-    alt,
-    title,
-    borderColor,
-}: SportsChipPropInterface) {
+import footballIcon from "../../Assets/footballIcon.svg";
+import athletics_icon from "../../Assets/SportsIcons/athletics_icon.svg";
+import badminton_icon from "../../Assets/SportsIcons/badminton_icon.svg";
+import basketball_icon from "../../Assets/SportsIcons/basketball_icon.svg";
+import boxing_icon from "../../Assets/SportsIcons/boxing_icon.svg";
+import chess_icon from "../../Assets/SportsIcons/chess_icon.svg";
+import cricket_icon from "../../Assets/SportsIcons/cricket_icon.svg";
+import hockey_icon from "../../Assets/SportsIcons/hockey_icon.svg";
+import skating_icon from "../../Assets/SportsIcons/skating_icon.svg";
+import swimming_icon from "../../Assets/SportsIcons/swimming_icon.svg";
+
+import archery_icon from "../../Assets/SportsIcons/archery_icon.svg";
+import horse_riding_icon from "../../Assets/SportsIcons/horse_riding_icon.svg";
+
+function SportsChip({ alt, title, borderColor }: SportsChipPropInterface) {
+    const imageData: any = {
+        badminton: badminton_icon,
+        athletics: athletics_icon,
+        basketball: basketball_icon,
+        cricket: cricket_icon,
+        football: footballIcon,
+        skating: skating_icon,
+        wrestling: "",
+        taekwondo: "",
+        swimming: swimming_icon,
+        chess: chess_icon,
+        boxing: boxing_icon,
+        hockey: hockey_icon,
+    };
+
+    const image = imageData[title];
+
     return (
         <SportsChipPara borderColor={borderColor}>
             {title} <img src={image} alt={alt} />

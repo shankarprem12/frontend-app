@@ -7,7 +7,6 @@ export const PlayerBatchArticle = styled.article<any>`
     transition: 200ms ease;
     cursor: default;
     overflow: hidden;
-    /* background-color: ${({ bgColor }) => (bgColor ? bgColor : "white")}; */
     background-color: var(--color-primary);
 
     :hover {
@@ -29,16 +28,10 @@ export const PlayerBatchArticle = styled.article<any>`
 
         p {
             &:nth-child(2) {
-                /* color: ${({ bgColor }) => (bgColor ? "white" : "black")};
-                border: 1.5px solid ${({ bgColor }) =>
-                    bgColor ? "white" : "black"}; */
                 color: white;
                 border: 1.5px solid white;
             }
             &:nth-child(3) {
-                /* color: ${({ bgColor }) => (bgColor ? "white" : "black")};
-                background: ${({ bgColor }) =>
-                    bgColor ? "transparent" : "white"}; */
                 color: white;
                 background: transparent;
             }
@@ -46,38 +39,15 @@ export const PlayerBatchArticle = styled.article<any>`
                 color: white;
                 text-transform: capitalize;
             }
-
-            img[alt="football"] {
-                /* filter: ${({ bgColor }) =>
-                    bgColor ? "" : "invert(100%)"}; */
-                width: 1rem;
-            }
             img[alt="location"] {
-                /* filter: ${({ bgColor }) =>
-                    bgColor ? "invert(100%)" : ""}; */
                 filter: invert(100%);
                 width: 1.1rem;
             }
         }
     }
 
-    > img {
-        position: absolute;
-
-        &[alt="bg-player"] {
-            top: 10%;
-            left: 0;
-        }
-
-        &[alt="bg-ball"] {
-            top: 25%;
-            right: 30px;
-        }
-    }
-
     footer {
         > p {
-            /* color: ${({ bgColor }) => (bgColor ? "white" : "black")}; */
             color: white;
             font-size: 14px;
             font-weight: var(--font400);
@@ -94,9 +64,6 @@ export const PlayerBatchArticle = styled.article<any>`
             span {
                 width: 2.5rem;
                 height: 2.5rem;
-                /* border: 1.5px solid ${({ bgColor }) =>
-                    bgColor ? "white" : "black"};
-                color: ${({ bgColor }) => (bgColor ? "white" : "black")}; */
                 border: 1.5px solid white;
                 color: white;
                 border-radius: 100%;

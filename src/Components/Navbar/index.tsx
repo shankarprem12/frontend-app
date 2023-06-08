@@ -31,6 +31,7 @@ function Navbar() {
     const registrationPage = urlLocation.pathname === Paths.REGISTRATION;
     const authenticationPage = urlLocation.pathname === Paths.AUTHENTICATION;
     const privacyPolicyPage = urlLocation.pathname === Paths.PRIVACY_POLICY;
+    const termsOfServicePage = urlLocation.pathname === Paths.TERMS_OF_SERVICES;
 
     const userAccessToken = selector.authSlice.userAccessToken;
     const userLocation =
@@ -79,10 +80,12 @@ function Navbar() {
                             }
                             src={mainLogo}
                         />
-                        {!welcomePage &&
+                        {!isCoach &&
+                        !welcomePage &&
                         !registrationPage &&
                         !authenticationPage &&
-                        !isCoach ? (
+                        !termsOfServicePage &&
+                        !privacyPolicyPage ? (
                             <>
                                 <SearchBar top={top} />
                                 <div
@@ -92,7 +95,7 @@ function Navbar() {
                                     }
                                 >
                                     <img src={location} alt="location" />
-                                    <p>{userLocation || "Loading..."}</p>
+                                    <p>{userLocation || "Set Location"}</p>
                                     <img src={location_circle} alt="location" />
                                 </div>
                             </>
@@ -100,7 +103,9 @@ function Navbar() {
                     </div>
                     {!welcomePage &&
                     !registrationPage &&
-                    !authenticationPage ? (
+                    !authenticationPage &&
+                    !termsOfServicePage &&
+                    !privacyPolicyPage ? (
                         <div className="flex md:inline-flex items-center gap-6 text-white last-child-div">
                             <div>
                                 {!userAccessToken || homePage ? (
@@ -129,7 +134,25 @@ function Navbar() {
                                 />
                             )}
                         </div>
-                    ) : null}
+                    ) : (
+                        <p id="effective-date-para">
+                            {termsOfServicePage ? (
+                                <>
+                                    <span id="effective-date">
+                                        Effective Date:
+                                    </span>{" "}
+                                    December 15, 2020
+                                </>
+                            ) : privacyPolicyPage ? (
+                                <>
+                                    <span id="effective-date">
+                                        Effective Date:
+                                    </span>{" "}
+                                    July 7, 2021
+                                </>
+                            ) : null}
+                        </p>
+                    )}
                 </nav>
             </Container>
         </NavbarMainHeader>

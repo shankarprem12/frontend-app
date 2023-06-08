@@ -3,7 +3,6 @@ import { Box, Modal } from "@mui/material";
 
 import { SelectorInterface } from "../..";
 import { batchComponentStyle } from "./style";
-import sportLogo from "../../Assets/sportLogo.svg";
 import BatchDetailsComponent from "../BatchDetailsComponent";
 import { setBatchDetailsModal } from "../../Redux/Slices/ModalSlice";
 
@@ -27,10 +26,7 @@ function BatchModal() {
             aria-describedby="modal-modal-description"
         >
             <Box sx={batchComponentStyle}>
-                <BatchDetailsComponent
-                    batch={batchModal?.batch?.batch}
-                    sportLogo={sportLogo}
-                >
+                <BatchDetailsComponent batch={batchModal?.batch}>
                     {selector.authSlice.userType === "coach" ? (
                         <footer>
                             <h5 style={{ paddingLeft: "1rem" }}>Fees</h5>
@@ -39,12 +35,7 @@ function BatchModal() {
                                     <h6>Monthly</h6>
                                     <div>
                                         <p>
-                                            ₹{" "}
-                                            {
-                                                batchModal?.batch?.batch
-                                                    ?.monthlyFee
-                                            }{" "}
-                                            /
+                                            ₹ {batchModal?.batch?.monthlyFee} /
                                         </p>
                                         <p>month</p>
                                     </div>
@@ -53,12 +44,7 @@ function BatchModal() {
                                     <h6>Quarterly</h6>
                                     <div>
                                         <p>
-                                            ₹{" "}
-                                            {
-                                                batchModal?.batch?.batch
-                                                    ?.quaterlyFee
-                                            }{" "}
-                                            /
+                                            ₹ {batchModal?.batch?.quaterlyFee} /
                                         </p>
                                         <p>3 months</p>
                                     </div>
@@ -67,11 +53,7 @@ function BatchModal() {
                                     <h6>Half-Yearly</h6>
                                     <div>
                                         <p>
-                                            ₹{" "}
-                                            {
-                                                batchModal?.batch?.batch
-                                                    ?.halfYearlyFee
-                                            }{" "}
+                                            ₹ {batchModal?.batch?.halfYearlyFee}{" "}
                                             /
                                         </p>
                                         <p>6 months</p>
@@ -83,12 +65,7 @@ function BatchModal() {
                         <div style={{ paddingTop: "0", marginTop: "-1rem" }}>
                             <div>
                                 <p>Coach</p>
-                                <p>
-                                    {
-                                        batchModal?.batch?.batch?.ownderName
-                                            .fullName
-                                    }
-                                </p>
+                                <p>{batchModal?.batch?.ownderName?.fullName}</p>
                             </div>
                             <div>
                                 <p>Fees</p>
