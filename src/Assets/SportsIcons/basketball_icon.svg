@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.77 35.77">
   <defs>
     <style>
       .cls-1 {
@@ -9,10 +9,11 @@
       }
     </style>
   </defs>
-  <rect x="-.12" y="-.17" width="100.24" height="100.48"/>
-  <circle class="cls-1" cx="50" cy="50.46" r="17.38"/>
-  <line class="cls-1" x1="32.99" y1="50.46" x2="67.08" y2="50.46"/>
-  <line class="cls-1" x1="50" y1="33.45" x2="50" y2="67.46"/>
-  <path class="cls-1" d="m63.67,61.2c-3.8-2.08-6.37-6.11-6.37-10.74s2.58-8.67,6.38-10.74"/>
-  <path class="cls-1" d="m36.49,39.72c3.8,2.08,6.37,6.11,6.37,10.74s-2.58,8.67-6.38,10.74"/>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <circle class="cls-1" cx="17.88" cy="17.88" r="17.38"/>
+    <line class="cls-1" x1=".87" y1="17.88" x2="34.96" y2="17.88"/>
+    <line class="cls-1" x1="17.88" y1=".87" x2="17.88" y2="34.88"/>
+    <path class="cls-1" d="m31.55,28.62c-3.8-2.08-6.37-6.11-6.37-10.74s2.58-8.67,6.38-10.74"/>
+    <path class="cls-1" d="m4.38,7.14c3.8,2.08,6.37,6.11,6.37,10.74s-2.58,8.67-6.38,10.74"/>
+  </g>
 </svg>

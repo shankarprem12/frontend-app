@@ -160,6 +160,16 @@ export const api = createApi({
                 method: "GET",
             }),
         }),
+
+        sendOrderResponse: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDataModule"],
+        }),
     }),
 });
 
@@ -182,4 +192,5 @@ export const {
     useCreateOrderForRazorpayMutation,
     useGetSubscribedPlayersQuery,
     useGetCoachByCoachIdQuery,
+    useSendOrderResponseMutation,
 } = api;
