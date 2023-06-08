@@ -14,6 +14,7 @@ enum Urls {
     PLAYER_SESSIONS = "players/get-sessions",
     UPDATE_PROFILE_PIC = "users/profile-images",
     CREATE_ORDER_FOR_RAZORPAY = "orders/create",
+    PAYMENT_ORDERS_COMPLETE = "orders/complete",
     UPDATE_COACH_PROFILE = "coaches/update-profile",
     UPDATE_PLAYER_PROFILE = "players/update-profile",
     GET_SUBSCRIBED_PLAYERS = "coaches/joined-players",

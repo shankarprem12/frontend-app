@@ -110,26 +110,11 @@ export const PlayerBatchArticle = styled.article<any>`
             }
         }
         footer {
-            > p {
-                font-size: 10px;
-            }
             > div {
-                span {
+                > span {
                     width: 1.5rem;
                     height: 1.5rem;
                 }
-            }
-            > button {
-                position: relative;
-                background: white;
-                color: var(--color-primary);
-                cursor: pointer;
-                z-index: 1;
-                width: calc(100% - 3rem);
-                height: 1.75rem;
-                margin: 1rem auto 0.5rem;
-                font-weight: var(--font400);
-                font-size: 12px;
             }
         }
     }

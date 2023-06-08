@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30.11 30.11">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <circle class="cls-1" cx="15.06" cy="15.06" r="14.56"/>
+    <polygon class="cls-1" points="15.06 8.45 8.72 13.09 11.19 20.25 18.84 20.25 21.33 13.03 15.06 8.45"/>
+    <polyline class="cls-1" points="10.38 28.68 8.35 23.98 11.19 20.4 18.78 20.4 21.68 24.07 19.81 28.68"/>
+    <polyline class="cls-1" points="26.2 23.98 21.85 23.98 18.98 20.08 21.4 12.93 25.73 11.47 29.49 14.62"/>
+    <line class="cls-1" x1="26.81" y1="6.84" x2="25.89" y2="11.47"/>
+    <polyline class="cls-1" points="11.24 1.28 15.01 3.77 15.06 8.3"/>
+    <line class="cls-1" x1="18.98" y1="1.04" x2="15.26" y2="3.69"/>
+    <polyline class="cls-1" points="3.07 7.1 4.36 11.47 8.72 12.92"/>
+    <line class="cls-1" x1=".64" y1="14.61" x2="4.19" y2="11.63"/>
+    <line class="cls-1" x1="3.96" y1="23.98" x2="8.15" y2="23.98"/>
+  </g>
+</svg>
