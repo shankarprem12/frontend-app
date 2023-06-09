@@ -3,10 +3,6 @@ import SportsChip from "../../SportsChip";
 import LocationChip from "../../LocationChip";
 import ButtonCustom from "../../ButtonCustom";
 import { PlayerMyBatchPropInterface } from "./PlayerMyBatch";
-
-import footballIcon from "../../../Assets/footballIcon.svg";
-import batchCardBall from "../../../Assets/batchCardBall.svg";
-import batchCardPlayer from "../../../Assets/batchCardPlayer.svg";
 import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon.svg";
 
 function PlayerMyBatch({
@@ -24,11 +20,7 @@ function PlayerMyBatch({
                 <h3 style={{ display: showMoreDetails ? "block" : "none" }}>
                     {batchName}
                 </h3>
-                <SportsChip
-                    image={footballIcon}
-                    alt={sportName}
-                    title={sportName}
-                />
+                <SportsChip alt={sportName} title={sportName} />
                 <LocationChip
                     image={playerMyBatchLocationIcon}
                     alt="location"
@@ -39,10 +31,7 @@ function PlayerMyBatch({
                     {gender}
                 </p>
             </header>
-            <img src={batchCardPlayer} alt="bg-player" />
-            <img src={batchCardBall} alt="bg-ball" />
             <footer>
-                <p>07:00 AM - 08:00 AM</p>
                 <div
                     style={{
                         display: "flex",

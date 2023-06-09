@@ -13,13 +13,18 @@ import {
     BATCH_ENROL_MESSAGE,
     openSnackbarFunction,
 } from "../../../global";
+import {
+    api,
+    useSendOrderResponseMutation,
+    useCreateOrderForRazorpayMutation,
+} from "../../../Redux/Api/api";
 import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
-import { api, useCreateOrderForRazorpayMutation } from "../../../Redux/Api/api";
 
-import sportLogo from "../../../Assets/sportLogo.svg";
 import ButtonCustom from "../../../Components/ButtonCustom";
 import { setUserTabination } from "../../../Redux/Slices/GetUserDetails";
 import BatchDetailsComponent from "../../../Components/BatchDetailsComponent";
+
+const razorpayCheckoutUrl = "https://checkout.razorpay.com/v1/checkout.js";
 
 function BatchDetails({ batchObject }: any) {
     useEffect(() => {
@@ -57,6 +62,21 @@ function BatchDetails({ batchObject }: any) {
     const [feesPlan, setFeesPlan] = useState(monthlyFeesPlan);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [createOrderForRazorpay] = useCreateOrderForRazorpayMutation();
+    const [sendOrderResponse] = useSendOrderResponseMutation();
+
+    const returnRequestObject = (orderId: string, status: string) => {
+        const reqObj = {
+            url: Urls.PAYMENT_ORDERS_COMPLETE,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: {
+                orderId: orderId,
+                status: status,
+            },
+        };
+        return reqObj;
+    };
 
     const handlePlanChange = (plan: string) => {
         plan === "quaterly"
@@ -83,9 +103,7 @@ function BatchDetails({ batchObject }: any) {
     };
 
     const displayRazorpay = async (orderId: string) => {
-        const res = await loadScript(
-            "https://checkout.razorpay.com/v1/checkout.js"
-        );
+        const res = await loadScript(razorpayCheckoutUrl);
 
         if (!res) {
             alert("Razorpay SDK failed to load. Are you online?");
@@ -96,8 +114,15 @@ function BatchDetails({ batchObject }: any) {
             key: RAZORPAY_KEY,
             currency: "INR",
             order_id: String(orderId),
-            handler: (response: any) => {
+            config: {
+                display: {
+                    hide: [{ method: "paylater" }],
+                },
+            },
+            handler: async (response: any) => {
                 if (response.razorpay_payment_id) {
+                    const obj = returnRequestObject(orderId as string, "paid");
+                    await sendOrderResponse(obj);
                     dispatch(
                         setShowCongratulations({
                             show: true,
@@ -120,6 +145,13 @@ function BatchDetails({ batchObject }: any) {
         // @ts-ignore
         const paymentObject = new window.Razorpay(options);
         paymentObject.open();
+        paymentObject.on("payment.failed", async (res: any) => {
+            console.log("res", res);
+
+            const obj = returnRequestObject(orderId as string, "failed");
+            const request = await sendOrderResponse(obj);
+            console.log("backend failure request", request);
+        });
     };
 
     const handlePayment = async () => {
@@ -149,17 +181,13 @@ function BatchDetails({ batchObject }: any) {
                         response?.error?.data.message,
                         "info"
                     );
-                } else if ([401].includes(response?.error.status)) {
+                } else if (
+                    response?.error.data.message === "access token missing"
+                ) {
                     openSnackbarFunction(
                         dispatch,
                         "Please login or sign-up in order to continue",
                         "info"
-                    );
-                } else {
-                    openSnackbarFunction(
-                        dispatch,
-                        response?.error?.data.message,
-                        "error"
                     );
                 }
                 setIsLoading(false);
@@ -173,7 +201,7 @@ function BatchDetails({ batchObject }: any) {
 
     return (
         <BatchDetailsDiv>
-            <BatchDetailsComponent sportLogo={sportLogo} batch={batchObject}>
+            <BatchDetailsComponent batch={batchObject}>
                 <footer>
                     <h5>Choose Your Plan</h5>
                     <div>
@@ -243,10 +271,6 @@ function BatchDetails({ batchObject }: any) {
                     <div>
                         <p>Subtotal</p>
                         <p>{feesPlan.subTotal}</p>
-                    </div>
-                    <div>
-                        <p>Platform Fee</p>
-                        <p>{feesPlan.platformFees}</p>
                     </div>
                     <div>
                         <p>Taxes</p>

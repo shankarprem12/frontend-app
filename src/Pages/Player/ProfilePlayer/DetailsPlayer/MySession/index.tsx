@@ -30,18 +30,24 @@ function MySession() {
                 <>
                     {data?.data.length ? (
                         data?.data.map((batch: any) => {
+                            const obj = {
+                                ...batch?.batch,
+                                renewDate: batch?.renewDate,
+                                latestAmountPaid: batch?.latestAmountPaid,
+                                joiningDate: batch?.joiningDate,
+                            };
                             return (
                                 <PlayerMyBatch
-                                    key={batch?._id}
-                                    sportName={batch?.batch.sport.name}
-                                    venue={batch?.batch.venue.title}
-                                    gender={batch?.batch.gender}
-                                    days={Object.keys(batch?.batch.timeSlots)}
+                                    key={obj?._id}
+                                    sportName={obj?.sport.name.toLowerCase()}
+                                    venue={obj?.venue.title}
+                                    gender={obj?.gender}
+                                    days={Object.keys(obj?.timeSlots)}
                                     func={() =>
                                         dispatch(
                                             setBatchDetailsModal({
                                                 show: true,
-                                                batch: batch?.batch,
+                                                batch: obj,
                                             })
                                         )
                                     }

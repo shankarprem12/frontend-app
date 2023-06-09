@@ -59,9 +59,9 @@ export default function LogoutModal() {
                 setWillLogout(true);
             } else {
                 openSnackbarFunction(dispatch, String(error), "error");
+                setWillLogout(false);
             }
             setLoading(false);
-            setWillLogout(false);
         }
     };
 
@@ -100,9 +100,9 @@ export default function LogoutModal() {
                             setWillLogout(true);
                             handleLogout();
                         }}
-                        disabled={loading}
+                        disabled={loading || isRefreshRefetching}
                     >
-                        {loading ? (
+                        {loading || isRefreshRefetching ? (
                             <Loader color="inherit" minHeight="20px" />
                         ) : (
                             "Continue"

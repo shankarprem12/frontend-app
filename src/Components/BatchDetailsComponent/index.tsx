@@ -1,13 +1,50 @@
 import { BatchDetailsArticle } from "./style";
 
-function BatchDetailsComponent({ batch, children, sportLogo }: any) {
+import athletics_icon from "../../Assets/SportsIcons/athletics_icon.svg";
+import badminton_icon from "../../Assets/SportsIcons/badminton_icon.svg";
+import basketball_icon from "../../Assets/SportsIcons/basketball_icon.svg";
+import boxing_icon from "../../Assets/SportsIcons/boxing_icon.svg";
+import chess_icon from "../../Assets/SportsIcons/chess_icon.svg";
+import cricket_icon from "../../Assets/SportsIcons/cricket_icon.svg";
+import hockey_icon from "../../Assets/SportsIcons/hockey_icon.svg";
+import skating_icon from "../../Assets/SportsIcons/skating_icon.svg";
+import swimming_icon from "../../Assets/SportsIcons/swimming_icon.svg";
+import football_icon from "../../Assets/SportsIcons/football_icon.svg";
+
+import archery_icon from "../../Assets/SportsIcons/archery_icon.svg";
+import horse_riding_icon from "../../Assets/SportsIcons/horse_riding_icon.svg";
+
+function BatchDetailsComponent({ batch, children }: any) {
+    const title = batch?.sport.name.toLowerCase();
+
+    const imageData: any = {
+        badminton: badminton_icon,
+        athletics: athletics_icon,
+        basketball: basketball_icon,
+        cricket: cricket_icon,
+        football: football_icon,
+        skating: skating_icon,
+        wrestling: "",
+        taekwondo: "",
+        swimming: swimming_icon,
+        chess: chess_icon,
+        boxing: boxing_icon,
+        hockey: hockey_icon,
+    };
+
+    const image = imageData[title];
+
     return (
         <BatchDetailsArticle>
             <header>
-                <img src={sportLogo} alt="sport-logo" />
+                <img
+                    src={image}
+                    alt="sport-logo"
+                    style={{ width: title === "chess" ? "3rem" : "" }}
+                />
                 <div>
                     <h3>{batch?.batchName}</h3>
-                    <h4>{batch?.sport.name}</h4>
+                    <h4>{title}</h4>
                 </div>
             </header>
 

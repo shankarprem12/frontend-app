@@ -116,16 +116,13 @@ export const baseQueryWithReAuth: BaseQueryFn<
             api.dispatch(storeIsRefreshRefetching(true));
             openSnackbarFunction(
                 api.dispatch,
-                "Session expired, Refetching...",
+                "Session expired, refetching data...",
                 "info"
             );
+            const refreshToken: any =
+                JSON.parse(localStorage.getItem("userAuthDetails") ?? "")
+                    .userRefreshToken || "";
             (async () => {
-                const refreshToken: any =
-                    (await Promise.resolve(
-                        JSON.parse(
-                            localStorage.getItem("userAuthDetails") ?? ""
-                        ).userRefreshToken
-                    )) || "";
                 try {
                     const request = await fetch(`${apiRoot}${Urls.REFRESH}`, {
                         method: "POST",

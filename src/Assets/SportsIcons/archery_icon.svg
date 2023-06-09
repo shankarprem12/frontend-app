@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30.98 31.03">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke: #fff;
+      }
+
+      .cls-3 {
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <line class="cls-2" x1="4.62" y1="26.36" x2="27.07" y2="3.92"/>
+    <path class="cls-1" d="m4.59,26.4l-4.09-.7,4.19-4.19,4.15.62s-4.29,4.3-4.25,4.26Z"/>
+    <path class="cls-1" d="m4.67,26.44l.7,4.09,4.19-4.19-.62-4.15s-4.3,4.29-4.26,4.25Z"/>
+    <line class="cls-3" x1="2.16" y1="1.16" x2="4.77" y2="21.51"/>
+    <line class="cls-3" x1="9.69" y1="26.34" x2="29.74" y2="28.82"/>
+    <path class="cls-1" d="m30.48,30.53s-1.8-3.03-.35-11.2-5.64-12.84-5.64-12.84"/>
+    <path class="cls-1" d="m.5.5s3.03,1.8,11.2.35,12.84,5.64,12.84,5.64"/>
+    <polygon class="cls-1" points="26.33 2.69 28.28 4.64 29.78 1.15 26.33 2.69"/>
+  </g>
+</svg>

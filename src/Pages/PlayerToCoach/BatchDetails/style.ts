@@ -18,7 +18,7 @@ export const BatchDetailsDiv = styled.div`
                 width: 100% !important;
             }
             footer {
-                padding: 2rem 4rem 6rem;
+                padding: 2rem 4rem 3rem;
 
                 article {
                     cursor: pointer;

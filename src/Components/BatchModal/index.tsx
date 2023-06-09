@@ -3,7 +3,6 @@ import { Box, Modal } from "@mui/material";
 
 import { SelectorInterface } from "../..";
 import { batchComponentStyle } from "./style";
-import sportLogo from "../../Assets/sportLogo.svg";
 import BatchDetailsComponent from "../BatchDetailsComponent";
 import { setBatchDetailsModal } from "../../Redux/Slices/ModalSlice";
 
@@ -12,6 +11,10 @@ function BatchModal() {
     const selector = useSelector((store: SelectorInterface) => store);
 
     const batchModal = selector.modalSlice.showBatchModal;
+    const joiningDate =
+        batchModal?.batch?.joiningDate?.split("T")[0].split("-") || "";
+    const renewDate =
+        batchModal?.batch?.renewDate?.split("T")[0].split("-") || "";
 
     return (
         <Modal
@@ -23,10 +26,7 @@ function BatchModal() {
             aria-describedby="modal-modal-description"
         >
             <Box sx={batchComponentStyle}>
-                <BatchDetailsComponent
-                    batch={batchModal.batch}
-                    sportLogo={sportLogo}
-                >
+                <BatchDetailsComponent batch={batchModal?.batch}>
                     {selector.authSlice.userType === "coach" ? (
                         <footer>
                             <h5 style={{ paddingLeft: "1rem" }}>Fees</h5>
@@ -34,7 +34,9 @@ function BatchModal() {
                                 <article>
                                     <h6>Monthly</h6>
                                     <div>
-                                        <p>₹ {batchModal.batch.monthlyFee} /</p>
+                                        <p>
+                                            ₹ {batchModal?.batch?.monthlyFee} /
+                                        </p>
                                         <p>month</p>
                                     </div>
                                 </article>
@@ -42,7 +44,7 @@ function BatchModal() {
                                     <h6>Quarterly</h6>
                                     <div>
                                         <p>
-                                            ₹ {batchModal.batch.quaterlyFee} /
+                                            ₹ {batchModal?.batch?.quaterlyFee} /
                                         </p>
                                         <p>3 months</p>
                                     </div>
@@ -51,7 +53,8 @@ function BatchModal() {
                                     <h6>Half-Yearly</h6>
                                     <div>
                                         <p>
-                                            ₹ {batchModal.batch.halfYearlyFee} /
+                                            ₹ {batchModal?.batch?.halfYearlyFee}{" "}
+                                            /
                                         </p>
                                         <p>6 months</p>
                                     </div>
@@ -62,19 +65,19 @@ function BatchModal() {
                         <div style={{ paddingTop: "0", marginTop: "-1rem" }}>
                             <div>
                                 <p>Coach</p>
-                                <p>********</p>
+                                <p>{batchModal?.batch?.ownderName?.fullName}</p>
                             </div>
                             <div>
                                 <p>Fees</p>
-                                <p>********</p>
+                                <p>₹ {batchModal?.batch?.latestAmountPaid}</p>
                             </div>
                             <div>
                                 <p>Joining Date</p>
-                                <p>********</p>
+                                <p>{`${joiningDate[2]}-${joiningDate[1]}-${joiningDate[0]}`}</p>
                             </div>
                             <div>
                                 <p>Renew Date</p>
-                                <p>********</p>
+                                <p>{`${renewDate[2]}-${renewDate[1]}-${renewDate[0]}`}</p>
                             </div>
                         </div>
                     )}
