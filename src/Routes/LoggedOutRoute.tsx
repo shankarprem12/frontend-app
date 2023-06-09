@@ -22,6 +22,10 @@ function LoggedOutRoute() {
             element: <Navigate replace to="/" />,
         },
         {
+            path: `${Paths.ADMIN}/*`,
+            element: <Navigate replace to={Paths.ADMIN} />,
+        },
+        {
             path: "/",
             element: <Outlet />,
             children: [

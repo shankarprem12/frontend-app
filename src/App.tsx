@@ -1,7 +1,9 @@
 import { Suspense, useEffect } from "react";
+import { useLocation } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
 import Urls from "./utils/Urls";
+import Paths from "./utils/Paths";
 import { SelectorInterface } from ".";
 import LoggedInRoute from "./Routes/LoggedInRoute";
 import LoggedOutRoute from "./Routes/LoggedOutRoute";
@@ -16,13 +18,16 @@ import {
 } from "./global";
 import Navbar from "./Components/Navbar";
 import Loader from "./Components/Loader";
+import AdminRoute from "./Routes/AdminRoutes";
 
 function App() {
+    const url = useLocation();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
     const userAccessToken = selector.authSlice.userAccessToken;
     const isPlayer = selector.authSlice.userType === "player";
     const isRefreshRefetching = selector.authSlice.isRefreshRefetching;
+    const isAdminRoute = url.pathname === Paths.ADMIN;
 
     const getUserDataReqObj = {
         url: Urls.GET_PLAYER_DETAILS,
@@ -97,20 +102,28 @@ function App() {
 
     return (
         <>
-            {isRefreshRefetching ? (
-                <Loader />
+            {isAdminRoute ? (
+                <Suspense fallback={<Loader />}>
+                    <AdminRoute />
+                </Suspense>
             ) : (
                 <>
-                    <Navbar />
-                    <main>
-                        <Suspense fallback={<Loader />}>
-                            {userAccessToken ? (
-                                <LoggedInRoute />
-                            ) : (
-                                <LoggedOutRoute />
-                            )}
-                        </Suspense>
-                    </main>
+                    {isRefreshRefetching ? (
+                        <Loader />
+                    ) : (
+                        <>
+                            <Navbar />
+                            <main>
+                                <Suspense fallback={<Loader />}>
+                                    {userAccessToken ? (
+                                        <LoggedInRoute />
+                                    ) : (
+                                        <LoggedOutRoute />
+                                    )}
+                                </Suspense>
+                            </main>
+                        </>
+                    )}
                 </>
             )}
         </>
