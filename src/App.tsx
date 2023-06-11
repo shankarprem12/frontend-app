@@ -1,6 +1,7 @@
 import { Suspense, useEffect } from "react";
 import { useLocation } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
+import { ThemeProvider } from "@mui/material/styles";
 
 import Urls from "./utils/Urls";
 import Paths from "./utils/Paths";
@@ -19,15 +20,17 @@ import {
 import Navbar from "./Components/Navbar";
 import Loader from "./Components/Loader";
 import AdminRoute from "./Routes/AdminRoutes";
+import theme from "./Style/Theme";
 
 function App() {
     const url = useLocation();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
+
     const userAccessToken = selector.authSlice.userAccessToken;
-    const isPlayer = selector.authSlice.userType === "player";
     const isRefreshRefetching = selector.authSlice.isRefreshRefetching;
-    const isAdminRoute = url.pathname === Paths.ADMIN;
+    const isPlayer = selector.authSlice.userType === "player";
+    const isAdminRoute = url.pathname.split("/").includes("admin");
 
     const getUserDataReqObj = {
         url: Urls.GET_PLAYER_DETAILS,
@@ -104,7 +107,9 @@ function App() {
         <>
             {isAdminRoute ? (
                 <Suspense fallback={<Loader />}>
-                    <AdminRoute />
+                    <ThemeProvider theme={theme}>
+                        <AdminRoute />
+                    </ThemeProvider>
                 </Suspense>
             ) : (
                 <>

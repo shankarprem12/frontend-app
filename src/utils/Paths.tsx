@@ -19,6 +19,8 @@ enum Paths {
     PERSONAL_DETAILS = "personal-details",
 
     ADMIN = "/admin",
+    DASHBOARD = "dashboard",
+    USER_MANAGEMENT = "user-management",
 }
 
 export default Paths;
