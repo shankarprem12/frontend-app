@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Paths from "../../utils/Paths";
 import TooltipCustom from "../Tooltip";
 import { SelectorInterface } from "../..";
+import UserRoles from "../../utils/UserRoles";
 import { ProfileIconsContainer } from "./style";
 import { setShowModal } from "../../Redux/Slices/ModalSlice";
 
@@ -22,7 +23,7 @@ function ProfileButton({ top }: any) {
     const [show, setShow] = useState<boolean>(false);
 
     const data = selector.getUserDetailsSlice.userData;
-    const isCoach = selector.authSlice.userType === "coach";
+    const isCoach = selector.authSlice.userType === UserRoles.COACH;
     // const isProfilePage = urlLocation.pathname === Paths.PROFILE;
     // const isMySessionPage = urlLocation.pathname === Paths.PROFILE + "/" + Paths.MY_SESSION;
     // const isCompleteProfilePage = urlLocation.pathname === Paths.PROFILE + "/" + Paths.PERSONAL_DETAILS;

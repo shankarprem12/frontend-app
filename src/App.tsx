@@ -4,8 +4,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { ThemeProvider } from "@mui/material/styles";
 
 import Urls from "./utils/Urls";
-import Paths from "./utils/Paths";
+import theme from "./Style/Theme";
 import { SelectorInterface } from ".";
+import UserRoles from "./utils/UserRoles";
 import LoggedInRoute from "./Routes/LoggedInRoute";
 import LoggedOutRoute from "./Routes/LoggedOutRoute";
 import { setUserLocation } from "./Redux/Slices/GetUserDetails";
@@ -20,7 +21,7 @@ import {
 import Navbar from "./Components/Navbar";
 import Loader from "./Components/Loader";
 import AdminRoute from "./Routes/AdminRoutes";
-import theme from "./Style/Theme";
+import { RootMain } from "./Style/style";
 
 function App() {
     const url = useLocation();
@@ -29,7 +30,7 @@ function App() {
 
     const userAccessToken = selector.authSlice.userAccessToken;
     const isRefreshRefetching = selector.authSlice.isRefreshRefetching;
-    const isPlayer = selector.authSlice.userType === "player";
+    const isPlayer = selector.authSlice.userType === UserRoles.PLAYER;
     const isAdminRoute = url.pathname.split("/").includes("admin");
 
     const getUserDataReqObj = {
@@ -105,7 +106,7 @@ function App() {
 
     return (
         <>
-            {isAdminRoute ? (
+            {isAdminRoute && !userAccessToken ? (
                 <Suspense fallback={<Loader />}>
                     <ThemeProvider theme={theme}>
                         <AdminRoute />
@@ -118,7 +119,7 @@ function App() {
                     ) : (
                         <>
                             <Navbar />
-                            <main>
+                            <RootMain>
                                 <Suspense fallback={<Loader />}>
                                     {userAccessToken ? (
                                         <LoggedInRoute />
@@ -126,7 +127,7 @@ function App() {
                                         <LoggedOutRoute />
                                     )}
                                 </Suspense>
-                            </main>
+                            </RootMain>
                         </>
                     )}
                 </>

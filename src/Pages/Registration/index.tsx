@@ -15,6 +15,7 @@ import {
 } from "../../global";
 import Urls from "../../utils/Urls";
 import Paths from "../../utils/Paths";
+import UserRoles from "../../utils/UserRoles";
 import { SelectorInterface } from "../..";
 import Loader from "../../Components/Loader";
 import RegisterCoach from "../Coach/RegisterCoach";
@@ -28,7 +29,7 @@ function Registration() {
     const [userSignUpAndLogin] = useUserSignUpAndLoginMutation();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const isCoach = selector.authSlice.userType === "coach";
+    const isCoach = selector.authSlice.userType === UserRoles.COACH;
 
     const userFormSubmit = async ({
         role,
@@ -49,7 +50,7 @@ function Registration() {
             if (response.data.accessToken) {
                 const registerFormData = {
                     url:
-                        role === "player"
+                        role === UserRoles.PLAYER
                             ? Urls.REGISTER_PLAYER
                             : Urls.REGISTER_COACH,
                     body: bodyData,

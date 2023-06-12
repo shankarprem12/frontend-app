@@ -1,8 +1,10 @@
 import { ChangeEvent, MouseEvent, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 
+import { makeStyles } from "@material-ui/core";
 import InfoIcon from "@mui/icons-material/Info";
 import EditIcon from "@mui/icons-material/Edit";
+import IosShareIcon from "@mui/icons-material/IosShare";
 import PersonOffIcon from "@mui/icons-material/PersonOff";
 import {
     Box,
@@ -10,8 +12,9 @@ import {
     alpha,
     Paper,
     Table,
+    Button,
+    SvgIcon,
     Toolbar,
-    Tooltip,
     Checkbox,
     TableRow,
     TableCell,
@@ -24,17 +27,19 @@ import {
     TablePagination,
 } from "@mui/material";
 import {
+    Order,
+    HeadCell,
     EnhancedTableProps,
     EnhancedTableToolbarProps,
-    HeadCell,
-    Order,
 } from "./UserManagement";
 import {
     iconButtonStyle,
     TableCellBoxStyle,
     optionTableCellStyle,
 } from "./style";
+import { borderRadius } from "../index";
 import BasicTabs from "../../../../Components/Admin/Tabs";
+import AdminTooltip from "../../../../Components/Admin/AdminTooltip";
 
 const rows = [
     {
@@ -163,6 +168,12 @@ const headCells: readonly HeadCell[] = [
 ];
 const orderByName = "name";
 
+const useStyles = makeStyles({
+    cell: {
+        padding: "10px 16px",
+    },
+});
+
 function descendingComparator(a: any, b: any) {
     if (b[orderByName] < a[orderByName]) {
         return -1;
@@ -236,10 +247,18 @@ function EnhancedTableHead(props: EnhancedTableProps) {
                                 direction={order}
                                 onClick={createSortHandler(headCell.id)}
                             >
-                                <Typography>{headCell.label}</Typography>
+                                <Typography
+                                    style={{ fontWeight: "var(--font500)" }}
+                                >
+                                    {headCell.label}
+                                </Typography>
                             </TableSortLabel>
                         ) : (
-                            <Typography>{headCell.label}</Typography>
+                            <Typography
+                                style={{ fontWeight: "var(--font500)" }}
+                            >
+                                {headCell.label}
+                            </Typography>
                         )}
                     </TableCell>
                 ))}
@@ -254,8 +273,6 @@ function EnhancedTableToolbar(props: EnhancedTableToolbarProps) {
     return (
         <Toolbar
             sx={{
-                pl: { sm: 2 },
-                pr: { xs: 1, sm: 1 },
                 ...(numSelected > 0 && {
                     bgcolor: (theme) =>
                         alpha(
@@ -267,7 +284,9 @@ function EnhancedTableToolbar(props: EnhancedTableToolbarProps) {
         >
             {numSelected > 0 ? (
                 <Typography
-                    sx={{ flex: "1 1 100%" }}
+                    sx={{
+                        flex: "1 1 100%",
+                    }}
                     color="inherit"
                     variant="subtitle1"
                     component="div"
@@ -278,7 +297,9 @@ function EnhancedTableToolbar(props: EnhancedTableToolbarProps) {
                 <Typography
                     sx={{
                         flex: "1 1 100%",
-                        fontSize: "2rem",
+                        fontSize: "1.5rem",
+                        fontWeight: "var(--font700)",
+                        fontFamily: "var(--fontPoppins) !important",
                     }}
                     id="tableTitle"
                     component="h1"
@@ -287,18 +308,36 @@ function EnhancedTableToolbar(props: EnhancedTableToolbarProps) {
                 </Typography>
             )}
             {numSelected > 0 ? (
-                <Tooltip title="Disable Users">
+                <AdminTooltip title="Disable Users">
                     <IconButton>
                         <PersonOffIcon />
                     </IconButton>
-                </Tooltip>
-            ) : null}
+                </AdminTooltip>
+            ) : (
+                <Button
+                    color="inherit"
+                    variant="outlined"
+                    startIcon={
+                        <SvgIcon fontSize="small">
+                            <IosShareIcon />
+                        </SvgIcon>
+                    }
+                    sx={{
+                        textTransform: "capitalize",
+                        borderRadius,
+                        padding: "8px 16px",
+                    }}
+                >
+                    Export
+                </Button>
+            )}
         </Toolbar>
     );
 }
 
 export default function EnhancedTable() {
     const navigate = useNavigate();
+    const classes = useStyles();
 
     const [page, setPage] = useState<number>(0);
     const [rowsPerPage, setRowsPerPage] = useState<number>(5);
@@ -390,7 +429,7 @@ export default function EnhancedTable() {
                     sx={{
                         width: "100%",
                         mb: 2,
-                        borderRadius: "20px",
+                        borderRadius,
                         overflow: "hidden",
                     }}
                 >
@@ -461,13 +500,22 @@ export default function EnhancedTable() {
                                             >
                                                 {row.name}
                                             </TableCell>
-                                            <TableCell align="left">
+                                            <TableCell
+                                                align="left"
+                                                className={classes.cell}
+                                            >
                                                 {row.email}
                                             </TableCell>
-                                            <TableCell align="center">
+                                            <TableCell
+                                                align="center"
+                                                className={classes.cell}
+                                            >
                                                 {row.contact}
                                             </TableCell>
-                                            <TableCell align="center">
+                                            <TableCell
+                                                align="center"
+                                                className={classes.cell}
+                                            >
                                                 <Chip
                                                     label={row.status}
                                                     color="success"
@@ -480,6 +528,7 @@ export default function EnhancedTable() {
                                             </TableCell>
                                             <TableCell
                                                 align="center"
+                                                className={classes.cell}
                                                 sx={optionTableCellStyle}
                                             >
                                                 <Box
@@ -492,14 +541,14 @@ export default function EnhancedTable() {
                                                                 : "hidden",
                                                     }}
                                                 >
-                                                    <Tooltip title="View Details">
+                                                    <AdminTooltip title="View Details">
                                                         <IconButton
                                                             sx={iconButtonStyle}
                                                         >
                                                             <InfoIcon />
                                                         </IconButton>
-                                                    </Tooltip>
-                                                    <Tooltip title="Disable">
+                                                    </AdminTooltip>
+                                                    <AdminTooltip title="Disable">
                                                         <IconButton
                                                             onClick={
                                                                 handleDisableUser
@@ -508,8 +557,8 @@ export default function EnhancedTable() {
                                                         >
                                                             <PersonOffIcon />
                                                         </IconButton>
-                                                    </Tooltip>
-                                                    <Tooltip title="Edit">
+                                                    </AdminTooltip>
+                                                    <AdminTooltip title="Edit">
                                                         <IconButton
                                                             onClick={
                                                                 handleEditUser
@@ -518,7 +567,7 @@ export default function EnhancedTable() {
                                                         >
                                                             <EditIcon />
                                                         </IconButton>
-                                                    </Tooltip>
+                                                    </AdminTooltip>
                                                 </Box>
                                             </TableCell>
                                         </TableRow>

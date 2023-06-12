@@ -12,6 +12,7 @@ import MySession from "./MySession";
 import Urls from "../../../../utils/Urls";
 import Paths from "../../../../utils/Paths";
 import { SelectorInterface } from "../../../..";
+import UserRoles from "../../../../utils/UserRoles";
 import DetailsHomePlayer from "./DetailsHomePlayer";
 import { useUpdateProfilePicMutation } from "../../../../Redux/Api/api";
 
@@ -91,7 +92,7 @@ function DetailsPlayer() {
         }
 
         const rawData = {
-            role: "player",
+            role: UserRoles.PLAYER,
             playerId: data._id,
             uploadType: type,
             ...(type === PROFILE

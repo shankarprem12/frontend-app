@@ -1,25 +1,28 @@
 import styled from "styled-components";
+import { borderRadius } from "../Layout/index";
 
 export const loginSectionStyle = {
-    backgroundColor: "background.paper",
-    flex: "1 1 auto",
-    alignItems: "center",
+    backgroundColor: "var(--admin-breadcrumbs)",
     display: "flex",
+    alignItems: "center",
     justifyContent: "center",
+    height: "100vh",
 };
 
 export const loginDiv = {
-    maxWidth: 550,
-    px: 3,
-    py: "100px",
+    padding: "4rem",
     width: "100%",
 };
 
-export const StyledButton = styled.button`
-    padding: 5px;
-    border-radius: 50%;
+export const paperStyle = {
+    width: "45%",
+    backgroundColor: "white",
+    borderRadius,
+    overflow: "hidden",
+};
 
-    &:hover {
-        background-color: #efefef;
+export const StyledForm = styled.form`
+    label {
+        top: -4px;
     }
 `;

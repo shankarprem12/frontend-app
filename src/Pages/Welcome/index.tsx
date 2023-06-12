@@ -12,6 +12,7 @@ import {
     storeIsUserRegistered,
 } from "../../Redux/Slices/AuthSlice";
 import Paths from "../../utils/Paths";
+import UserRoles from "../../utils/UserRoles";
 import { closeAlert } from "../../Redux/Slices/SnackbarSlice";
 import { SPACE_BAR, openSnackbarFunction } from "../../global";
 
@@ -22,12 +23,12 @@ function Welcome() {
 
     const playerStyle = {
         borderBottom: `1.5px solid ${
-            user === "player" ? "black" : "transparent"
+            user === UserRoles.PLAYER ? "black" : "transparent"
         }`,
     };
     const coachStyle = {
         borderBottom: `1.5px solid ${
-            user === "coach" ? "black" : "transparent"
+            user === UserRoles.COACH ? "black" : "transparent"
         }`,
     };
 
@@ -65,14 +66,14 @@ function Welcome() {
                     <div>
                         <button
                             style={playerStyle}
-                            onClick={() => setUser("player")}
+                            onClick={() => setUser(UserRoles.PLAYER)}
                         >
                             <img src={joinAsPlayer} alt="player" />
                             <span>Player</span>
                         </button>
                         <button
                             style={coachStyle}
-                            onClick={() => setUser("coach")}
+                            onClick={() => setUser(UserRoles.COACH)}
                         >
                             <img src={joinAsCoach} alt="coach" />
                             <span>Professional</span>

@@ -12,6 +12,7 @@ import Urls from "../../../../utils/Urls";
 import Paths from "../../../../utils/Paths";
 import { SelectorInterface } from "../../../..";
 import Loader from "../../../../Components/Loader";
+import UserRoles from "../../../../utils/UserRoles";
 import TooltipCustom from "../../../../Components/Tooltip";
 import ButtonCustom from "../../../../Components/ButtonCustom";
 
@@ -78,7 +79,7 @@ function DetailsCoach() {
         }
 
         const rawData = {
-            role: "coach",
+            role: UserRoles.COACH,
             coachId: data._id,
             uploadType: type,
             ...(type === PROFILE

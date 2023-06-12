@@ -1,6 +1,7 @@
-import { lazy } from "react";
+import { lazy, useEffect } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 import Paths from "../utils/Paths";
+import { AdminRootDiv } from "../Style/style";
 
 const Layout = lazy(() => import("../Pages/Admin/Layout"));
 const Dashboard = lazy(() => import("../Pages/Admin/Layout/Dashboard"));
@@ -13,7 +14,15 @@ const UserManagement = lazy(
 );
 
 function AdminRoute() {
-    return true ? <AdminLoggedInRoutes /> : <AdminLoggedOutRoutes />;
+    useEffect(() => {
+        document.title = "Sportzentric | Admin";
+    }, []);
+
+    return (
+        <AdminRootDiv>
+            {false ? <AdminLoggedInRoutes /> : <AdminLoggedOutRoutes />}
+        </AdminRootDiv>
+    );
 }
 export default AdminRoute;
 
@@ -47,6 +56,10 @@ const AdminLoggedInRoutes = () => {
 
 const AdminLoggedOutRoutes = () => {
     const AdminLoggedOutRoutes = useRoutes([
+        {
+            path: "*",
+            element: <Navigate replace to={Paths.ADMIN} />,
+        },
         {
             path: Paths.ADMIN,
             element: <AdminLoginPage />,
