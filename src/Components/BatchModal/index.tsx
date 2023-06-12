@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Box, Modal } from "@mui/material";
 
 import { SelectorInterface } from "../..";
+import UserRoles from "../../utils/UserRoles";
 import { batchComponentStyle } from "./style";
 import BatchDetailsComponent from "../BatchDetailsComponent";
 import { setBatchDetailsModal } from "../../Redux/Slices/ModalSlice";
@@ -27,7 +28,7 @@ function BatchModal() {
         >
             <Box sx={batchComponentStyle}>
                 <BatchDetailsComponent batch={batchModal?.batch}>
-                    {selector.authSlice.userType === "coach" ? (
+                    {selector.authSlice.userType === UserRoles.COACH ? (
                         <footer>
                             <h5 style={{ paddingLeft: "1rem" }}>Fees</h5>
                             <div>

@@ -9,7 +9,7 @@
     box-sizing: border-box;
     text-decoration: none;
     list-style: none;
-    font-family: var(--fontPoppins);
+    font-family: var(--fontPoppins) !important;
 }
 
 main {
@@ -55,7 +55,8 @@ html {
     --profile-button-hover: #dbdbdb;
     --mui-tooltip-border: #e6e8ed;
 
-    --admin-breadcrumbs: rgba(0, 0, 0, 0.04);
+    --admin-breadcrumbs: rgba(0, 0, 0, 0.06);
+    --admin-sidenav-bg: #212529;
 
     --fontPoppins: "Poppins", sans-serif;
     --font100: 100;
@@ -78,7 +79,7 @@ html {
     --mobile-media: 768px;
 }
 
-::-webkit-scrollbar {
+/* ::-webkit-scrollbar {
     width: 8px;
     background: transparent;
     border-radius: 12px;
@@ -87,7 +88,7 @@ html {
 ::-webkit-scrollbar-thumb {
     background: var(--color-batch-text);
     border-radius: 12px;
-}
+} */
 
 .invalid_form_error {
     color: red;
@@ -228,7 +229,6 @@ div.view-details-button-container button {
     background: var(--color-third);
 }
 .pac-custom-style div {
-    padding: 5px 0;
     width: 100%;
     padding: 10px 2rem;
 }

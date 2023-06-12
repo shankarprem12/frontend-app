@@ -4,6 +4,7 @@ import { Navigate, Outlet, useRoutes } from "react-router-dom";
 
 import Paths from "../utils/Paths";
 import { SelectorInterface } from "..";
+import UserRoles from "../utils/UserRoles";
 
 const Home = lazy(() => import("../Pages/Home"));
 const About = lazy(() => import("../Pages/About"));
@@ -48,7 +49,7 @@ const CreateBatch = lazy(
 
 function LoggedInRoute() {
     const selector = useSelector((store: SelectorInterface) => store);
-    const isCoach = selector.authSlice.userType === "coach";
+    const isCoach = selector.authSlice.userType === UserRoles.COACH;
 
     return isCoach ? <CoachRoutes /> : <PlayerRoutes />;
 }

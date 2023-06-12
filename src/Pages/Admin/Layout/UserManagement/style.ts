@@ -1,5 +1,5 @@
 export const iconButtonStyle = {
-    padding: "10px 10px",
+    padding: "5px",
 };
 
 export const TableCellBoxStyle = {

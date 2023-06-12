@@ -16,6 +16,7 @@ import {
 import Urls from "../../utils/Urls";
 import { CoachRegForm } from "./style";
 import { SelectorInterface } from "../..";
+import UserRoles from "../../utils/UserRoles";
 import { StyledInputDiv } from "../../Style/style";
 import {
     GOOGLE_LOCATION_API_KEY,
@@ -236,7 +237,7 @@ function CoachRegisterForm({
         userAccessToken
             ? handlePersonalDetailsSubmit(submitData)
             : userFormSubmit({
-                  role: "coach",
+                  role: UserRoles.COACH,
                   bodyData: submitData,
                   setLoading: setLoading,
               });

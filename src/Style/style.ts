@@ -6,7 +6,7 @@ export const SectionWrapper = styled.section`
     background-color: var(--color-third);
     border-radius: 12px;
     margin: auto;
-    @media(max-width:465px){
+    @media (max-width: 465px) {
         margin: 2rem;
         width: auto;
     }
@@ -50,3 +50,23 @@ export const StyledInputDiv = styled.div<SignUpStyledInterface>`
     }
 `;
 
+export const RootMain = styled.main`
+    * {
+        ::-webkit-scrollbar {
+            width: 8px !important;
+            background: transparent !important;
+            border-radius: 12px !important;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-batch-text) !important;
+            border-radius: 12px !important;
+        }
+    }
+`;
+
+export const AdminRootDiv = styled.div`
+    * {
+        font-family: "Roboto", sans-serif !important;
+    }
+`;
