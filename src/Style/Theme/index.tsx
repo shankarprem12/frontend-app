@@ -10,6 +10,9 @@ const theme = createTheme({
             main: "#2e7d32",
         },
     },
+    typography: {
+        fontFamily: ["Roboto", "sans-serif"].join(","),
+    },
 });
 
 export default theme;

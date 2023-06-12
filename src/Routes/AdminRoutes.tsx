@@ -1,8 +1,12 @@
 import { lazy, useEffect } from "react";
-import { Navigate, useRoutes } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { useRoutes } from "react-router-dom";
+
 import Paths from "../utils/Paths";
+import { SelectorInterface } from "..";
 import { AdminRootDiv } from "../Style/style";
 
+const PageNotFound = lazy(() => import("../Pages/Error"));
 const Layout = lazy(() => import("../Pages/Admin/Layout"));
 const Dashboard = lazy(() => import("../Pages/Admin/Layout/Dashboard"));
 const AdminLoginPage = lazy(() => import("../Pages/Admin/AdminLoginPage"));
@@ -14,13 +18,17 @@ const UserManagement = lazy(
 );
 
 function AdminRoute() {
+    const selector = useSelector((store: SelectorInterface) => store);
+    const isUserOn404Page = selector.getUserDetailsSlice.isUserOn404Page;
+
     useEffect(() => {
-        document.title = "Sportzentric | Admin";
-    }, []);
+        if (isUserOn404Page) document.title = "404 | Page not found";
+        else document.title = "Sportzentric | Admin";
+    }, [isUserOn404Page]);
 
     return (
         <AdminRootDiv>
-            {false ? <AdminLoggedInRoutes /> : <AdminLoggedOutRoutes />}
+            {true ? <AdminLoggedInRoutes /> : <AdminLoggedOutRoutes />}
         </AdminRootDiv>
     );
 }
@@ -30,7 +38,7 @@ const AdminLoggedInRoutes = () => {
     const AdminLoggedInRoutes = useRoutes([
         {
             path: "*",
-            element: <Navigate replace to={Paths.ADMIN} />,
+            element: <PageNotFound />,
         },
         {
             path: Paths.ADMIN,
@@ -58,7 +66,7 @@ const AdminLoggedOutRoutes = () => {
     const AdminLoggedOutRoutes = useRoutes([
         {
             path: "*",
-            element: <Navigate replace to={Paths.ADMIN} />,
+            element: <PageNotFound />,
         },
         {
             path: Paths.ADMIN,

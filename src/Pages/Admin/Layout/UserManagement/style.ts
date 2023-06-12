@@ -5,10 +5,10 @@ export const iconButtonStyle = {
 export const TableCellBoxStyle = {
     display: "flex",
     alignItems: "center",
-    justifyContent: "space-around",
+    justifyContent: "space-between",
 };
 
 export const optionTableCellStyle = {
-    width: "15%",
+    width: "18%",
     padding: 0,
 };
