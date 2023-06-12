@@ -9,12 +9,7 @@
     box-sizing: border-box;
     text-decoration: none;
     list-style: none;
-    font-family: var(--fontPoppins) !important;
-}
-
-*::selection {
-    color: white;
-    background: var(--color-primary);
+    font-family: var(--fontPoppins);
 }
 
 main {
@@ -59,6 +54,8 @@ html {
     --color-payment-unpaid: #da8a13;
     --profile-button-hover: #dbdbdb;
     --mui-tooltip-border: #e6e8ed;
+
+    --admin-breadcrumbs: rgba(0, 0, 0, 0.04);
 
     --fontPoppins: "Poppins", sans-serif;
     --font100: 100;
