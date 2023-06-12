@@ -41,7 +41,7 @@ import { AppBarProps } from "./Layout";
 import Paths from "../../../utils/Paths";
 import Loader from "../../../Components/Loader";
 import mainLogo from "../../../Assets/mainLogo.webp";
-import small_default_dp from "../../../Assets/small_default_dp.svg";
+import avatarAdmin from "../../../Assets/avatarAdmin.webp";
 
 const drawerWidth = 240;
 const adminText = "admin";
@@ -195,7 +195,7 @@ function Layout(props: any) {
                 </Toolbar>
                 <Avatar
                     alt="Remy Sharp"
-                    src={small_default_dp}
+                    src={avatarAdmin}
                     sx={{ marginRight: "24px", cursor: "pointer" }}
                     onClick={handleAvatarClick}
                 />
@@ -212,12 +212,16 @@ function Layout(props: any) {
                             overflow: "visible",
                             filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
                             mt: 1.5,
+                            padding: "5px 0 0",
+                            width: 200,
+                            borderRadius,
+
                             "&:before": {
                                 content: '""',
                                 display: "block",
                                 position: "absolute",
                                 top: 0,
-                                right: 14,
+                                right: 16,
                                 width: 10,
                                 height: 10,
                                 bgcolor: "background.paper",
@@ -229,10 +233,40 @@ function Layout(props: any) {
                     transformOrigin={{ horizontal: "right", vertical: "top" }}
                     anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
                 >
-                    <MenuItem>Profile</MenuItem>
-                    <MenuItem>Shubham</MenuItem>
+                    <Box
+                        sx={{
+                            fontFamily: "Roboto, sans-serif !important",
+                            padding: "0 20px 5px",
+                            fontSize: "14px",
+                            fontWeight: "var(--font500)",
+                            letterSpacing: "1px",
+                        }}
+                    >
+                        ACCOUNT
+                    </Box>
+                    <Box
+                        sx={{
+                            fontFamily: "Roboto, sans-serif !important",
+                            padding: "0 20px",
+                            marginBottom: 2,
+                            fontSize: "14px",
+                            letterSpacing: "0.5px",
+                        }}
+                    >
+                        SportZentric | Admin
+                    </Box>
                     <Divider />
-                    <MenuItem onClick={handleClose}>
+                    <MenuItem
+                        onClick={handleClose}
+                        sx={{
+                            fontFamily: "Roboto, sans-serif !important",
+                            padding: "5px 5px 5px 10px",
+                            margin: "8px auto 0",
+                            width: "90%",
+                            borderRadius: "5px",
+                            transition: "200ms ease",
+                        }}
+                    >
                         <ListItemIcon>
                             <Logout fontSize="small" />
                         </ListItemIcon>

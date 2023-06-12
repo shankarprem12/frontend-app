@@ -8,10 +8,10 @@ import IosShareIcon from "@mui/icons-material/IosShare";
 import PersonOffIcon from "@mui/icons-material/PersonOff";
 import {
     Box,
-    Chip,
     alpha,
     Paper,
     Table,
+    Avatar,
     Button,
     SvgIcon,
     Toolbar,
@@ -46,91 +46,91 @@ const rows = [
         name: "Cupcake",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 1,
     },
     {
         name: "Donut",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 2,
     },
     {
         name: "Eclair",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 3,
     },
     {
         name: "Frozen yoghurt",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 4,
     },
     {
         name: "Gingerbread",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 5,
     },
     {
         name: "Honeycomb",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 6,
     },
     {
         name: "Ice cream sandwich",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 7,
     },
     {
         name: "Jelly Bean",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 8,
     },
     {
         name: "KitKat",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 9,
     },
     {
         name: "Lollipop",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 10,
     },
     {
         name: "Marshmallow",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 11,
     },
     {
         name: "Nougat",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 12,
     },
     {
         name: "Oreo",
         email: "abc@abc.com",
         contact: 9876543210,
-        status: "active",
+        gender: "male",
         _id: 13,
     },
 ];
@@ -154,9 +154,9 @@ const headCells: readonly HeadCell[] = [
         align: "center",
     },
     {
-        id: "status",
+        id: "gender",
         disablePadding: false,
-        label: "Status",
+        label: "gender",
         align: "center",
     },
     {
@@ -240,6 +240,7 @@ function EnhancedTableHead(props: EnhancedTableProps) {
                         align={headCell.align}
                         padding={headCell.disablePadding ? "none" : "normal"}
                         sortDirection={order}
+                        sx={{ paddingLeft: "1rem" }}
                     >
                         {headCell.id === orderByName ? (
                             <TableSortLabel
@@ -255,7 +256,10 @@ function EnhancedTableHead(props: EnhancedTableProps) {
                             </TableSortLabel>
                         ) : (
                             <Typography
-                                style={{ fontWeight: "var(--font500)" }}
+                                style={{
+                                    fontWeight: "var(--font500)",
+                                    textTransform: "capitalize",
+                                }}
                             >
                                 {headCell.label}
                             </Typography>
@@ -316,7 +320,6 @@ function EnhancedTableToolbar(props: EnhancedTableToolbarProps) {
             ) : (
                 <Button
                     color="inherit"
-                    variant="outlined"
                     startIcon={
                         <SvgIcon fontSize="small">
                             <IosShareIcon />
@@ -325,10 +328,11 @@ function EnhancedTableToolbar(props: EnhancedTableToolbarProps) {
                     sx={{
                         textTransform: "capitalize",
                         borderRadius,
-                        padding: "8px 16px",
+                        padding: "8px",
+                        width: "150px",
                     }}
                 >
-                    Export
+                    Export all
                 </Button>
             )}
         </Toolbar>
@@ -464,9 +468,7 @@ export default function EnhancedTable() {
                                             selected={isItemSelected}
                                             sx={{ cursor: "pointer" }}
                                             onMouseEnter={() =>
-                                                setShowMoreOptions(
-                                                    row._id as string
-                                                )
+                                                setShowMoreOptions(row._id)
                                             }
                                             onMouseLeave={() =>
                                                 setShowMoreOptions("")
@@ -497,8 +499,25 @@ export default function EnhancedTable() {
                                                 scope="row"
                                                 padding="none"
                                                 align="left"
+                                                sx={{ paddingLeft: "1rem" }}
                                             >
-                                                {row.name}
+                                                <Box
+                                                    sx={{
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        gap: "10px",
+                                                    }}
+                                                >
+                                                    <Avatar
+                                                        alt={row.name}
+                                                        src="/static/images/avatar/2.jpg"
+                                                        sx={{
+                                                            width: "1.8rem",
+                                                            height: "1.8rem",
+                                                        }}
+                                                    />
+                                                    {row.name}
+                                                </Box>
                                             </TableCell>
                                             <TableCell
                                                 align="left"
@@ -515,16 +534,11 @@ export default function EnhancedTable() {
                                             <TableCell
                                                 align="center"
                                                 className={classes.cell}
+                                                sx={{
+                                                    textTransform: "capitalize",
+                                                }}
                                             >
-                                                <Chip
-                                                    label={row.status}
-                                                    color="success"
-                                                    variant="outlined"
-                                                    sx={{
-                                                        textTransform:
-                                                            "capitalize",
-                                                    }}
-                                                />
+                                                {row.gender}
                                             </TableCell>
                                             <TableCell
                                                 align="center"

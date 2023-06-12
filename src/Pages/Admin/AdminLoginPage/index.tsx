@@ -179,6 +179,8 @@ function AdminLoginPage() {
                             fullWidth
                             disableElevation
                             size="large"
+                            type="submit"
+                            variant="contained"
                             sx={{
                                 mt: 3,
                                 borderRadius,
@@ -187,8 +189,6 @@ function AdminLoginPage() {
                                     : "2rem",
                                 textTransform: "capitalize",
                             }}
-                            type="submit"
-                            variant="contained"
                         >
                             Continue
                         </Button>
