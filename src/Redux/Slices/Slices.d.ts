@@ -33,6 +33,7 @@ export interface GetUserDetailsInterface {
         lat: number;
         long: number;
     };
+    isUserOn404Page: boolean;
 }
 
 export interface ModalSliceInterface {

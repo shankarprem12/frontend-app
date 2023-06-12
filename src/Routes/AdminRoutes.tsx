@@ -1,6 +1,9 @@
 import { lazy, useEffect } from "react";
+import { useSelector } from "react-redux";
 import { useRoutes } from "react-router-dom";
+
 import Paths from "../utils/Paths";
+import { SelectorInterface } from "..";
 import { AdminRootDiv } from "../Style/style";
 
 const PageNotFound = lazy(() => import("../Pages/Error"));
@@ -15,7 +18,13 @@ const UserManagement = lazy(
 );
 
 function AdminRoute() {
-    document.title = "Sportzentric | Admin";
+    const selector = useSelector((store: SelectorInterface) => store);
+    const isUserOn404Page = selector.getUserDetailsSlice.isUserOn404Page;
+
+    useEffect(() => {
+        if (isUserOn404Page) document.title = "404 | Page not found";
+        else document.title = "Sportzentric | Admin";
+    }, [isUserOn404Page]);
 
     return (
         <AdminRootDiv>

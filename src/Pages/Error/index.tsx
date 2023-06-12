@@ -1,13 +1,20 @@
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router";
 import { Box, Button, Container, SvgIcon, Typography } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 
 import { borderRadius } from "../Admin/Layout";
 import pageNotFound from "../../Assets/pageNotFound.webp";
+import { setIsUserOn404Page } from "../../Redux/Slices/GetUserDetails";
 
 function PageNotFound() {
     const navigate = useNavigate();
-    document.title = "404 | Page not found";
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        dispatch(setIsUserOn404Page(true));
+    }, []);
 
     return (
         <Box
