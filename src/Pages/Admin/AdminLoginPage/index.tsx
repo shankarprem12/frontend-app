@@ -1,37 +1,18 @@
-import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
-import {
-    Box,
-    Stack,
-    Paper,
-    Button,
-    TextField,
-    ButtonBase,
-    Typography,
-} from "@mui/material";
-import { makeStyles } from "@material-ui/core";
+import { useForm } from "react-hook-form";
+import { Box, Stack, Paper, Button, Typography } from "@mui/material";
 
 import { borderRadius } from "../Layout/index";
 import { AdminLoginInterface } from "./AdminLoginPage";
 import { StyledForm, loginDiv, loginSectionStyle, paperStyle } from "./style";
+import InputTypeTextAndEmail from "../../../Components/Admin/InputTypeTextAndEmail";
 
 const defaultValues: AdminLoginInterface = {
     email: "",
     password: "",
 };
 
-const text = "text";
 const password = "password";
-const emailRegex = /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/;
-
-const useStyles: any = makeStyles({
-    helperText: {
-        fontSize: "10px",
-        margin: "3px 0 0 0",
-    },
-});
+const email = "email";
 
 function AdminLoginPage() {
     const {
@@ -41,16 +22,6 @@ function AdminLoginPage() {
         handleSubmit,
         formState: { errors },
     } = useForm<AdminLoginInterface>({ defaultValues });
-
-    const classes = useStyles();
-    const passwordText = watch("password");
-    const [visible, setVisible] = useState<boolean>(false);
-    const [inputType, setInputType] = useState<string>(password);
-
-    const handleToggle = () => {
-        setVisible((prev) => !prev);
-        setInputType((prev) => (prev === password ? text : password));
-    };
 
     const handleFormSubmit = (data: AdminLoginInterface) => {
         console.log(data);
@@ -78,101 +49,24 @@ function AdminLoginPage() {
                         )}
                     >
                         <Stack spacing={3}>
-                            <Controller
-                                name="email"
+                            <InputTypeTextAndEmail
+                                type={email}
+                                registerWith={email}
+                                label="Email Address"
                                 control={control}
-                                render={() => (
-                                    <TextField
-                                        fullWidth
-                                        type="email"
-                                        label="Email Address"
-                                        error={
-                                            !!errors?.email?.message || false
-                                        }
-                                        helperText={
-                                            errors?.email?.message || ""
-                                        }
-                                        FormHelperTextProps={{
-                                            classes: {
-                                                root: classes.helperText,
-                                            },
-                                        }}
-                                        {...register("email", {
-                                            required: "* Email is required",
-                                            validate: (value: string) =>
-                                                emailRegex.test(value) ||
-                                                "* Please enter Valid Email !!",
-                                        })}
-                                        InputProps={{
-                                            style: {
-                                                borderRadius,
-                                                padding: 0,
-                                                height: "50px",
-                                            },
-                                        }}
-                                        sx={{
-                                            height: "50px",
-                                            marginBottom: !!errors?.email
-                                                ?.message
-                                                ? "10px"
-                                                : 0,
-                                        }}
-                                    />
-                                )}
+                                register={register}
+                                isError={!!errors?.email?.message}
+                                helperText={errors?.email?.message}
                             />
-                            <Controller
-                                name="password"
+                            <InputTypeTextAndEmail
+                                type={password}
+                                label="Password"
+                                registerWith={password}
+                                watch={watch}
                                 control={control}
-                                render={() => (
-                                    <TextField
-                                        fullWidth
-                                        label="Password"
-                                        type={inputType}
-                                        error={
-                                            !!errors?.password?.message || false
-                                        }
-                                        helperText={
-                                            errors?.password?.message || ""
-                                        }
-                                        FormHelperTextProps={{
-                                            classes: {
-                                                root: classes.helperText,
-                                            },
-                                        }}
-                                        {...register("password", {
-                                            required: "* Password is required",
-                                            validate: (value: string) =>
-                                                /^[\w\W]{8,}$/.test(value) ||
-                                                "* Password must have at least 8 letters",
-                                        })}
-                                        InputProps={{
-                                            endAdornment:
-                                                passwordText.length ? (
-                                                    <ButtonBase
-                                                        sx={{
-                                                            borderRadius: "50%",
-                                                            padding: "5px",
-                                                        }}
-                                                        onClick={handleToggle}
-                                                    >
-                                                        {visible ? (
-                                                            <VisibilityIcon />
-                                                        ) : (
-                                                            <VisibilityOffIcon />
-                                                        )}
-                                                    </ButtonBase>
-                                                ) : null,
-                                            style: {
-                                                borderRadius,
-                                                padding: 0,
-                                                height: "50px",
-                                            },
-                                        }}
-                                        sx={{
-                                            height: "50px",
-                                        }}
-                                    />
-                                )}
+                                register={register}
+                                isError={!!errors?.password?.message}
+                                helperText={errors?.password?.message}
                             />
                         </Stack>
                         <Button
