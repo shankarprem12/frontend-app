@@ -8,6 +8,7 @@ import {
 } from "../../../Redux/Slices/SelectOption";
 import { SelectorInterface } from "../../..";
 import { RegisterPlayerForm } from "./style";
+import UserRoles from "../../../utils/UserRoles";
 import { SectionWrapper } from "../../../Style/style";
 import { openSnackbarFunction } from "../../../global";
 import { RegisterPlayerInterface } from "./RegisterPlayer";
@@ -79,7 +80,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                 dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
             };
             userFormSubmit({
-                role: "player",
+                role: UserRoles.PLAYER,
                 bodyData: submitData,
                 setLoading: setLoading,
             });

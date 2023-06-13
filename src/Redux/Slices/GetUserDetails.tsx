@@ -11,6 +11,7 @@ const initialState: GetUserDetailsInterface = {
         lat: 0,
         long: 0,
     },
+    isUserOn404Page: false,
 };
 
 const getUserDetailsSlice: Slice = createSlice({
@@ -34,6 +35,9 @@ const getUserDetailsSlice: Slice = createSlice({
                 })
             );
         },
+        setIsUserOn404Page: (state, action) => {
+            state.isUserOn404Page = action.payload;
+        },
     },
     extraReducers: (builder) => {
         builder.addMatcher(
@@ -51,6 +55,10 @@ const getUserDetailsSlice: Slice = createSlice({
     },
 });
 
-export const { emptyUserData, setUserTabination, setUserLocation } =
-    getUserDetailsSlice.actions;
+export const {
+    emptyUserData,
+    setUserLocation,
+    setUserTabination,
+    setIsUserOn404Page,
+} = getUserDetailsSlice.actions;
 export default getUserDetailsSlice.reducer;

@@ -17,6 +17,10 @@ enum Paths {
     COACH_BATCHES = "coach-batches",
     COACH_PROFILE = "coach-profile",
     PERSONAL_DETAILS = "personal-details",
+
+    ADMIN = "/admin",
+    DASHBOARD = "dashboard",
+    USER_MANAGEMENT = "user-management",
 }
 
 export default Paths;

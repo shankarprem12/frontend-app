@@ -1,8 +1,12 @@
 import { Suspense, useEffect } from "react";
+import { useLocation } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
+import { ThemeProvider } from "@mui/material/styles";
 
 import Urls from "./utils/Urls";
+import theme from "./Style/Theme";
 import { SelectorInterface } from ".";
+import UserRoles from "./utils/UserRoles";
 import LoggedInRoute from "./Routes/LoggedInRoute";
 import LoggedOutRoute from "./Routes/LoggedOutRoute";
 import { setUserLocation } from "./Redux/Slices/GetUserDetails";
@@ -16,13 +20,18 @@ import {
 } from "./global";
 import Navbar from "./Components/Navbar";
 import Loader from "./Components/Loader";
+import AdminRoute from "./Routes/AdminRoutes";
+import { RootMain } from "./Style/style";
 
 function App() {
+    const url = useLocation();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
+
     const userAccessToken = selector.authSlice.userAccessToken;
-    const isPlayer = selector.authSlice.userType === "player";
     const isRefreshRefetching = selector.authSlice.isRefreshRefetching;
+    const isPlayer = selector.authSlice.userType === UserRoles.PLAYER;
+    const isAdminRoute = url.pathname.split("/").includes("admin");
 
     const getUserDataReqObj = {
         url: Urls.GET_PLAYER_DETAILS,
@@ -97,20 +106,30 @@ function App() {
 
     return (
         <>
-            {isRefreshRefetching ? (
-                <Loader />
+            {isAdminRoute && !userAccessToken ? (
+                <Suspense fallback={<Loader />}>
+                    <ThemeProvider theme={theme}>
+                        <AdminRoute />
+                    </ThemeProvider>
+                </Suspense>
             ) : (
                 <>
-                    <Navbar />
-                    <main>
-                        <Suspense fallback={<Loader />}>
-                            {userAccessToken ? (
-                                <LoggedInRoute />
-                            ) : (
-                                <LoggedOutRoute />
-                            )}
-                        </Suspense>
-                    </main>
+                    {isRefreshRefetching ? (
+                        <Loader />
+                    ) : (
+                        <>
+                            <Navbar />
+                            <RootMain>
+                                <Suspense fallback={<Loader />}>
+                                    {userAccessToken ? (
+                                        <LoggedInRoute />
+                                    ) : (
+                                        <LoggedOutRoute />
+                                    )}
+                                </Suspense>
+                            </RootMain>
+                        </>
+                    )}
                 </>
             )}
         </>

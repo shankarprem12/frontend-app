@@ -5,10 +5,11 @@ import DeleteTwoToneIcon from "@mui/icons-material/DeleteTwoTone";
 import TooltipCustom from "../Tooltip";
 import pdf from "../../Assets/pdf.webp";
 import { SelectorInterface } from "../..";
+import UserRoles from "../../utils/UserRoles";
 import { StyledInputDiv } from "../../Style/style";
-import { ACCEPT_IMAGE_TYPE, openSnackbarFunction } from "../../global";
 import { InputFileInterface } from "./InputWithTypeFile";
 import { FileInput, InputFileLabel, PreviewImageDiv } from "./style";
+import { ACCEPT_IMAGE_TYPE, openSnackbarFunction } from "../../global";
 
 function InputWithTypeFile({
     id,
@@ -28,7 +29,7 @@ function InputWithTypeFile({
     const [showButton, setShowButton] = useState<string>("");
 
     const typePdf = "application/pdf";
-    const isCoach = selector.authSlice.userType === "coach";
+    const isCoach = selector.authSlice.userType === UserRoles.COACH;
 
     useEffect(() => {
         if (!imageUrlArray.length) trigger(registerWith);

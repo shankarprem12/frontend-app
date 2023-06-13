@@ -10,6 +10,7 @@ import ButtonCustom from "../ButtonCustom";
 import ProfileButton from "../ProfileButton";
 
 import Paths from "../../utils/Paths";
+import UserRoles from "../../utils/UserRoles";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
 import searchMobo from "../../Assets/searchquery.svg";
@@ -24,7 +25,7 @@ function Navbar() {
 
     const [top, setTop] = useState<boolean>(true);
 
-    const isCoach = selector.authSlice.userType === "coach";
+    const isCoach = selector.authSlice.userType === UserRoles.COACH;
     const homePage = urlLocation.pathname === "/";
     const welcomePage = urlLocation.pathname === Paths.WELCOME;
     const termsPage = urlLocation.pathname === Paths.TERMS_OF_SERVICES;
