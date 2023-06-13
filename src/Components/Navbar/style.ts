@@ -18,6 +18,9 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
     @media (max-width: 465px) {
         padding: 2px 5px;
         border-bottom: 0.5px solid rgba(255, 255, 255, 0.5);
+        position: sticky;
+        background-color: transparent;
+        box-shadow: none;
     }
     > div {
         > nav {
@@ -155,7 +158,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 }
 
                 > button {
-                    width: 130px;
+                    /* width: 130px; */
                     margin: 0;
                 }
                 @media (max-width: 465px) {
