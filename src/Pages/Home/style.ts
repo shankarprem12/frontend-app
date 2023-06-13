@@ -51,6 +51,26 @@ export const HomeSection = styled.section<any>`
                 :hover img {
                     transform: translateX(10px);
                 }
+                @media (max-width: 465px) {
+                    font-size: clamp(10px, 2.5vw, 1rem); 
+                    padding: 1rem 0.5rem;
+                    gap: 0.2rem;
+                        img{
+                            width: 0.8rem;
+                        }
+            }
+            }
+
+            @media (max-width: 465px) {
+               width: 100%;
+               >img{
+                display: none ;
+               }
+
+            }
+            @media (max-width: 1040px) {
+               width: 100%;
+
             }
         }
     }
@@ -111,7 +131,7 @@ export const HomeSection = styled.section<any>`
                     }
                     @media (max-width: 465px) {
                         span {
-                            font-size: 8px;
+                            font-size: clamp(8px, 3.5vw, 1rem); 
                         }
                     }
 
