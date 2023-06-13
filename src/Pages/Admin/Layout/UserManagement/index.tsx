@@ -1,4 +1,4 @@
-import { ChangeEvent, MouseEvent, useMemo, useState } from "react";
+import { ChangeEvent, MouseEvent, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { makeStyles } from "@material-ui/core";
@@ -37,8 +37,11 @@ import {
     TableCellBoxStyle,
     optionTableCellStyle,
 } from "./style";
+
 import { borderRadius } from "../index";
+import { scrollToTop } from "../../../../global";
 import BasicTabs from "../../../../Components/Admin/Tabs";
+import SearchBar from "../../../../Components/Admin/SearchBar";
 import AdminTooltip from "../../../../Components/Admin/AdminTooltip";
 
 const rows = [
@@ -347,9 +350,12 @@ export default function EnhancedTable() {
     const [rowsPerPage, setRowsPerPage] = useState<number>(5);
     const [order, setOrder] = useState<Order>("asc");
     const [userRole, setUserRole] = useState<string>("Players");
-    const [searchValue, setSearchValue] = useState<string>("");
     const [selected, setSelected] = useState<readonly string[]>([]);
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");
+
+    useEffect(() => {
+        scrollToTop();
+    }, []);
 
     const handleRequestSort = () => {
         const isAsc = order === "asc";
@@ -416,18 +422,11 @@ export default function EnhancedTable() {
         console.log("disable user");
     };
 
-    const handleRowClick = (id: string) => {
-        navigate(id);
-    };
-
     return (
         <>
-            <BasicTabs
-                setUserRole={setUserRole}
-                userRole={userRole}
-                setSearchValue={setSearchValue}
-                searchValue={searchValue}
-            />
+            <BasicTabs setUserRole={setUserRole}>
+                <SearchBar userRole={userRole} />
+            </BasicTabs>
             <Box sx={{ width: "100%" }}>
                 <Paper
                     sx={{
@@ -474,7 +473,7 @@ export default function EnhancedTable() {
                                                 setShowMoreOptions("")
                                             }
                                             onClick={() =>
-                                                handleRowClick(String(row._id))
+                                                navigate(String(row._id))
                                             }
                                         >
                                             <TableCell padding="checkbox">

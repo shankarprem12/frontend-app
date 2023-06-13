@@ -57,6 +57,7 @@ const styles = {
         textTransform: "capitalize",
         borderBottom: "1px solid transparent",
         paddingBottom: "-2px",
+        fontSize: "14px",
 
         "&:hover": {
             borderBottom: "1px solid",
@@ -140,7 +141,8 @@ function Layout(props: any) {
 
     const openMenu = Boolean(anchorEl);
     const breadCrumbsArray = url.pathname.split("/").filter((item) => item);
-    const isDashboardLinkActive = url.pathname === Paths.ADMIN;
+    const isDashboardLinkActive =
+        url.pathname === Paths.ADMIN || url.pathname === `${Paths.ADMIN}/`;
 
     useEffect(() => {
         if (isDashboardLinkActive) setActiveSidenavLink("Dashboard");
@@ -386,6 +388,7 @@ function Layout(props: any) {
                         marginLeft: "-24px !important",
                         mb: "20px !important",
                         mt: "-10px !important",
+                        // borderBottom: "0.5px solid black",
                     }}
                 >
                     {breadCrumbsArray.map((item, index) => {
