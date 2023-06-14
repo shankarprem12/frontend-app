@@ -79,13 +79,13 @@ function BatchDetails({ batchObject }: any) {
     };
 
     const handlePlanChange = (plan: string) => {
-        plan === "quaterly"
-            ? setFeesPlan(quarterlyFeesPlan)
-            : plan === "halfYearly"
-            ? setFeesPlan(halfYearlyFeesPlan)
-            : plan === "monthly"
-            ? setFeesPlan(monthlyFeesPlan)
-            : null;
+        if (plan === "quaterly") {
+            setFeesPlan(quarterlyFeesPlan);
+        } else if (plan === "halfYearly") {
+            setFeesPlan(halfYearlyFeesPlan);
+        } else {
+            setFeesPlan(monthlyFeesPlan);
+        }
     };
 
     const loadScript = (src: string) => {
