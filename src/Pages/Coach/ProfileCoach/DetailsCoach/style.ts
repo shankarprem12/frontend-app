@@ -113,10 +113,10 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
             }
             > div:nth-child(2) {
                 h1 {
-                    font-size: 10px;
+                    font-size:clamp(10px , 3.5vw, 1.5rem);
                 }
                 p {
-                    font-size: 8px;
+                    font-size:clamp(8px , 2.5vw, 1rem);
                 }
             }
         }

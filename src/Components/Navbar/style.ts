@@ -23,12 +23,62 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
         box-shadow: none;
     }
     > div {
+        .side-bar{
+            display: none;
+            @media (max-width:465px){
+                display: block;
+                position: absolute;
+                /* left:120rem; */
+                top: 0;
+                width: 70%;
+                height: 100vh;
+                background-color: white;
+
+                .container{
+                    p{
+                        font-size: clamp(10px, 3.5vw, 1rem);
+                    }
+                    span{
+                        font-size: clamp(8px, 3.5vw, 1rem);
+                    }
+                    img{
+                        width: 100%;
+                    }
+                    .top-section{
+                        margin: 0.75rem;
+                    }
+                    /* margin: 1.2rem; */
+                    .profile-section{
+                        margin: 1rem;
+                        width: 12rem;
+                        background-color: whitesmoke;
+                        padding: 0.5rem;
+                        border-radius:4rem;
+                        .profile-capsule{
+                            display:flex;
+                            /* justify-content:center; */
+                            gap: 1rem;
+                            align-items: center;
+                        }
+                    }
+                    .side-link{
+                        padding: 1rem 0rem;
+                        .link-wrapper{
+                            padding: 1rem;
+                            border-bottom: 0.5px solid #D1D1D1;
+                
+                        }
+                    }
+                }
+            }
+        }
+        
         > nav {
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-
+            
             > div.first-child-div {
                 width: 60%;
                 display: flex;
@@ -150,7 +200,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                         }
                     }
                     > div > img[alt="search_icon"] {
-                        filter: ${({ top }) => (top ? "invert(100%)" : "")};
+                        filter: ${({ top }) => (top ? "" : "")};
                     }
                     @media (max-width: 465px) {
                         justify-content: flex-end;
@@ -186,4 +236,6 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
             }
         }
     }
+    
 `;
+

@@ -35,7 +35,7 @@ function PlayerMyBatch({
                 <div
                     style={{
                         display: "flex",
-                        gap: days?.length <= 5 ? "1rem" : "3px",
+                        gap: days?.length <= 5 ? "0.5rem" : "3px",
                     }}
                 >
                     {days?.map((item: string) => (

@@ -13,7 +13,7 @@ export const BatchDetailsArticle = styled.article`
         img {
             background: var(--color-congrats);
             border-radius: 12px;
-            width: 4rem;
+            width:clamp(3rem, 2.5vw, 4rem);
             padding: 10px;
         }
 
@@ -30,10 +30,11 @@ export const BatchDetailsArticle = styled.article`
         @media (max-width: 465px) {
             > div {
                 h3 {
-                    font-size: 16px;
+                    font-size:clamp(16px, 5.5vw, 1.2rem);
+                    font-weight: 600;
                 }
                 h4 {
-                    font-size: 12px;
+                    font-size:clamp(12px, 2.5vw, 1rem);
                 }
             }
         }
@@ -66,10 +67,10 @@ export const BatchDetailsArticle = styled.article`
             padding: 30px 40px;
             > div {
                 p:first-child {
-                    font-size: 12px;
+                    font-size:clamp(12px, 2.5vw, 1rem);
                 }
                 p:nth-child(2) {
-                    font-size: 12px;
+                    font-size:clamp(12px, 2.5vw, 1rem);
                 }
             }
         }
@@ -84,7 +85,7 @@ export const BatchDetailsArticle = styled.article`
         h5 {
             margin-bottom: 2.5rem;
             font-weight: var(--font700);
-            font-size: 1rem;
+            font-size: clamp(12px,2.5vw,1rem);
         }
 
         > div {
@@ -95,7 +96,7 @@ export const BatchDetailsArticle = styled.article`
             article {
                 border: 1px solid black;
                 border-radius: 20px;
-                padding: 1.2rem 1.5rem;
+                padding: 1.2rem 1rem;
                 position: relative;
                 width: 30%;
                 text-align: center;
@@ -127,12 +128,13 @@ export const BatchDetailsArticle = styled.article`
         @media (max-width: 465px) {
             padding: 30px 40px;
             > div {
-                display: flex;
-                flex-direction: column;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                flex-wrap: wrap;
                 align-items: baseline;
-                gap: 2rem;
+                gap: 1.5rem;
                 > article {
-                    width: 50%;
+                    width: 100%;
                 }
             }
         }
