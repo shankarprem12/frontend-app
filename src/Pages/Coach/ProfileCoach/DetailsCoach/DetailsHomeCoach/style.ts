@@ -10,7 +10,7 @@ export const DetailsSection = styled.section`
     gap: 3rem;
 
     @media (max-width:465px){
-        padding: 4rem 2rem 2rem 6rem;
+        /* padding: 4rem 2rem 2rem 6rem; */
     }
     article {
         position: relative;
@@ -35,17 +35,17 @@ export const DetailsSection = styled.section`
         }
         @media (max-width:465px){
             h2{
-                font-size: 14px;
+                font-size:clamp(14px, 3.5vw, 2rem)
             }
             p{
-                font-size: 8px;
+                font-size:clamp(8px, 2.5vw, 14px)
             }
             &::before {
             content: "";
             position: absolute;
-            height: 40px;
-            width: 30px;
-            /* left: -60px; */
+            height: 15px;
+            width: 15px;
+            left: -10%;
             /* top: 2px; */
         }
         }
@@ -56,6 +56,7 @@ export const DetailsSection = styled.section`
             }
             &::before {
                 background: url(${userAbout}) no-repeat center;
+                background-size: contain;
             }
         }
         &:nth-child(2) {
@@ -64,6 +65,7 @@ export const DetailsSection = styled.section`
             }
             &::before {
                 background: url(${userAward}) no-repeat center;
+                background-size: contain;
             }
         }
         &:nth-child(3) {
@@ -72,7 +74,11 @@ export const DetailsSection = styled.section`
             }
             &::before {
                 background: url(${userLocations}) no-repeat center;
+                background-size: contain;
             }
         }
+    }
+    @media (max-width:465px){
+        padding: 4rem 3rem;
     }
 `;

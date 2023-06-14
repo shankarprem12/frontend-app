@@ -16,6 +16,9 @@ export const BatchDetailsDiv = styled.div`
             > div {
                 padding: 3rem 2rem 2rem 4rem;
                 width: 100% !important;
+                @media (max-width:465px){
+                    padding: 3rem 2rem 2rem 2rem;
+                }
             }
             footer {
                 padding: 2rem 4rem 3rem;
@@ -26,6 +29,9 @@ export const BatchDetailsDiv = styled.div`
                     h6 {
                         background-color: white;
                     }
+                }
+                @media (max-width:465px){
+                    padding: 2rem 2rem 3rem;
                 }
             }
         }
@@ -76,6 +82,14 @@ export const BatchDetailsDiv = styled.div`
                     }
                     @media (max-width: 465px) {
                         font-size: 12px;
+                        p{
+                            &:first-child {
+                            font-size: clamp(12px, 2.5vw,1rem);
+                        } 
+                        &:last-child {
+                            font-size: clamp(12px, 2.5vw,1rem);
+                        }
+                        }
                     }
                 }
             }
@@ -109,18 +123,22 @@ export const BatchDetailsDiv = styled.div`
                         width: 1.4rem !important;
                         height: 1.6rem !important;
                     }
+                    @media (max-width:465px){
+                        width: 70%;
+                        font-size: clamp(10px, 2.5vw, 16px);
+                    }
                 }
             }
             @media (max-width: 465px) {
                 header {
                     h3 {
-                        font-size: 16px;
+                        font-size:clamp(16px,2.5vw,1.2rem);
                     }
                     div {
                         p {
-                            font-size: 12px;
+                            font-size:clamp(12px,2.5vw,1.2rem);
                             &:first-child {
-                                font-size: 12px;
+                                font-size:clamp(12px,2.5vw,1.2rem);
                             }
                         }
                     }
@@ -142,7 +160,7 @@ export const BatchDetailsDiv = styled.div`
         }
     }
     @media (max-width: 465px) {
-        padding: 30px;
+        padding: 15px;
         grid-template-columns: 1fr;
     }
 `;
