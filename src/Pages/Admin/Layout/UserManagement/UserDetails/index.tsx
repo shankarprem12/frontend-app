@@ -10,6 +10,9 @@ import {
     Divider,
     Typography,
     FormHelperText,
+    Stack,
+    FormControlLabel,
+    Radio,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 
@@ -17,6 +20,9 @@ import { borderRadius } from "../../";
 import { scrollToTop } from "../../../../../global";
 import avatarAdmin from "../../../../../Assets/avatarAdmin.webp";
 import SideDrawer from "../../../../../Components/Admin/SideDrawer";
+import InputTypeTextAndEmail from "../../../../../Components/Admin/InputTypeTextAndEmail";
+import InputTypeRadio from "../../../../../Components/Admin/InputTypeRadio";
+import { useForm } from "react-hook-form";
 
 const boxShadow =
     "rgba(0, 0, 0, 0.07) 0px 5px 22px, rgba(0, 0, 0, 0.03) 0px 0px 0px 0.5px";
@@ -30,7 +36,7 @@ const defaultValues = {
     injuries: "yes",
     injuriesDescription: "Hello world I am not injured.",
     healthIssues: "yes",
-    healthIssuesDescription: "Hello world I don't have any health issue.",
+    healthIssuesDescription: "Hello world I don't have any issue.",
     phone: 9876543210,
 };
 
@@ -71,7 +77,7 @@ function UserDetails() {
                 <Box>
                     player name's Profile
                     <FormHelperText sx={{ margin: "0 0 0 3px" }}>
-                        This profile can be edited.
+                        This Profile details can be edited.
                     </FormHelperText>
                 </Box>
                 <Button
@@ -182,7 +188,9 @@ function UserDetails() {
                     </Box>
                     <Box>
                         <KeyTypography>Goal</KeyTypography>
-                        <ValueTypography>A basket ball player</ValueTypography>
+                        <ValueTypography>
+                            Lorem, ipsum dolor sit amet
+                        </ValueTypography>
                     </Box>
                     <Box>
                         <KeyTypography>Preferred Sports</KeyTypography>
@@ -226,11 +234,9 @@ function UserDetails() {
                 </Box>
             </Paper>
 
-            <SideDrawer
-                open={open}
-                setOpen={setOpen}
-                defaultValues={defaultValues}
-            />
+            <SideDrawer open={open} setOpen={setOpen}>
+                <SliderInnerContent />
+            </SideDrawer>
         </Box>
     );
 }
@@ -238,9 +244,258 @@ function UserDetails() {
 export default UserDetails;
 
 const KeyTypography = ({ children }: any) => (
-    <Typography sx={{ fontWeight: "var(--font500)" }}>{children}</Typography>
+    <Typography
+        sx={{
+            fontWeight: "var(--font500)",
+            textDecoration: "underline",
+        }}
+    >
+        {children}
+    </Typography>
 );
 
 const ValueTypography = ({ children }: any) => (
-    <Typography>{children}</Typography>
+    <Typography
+        sx={{
+            fontWeight: "var(--font400)",
+            fontSize: "0.9rem",
+            // overflow: "hidden",
+            // textOverflow: "ellipsis",
+            // display: "-webkit-box",
+            // WebkitLineClamp: "2",
+            // WebkitBoxOrient: "vertical",
+        }}
+    >
+        {children}
+    </Typography>
 );
+
+const SliderInnerContent = () => {
+    const {
+        watch,
+        control,
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<any>({ defaultValues });
+
+    const handleFormSubmit = (data: any) => {
+        console.log(data);
+    };
+
+    const injuries = watch("injuries");
+    const healthIssues = watch("healthIssues");
+
+    return (
+        <Stack
+            component="form"
+            sx={{ padding: "0 2rem 2rem", width: "100%" }}
+            spacing={1}
+            onSubmit={handleSubmit((data) => handleFormSubmit(data))}
+        >
+            <Typography
+                variant="h4"
+                sx={{
+                    fontSize: "2rem",
+                    fontWeight: "var(--font500)",
+                    textDecoration: "underline",
+                    marginBottom: "1rem",
+                }}
+            >
+                Edit Details
+            </Typography>
+            <Stack spacing={4}>
+                <Stack spacing={2} alignItems="center">
+                    <Avatar
+                        sx={{
+                            width: "6rem",
+                            height: "6rem",
+                        }}
+                        src={avatarAdmin}
+                    />
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: "7px 9px",
+                        }}
+                    >
+                        {["basketball", "cricket", "boxing", "chess"].map(
+                            (sports) => {
+                                return (
+                                    <Chip
+                                        key={sports}
+                                        label={sports}
+                                        sx={{ textTransform: "capitalize" }}
+                                    />
+                                );
+                            }
+                        )}
+                    </Box>
+                </Stack>
+
+                <InputTypeTextAndEmail
+                    type="text"
+                    registerWith="fullName"
+                    label="Full Name"
+                    control={control}
+                    register={register}
+                    isError={!!errors?.fullName?.message}
+                    helperText={errors?.fullName?.message}
+                />
+                <InputTypeTextAndEmail
+                    type="text"
+                    registerWith="dob"
+                    label="Date or birth"
+                    control={control}
+                    register={register}
+                    isError={!!errors?.dob?.message}
+                    helperText={errors?.dob?.message}
+                />
+                <InputTypeTextAndEmail
+                    type="email"
+                    registerWith="email"
+                    label="E-mail"
+                    control={control}
+                    register={register}
+                    isError={!!errors?.email?.message}
+                    helperText={errors?.email?.message}
+                />
+                <InputTypeTextAndEmail
+                    type="text"
+                    registerWith="phone"
+                    label="Phone No."
+                    control={control}
+                    register={register}
+                    isError={!!errors?.phone?.message}
+                    helperText={errors?.phone?.message}
+                />
+                <InputTypeTextAndEmail
+                    type="text"
+                    registerWith="goals"
+                    label="Goals"
+                    control={control}
+                    register={register}
+                    isError={!!errors?.goals?.message}
+                    helperText={errors?.goals?.message}
+                />
+
+                <InputTypeRadio
+                    label="gender"
+                    registerWith="gender"
+                    control={control}
+                    isError={!!errors?.gender?.message}
+                    helperText={errors?.gender?.message}
+                >
+                    <FormControlLabel
+                        value="female"
+                        control={<Radio />}
+                        label="Female"
+                    />
+                    <FormControlLabel
+                        value="male"
+                        control={<Radio />}
+                        label="Male"
+                    />
+                </InputTypeRadio>
+
+                <InputTypeRadio
+                    label="past injury / injuries"
+                    registerWith="injuries"
+                    control={control}
+                    isError={!!errors?.injuries?.message}
+                    helperText={errors?.injuries?.message}
+                >
+                    <FormControlLabel
+                        value="yes"
+                        control={<Radio />}
+                        label="Yes"
+                    />
+                    <FormControlLabel
+                        value="no"
+                        control={<Radio />}
+                        label="No"
+                    />
+                    <FormControlLabel
+                        value="dnd"
+                        control={<Radio />}
+                        label="Don't Want To Disclose"
+                    />
+                </InputTypeRadio>
+
+                {injuries === "yes" && (
+                    <Box sx={{ marginTop: "10px !important" }}>
+                        <InputTypeTextAndEmail
+                            type="text"
+                            registerWith="injuriesDescription"
+                            label="What are your Past Injury / Injuries?"
+                            control={control}
+                            register={register}
+                            isError={!!errors?.injuriesDescription?.message}
+                            helperText={errors?.injuriesDescription?.message}
+                            isElementTextArea={true}
+                        />
+                    </Box>
+                )}
+
+                <InputTypeRadio
+                    label="past health issues"
+                    registerWith="healthIssues"
+                    control={control}
+                    isError={!!errors?.healthIssues?.message}
+                    helperText={errors?.healthIssues?.message}
+                >
+                    <FormControlLabel
+                        value="yes"
+                        control={<Radio />}
+                        label="Yes"
+                    />
+                    <FormControlLabel
+                        value="no"
+                        control={<Radio />}
+                        label="No"
+                    />
+                    <FormControlLabel
+                        value="dnd"
+                        control={<Radio />}
+                        label="Don't Want To Disclose"
+                    />
+                </InputTypeRadio>
+
+                {healthIssues === "yes" && (
+                    <Box sx={{ marginTop: "10px !important" }}>
+                        <InputTypeTextAndEmail
+                            type="text"
+                            registerWith="healthIssuesDescription"
+                            label="Briefly describe your health issues"
+                            control={control}
+                            register={register}
+                            isError={!!errors?.healthIssuesDescription?.message}
+                            helperText={
+                                errors?.healthIssuesDescription?.message
+                            }
+                            isElementTextArea={true}
+                        />
+                    </Box>
+                )}
+
+                <Box>
+                    <Button
+                        disableElevation
+                        size="large"
+                        type="submit"
+                        variant="contained"
+                        sx={{
+                            borderRadius: "12px",
+                            textTransform: "capitalize",
+                            float: "right",
+                            width: "max-content",
+                        }}
+                    >
+                        Save details
+                    </Button>
+                </Box>
+            </Stack>
+        </Stack>
+    );
+};
