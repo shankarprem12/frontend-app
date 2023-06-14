@@ -14,10 +14,13 @@ import UserRoles from "../../utils/UserRoles";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
 import searchMobo from "../../Assets/searchquery.svg";
+import sidebarProfile from "../../Assets/profile-space.png";
 import location_circle from "../../Assets/location_circle.svg";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
 
 function Navbar() {
+
+    const [sidebar,setSidebar]=useState(false);
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const urlLocation = useLocation();
@@ -63,7 +66,7 @@ function Navbar() {
                         {!welcomePage &&
                             !registrationPage &&
                             !authenticationPage && (
-                                <div className="burger-menu">
+                                <div onClick={()=>{setSidebar(true)}} className="burger-menu">
                                     <div></div>
                                     <div></div>
                                     <div></div>
@@ -155,6 +158,46 @@ function Navbar() {
                         </p>
                     )}
                 </nav>
+                {/* side menu  */}
+                <div className={`side-bar ${
+                    sidebar === true ? 'left-0 transition-all':'left-[-18rem] transition-all' 
+                }`}>
+                    <div className="container">
+                        <div className="top-section">
+                            <span onClick={()=>{setSidebar(false)}}>X</span>
+                        </div>
+                        <div className="profile-section">
+                            <div className="profile-capsule">
+                                <div>
+                                    <img src={sidebarProfile} alt="" />
+                                </div>
+                                <div className="profile-text">
+                                    <p>Rahul Sharma</p>
+                                    <span>9958789938</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="side-link">
+                            <div className="link-container">
+                                <div className="link-wrapper">
+                                <Link to='./home'>Home</Link>
+                                </div>
+                                <div className="link-wrapper">
+                                <Link to='./about'>About Us</Link>
+                                </div>
+                                <div className="link-wrapper">
+                                <Link to='./work'>How it Works?</Link>
+                                </div>
+                               <div className="link-wrapper">
+                               <Link to='./test'>Testimonials</Link>
+                               </div>
+                               <div className="link-wrapper">
+                               <Link to='./help'>Help</Link>
+                               </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </Container>
         </NavbarMainHeader>
     );

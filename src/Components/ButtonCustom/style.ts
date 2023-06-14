@@ -17,10 +17,16 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
     display: ${({ hasImage }) => (hasImage ? "flex" : "")};
     gap: 6px;
     align-items: center;
-    width: 100%;
+    /* width: 100%; */
+    width: 8em;
     margin: 0 auto;
     transition: 150ms ease background-color;
     letter-spacing: 0.5px;
+
+    @media (max-width:476px){
+        font-size: 12px;
+        padding:0.8em 0.2em;
+    }
 
     span {
         display: flex;

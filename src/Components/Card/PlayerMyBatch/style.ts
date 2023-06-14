@@ -44,6 +44,9 @@ export const PlayerBatchArticle = styled.article<any>`
                 width: 1.1rem;
             }
         }
+        @media (max-width:465px){
+            gap: 0.5rem;
+        }
     }
 
     footer {
@@ -95,17 +98,17 @@ export const PlayerBatchArticle = styled.article<any>`
         padding: 15px;
         header {
             h3 {
-                font-size: 14px;
+                font-size:clamp(14px, 3.5vw, 1rem)
             }
             p {
                 &:nth-child(2) {
-                    font-size: 10px;
+                    font-size:clamp(10px, 2.5vw, 1rem)
                 }
                 &:nth-child(3) {
-                    font-size: 10px;
+                    font-size:clamp(10px, 3vw, 1rem)
                 }
                 &:last-child {
-                    font-size: 10px;
+                    font-size:clamp(10px, 3vw, 1rem)
                 }
             }
         }

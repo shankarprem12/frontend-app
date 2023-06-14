@@ -47,15 +47,15 @@ export const SportsSection = styled.section`
         @media (max-width: 465px) {
             padding: 30px 50px;
             p {
-                font-size: 10px;
+                font-size:clamp(10px, 3vw, 1rem);
                 margin-bottom: 2rem;
             }
             h1 {
-                font-size: 18px;
+                font-size:clamp(18px, 5vw, 2rem);
                 padding-bottom: 1rem;
             }
             h2 {
-                font-size: 12px;
+                font-size:clamp(12px, 3.8vw, 1rem);
             }
         }
     }
@@ -90,5 +90,8 @@ export const SportsSection = styled.section`
         top: 50%;
         left: 50%;
         transform: translate(-50%, 50%);
+    }
+    @media (max-width: 465px){
+        padding: 0px;
     }
 `;

@@ -60,13 +60,19 @@ export const CoachCardArticle = styled.article`
         box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
     }
     @media (max-width: 465px) {
+        padding: clamp(1.2rem, 2vw, 1.5rem);
         header {
             h3 {
-                font-size: 12px;
+                font-size:clamp(12px, 3.5vw, 1.2rem);
             }
-            p,
+            p{
+                font-size:clamp(10px, 3vw, 1rem); 
+            }
             h4 {
-                font-size: 9px;
+                font-size:clamp(10px, 2.5vw, 1rem);
+                img{
+                    width: 1rem;
+                }
             }
             div > img {
                 width: 6rem;
