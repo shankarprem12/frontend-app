@@ -67,6 +67,6 @@ export const RootMain = styled.main`
 
 export const AdminRootDiv = styled.div`
     * {
-        font-family: "Roboto", sans-serif !important;
+        font-family: var(--admin-font) !important;
     }
 `;
