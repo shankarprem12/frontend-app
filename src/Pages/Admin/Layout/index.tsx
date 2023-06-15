@@ -376,6 +376,10 @@ function Layout(props: any) {
                     p: 3,
                     background: "var(--admin-breadcrumbs)",
                     minHeight: "100vh",
+
+                    "& .MuiBreadcrumbs-separator": {
+                        margin: 0,
+                    },
                 }}
             >
                 <DrawerHeader />

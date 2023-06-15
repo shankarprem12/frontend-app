@@ -61,8 +61,6 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                 const firebaseToken = request.user.accessToken;
                 if (firebaseToken) {
                     // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
-                    // console.log(firebaseToken);
-
                     if (!isUserRegistered) {
                         dispatch(storeUserFirebaseToken(firebaseToken));
                         setIsSubmitting(false);
