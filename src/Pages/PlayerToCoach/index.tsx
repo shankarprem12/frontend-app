@@ -68,11 +68,7 @@ function PlayerToCoach() {
                     <header>
                         <div>
                             <img
-                                src={
-                                    userDpBlobUrl
-                                        ? userDpBlobUrl
-                                        : coachProfilePic
-                                }
+                                src={userDpBlobUrl || coachProfilePic}
                                 alt="coach"
                             />
                         </div>
