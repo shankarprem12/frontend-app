@@ -6,10 +6,6 @@ import {
     useUserSignUpAndLoginMutation,
 } from "../../Redux/Api/api";
 import {
-    logoutAction,
-    storeUserAccessToken,
-} from "../../Redux/Slices/AuthSlice";
-import {
     openSnackbarFunction,
     setUserAuthDetailsInLocalStorage,
 } from "../../global";
@@ -21,6 +17,7 @@ import Loader from "../../Components/Loader";
 import RegisterCoach from "../Coach/RegisterCoach";
 import RegisterPlayer from "../Player/RegisterPlayer";
 import { FormSubmitArgumentsInterface } from "./Registration";
+import { storeUserAccessToken } from "../../Redux/Slices/AuthSlice";
 
 function Registration() {
     const navigate = useNavigate();
@@ -39,10 +36,9 @@ function Registration() {
         setLoading(true);
         const reqObject = {
             url: Urls.AUTH,
-            body: {
-                firebaseToken: selector.authSlice.userFirebaseToken,
-                role: role,
-                isSignup: true,
+            body: { role: role, isSignup: true },
+            headers: {
+                Authorization: `Bearer ${selector.authSlice.userFirebaseToken}`,
             },
         };
         try {

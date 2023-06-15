@@ -450,7 +450,7 @@ function PersonalDetailsPlayer() {
 
                 {/****** VACCINATION CERTIFICATE ******/}
                 <label className="label_for_input">
-                    Have you been vaccinated?
+                    Have you been covid vaccinated?
                 </label>
                 <div
                     className="id_proof_radio radio_toggle"

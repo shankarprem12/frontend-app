@@ -76,9 +76,9 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                         // WHILE LOGGING-IN, 'isUserRegistered' IS TRUE
                         const reqObject = {
                             url: Urls.AUTH,
-                            body: {
-                                firebaseToken: firebaseToken,
-                                isSignup: false,
+                            body: { isSignup: false },
+                            headers: {
+                                Authorization: `Bearer ${firebaseToken}`,
                             },
                         };
                         try {

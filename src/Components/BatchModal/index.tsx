@@ -65,8 +65,8 @@ function BatchModal() {
                     ) : (
                         <div style={{ paddingTop: "0", marginTop: "-1rem" }}>
                             <div>
-                                <p>Coach</p>
-                                <p>{batchModal?.batch?.ownderName?.fullName}</p>
+                                <p>Coach Name</p>
+                                <p>{batchModal?.batch?.ownerName?.fullName}</p>
                             </div>
                             <div>
                                 <p>Fees</p>

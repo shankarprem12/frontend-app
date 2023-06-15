@@ -21,6 +21,7 @@ function SearchBar({ top }: any) {
     const [loading, setLoading] = useState<boolean>(false);
     const [searchValue, setSearchValue] = useState<string>("");
     const [searchSportsArray, setSearchSportsArray] = useState<any[]>([]);
+    const [searchCoachesArray, setSearchCoachesArray] = useState<any[]>([]);
 
     const allSports = selector.getUserDetailsSlice.allSports;
 
@@ -60,6 +61,7 @@ function SearchBar({ top }: any) {
         try {
             const response = await searchUserOrSport(reqObject).unwrap();
             setSearchSportsArray(response?.data?.sports);
+            setSearchCoachesArray(response?.data?.coaches);
             setLoading(false);
         } catch (error: any) {
             console.log(error);
@@ -85,12 +87,22 @@ function SearchBar({ top }: any) {
         setSearchValue(sport.name);
         setShow(false);
         setSearchSportsArray([]);
+        setSearchCoachesArray([]);
+    };
+
+    const handleCoachesNavigate = (coach: any) => {
+        navigate(
+            `${Paths.SPORTS_COACHES}/${Paths.COACH_PROFILE}?coach-id=${coach._id}`
+        );
+        setSearchValue(coach.fullName);
+        setShow(false);
+        setSearchSportsArray([]);
+        setSearchCoachesArray([]);
     };
 
     return (
         <StyledSearchBar top={top}>
             <div>
-                {/* <img className="" src={searchFilter} alt="filter" /> */}
                 <input
                     type="search"
                     placeholder="search for sports"
@@ -116,19 +128,50 @@ function SearchBar({ top }: any) {
                 {loading ? <Loader minHeight="15px" /> : null}
             </div>
 
-            {searchSportsArray.length
+            {searchSportsArray.length || searchCoachesArray.length
                 ? show && (
                       <ClickAwayListener onClickAway={handleClickAway}>
                           <ul className="search-dropdown">
-                              {searchSportsArray.map((sport: any) => {
+                              {searchSportsArray.length ? (
+                                  <>
+                                      <span className="search-divide-heading">
+                                          Sports
+                                      </span>
+
+                                      <div>
+                                          {searchSportsArray.slice(0, 4).map(
+                                              (sport: any) => {
+                                                  return (
+                                                      <li
+                                                          onClick={() =>
+                                                              handleSportNavigate(
+                                                                  sport
+                                                              )
+                                                          }
+                                                          key={sport._id}
+                                                      >
+                                                          {sport.name}
+                                                      </li>
+                                                  );
+                                              }
+                                          )}
+                                      </div>
+                                  </>
+                              ) : null}
+                              {searchCoachesArray.length ? (
+                                  <span className="search-divide-heading">
+                                      Coaches
+                                  </span>
+                              ) : null}
+                              {searchCoachesArray.slice(0, 4).map((coach: any) => {
                                   return (
                                       <li
                                           onClick={() =>
-                                              handleSportNavigate(sport)
+                                              handleCoachesNavigate(coach)
                                           }
-                                          key={sport._id}
+                                          key={coach._id}
                                       >
-                                          {sport.name}
+                                          {coach.fullName}
                                       </li>
                                   );
                               })}
