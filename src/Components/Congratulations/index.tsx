@@ -42,9 +42,9 @@ function Congratulations() {
                 content: "",
             })
         );
-        showCongratulations.content === BATCH_ENROL_MESSAGE
-            ? null
-            : navigate(`${Paths.PROFILE}/${Paths.BATCHES}`);
+        if (showCongratulations.content === BATCH_ENROL_MESSAGE) {
+            navigate(`${Paths.PROFILE}/${Paths.BATCHES}`);
+        }
     };
 
     return (

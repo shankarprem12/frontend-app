@@ -1,0 +1,53 @@
+import { KeyboardEvent, MouseEvent } from "react";
+import CloseIcon from "@mui/icons-material/Close";
+import { Box, IconButton, SwipeableDrawer } from "@mui/material";
+import { SliderDrawerInterface } from "./SideDrawer";
+
+function SideDrawer({ setOpen, open, children }: SliderDrawerInterface) {
+    const toggleDrawer =
+        (open: boolean) => (event: KeyboardEvent | MouseEvent) => {
+            if (
+                event &&
+                event.type === "keydown" &&
+                ((event as KeyboardEvent).key === "Tab" ||
+                    (event as KeyboardEvent).key === "Shift")
+            ) {
+                return;
+            }
+
+            setOpen(open);
+        };
+
+    return (
+        <SwipeableDrawer
+            anchor="right"
+            open={open}
+            onClose={toggleDrawer(false)}
+            onOpen={toggleDrawer(true)}
+            sx={{ zIndex: 1202 }}
+        >
+            <Box
+                sx={{
+                    width: 500,
+                    "& *": { fontFamily: "var(--admin-font) !important" },
+                }}
+                role="presentation"
+            >
+                <IconButton
+                    sx={{
+                        float: "right",
+                        margin: "5px 5px 0 0",
+                        padding: "5px",
+                        marginBottom: "-12px",
+                    }}
+                    onClick={toggleDrawer(false)}
+                >
+                    <CloseIcon />
+                </IconButton>
+                {children}
+            </Box>
+        </SwipeableDrawer>
+    );
+}
+
+export default SideDrawer;
