@@ -23,6 +23,7 @@ import SideDrawer from "../../../../../Components/Admin/SideDrawer";
 import InputTypeTextAndEmail from "../../../../../Components/Admin/InputTypeTextAndEmail";
 import InputTypeRadio from "../../../../../Components/Admin/InputTypeRadio";
 import { useForm } from "react-hook-form";
+import AutocompleteChipsContainer from "../../../../../Components/Admin/AutocompleteChipsContainer";
 
 const boxShadow =
     "rgba(0, 0, 0, 0.07) 0px 5px 22px, rgba(0, 0, 0, 0.03) 0px 0px 0px 0.5px";
@@ -59,7 +60,7 @@ function UserDetails() {
                 width: "calc(100% + 48px)",
                 marginLeft: "-1.5rem",
                 marginTop: "-10px",
-                padding: "16px 2.4rem",
+                padding: "16px 1.5rem",
             }}
         >
             <Typography
@@ -244,14 +245,7 @@ function UserDetails() {
 export default UserDetails;
 
 const KeyTypography = ({ children }: any) => (
-    <Typography
-        sx={{
-            fontWeight: "var(--font500)",
-            textDecoration: "underline",
-        }}
-    >
-        {children}
-    </Typography>
+    <Typography sx={{ fontWeight: "var(--font500)" }}>{children}</Typography>
 );
 
 const ValueTypography = ({ children }: any) => (
@@ -275,6 +269,7 @@ const SliderInnerContent = () => {
         watch,
         control,
         register,
+        clearErrors,
         handleSubmit,
         formState: { errors },
     } = useForm<any>({ defaultValues });
@@ -313,25 +308,6 @@ const SliderInnerContent = () => {
                         }}
                         src={avatarAdmin}
                     />
-                    <Box
-                        sx={{
-                            display: "flex",
-                            flexWrap: "wrap",
-                            gap: "7px 9px",
-                        }}
-                    >
-                        {["basketball", "cricket", "boxing", "chess"].map(
-                            (sports) => {
-                                return (
-                                    <Chip
-                                        key={sports}
-                                        label={sports}
-                                        sx={{ textTransform: "capitalize" }}
-                                    />
-                                );
-                            }
-                        )}
-                    </Box>
                 </Stack>
 
                 <InputTypeTextAndEmail
@@ -378,6 +354,13 @@ const SliderInnerContent = () => {
                     register={register}
                     isError={!!errors?.goals?.message}
                     helperText={errors?.goals?.message}
+                />
+
+                <AutocompleteChipsContainer
+                    control={control}
+                    label="Preferred Sports"
+                    registerWith="preferredSports"
+                    clearErrors={clearErrors}
                 />
 
                 <InputTypeRadio
