@@ -46,6 +46,8 @@ import avatarAdmin from "../../../Assets/avatarAdmin.webp";
 const drawerWidth = 240;
 const adminText = "admin";
 export const borderRadius = "12px";
+export const boxShadow =
+    "rgba(0, 0, 0, 0.07) 0px 5px 22px, rgba(0, 0, 0, 0.03) 0px 0px 0px 0.5px";
 
 const listItemLinks = [
     { title: "Dashboard", route: Paths.ADMIN },

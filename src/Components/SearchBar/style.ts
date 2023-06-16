@@ -64,6 +64,16 @@ export const StyledSearchBar = styled.div<any>`
         overflow: hidden;
         border: 1px solid ${({ top }) => (top ? "white" : "#979797")};
 
+        span.search-divide-heading {
+            color: rgba(0, 0, 0, 0.4);
+            padding-left: 10px;
+            font-weight: var(--font600);
+        }
+
+        > div {
+            margin-bottom: 0.5rem;
+        }
+
         li {
             cursor: pointer;
             padding: 3px 10px;

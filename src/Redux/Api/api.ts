@@ -12,6 +12,7 @@ export const api = createApi({
                 url: `${apiRoot}${data.url}`,
                 method: "POST",
                 body: data.body,
+                headers: data.headers,
             }),
         }),
 

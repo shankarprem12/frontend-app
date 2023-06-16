@@ -46,9 +46,13 @@ function PlayerToCoach() {
     useEffect(() => {
         if (coach?.bannerImageUrl) {
             setUserBannerBlobUrl(coach?.bannerImageUrl);
+        } else {
+            setUserBannerBlobUrl("");
         }
         if (coach?.profileImageUrl) {
             setUserDpBlobUrl(coach?.profileImageUrl);
+        } else {
+            setUserDpBlobUrl("");
         }
     }, [coach]);
 
@@ -71,7 +75,7 @@ function PlayerToCoach() {
 
                         <div>
                             <h1>{coach?.fullName}</h1>
-                            <p>{sportsName} Coach</p>
+                            <p>{sportsName || "Sports"} Coach</p>
                         </div>
                     </header>
 

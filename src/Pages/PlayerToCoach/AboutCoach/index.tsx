@@ -24,9 +24,11 @@ function AboutCoach({ fullName, sportsExperties, trainingLocations }: any) {
             </article>
             <article>
                 <h2>Training Locations</h2>
-                {trainingLocations?.map((item: any) => (
-                    <p key={item._id}>&#x2022; {item.title}</p>
-                ))}
+                {trainingLocations.length
+                    ? trainingLocations?.map((item: any) => (
+                          <p key={item._id}>&#x2022; {item.title}</p>
+                      ))
+                    : "Nothing to show"}
             </article>
         </DetailsSection>
     );

@@ -255,42 +255,41 @@ function BatchDetails({ batchObject }: any) {
             </BatchDetailsComponent>
 
             <article>
-                <header>
-                    <h3>Plan Summay</h3>
-                    <div>
-                        <p>Subscription Date</p>
-                        <p>20-04-2023</p>
-                    </div>
-                </header>
-
                 <div>
+                    <header>
+                        <h3>Plan Summay</h3>
+                    </header>
+
                     <div>
-                        <p>Plan</p>
-                        <p>{feesPlan.plan}</p>
+                        <div>
+                            <p>Plan</p>
+                            <p>{feesPlan.plan}</p>
+                        </div>
+                        <div>
+                            <p>Subtotal</p>
+                            <p>{feesPlan.subTotal}</p>
+                        </div>
+                        <div>
+                            <p>Taxes</p>
+                            <p>{feesPlan.taxes}</p>
+                        </div>
+                        <div>
+                            <p>RFID</p>
+                            <p>994281</p>
+                        </div>
                     </div>
-                    <div>
-                        <p>Subtotal</p>
-                        <p>{feesPlan.subTotal}</p>
-                    </div>
-                    <div>
-                        <p>Taxes</p>
-                        <p>{feesPlan.taxes}</p>
-                    </div>
-                    <div>
-                        <p>RFID</p>
-                        <p>994281</p>
-                    </div>
-                </div>
-                <div className="total-payment">
-                    <p>Total</p>
-                    <p>
-                        {feesPlan.subTotal +
-                            feesPlan.platformFees +
-                            feesPlan.taxes}
-                    </p>
                 </div>
 
                 <footer>
+                    <div className="total-payment">
+                        <p>Total</p>
+                        <p>
+                            {feesPlan.subTotal +
+                                feesPlan.platformFees +
+                                feesPlan.taxes}
+                        </p>
+                    </div>
+
                     <ButtonCustom
                         type="button"
                         name="pay now"

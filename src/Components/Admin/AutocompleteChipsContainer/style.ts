@@ -111,8 +111,8 @@ export const InputWrapper = styled.div`
     }
 
     &.focused {
-        border-color: #1976d2;
-        box-shadow: 0 0 0 1.5px #1976d2;
+        border-color: var(--admin-mui-primary);
+        box-shadow: 0 0 0 1.5px var(--admin-mui-primary);
     }
 
     & input {

@@ -4,8 +4,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router";
 
 import {
-    CompleteProfileDiv,
     ProfilePlayerDiv,
+    CompleteProfileDiv,
     ProfileProgressDiv,
 } from "./style";
 import MySession from "./MySession";
@@ -18,10 +18,11 @@ import { useUpdateProfilePicMutation } from "../../../../Redux/Api/api";
 
 import {
     BANNER,
-    MY_SESSION,
     PROFILE,
-    convertObjectToFormData,
+    MY_SESSION,
+    ACCEPT_IMAGE_TYPE,
     openSnackbarFunction,
+    convertObjectToFormData,
 } from "../../../../global";
 import verify from "../../../../Assets/verify.svg";
 import coachProfilePic from "../../../../Assets/coachProfilePic.svg";
@@ -155,7 +156,7 @@ function DetailsPlayer() {
                     <input
                         type="file"
                         id="update-dp"
-                        accept="image/png, image/jpeg"
+                        accept={ACCEPT_IMAGE_TYPE}
                         disabled={isLoading}
                         style={{ display: "none" }}
                         onChange={(e) =>
