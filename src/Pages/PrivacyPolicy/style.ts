@@ -101,7 +101,7 @@ export const PrivacyPolicySection = styled.section`
                     display: block;
 
                     span {
-                        font-weight: var(--font500);
+                        font-weight: var(--font400);
                     }
                 }
             }
