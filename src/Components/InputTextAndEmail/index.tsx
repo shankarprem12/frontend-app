@@ -1,6 +1,15 @@
 import { ChangeEvent } from "react";
 import { StyledInputDiv } from "../../Style/style";
 import { InputTextAndEmailInterface } from "./InputTextAndEmail";
+import {
+    dobRegex,
+    ifscRegex,
+    emailRegex,
+    accountNoRegex,
+    experienceRegex,
+    min4LettersRegex,
+    min8Max40LetterRegex,
+} from "../../utils/Regex";
 
 function InputTextAndEmail({
     id,
@@ -30,7 +39,7 @@ function InputTextAndEmail({
                             {...register(id, {
                                 required: errorMsg,
                                 validate: (value: string) =>
-                                    /^[\w\W]{8,40}$/.test(value) ||
+                                    min8Max40LetterRegex.test(value) ||
                                     "* Minimum limit 8 letters and Maximum limit 40 letters",
                                 onChange: (
                                     e: ChangeEvent<HTMLInputElement>
@@ -53,7 +62,7 @@ function InputTextAndEmail({
                             validate:
                                 label === "Experience"
                                     ? (value: string) =>
-                                          /^\d+(\.\d)?$/.test(value) ||
+                                          experienceRegex.test(value) ||
                                           "* Experience must be a valid numbers"
                                     : label === "monthly" ||
                                       label === "quarterly" ||
@@ -61,32 +70,25 @@ function InputTextAndEmail({
                                     ? null
                                     : isRequired && label === "Account Number"
                                     ? (value: string) =>
-                                          /^[\w\W]{5,}$/.test(value) ||
+                                          accountNoRegex.test(value) ||
                                           "* Account Number must have 5 digits"
                                     : isRequired && label === "IFSC Code"
                                     ? (value: string) =>
-                                          /^[\w\W]{11}$/.test(value) ||
+                                          ifscRegex.test(value) ||
                                           "* IFSC Code must have 11 digits"
-                                    : // : label === "Full Name"
-                                    // ? (value: string) =>
-                                    //       /^[\w\W]{8,}$/.test(value) ||
-                                    //       "* Name must have at least 8 letters"
-                                    type === "email"
+                                    : type === "email"
                                     ? (value: string) =>
-                                          /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(
-                                              value
-                                          ) || "* Please enter Valid Email !!"
+                                          emailRegex.test(value) ||
+                                          "* Please enter Valid Email !!"
                                     : placeholder === "DD/MM/YYYY" ||
                                       label === "DOB"
                                     ? (value: string) =>
-                                          /^(0[1-9]|[12][0-9]|3[01])[- /.](0[1-9]|1[012])[- /.](19|20)\d\d$/.test(
-                                              value
-                                          ) ||
+                                          dobRegex.test(value) ||
                                           "* Please enter in DD/MM/YYYY format"
                                     : label === "Batch Name" ||
                                       label === "venue"
                                     ? (value: string) =>
-                                          /^[\w\W]{4,}$/.test(value) ||
+                                          min4LettersRegex.test(value) ||
                                           "* This field must have at least 4 letters"
                                     : null,
                         })}

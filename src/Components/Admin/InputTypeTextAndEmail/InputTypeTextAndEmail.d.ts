@@ -3,9 +3,14 @@ export interface AdminInputTypeWithTextAndEmail {
     control: any;
     label: string;
     isError: boolean;
-    helperText: string | undefined;
     fullWidth?: boolean;
     registerWith: string;
-    watch?: any;
+    isElementTextArea?: boolean;
+    helperText:
+        | string
+        | undefined
+        | FieldError
+        | Merge<FieldError, FieldErrorsImpl<any>>;
+    watch?: UseFormWatch<TFieldValues>;
     register: UseFormRegister<TFieldValues>;
 }

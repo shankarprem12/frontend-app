@@ -87,7 +87,7 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
             }
 
             p:last-child {
-                font-size: 9px;
+                font-size: 9.5px;
                 font-weight: var(--font300);
                 width: calc(100% + 80px);
                 margin-left: -40px;

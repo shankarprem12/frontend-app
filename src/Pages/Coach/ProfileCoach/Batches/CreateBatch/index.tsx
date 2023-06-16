@@ -442,8 +442,8 @@ const BatchDay = ({
     const handleDeleteTimeSlot = (id: string) => {
         const index = timeSlotsArray.findIndex((item: string) => item === id);
         const array = [...batchDayAndTime[day]];
-        timeSlotsArray.splice(index, 1);
-        setTimeSlotsArray(timeSlotsArray);
+        const newTimeSlotsArray = timeSlotsArray.splice(index, 1);
+        setTimeSlotsArray(newTimeSlotsArray);
         array.splice(index, 1);
         setBatchDayAndTime((prev: BatchDayAndTimeInterface) => {
             return {

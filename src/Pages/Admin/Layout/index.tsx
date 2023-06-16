@@ -57,7 +57,7 @@ const styles = {
         textTransform: "capitalize",
         borderBottom: "1px solid transparent",
         paddingBottom: "-2px",
-        fontSize: "14px",
+        fontSize: "0.8rem",
 
         "&:hover": {
             borderBottom: "1px solid",
@@ -376,6 +376,10 @@ function Layout(props: any) {
                     p: 3,
                     background: "var(--admin-breadcrumbs)",
                     minHeight: "100vh",
+
+                    "& .MuiBreadcrumbs-separator": {
+                        margin: 0,
+                    },
                 }}
             >
                 <DrawerHeader />
@@ -388,7 +392,6 @@ function Layout(props: any) {
                         marginLeft: "-24px !important",
                         mb: "20px !important",
                         mt: "-10px !important",
-                        // borderBottom: "0.5px solid black",
                     }}
                 >
                     {breadCrumbsArray.map((item, index) => {
@@ -410,13 +413,18 @@ function Layout(props: any) {
                                 <Link to={routeTo}>
                                     {item === adminText ? (
                                         <Chip
-                                            icon={<HomeIcon />}
+                                            icon={
+                                                <HomeIcon
+                                                    sx={{ width: "1.2rem" }}
+                                                />
+                                            }
                                             label="Home"
                                             style={{
                                                 textTransform: "capitalize",
                                                 display: "flex",
                                                 alignItems: "center",
                                                 cursor: "pointer",
+                                                fontSize: "0.8rem",
                                             }}
                                         />
                                     ) : (

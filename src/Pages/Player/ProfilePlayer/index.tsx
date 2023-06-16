@@ -3,7 +3,7 @@ import { Outlet } from "react-router";
 import Loader from "../../../Components/Loader";
 import { scrollToTop } from "../../../global";
 
-function index() {
+function ProfilePlayer() {
     useEffect(() => {
         scrollToTop();
     }, []);
@@ -15,4 +15,4 @@ function index() {
     );
 }
 
-export default index;
+export default ProfilePlayer;
