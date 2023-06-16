@@ -38,7 +38,8 @@ function SideDrawer({ setOpen, open, children }: SliderDrawerInterface) {
                         float: "right",
                         margin: "5px 5px 0 0",
                         padding: "5px",
-                        marginBottom: "-12px",
+                        marginBottom: "-2rem",
+                        marginTop: "1rem",
                     }}
                     onClick={toggleDrawer(false)}
                 >

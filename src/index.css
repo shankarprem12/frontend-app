@@ -59,6 +59,7 @@ html {
     --admin-sidenav-bg: #212529;
     --admin-mui-error: #d32f2f;
     --admin-font: "Roboto", sans-serif;
+    --admin-mui-primary: #1976d2;
 
     --fontPoppins: "Poppins", sans-serif;
     --font100: 100;
@@ -121,9 +122,8 @@ div.view-details-button-container {
     margin: 2rem 0 0 -1.5rem;
     width: calc(100% + 3rem);
     position: relative;
-    
 }
-@media (max-width:465px){
+@media (max-width: 465px) {
     div.view-details-button-container {
         height: 1.5rem;
     }

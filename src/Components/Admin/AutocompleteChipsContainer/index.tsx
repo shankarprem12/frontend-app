@@ -19,11 +19,10 @@ export function Tag(props: TagProps) {
     );
 }
 
-const allSportsArray = ["basketball", "cricket", "boxing", "chess"];
-
 function AutocompleteChipsContainer({
     label,
     control,
+    listArray,
     clearErrors,
     registerWith,
 }: AutocompleteChipsContainerInterface) {
@@ -40,9 +39,9 @@ function AutocompleteChipsContainer({
         setAnchorEl,
     } = useAutocomplete({
         id: "autocomplete-custom",
-        defaultValue: [allSportsArray[0], allSportsArray[1], allSportsArray[2]],
+        defaultValue: [listArray[0], listArray[1], listArray[2]],
         multiple: true,
-        options: allSportsArray,
+        options: listArray,
         getOptionLabel: (option) => option,
     });
 
@@ -75,7 +74,7 @@ function AutocompleteChipsContainer({
             </div>
             {groupedOptions.length > 0 ? (
                 <Listbox {...getListboxProps()}>
-                    {(groupedOptions as typeof allSportsArray).map(
+                    {(groupedOptions as typeof listArray).map(
                         (option, index) => (
                             <li {...getOptionProps({ option, index })}>
                                 <span>{option}</span>

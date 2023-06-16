@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import {
     Box,
     Chip,
+    Stack,
     Paper,
     Avatar,
     Button,
@@ -10,29 +11,39 @@ import {
     Divider,
     Typography,
     FormHelperText,
-    Stack,
-    FormControlLabel,
-    Radio,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 
 import { borderRadius } from "../../";
+import { boxShadow } from "../../index";
 import { scrollToTop } from "../../../../../global";
-import avatarAdmin from "../../../../../Assets/avatarAdmin.webp";
+import CoachDetails from "../CoachProfile/CoachDetails";
+import PlayerDetails from "../PlayerProfile/PlayerDetails";
+import CoachEditForm from "../CoachProfile/CoachEditForm";
+import PlayerEditForm from "../PlayerProfile/PlayerEditForm";
+import avatarCoach from "../../../../../Assets/avatarCoach.webp";
+import avatarPlayer from "../../../../../Assets/avatarPlayer.webp";
 import SideDrawer from "../../../../../Components/Admin/SideDrawer";
-import InputTypeTextAndEmail from "../../../../../Components/Admin/InputTypeTextAndEmail";
-import InputTypeRadio from "../../../../../Components/Admin/InputTypeRadio";
-import { useForm } from "react-hook-form";
-import AutocompleteChipsContainer from "../../../../../Components/Admin/AutocompleteChipsContainer";
-
-const boxShadow =
-    "rgba(0, 0, 0, 0.07) 0px 5px 22px, rgba(0, 0, 0, 0.03) 0px 0px 0px 0.5px";
+import PlayerSessionTable from "../PlayerProfile/PlayerSessionTable";
 
 const defaultValues = {
     fullName: "player name",
     dob: "10/08/1990",
     email: "hello_world@gmail.com",
     goals: "A basket ball player",
+    gender: "male",
+    injuries: "yes",
+    injuriesDescription: "Hello world I am not injured.",
+    healthIssues: "yes",
+    healthIssuesDescription: "Hello world I don't have any issue.",
+    phone: 9876543210,
+};
+
+const defaultValuesCoach = {
+    fullName: "coach name",
+    dob: "10/08/1990",
+    email: "hello_world@gmail.com",
+    goals: "A basket ball coach",
     gender: "male",
     injuries: "yes",
     injuriesDescription: "Hello world I am not injured.",
@@ -49,8 +60,12 @@ function UserDetails() {
         scrollToTop();
     }, []);
 
-    const handleEditClick = () => {
-        setOpen(true);
+    const handleFormSubmit = (data: any) => {
+        console.log("data", data);
+    };
+
+    const handleChangeProfile = () => {
+        console.log("profile pic changed");
     };
 
     return (
@@ -76,25 +91,27 @@ function UserDetails() {
                 }}
             >
                 <Box>
-                    player name's Profile
+                    coach name's Profile
+                    {/* player name's Profile */}
                     <FormHelperText sx={{ margin: "0 0 0 3px" }}>
                         This Profile details can be edited.
                     </FormHelperText>
                 </Box>
                 <Button
                     color="inherit"
-                    variant="outlined"
                     startIcon={
-                        <SvgIcon fontSize="small">
+                        <SvgIcon sx={{ fontSize: "1rem !important" }}>
                             <EditIcon />
                         </SvgIcon>
                     }
                     sx={{
                         textTransform: "capitalize",
                         borderRadius,
-                        padding: "8px",
+                        gap: "5px",
+
+                        "& > span": { marginRight: 0 },
                     }}
-                    onClick={handleEditClick}
+                    onClick={() => setOpen(true)}
                 >
                     Edit details
                 </Button>
@@ -122,18 +139,19 @@ function UserDetails() {
                             width: "5rem",
                             height: "5rem",
                         }}
-                        src={avatarAdmin}
+                        src={avatarCoach}
+                        // src={avatarPlayer}
                     />
                     <Typography
                         variant="h2"
                         sx={{
                             fontSize: "1.2rem",
                             textTransform: "capitalize",
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: "6px",
 
-                            "& span": {
-                                display: "inline-block",
-                                marginBottom: "2px",
-
+                            "& > span": {
                                 "&:first-of-type": {
                                     fontSize: "1.2rem",
                                     fontWeight: "var(--font500)",
@@ -142,7 +160,7 @@ function UserDetails() {
                                     fontSize: "0.9rem",
                                     fontWeight: "var(--font400)",
                                 },
-                                "&:last-of-type": {
+                                "&:nth-of-type(3)": {
                                     fontSize: "0.9rem",
                                     fontWeight: "var(--font400)",
                                     textTransform: "initial",
@@ -150,56 +168,16 @@ function UserDetails() {
                             },
                         }}
                     >
-                        <Box component="span">player name</Box> <br />
-                        <Box component="span">Male</Box> <br />
-                        <Box component="span">hello_world@gmail.com</Box>
-                    </Typography>
-                </Box>
-
-                <Divider
-                    sx={{ width: "calc(100% + 3rem)", marginLeft: "-1.5rem" }}
-                />
-
-                <Box
-                    sx={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(5, 1fr)",
-                        gap: "2rem",
-                    }}
-                >
-                    <Box>
-                        <KeyTypography>Full Name</KeyTypography>
-                        <ValueTypography>
-                            <span style={{ textTransform: "capitalize" }}>
-                                player name
-                            </span>
-                        </ValueTypography>
-                    </Box>
-                    <Box>
-                        <KeyTypography>Date of birth</KeyTypography>
-                        <ValueTypography>10/08/1995</ValueTypography>
-                    </Box>
-                    <Box>
-                        <KeyTypography>Phone No.</KeyTypography>
-                        <ValueTypography>+91-9876543210</ValueTypography>
-                    </Box>
-                    <Box>
-                        <KeyTypography>Gender</KeyTypography>
-                        <ValueTypography>Male</ValueTypography>
-                    </Box>
-                    <Box>
-                        <KeyTypography>Goal</KeyTypography>
-                        <ValueTypography>
-                            Lorem, ipsum dolor sit amet
-                        </ValueTypography>
-                    </Box>
-                    <Box>
-                        <KeyTypography>Preferred Sports</KeyTypography>
+                        <Box component="span">coach name</Box>
+                        {/* <Box component="span">player name</Box> */}
+                        <Box component="span">Gender</Box>
+                        <Box component="span">+91-9876543210</Box>
                         <Box
+                            component="div"
                             sx={{
                                 display: "flex",
-                                flexWrap: "wrap",
-                                gap: "7px 9px",
+                                gap: "0.5rem",
+                                marginLeft: "-5px",
                             }}
                         >
                             {["basketball", "cricket", "boxing", "chess"].map(
@@ -207,278 +185,65 @@ function UserDetails() {
                                     return (
                                         <Chip
                                             variant="outlined"
+                                            size="small"
                                             key={sports}
                                             label={sports}
-                                            sx={{ textTransform: "capitalize" }}
+                                            sx={{
+                                                textTransform: "capitalize",
+                                                fontWeight: "var(--font300)",
+                                            }}
                                         />
                                     );
                                 }
                             )}
                         </Box>
-                    </Box>
-                    <Box>
-                        <KeyTypography>Email</KeyTypography>
-                        <ValueTypography>hello_world@gmail.com</ValueTypography>
-                    </Box>
-                    <Box>
-                        <KeyTypography>Past Injury / Injuries</KeyTypography>
-                        <ValueTypography>
-                            Hello world I am not injured.
-                        </ValueTypography>
-                    </Box>
-                    <Box>
-                        <KeyTypography>Past Health Issues</KeyTypography>
-                        <ValueTypography>
-                            Hello world I don't have any health issue.
-                        </ValueTypography>
-                    </Box>
+                    </Typography>
                 </Box>
+
+                <Divider
+                    sx={{ width: "calc(100% + 3rem)", marginLeft: "-1.5rem" }}
+                />
+
+                <CoachDetails />
+                {/* <PlayerDetails /> */}
             </Paper>
 
+            {/* <PlayerSessionTable /> */}
+
             <SideDrawer open={open} setOpen={setOpen}>
-                <SliderInnerContent />
+                <Stack
+                    component="div"
+                    sx={{ padding: "0 2rem 2rem", width: "100%" }}
+                    spacing={1}
+                >
+                    <Typography
+                        variant="h4"
+                        sx={{
+                            fontSize: "20px",
+                            fontWeight: "var(--font500)",
+                            textDecoration: "underline",
+                            marginBottom: "1rem",
+                        }}
+                    >
+                        Edit Details
+                    </Typography>
+
+                    <CoachEditForm
+                        handleChangeProfile={handleChangeProfile}
+                        handleFormSubmit={handleFormSubmit}
+                        defaultValues={defaultValuesCoach}
+                        playerProfilePic={avatarCoach}
+                    />
+                    {/* <PlayerEditForm
+                        handleChangeProfile={handleChangeProfile}
+                        handleFormSubmit={handleFormSubmit}
+                        defaultValues={defaultValues}
+                        playerProfilePic={avatarPlayer}
+                    /> */}
+                </Stack>
             </SideDrawer>
         </Box>
     );
 }
 
 export default UserDetails;
-
-const KeyTypography = ({ children }: any) => (
-    <Typography sx={{ fontWeight: "var(--font500)" }}>{children}</Typography>
-);
-
-const ValueTypography = ({ children }: any) => (
-    <Typography
-        sx={{
-            fontWeight: "var(--font400)",
-            fontSize: "0.9rem",
-            // overflow: "hidden",
-            // textOverflow: "ellipsis",
-            // display: "-webkit-box",
-            // WebkitLineClamp: "2",
-            // WebkitBoxOrient: "vertical",
-        }}
-    >
-        {children}
-    </Typography>
-);
-
-const SliderInnerContent = () => {
-    const {
-        watch,
-        control,
-        register,
-        clearErrors,
-        handleSubmit,
-        formState: { errors },
-    } = useForm<any>({ defaultValues });
-
-    const handleFormSubmit = (data: any) => {
-        console.log(data);
-    };
-
-    const injuries = watch("injuries");
-    const healthIssues = watch("healthIssues");
-
-    return (
-        <Stack
-            component="form"
-            sx={{ padding: "0 2rem 2rem", width: "100%" }}
-            spacing={1}
-            onSubmit={handleSubmit((data) => handleFormSubmit(data))}
-        >
-            <Typography
-                variant="h4"
-                sx={{
-                    fontSize: "2rem",
-                    fontWeight: "var(--font500)",
-                    textDecoration: "underline",
-                    marginBottom: "1rem",
-                }}
-            >
-                Edit Details
-            </Typography>
-            <Stack spacing={4}>
-                <Stack spacing={2} alignItems="center">
-                    <Avatar
-                        sx={{
-                            width: "6rem",
-                            height: "6rem",
-                        }}
-                        src={avatarAdmin}
-                    />
-                </Stack>
-
-                <InputTypeTextAndEmail
-                    type="text"
-                    registerWith="fullName"
-                    label="Full Name"
-                    control={control}
-                    register={register}
-                    isError={!!errors?.fullName?.message}
-                    helperText={errors?.fullName?.message}
-                />
-                <InputTypeTextAndEmail
-                    type="text"
-                    registerWith="dob"
-                    label="Date or birth"
-                    control={control}
-                    register={register}
-                    isError={!!errors?.dob?.message}
-                    helperText={errors?.dob?.message}
-                />
-                <InputTypeTextAndEmail
-                    type="email"
-                    registerWith="email"
-                    label="E-mail"
-                    control={control}
-                    register={register}
-                    isError={!!errors?.email?.message}
-                    helperText={errors?.email?.message}
-                />
-                <InputTypeTextAndEmail
-                    type="text"
-                    registerWith="phone"
-                    label="Phone No."
-                    control={control}
-                    register={register}
-                    isError={!!errors?.phone?.message}
-                    helperText={errors?.phone?.message}
-                />
-                <InputTypeTextAndEmail
-                    type="text"
-                    registerWith="goals"
-                    label="Goals"
-                    control={control}
-                    register={register}
-                    isError={!!errors?.goals?.message}
-                    helperText={errors?.goals?.message}
-                />
-
-                <AutocompleteChipsContainer
-                    control={control}
-                    label="Preferred Sports"
-                    registerWith="preferredSports"
-                    clearErrors={clearErrors}
-                />
-
-                <InputTypeRadio
-                    label="gender"
-                    registerWith="gender"
-                    control={control}
-                    isError={!!errors?.gender?.message}
-                    helperText={errors?.gender?.message}
-                >
-                    <FormControlLabel
-                        value="female"
-                        control={<Radio />}
-                        label="Female"
-                    />
-                    <FormControlLabel
-                        value="male"
-                        control={<Radio />}
-                        label="Male"
-                    />
-                </InputTypeRadio>
-
-                <InputTypeRadio
-                    label="past injury / injuries"
-                    registerWith="injuries"
-                    control={control}
-                    isError={!!errors?.injuries?.message}
-                    helperText={errors?.injuries?.message}
-                >
-                    <FormControlLabel
-                        value="yes"
-                        control={<Radio />}
-                        label="Yes"
-                    />
-                    <FormControlLabel
-                        value="no"
-                        control={<Radio />}
-                        label="No"
-                    />
-                    <FormControlLabel
-                        value="dnd"
-                        control={<Radio />}
-                        label="Don't Want To Disclose"
-                    />
-                </InputTypeRadio>
-
-                {injuries === "yes" && (
-                    <Box sx={{ marginTop: "10px !important" }}>
-                        <InputTypeTextAndEmail
-                            type="text"
-                            registerWith="injuriesDescription"
-                            label="What are your Past Injury / Injuries?"
-                            control={control}
-                            register={register}
-                            isError={!!errors?.injuriesDescription?.message}
-                            helperText={errors?.injuriesDescription?.message}
-                            isElementTextArea={true}
-                        />
-                    </Box>
-                )}
-
-                <InputTypeRadio
-                    label="past health issues"
-                    registerWith="healthIssues"
-                    control={control}
-                    isError={!!errors?.healthIssues?.message}
-                    helperText={errors?.healthIssues?.message}
-                >
-                    <FormControlLabel
-                        value="yes"
-                        control={<Radio />}
-                        label="Yes"
-                    />
-                    <FormControlLabel
-                        value="no"
-                        control={<Radio />}
-                        label="No"
-                    />
-                    <FormControlLabel
-                        value="dnd"
-                        control={<Radio />}
-                        label="Don't Want To Disclose"
-                    />
-                </InputTypeRadio>
-
-                {healthIssues === "yes" && (
-                    <Box sx={{ marginTop: "10px !important" }}>
-                        <InputTypeTextAndEmail
-                            type="text"
-                            registerWith="healthIssuesDescription"
-                            label="Briefly describe your health issues"
-                            control={control}
-                            register={register}
-                            isError={!!errors?.healthIssuesDescription?.message}
-                            helperText={
-                                errors?.healthIssuesDescription?.message
-                            }
-                            isElementTextArea={true}
-                        />
-                    </Box>
-                )}
-
-                <Box>
-                    <Button
-                        disableElevation
-                        size="large"
-                        type="submit"
-                        variant="contained"
-                        sx={{
-                            borderRadius: "12px",
-                            textTransform: "capitalize",
-                            float: "right",
-                            width: "max-content",
-                        }}
-                    >
-                        Save details
-                    </Button>
-                </Box>
-            </Stack>
-        </Stack>
-    );
-};
