@@ -7,7 +7,7 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     padding: 30px 40px;
     transition: 200ms ease all;
     @media (max-width: 465px) {
-        margin: 170px 0 50px;
+        margin: 100px 0 50px;
         padding: 30px 50px;
     }
 
@@ -104,20 +104,21 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     }
     @media (max-width: 465px) {
         h1 {
-            font-size: 18px;
+            font-size: clamp(18px, 2.5vw, 1.6rem);
         }
         form {
             padding-top: 1rem;
 
             header {
                 h2 {
-                    font-size: 16px;
+                    font-size: clamp(14px, 2.5vw, 1.5rem);
                 }
             }
             footer {
                 gap: 1rem;
                 button {
-                    width: 232px;
+                    /* width: 232px; */
+                    width: 90%;
                     padding: 0.75rem;
                 }
                 p:nth-child(2) {
