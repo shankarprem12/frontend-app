@@ -20,7 +20,7 @@ export default function BasicTabs({ children, setUserRole }: any) {
 
     const handleChange = (event: any, newValue: number) => {
         setValue(newValue);
-        setUserRole(event.target.textContent);
+        setUserRole(event.target.id);
     };
 
     return (
@@ -45,8 +45,9 @@ export default function BasicTabs({ children, setUserRole }: any) {
                     <Tab
                         label="Players"
                         sx={{ ...userTabsStyle, marginRight: "10px" }}
+                        id="player-tab"
                     />
-                    <Tab label="Coaches" sx={userTabsStyle} />
+                    <Tab label="Coaches" sx={userTabsStyle} id="coach-tab" />
                 </Tabs>
 
                 {children}
