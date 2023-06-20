@@ -11,7 +11,7 @@ export const ProfileIconsContainer = styled.div<any>`
     img {
         width: 1rem;
         cursor: pointer;
-        filter: ${({ top }) => (top ? "none" : "")};
+        filter: ${({ top }) => (top ? "initial" : "invert(100%)")};
     }
 
     img#userDp {

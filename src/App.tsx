@@ -6,6 +6,7 @@ import { ThemeProvider } from "@mui/material/styles";
 import Urls from "./utils/Urls";
 import theme from "./Style/Theme";
 import { SelectorInterface } from ".";
+import { RootMain } from "./Style/style";
 import UserRoles from "./utils/UserRoles";
 import LoggedInRoute from "./Routes/LoggedInRoute";
 import LoggedOutRoute from "./Routes/LoggedOutRoute";
@@ -21,7 +22,6 @@ import {
 import Navbar from "./Components/Navbar";
 import Loader from "./Components/Loader";
 import AdminRoute from "./Routes/AdminRoutes";
-import { RootMain } from "./Style/style";
 
 function App() {
     const url = useLocation();

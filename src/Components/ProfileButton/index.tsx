@@ -68,29 +68,41 @@ function ProfileButton({ top }: any) {
                 }
             /> */}
             <div className="dropdown-menu">
-                <button onClick={() => navigate(Paths.PROFILE)}>
+                <button
+                    onClick={() => {
+                        navigate(Paths.PROFILE);
+                        setShow(false);
+                    }}
+                >
                     View Profile
                 </button>
                 <button
-                    onClick={() =>
-                        navigate(`${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}`)
-                    }
+                    onClick={() => {
+                        navigate(`${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}`);
+                        setShow(false);
+                    }}
                 >
                     Edit Profile
                 </button>
                 {isCoach ? (
                     <button
                         id="coach-create-batch-button"
-                        onClick={() =>
+                        onClick={() => {
                             navigate(
                                 `${Paths.PROFILE}/${Paths.BATCHES}/${Paths.CREATE_BATCH}`
-                            )
-                        }
+                            );
+                            setShow(false);
+                        }}
                     >
                         Create Batch
                     </button>
                 ) : null}
-                <button onClick={() => dispatch(setShowModal(true))}>
+                <button
+                    onClick={() => {
+                        dispatch(setShowModal(true));
+                        setShow(false);
+                    }}
+                >
                     Logout
                 </button>
             </div>

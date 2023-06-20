@@ -23,9 +23,9 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
         box-shadow: none;
     }
     > div {
-        .side-bar{
+        .side-bar {
             display: none;
-            @media (max-width:465px){
+            @media (max-width: 465px) {
                 display: block;
                 position: absolute;
                 /* left:120rem; */
@@ -34,51 +34,50 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 height: 100vh;
                 background-color: white;
 
-                .container{
-                    p{
+                .container {
+                    p {
                         font-size: clamp(10px, 3.5vw, 1rem);
                     }
-                    span{
+                    span {
                         font-size: clamp(8px, 3.5vw, 1rem);
                     }
-                    img{
+                    img {
                         width: 100%;
                     }
-                    .top-section{
+                    .top-section {
                         margin: 0.75rem;
                     }
                     /* margin: 1.2rem; */
-                    .profile-section{
+                    .profile-section {
                         margin: 1rem;
                         width: 12rem;
                         background-color: whitesmoke;
                         padding: 0.5rem;
-                        border-radius:4rem;
-                        .profile-capsule{
-                            display:flex;
+                        border-radius: 4rem;
+                        .profile-capsule {
+                            display: flex;
                             /* justify-content:center; */
                             gap: 1rem;
                             align-items: center;
                         }
                     }
-                    .side-link{
+                    .side-link {
                         padding: 1rem 0rem;
-                        .link-wrapper{
+                        .link-wrapper {
                             padding: 1rem;
-                            border-bottom: 0.5px solid #D1D1D1;
-                
+                            border-bottom: 0.5px solid #d1d1d1;
                         }
                     }
                 }
             }
         }
-        
+
         > nav {
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            
+
             > div.first-child-div {
                 width: 60%;
                 display: flex;
@@ -200,7 +199,8 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                         }
                     }
                     > div > img[alt="search_icon"] {
-                        filter: ${({ top }) => (top ? "" : "")};
+                        filter: ${({ top }) =>
+                            top ? "invert(100%)" : "initial"};
                     }
                     @media (max-width: 465px) {
                         justify-content: flex-end;
@@ -236,6 +236,4 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
             }
         }
     }
-    
 `;
-

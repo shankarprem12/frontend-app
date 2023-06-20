@@ -198,12 +198,11 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                         onChange={handleOnChange}
                         inputType="number"
                         inputStyle={{
-                            border: "1px solid transparent",
-                            outline: otpError
+                            border: otpError
                                 ? "1px solid red"
                                 : "1px solid var(--color-input-border)",
                             marginBottom: "1rem",
-                            width: "md:w-[3em] w-[2em] ",
+                            width: "md:w-[3em] w-[2em]",
                             height: "3em",
                             fontSize: "1.1rem",
                             background: isSubmitting ? "transparent" : "",
@@ -212,11 +211,11 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                         containerStyle={
                             otpError ? "" : "otp-input-class-container"
                         }
-                        renderSeparator={<span>&nbsp;&nbsp;&nbsp;</span>}
+                        shouldAutoFocus={true}
                         renderInput={(props) => (
                             <input
                                 {...props}
-                                type="text"
+                                type="tel"
                                 disabled={isSubmitting}
                             />
                         )}
