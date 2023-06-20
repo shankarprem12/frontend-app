@@ -41,8 +41,9 @@ import {
 import { borderRadius } from "../index";
 import { scrollToTop } from "../../../../global";
 import BasicTabs from "../../../../Components/Admin/Tabs";
-import SearchBar from "../../../../Components/Admin/SearchBar";
+// import SearchBar from "../../../../Components/Admin/SearchBar";
 import AdminTooltip from "../../../../Components/Admin/AdminTooltip";
+import UserRoles from "../../../../utils/UserRoles";
 
 const rows = [
     {
@@ -277,6 +278,9 @@ function EnhancedTableHead(props: EnhancedTableProps) {
 function EnhancedTableToolbar(props: EnhancedTableToolbarProps) {
     const { numSelected, userRole } = props;
 
+    const userType =
+        userRole.split("-")[0] === UserRoles.PLAYER ? "players" : "coaches";
+
     return (
         <Toolbar
             sx={{
@@ -307,11 +311,12 @@ function EnhancedTableToolbar(props: EnhancedTableToolbarProps) {
                         fontSize: "1.5rem",
                         fontWeight: "var(--font700)",
                         fontFamily: "var(--fontPoppins) !important",
+                        textTransform: "capitalize",
                     }}
                     id="tableTitle"
                     component="h1"
                 >
-                    {userRole}
+                    {userType}
                 </Typography>
             )}
             {numSelected > 0 ? (
@@ -349,7 +354,7 @@ export default function EnhancedTable() {
     const [page, setPage] = useState<number>(0);
     const [rowsPerPage, setRowsPerPage] = useState<number>(5);
     const [order, setOrder] = useState<Order>("asc");
-    const [userRole, setUserRole] = useState<string>("Players");
+    const [userRole, setUserRole] = useState<string>("player-tab");
     const [selected, setSelected] = useState<readonly string[]>([]);
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");
 
@@ -425,7 +430,7 @@ export default function EnhancedTable() {
     return (
         <>
             <BasicTabs setUserRole={setUserRole}>
-                <SearchBar userRole={userRole} />
+                {/* <SearchBar userRole={userRole} /> */}
             </BasicTabs>
             <Box sx={{ width: "100%" }}>
                 <Paper
@@ -473,7 +478,11 @@ export default function EnhancedTable() {
                                                 setShowMoreOptions("")
                                             }
                                             onClick={() =>
-                                                navigate(String(row._id))
+                                                navigate(
+                                                    `${String(row._id)}?role=${
+                                                        userRole.split("-")[0]
+                                                    }`
+                                                )
                                             }
                                         >
                                             <TableCell padding="checkbox">

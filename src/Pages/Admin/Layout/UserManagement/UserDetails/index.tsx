@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useParams } from "react-router";
 import {
     Box,
@@ -25,6 +25,8 @@ import avatarCoach from "../../../../../Assets/avatarCoach.webp";
 import avatarPlayer from "../../../../../Assets/avatarPlayer.webp";
 import SideDrawer from "../../../../../Components/Admin/SideDrawer";
 import PlayerSessionTable from "../PlayerProfile/PlayerSessionTable";
+import { useSearchParams } from "react-router-dom";
+import UserRoles from "../../../../../utils/UserRoles";
 
 const defaultValues = {
     fullName: "player name",
@@ -54,6 +56,14 @@ const defaultValuesCoach = {
 
 function UserDetails() {
     const params = useParams();
+    const [searchParams] = useSearchParams();
+
+    const userType = useMemo(() => {
+        return searchParams.get("role");
+    }, [searchParams]);
+
+    const isUserTypePlayer = userType === UserRoles.PLAYER;
+
     const [open, setOpen] = useState<boolean>(false);
 
     useEffect(() => {
@@ -91,8 +101,7 @@ function UserDetails() {
                 }}
             >
                 <Box>
-                    coach name's Profile
-                    {/* player name's Profile */}
+                    {isUserTypePlayer ? "player" : "coach"} name's Profile
                     <FormHelperText sx={{ margin: "0 0 0 3px" }}>
                         This Profile details can be edited.
                     </FormHelperText>
@@ -168,8 +177,9 @@ function UserDetails() {
                             },
                         }}
                     >
-                        <Box component="span">coach name</Box>
-                        {/* <Box component="span">player name</Box> */}
+                        <Box component="span">
+                            {isUserTypePlayer ? "player" : "coach"} name
+                        </Box>
                         <Box component="span">Gender</Box>
                         <Box component="span">+91-9876543210</Box>
                         <Box
@@ -204,11 +214,14 @@ function UserDetails() {
                     sx={{ width: "calc(100% + 3rem)", marginLeft: "-1.5rem" }}
                 />
 
-                <CoachDetails />
-                {/* <PlayerDetails /> */}
+                {isUserTypePlayer ? <PlayerDetails /> : <CoachDetails />}
             </Paper>
 
-            {/* <PlayerSessionTable /> */}
+            {isUserTypePlayer ? (
+                <PlayerSessionTable />
+            ) : (
+                "***[Will add Coach Batch Table]***"
+            )}
 
             <SideDrawer open={open} setOpen={setOpen}>
                 <Stack
@@ -228,18 +241,21 @@ function UserDetails() {
                         Edit Details
                     </Typography>
 
-                    <CoachEditForm
-                        handleChangeProfile={handleChangeProfile}
-                        handleFormSubmit={handleFormSubmit}
-                        defaultValues={defaultValuesCoach}
-                        playerProfilePic={avatarCoach}
-                    />
-                    {/* <PlayerEditForm
-                        handleChangeProfile={handleChangeProfile}
-                        handleFormSubmit={handleFormSubmit}
-                        defaultValues={defaultValues}
-                        playerProfilePic={avatarPlayer}
-                    /> */}
+                    {isUserTypePlayer ? (
+                        <PlayerEditForm
+                            handleChangeProfile={handleChangeProfile}
+                            handleFormSubmit={handleFormSubmit}
+                            defaultValues={defaultValues}
+                            playerProfilePic={avatarPlayer}
+                        />
+                    ) : (
+                        <CoachEditForm
+                            handleChangeProfile={handleChangeProfile}
+                            handleFormSubmit={handleFormSubmit}
+                            defaultValues={defaultValuesCoach}
+                            playerProfilePic={avatarCoach}
+                        />
+                    )}
                 </Stack>
             </SideDrawer>
         </Box>

@@ -49,6 +49,22 @@ function CoachDetails() {
                 <KeyTypography>Pan Card</KeyTypography>
                 <ValueTypography>true</ValueTypography>
             </Box>
+            <Box>
+                <KeyTypography>Bank Name</KeyTypography>
+                <ValueTypography>Kotak Mahindra Bank Ltd.</ValueTypography>
+            </Box>
+            <Box>
+                <KeyTypography>Account No.</KeyTypography>
+                <ValueTypography>012345678912345</ValueTypography>
+            </Box>
+            <Box>
+                <KeyTypography>IFSC Code</KeyTypography>
+                <ValueTypography>KKBK0000181</ValueTypography>
+            </Box>
+            <Box>
+                <KeyTypography>UPI ID</KeyTypography>
+                <ValueTypography>hello_world@ybl</ValueTypography>
+            </Box>
         </Box>
     );
 }

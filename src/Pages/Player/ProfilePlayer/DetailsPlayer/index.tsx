@@ -244,7 +244,7 @@ function DetailsPlayer() {
                         <input
                             type="file"
                             id="update-banner"
-                            accept="image/png, image/jpeg"
+                            accept={ACCEPT_IMAGE_TYPE}
                             disabled={isLoading}
                             style={{ display: "none" }}
                             onChange={(e) =>
