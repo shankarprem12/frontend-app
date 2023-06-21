@@ -1,5 +1,5 @@
 import { Suspense, useEffect } from "react";
-import { useLocation } from "react-router";
+import { Navigate, useLocation } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { ThemeProvider } from "@mui/material/styles";
 
@@ -22,6 +22,7 @@ import {
 import Navbar from "./Components/Navbar";
 import Loader from "./Components/Loader";
 import AdminRoute from "./Routes/AdminRoutes";
+import Paths from "./utils/Paths";
 
 function App() {
     const url = useLocation();
@@ -31,7 +32,8 @@ function App() {
     const userAccessToken = selector.authSlice.userAccessToken;
     const isRefreshRefetching = selector.authSlice.isRefreshRefetching;
     const isPlayer = selector.authSlice.userType === UserRoles.PLAYER;
-    const isAdminRoute = url.pathname.split("/").includes("admin");
+    const isAdminRoute = url.pathname.split("/").includes(UserRoles.ADMIN);
+    const userType = selector.authSlice.userType;
 
     const getUserDataReqObj = {
         url: Urls.GET_PLAYER_DETAILS,
@@ -106,7 +108,8 @@ function App() {
 
     return (
         <>
-            {isAdminRoute && !userAccessToken ? (
+            {isAdminRoute &&
+            (userType !== UserRoles.COACH || userType !== UserRoles.PLAYER) ? (
                 <Suspense fallback={<Loader />}>
                     <ThemeProvider theme={theme}>
                         <AdminRoute />
@@ -116,12 +119,15 @@ function App() {
                 <>
                     {isRefreshRefetching ? (
                         <Loader />
+                    ) : userType === UserRoles.ADMIN ? (
+                        <Navigate replace to={Paths.ADMIN} />
                     ) : (
                         <>
                             <Navbar />
                             <RootMain>
                                 <Suspense fallback={<Loader />}>
-                                    {userAccessToken ? (
+                                    {userAccessToken &&
+                                    userType !== UserRoles.ADMIN ? (
                                         <LoggedInRoute />
                                     ) : (
                                         <LoggedOutRoute />

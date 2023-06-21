@@ -8,8 +8,10 @@ import Typography from "@mui/material/Typography";
 
 import Loader from "../Loader";
 import Urls from "../../utils/Urls";
+import Paths from "../../utils/Paths";
 import { SelectorInterface } from "../..";
 import close from "../../Assets/close.svg";
+import UserRoles from "../../utils/UserRoles";
 import { openSnackbarFunction } from "../../global";
 import { CloseImage, LogoutButton, customStyle } from "./style";
 
@@ -24,6 +26,7 @@ export default function LogoutModal() {
     const selector = useSelector((store: SelectorInterface) => store);
     const showModal = selector.modalSlice.showModal;
     const isRefreshRefetching = selector.authSlice.isRefreshRefetching;
+    const isUserAdmin = selector.authSlice.userType === UserRoles.ADMIN;
 
     const [userLogOut] = useUserLogOutMutation();
     const userAccessToken = selector.authSlice.userAccessToken;
@@ -33,7 +36,9 @@ export default function LogoutModal() {
     const handleLogout = async () => {
         setLoading(true);
         const reqObject = {
-            url: Urls.USER_LOGOUT,
+            url: isUserAdmin
+                ? `${Urls.ADMIN_URL}/${Urls.USER_LOGOUT}`
+                : Urls.USER_LOGOUT,
             headers: {
                 Authorization: `Bearer ${userAccessToken}`,
             },
@@ -52,7 +57,11 @@ export default function LogoutModal() {
             dispatch(logoutAction(""));
             dispatch(setShowModal(false));
             dispatch(emptyUserData(""));
-            navigate("/");
+            if (isUserAdmin) {
+                navigate(Paths.ADMIN);
+            } else {
+                navigate("/");
+            }
         } catch (error: any) {
             console.log(error);
             if (error.data.message === "INVALID_ACCESS_TOKEN") {
@@ -89,7 +98,9 @@ export default function LogoutModal() {
                         component="h2"
                         sx={{
                             mb: "1.5rem",
-                            fontFamily: "var(--font-poppins)",
+                            fontFamily: isUserAdmin
+                                ? "var(--admin-font) !important"
+                                : "var(--font-poppins)",
                             fontSize: "1.2rem",
                         }}
                     >
@@ -105,7 +116,15 @@ export default function LogoutModal() {
                         {loading || isRefreshRefetching ? (
                             <Loader color="inherit" minHeight="20px" />
                         ) : (
-                            "Continue"
+                            <Typography
+                                sx={{
+                                    fontFamily: isUserAdmin
+                                        ? "var(--admin-font) !important"
+                                        : "var(--font-poppins)",
+                                }}
+                            >
+                                Continue
+                            </Typography>
                         )}
                     </LogoutButton>
                 </Box>

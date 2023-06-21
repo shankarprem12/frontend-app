@@ -1,8 +1,19 @@
 import { useForm } from "react-hook-form";
+import { useDispatch } from "react-redux";
 import { Box, Stack, Paper, Button, Typography } from "@mui/material";
 
+import {
+    openSnackbarFunction,
+    setUserAuthDetailsInLocalStorage,
+} from "../../../global";
+import {
+    storeUserType,
+    storeUserAccessToken,
+} from "../../../Redux/Slices/AuthSlice";
+import Urls from "../../../utils/Urls";
 import { borderRadius } from "../Layout/index";
 import { AdminLoginInterface } from "./AdminLoginPage";
+import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
 import { StyledForm, loginDiv, loginSectionStyle, paperStyle } from "./style";
 import InputTypeTextAndEmail from "../../../Components/Admin/InputTypeTextAndEmail";
 
@@ -23,8 +34,37 @@ function AdminLoginPage() {
         formState: { errors },
     } = useForm<AdminLoginInterface>({ defaultValues });
 
-    const handleFormSubmit = (data: AdminLoginInterface) => {
-        console.log(data);
+    const dispatch = useDispatch();
+    const [userSignUpAndLogin, { isLoading }] = useUserSignUpAndLoginMutation();
+
+    const handleFormSubmit = async (data: AdminLoginInterface) => {
+        const reqObject = {
+            url: `${Urls.ADMIN_URL}/${Urls.AUTH}`,
+            body: data,
+        };
+        try {
+            const response: any = await userSignUpAndLogin(reqObject).unwrap();
+            if (response.success) {
+                dispatch(storeUserAccessToken(response.data.accessToken));
+                dispatch(storeUserType(response.data.role));
+                setUserAuthDetailsInLocalStorage(
+                    "userRefreshToken",
+                    response.data.refreshToken
+                );
+                setUserAuthDetailsInLocalStorage(
+                    "userid",
+                    response.data.userid
+                );
+                openSnackbarFunction(dispatch, "Login successful", "success");
+            }
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(
+                dispatch,
+                String(error.data.message).concat(", Please try logging in"),
+                "error"
+            );
+        }
     };
 
     return (
@@ -75,6 +115,7 @@ function AdminLoginPage() {
                             size="large"
                             type="submit"
                             variant="contained"
+                            disabled={isLoading}
                             sx={{
                                 mt: 3,
                                 borderRadius,
@@ -84,7 +125,7 @@ function AdminLoginPage() {
                                 textTransform: "capitalize",
                             }}
                         >
-                            Continue
+                            {isLoading ? "Logging in..." : "Continue"}
                         </Button>
                     </StyledForm>
                 </Box>

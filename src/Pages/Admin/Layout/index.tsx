@@ -42,9 +42,11 @@ import Paths from "../../../utils/Paths";
 import Loader from "../../../Components/Loader";
 import mainLogo from "../../../Assets/mainLogo.webp";
 import avatarAdmin from "../../../Assets/avatarAdmin.webp";
+import UserRoles from "../../../utils/UserRoles";
+import { useDispatch } from "react-redux";
+import { setShowModal } from "../../../Redux/Slices/ModalSlice";
 
 const drawerWidth = 240;
-const adminText = "admin";
 export const borderRadius = "12px";
 export const boxShadow =
     "rgba(0, 0, 0, 0.07) 0px 5px 22px, rgba(0, 0, 0, 0.03) 0px 0px 0px 0.5px";
@@ -136,6 +138,7 @@ const Drawer = styled(MuiDrawer, {
 function Layout(props: any) {
     const theme = useTheme();
     const url = useLocation();
+    const dispatch = useDispatch();
     const navigate = useNavigate();
     const [open, setOpen] = useState<boolean>(true);
     const [activeSidenavLink, setActiveSidenavLink] = useState<string>("");
@@ -261,7 +264,10 @@ function Layout(props: any) {
                     </Box>
                     <Divider />
                     <MenuItem
-                        onClick={handleClose}
+                        onClick={() => {
+                            dispatch(setShowModal(true));
+                            handleClose();
+                        }}
                         sx={{
                             fontFamily: "Roboto, sans-serif !important",
                             padding: "5px 5px 5px 10px",
@@ -409,11 +415,13 @@ function Layout(props: any) {
                                 sx={{
                                     borderRadius: "30px",
                                     padding:
-                                        item !== adminText ? "3px 10px" : "",
+                                        item !== UserRoles.ADMIN
+                                            ? "3px 10px"
+                                            : "",
                                 }}
                             >
                                 <Link to={routeTo}>
-                                    {item === adminText ? (
+                                    {item === UserRoles.ADMIN ? (
                                         <Chip
                                             icon={
                                                 <HomeIcon

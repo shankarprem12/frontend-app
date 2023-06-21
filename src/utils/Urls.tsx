@@ -21,6 +21,8 @@ enum Urls {
 
     SPORTS = "sports",
     GET_COACHES = "get-coaches",
+
+    ADMIN_URL = "admin",
 }
 
 export default Urls;
