@@ -4,6 +4,7 @@ import { useRoutes } from "react-router-dom";
 
 import Paths from "../utils/Paths";
 import { SelectorInterface } from "..";
+import UserRoles from "../utils/UserRoles";
 import { AdminRootDiv } from "../Style/style";
 
 const PageNotFound = lazy(() => import("../Pages/Error"));
@@ -20,6 +21,8 @@ const UserManagement = lazy(
 function AdminRoute() {
     const selector = useSelector((store: SelectorInterface) => store);
     const isUserOn404Page = selector.getUserDetailsSlice.isUserOn404Page;
+    const userAccessToken = selector.authSlice.userAccessToken;
+    const isUserAdmin = selector.authSlice.userType === UserRoles.ADMIN;
 
     useEffect(() => {
         if (isUserOn404Page) document.title = "404 | Page not found";
@@ -28,7 +31,11 @@ function AdminRoute() {
 
     return (
         <AdminRootDiv>
-            {true ? <AdminLoggedInRoutes /> : <AdminLoggedOutRoutes />}
+            {userAccessToken && isUserAdmin ? (
+                <AdminLoggedInRoutes />
+            ) : (
+                <AdminLoggedOutRoutes />
+            )}
         </AdminRootDiv>
     );
 }
