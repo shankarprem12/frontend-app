@@ -1,24 +1,17 @@
 export interface HeadCell {
-    disablePadding: boolean;
     id: any;
     label: string;
+    disablePadding: boolean;
     align: "left" | "center" | "right" | "inherit" | "justify" | undefined;
 }
 
 export interface EnhancedTableProps {
-    numSelected: number;
-    onRequestSort: (
-        event: React.MouseEvent<unknown>,
-        property: keyof Data
-    ) => void;
-    onSelectAllClick: (event: React.ChangeEvent<HTMLInputElement>) => void;
-    order: Order;
     rowCount: number;
+    numSelected: number;
+    onSelectAllClick: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export interface EnhancedTableToolbarProps {
-    numSelected: number;
     userRole: string;
+    numSelected: number;
 }
-
-export type Order = "asc" | "desc";

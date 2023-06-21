@@ -7,6 +7,7 @@ export const api = createApi({
     tagTypes: ["getUserDataModule", "getPlayerSession", "getBatch"],
 
     endpoints: (builder) => ({
+        // USED FOR USERS AND ADMIN
         userSignUpAndLogin: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -16,6 +17,7 @@ export const api = createApi({
             }),
         }),
 
+        // USED FOR USERS AND ADMIN
         userLogOut: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -171,6 +173,15 @@ export const api = createApi({
             }),
             invalidatesTags: ["getUserDataModule"],
         }),
+
+        // USED FOR ADMIN
+        getAllUsers: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
     }),
 });
 
@@ -194,4 +205,5 @@ export const {
     useGetSubscribedPlayersQuery,
     useGetCoachByCoachIdQuery,
     useSendOrderResponseMutation,
+    useGetAllUsersQuery,
 } = api;

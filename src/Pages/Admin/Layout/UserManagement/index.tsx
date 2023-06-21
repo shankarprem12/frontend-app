@@ -1,11 +1,13 @@
 import { ChangeEvent, MouseEvent, useEffect, useMemo, useState } from "react";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 
 import { makeStyles } from "@material-ui/core";
 import InfoIcon from "@mui/icons-material/Info";
-import EditIcon from "@mui/icons-material/Edit";
 import IosShareIcon from "@mui/icons-material/IosShare";
 import PersonOffIcon from "@mui/icons-material/PersonOff";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import {
     Box,
     alpha,
@@ -22,122 +24,29 @@ import {
     TableBody,
     Typography,
     IconButton,
-    TableSortLabel,
     TableContainer,
-    TablePagination,
 } from "@mui/material";
-import {
-    Order,
-    HeadCell,
-    EnhancedTableProps,
-    EnhancedTableToolbarProps,
-} from "./UserManagement";
 import {
     iconButtonStyle,
     TableCellBoxStyle,
     optionTableCellStyle,
 } from "./style";
+import {
+    HeadCell,
+    EnhancedTableProps,
+    EnhancedTableToolbarProps,
+} from "./UserManagement";
 
 import { borderRadius } from "../index";
+import Urls from "../../../../utils/Urls";
+import { SelectorInterface } from "../../../..";
 import { scrollToTop } from "../../../../global";
-import BasicTabs from "../../../../Components/Admin/Tabs";
-// import SearchBar from "../../../../Components/Admin/SearchBar";
-import AdminTooltip from "../../../../Components/Admin/AdminTooltip";
+import Loader from "../../../../Components/Loader";
 import UserRoles from "../../../../utils/UserRoles";
+import BasicTabs from "../../../../Components/Admin/Tabs";
+import { useGetAllUsersQuery } from "../../../../Redux/Api/api";
+import AdminTooltip from "../../../../Components/Admin/AdminTooltip";
 
-const rows = [
-    {
-        name: "Cupcake",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 1,
-    },
-    {
-        name: "Donut",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 2,
-    },
-    {
-        name: "Eclair",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 3,
-    },
-    {
-        name: "Frozen yoghurt",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 4,
-    },
-    {
-        name: "Gingerbread",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 5,
-    },
-    {
-        name: "Honeycomb",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 6,
-    },
-    {
-        name: "Ice cream sandwich",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 7,
-    },
-    {
-        name: "Jelly Bean",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 8,
-    },
-    {
-        name: "KitKat",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 9,
-    },
-    {
-        name: "Lollipop",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 10,
-    },
-    {
-        name: "Marshmallow",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 11,
-    },
-    {
-        name: "Nougat",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 12,
-    },
-    {
-        name: "Oreo",
-        email: "abc@abc.com",
-        contact: 9876543210,
-        gender: "male",
-        _id: 13,
-    },
-];
 const headCells: readonly HeadCell[] = [
     {
         id: "name",
@@ -170,7 +79,8 @@ const headCells: readonly HeadCell[] = [
         align: "center",
     },
 ];
-const orderByName = "name";
+
+const recordsPerPage = 10;
 
 const useStyles = makeStyles({
     cell: {
@@ -178,49 +88,8 @@ const useStyles = makeStyles({
     },
 });
 
-function descendingComparator(a: any, b: any) {
-    if (b[orderByName] < a[orderByName]) {
-        return -1;
-    }
-    if (b[orderByName] > a[orderByName]) {
-        return 1;
-    }
-    return 0;
-}
-
-function getComparator<Key extends keyof any>(
-    order: Order
-): (
-    a: { [key in Key]: number | string },
-    b: { [key in Key]: number | string }
-) => number {
-    return order === "desc"
-        ? (a, b) => descendingComparator(a, b)
-        : (a, b) => -descendingComparator(a, b);
-}
-
-function stableSort<T>(
-    array: readonly T[],
-    comparator: (a: T, b: T) => number
-) {
-    const stabilizedThis = array.map((el, index) => [el, index] as [T, number]);
-    stabilizedThis.sort((a, b) => {
-        const order = comparator(a[0], b[0]);
-        if (order !== 0) {
-            return order;
-        }
-        return a[1] - b[1];
-    });
-    return stabilizedThis.map((el) => el[0]);
-}
-
 function EnhancedTableHead(props: EnhancedTableProps) {
-    const { onSelectAllClick, order, numSelected, rowCount, onRequestSort } =
-        props;
-    const createSortHandler =
-        (property: any) => (event: MouseEvent<unknown>) => {
-            onRequestSort(event, property);
-        };
+    const { onSelectAllClick, numSelected, rowCount } = props;
 
     return (
         <TableHead>
@@ -243,31 +112,16 @@ function EnhancedTableHead(props: EnhancedTableProps) {
                         key={headCell.id}
                         align={headCell.align}
                         padding={headCell.disablePadding ? "none" : "normal"}
-                        sortDirection={order}
                         sx={{ paddingLeft: "1rem" }}
                     >
-                        {headCell.id === orderByName ? (
-                            <TableSortLabel
-                                active={true}
-                                direction={order}
-                                onClick={createSortHandler(headCell.id)}
-                            >
-                                <Typography
-                                    style={{ fontWeight: "var(--font500)" }}
-                                >
-                                    {headCell.label}
-                                </Typography>
-                            </TableSortLabel>
-                        ) : (
-                            <Typography
-                                style={{
-                                    fontWeight: "var(--font500)",
-                                    textTransform: "capitalize",
-                                }}
-                            >
-                                {headCell.label}
-                            </Typography>
-                        )}
+                        <Typography
+                            style={{
+                                fontWeight: "var(--font500)",
+                                textTransform: "capitalize",
+                            }}
+                        >
+                            {headCell.label}
+                        </Typography>
                     </TableCell>
                 ))}
             </TableRow>
@@ -275,9 +129,10 @@ function EnhancedTableHead(props: EnhancedTableProps) {
     );
 }
 
-function EnhancedTableToolbar(props: EnhancedTableToolbarProps) {
-    const { numSelected, userRole } = props;
-
+function EnhancedTableToolbar({
+    userRole,
+    numSelected,
+}: EnhancedTableToolbarProps) {
     const userType =
         userRole.split("-")[0] === UserRoles.PLAYER ? "players" : "coaches";
 
@@ -351,25 +206,35 @@ export default function EnhancedTable() {
     const navigate = useNavigate();
     const classes = useStyles();
 
-    const [page, setPage] = useState<number>(0);
-    const [rowsPerPage, setRowsPerPage] = useState<number>(5);
-    const [order, setOrder] = useState<Order>("asc");
+    const selector = useSelector((store: SelectorInterface) => store);
+    const [page, setPage] = useState<number>(1);
     const [userRole, setUserRole] = useState<string>("player-tab");
     const [selected, setSelected] = useState<readonly string[]>([]);
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");
+
+    const reqObj = {
+        url: `${Urls.ADMIN_URL}/users?role=${
+            userRole.split("-")[0]
+        }&page=${page}&recordsPerPage=${recordsPerPage}`,
+        headers: {
+            Authorization: `Bearer ${selector.authSlice.userAccessToken}`,
+        },
+    };
+    const { data, isLoading, isFetching, isError } =
+        useGetAllUsersQuery(reqObj);
 
     useEffect(() => {
         scrollToTop();
     }, []);
 
-    const handleRequestSort = () => {
-        const isAsc = order === "asc";
-        setOrder(isAsc ? "desc" : "asc");
-    };
+    const visibleRows = useMemo(
+        () => data?.data?.players || data?.data.coaches,
+        [data?.data]
+    );
 
     const handleSelectAllClick = (event: ChangeEvent<HTMLInputElement>) => {
         if (event.target.checked) {
-            const newSelected = rows.map((n) => n.name);
+            const newSelected = visibleRows?.map((n: any) => n.fullName);
             setSelected(newSelected);
             return;
         }
@@ -397,30 +262,7 @@ export default function EnhancedTable() {
         setSelected(newSelected);
     };
 
-    const handleChangePage = (event: unknown, newPage: number) => {
-        setPage(newPage);
-    };
-
-    const handleChangeRowsPerPage = (event: ChangeEvent<HTMLInputElement>) => {
-        setRowsPerPage(parseInt(event.target.value, 10));
-        setPage(0);
-    };
-
     const isSelected = (name: string) => selected.indexOf(name) !== -1;
-
-    const visibleRows = useMemo(
-        () =>
-            stableSort(rows, getComparator(order)).slice(
-                page * rowsPerPage,
-                page * rowsPerPage + rowsPerPage
-            ),
-        [order, page, rowsPerPage]
-    );
-
-    const handleEditUser = (e: MouseEvent<HTMLButtonElement>) => {
-        e.stopPropagation();
-        console.log("edit user");
-    };
 
     const handleDisableUser = (e: MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
@@ -429,9 +271,7 @@ export default function EnhancedTable() {
 
     return (
         <>
-            <BasicTabs setUserRole={setUserRole}>
-                {/* <SearchBar userRole={userRole} /> */}
-            </BasicTabs>
+            <BasicTabs setUserRole={setUserRole} />
             <Box sx={{ width: "100%" }}>
                 <Paper
                     sx={{
@@ -445,168 +285,243 @@ export default function EnhancedTable() {
                         userRole={userRole}
                         numSelected={selected.length}
                     />
-                    <TableContainer>
-                        <Table
-                            sx={{ minWidth: 750 }}
-                            aria-labelledby="tableTitle"
-                        >
-                            <EnhancedTableHead
-                                numSelected={selected.length}
-                                order={order}
-                                onSelectAllClick={handleSelectAllClick}
-                                onRequestSort={handleRequestSort}
-                                rowCount={rows.length}
-                            />
-                            <TableBody>
-                                {visibleRows.map((row: any, index) => {
-                                    const isItemSelected = isSelected(row.name);
-                                    const labelId = `enhanced-table-checkbox-${index}`;
+                    <TableContainer
+                        sx={{
+                            position: "relative",
+                            minHeight: 250,
+                            overflow: "hidden",
+                        }}
+                    >
+                        {isLoading || isFetching ? (
+                            <Box
+                                sx={{
+                                    position: "absolute",
+                                    top: 0,
+                                    left: "50%",
+                                    transform: "translate(-50%, 0)",
+                                }}
+                            >
+                                <Loader minHeight="50vh" />
+                            </Box>
+                        ) : isError ? (
+                            <Typography
+                                sx={{ fontSize: "1.2rem", margin: "1.5rem" }}
+                            >
+                                Something went wrong !
+                            </Typography>
+                        ) : (
+                            <Table
+                                sx={{ minWidth: 750 }}
+                                aria-labelledby="tableTitle"
+                            >
+                                <EnhancedTableHead
+                                    numSelected={selected.length}
+                                    onSelectAllClick={handleSelectAllClick}
+                                    rowCount={visibleRows?.length}
+                                />
+                                <TableBody>
+                                    {visibleRows?.map(
+                                        (row: any, index: number) => {
+                                            const isItemSelected = isSelected(
+                                                row.fullName
+                                            );
+                                            const labelId = `enhanced-table-checkbox-${index}`;
 
-                                    return (
-                                        <TableRow
-                                            hover
-                                            role="checkbox"
-                                            aria-checked={isItemSelected}
-                                            tabIndex={-1}
-                                            key={row.name}
-                                            selected={isItemSelected}
-                                            sx={{ cursor: "pointer" }}
-                                            onMouseEnter={() =>
-                                                setShowMoreOptions(row._id)
-                                            }
-                                            onMouseLeave={() =>
-                                                setShowMoreOptions("")
-                                            }
-                                            onClick={() =>
-                                                navigate(
-                                                    `${String(row._id)}?role=${
-                                                        userRole.split("-")[0]
-                                                    }`
-                                                )
-                                            }
-                                        >
-                                            <TableCell padding="checkbox">
-                                                <Checkbox
-                                                    color="primary"
-                                                    checked={isItemSelected}
-                                                    inputProps={{
-                                                        "aria-labelledby":
-                                                            labelId,
-                                                    }}
-                                                    onClick={(event) =>
-                                                        handleCheckboxClick(
-                                                            event,
-                                                            row.name
+                                            return (
+                                                <TableRow
+                                                    hover
+                                                    role="checkbox"
+                                                    aria-checked={
+                                                        isItemSelected
+                                                    }
+                                                    tabIndex={-1}
+                                                    key={row._id}
+                                                    selected={isItemSelected}
+                                                    sx={{ cursor: "pointer" }}
+                                                    onMouseEnter={() =>
+                                                        setShowMoreOptions(
+                                                            row._id
                                                         )
                                                     }
-                                                />
-                                            </TableCell>
-                                            <TableCell
-                                                component="th"
-                                                id={labelId}
-                                                scope="row"
-                                                padding="none"
-                                                align="left"
-                                                sx={{ paddingLeft: "1rem" }}
-                                            >
-                                                <Box
-                                                    sx={{
-                                                        display: "flex",
-                                                        alignItems: "center",
-                                                        gap: "10px",
-                                                    }}
+                                                    onMouseLeave={() =>
+                                                        setShowMoreOptions("")
+                                                    }
+                                                    onClick={() =>
+                                                        navigate(
+                                                            `${String(
+                                                                row._id
+                                                            )}?role=${
+                                                                userRole.split(
+                                                                    "-"
+                                                                )[0]
+                                                            }`
+                                                        )
+                                                    }
                                                 >
-                                                    <Avatar
-                                                        alt={row.name}
-                                                        src="/static/images/avatar/2.jpg"
+                                                    <TableCell padding="checkbox">
+                                                        <Checkbox
+                                                            color="primary"
+                                                            checked={
+                                                                isItemSelected
+                                                            }
+                                                            inputProps={{
+                                                                "aria-labelledby":
+                                                                    labelId,
+                                                            }}
+                                                            onClick={(event) =>
+                                                                handleCheckboxClick(
+                                                                    event,
+                                                                    row.fullName
+                                                                )
+                                                            }
+                                                        />
+                                                    </TableCell>
+                                                    <TableCell
+                                                        component="th"
+                                                        id={labelId}
+                                                        scope="row"
+                                                        padding="none"
+                                                        align="left"
                                                         sx={{
-                                                            width: "1.8rem",
-                                                            height: "1.8rem",
+                                                            paddingLeft: "1rem",
+                                                            width: "25%",
                                                         }}
-                                                    />
-                                                    {row.name}
-                                                </Box>
-                                            </TableCell>
-                                            <TableCell
-                                                align="left"
-                                                className={classes.cell}
-                                            >
-                                                {row.email}
-                                            </TableCell>
-                                            <TableCell
-                                                align="center"
-                                                className={classes.cell}
-                                            >
-                                                {row.contact}
-                                            </TableCell>
-                                            <TableCell
-                                                align="center"
-                                                className={classes.cell}
-                                                sx={{
-                                                    textTransform: "capitalize",
-                                                }}
-                                            >
-                                                {row.gender}
-                                            </TableCell>
-                                            <TableCell
-                                                align="center"
-                                                className={classes.cell}
-                                                sx={optionTableCellStyle}
-                                            >
-                                                <Box
-                                                    sx={{
-                                                        ...TableCellBoxStyle,
-                                                        visibility:
-                                                            showMoreOptions ===
-                                                            row._id
-                                                                ? "visible"
-                                                                : "hidden",
-                                                    }}
-                                                >
-                                                    <AdminTooltip title="View Details">
-                                                        <IconButton
-                                                            sx={iconButtonStyle}
+                                                    >
+                                                        <Box
+                                                            sx={{
+                                                                display: "flex",
+                                                                alignItems:
+                                                                    "center",
+                                                                gap: "10px",
+                                                                textTransform:
+                                                                    "capitalize",
+                                                            }}
                                                         >
-                                                            <InfoIcon />
-                                                        </IconButton>
-                                                    </AdminTooltip>
-                                                    <AdminTooltip title="Disable">
-                                                        <IconButton
-                                                            onClick={
-                                                                handleDisableUser
-                                                            }
-                                                            sx={iconButtonStyle}
+                                                            <Avatar
+                                                                alt={
+                                                                    row.fullName
+                                                                }
+                                                                src={
+                                                                    row.profileImage ||
+                                                                    row.fullName.charAt(
+                                                                        0
+                                                                    )
+                                                                }
+                                                                sx={{
+                                                                    width: "1.8rem",
+                                                                    height: "1.8rem",
+                                                                }}
+                                                            />
+                                                            {row.fullName}
+                                                        </Box>
+                                                    </TableCell>
+                                                    <TableCell
+                                                        align="left"
+                                                        className={classes.cell}
+                                                    >
+                                                        {row.email}
+                                                    </TableCell>
+                                                    <TableCell
+                                                        align="center"
+                                                        className={classes.cell}
+                                                    >
+                                                        {row.contact}
+                                                        +91-9999999999
+                                                    </TableCell>
+                                                    <TableCell
+                                                        align="center"
+                                                        className={classes.cell}
+                                                        sx={{
+                                                            textTransform:
+                                                                "capitalize",
+                                                        }}
+                                                    >
+                                                        {row.gender}Male
+                                                    </TableCell>
+                                                    <TableCell
+                                                        align="center"
+                                                        className={classes.cell}
+                                                        sx={{
+                                                            ...optionTableCellStyle,
+                                                            width: "10%",
+                                                        }}
+                                                    >
+                                                        <Box
+                                                            sx={{
+                                                                ...TableCellBoxStyle,
+                                                                visibility:
+                                                                    showMoreOptions ===
+                                                                    row._id
+                                                                        ? "visible"
+                                                                        : "hidden",
+                                                            }}
                                                         >
-                                                            <PersonOffIcon />
-                                                        </IconButton>
-                                                    </AdminTooltip>
-                                                    <AdminTooltip title="Edit">
-                                                        <IconButton
-                                                            onClick={
-                                                                handleEditUser
-                                                            }
-                                                            sx={iconButtonStyle}
-                                                        >
-                                                            <EditIcon />
-                                                        </IconButton>
-                                                    </AdminTooltip>
-                                                </Box>
-                                            </TableCell>
-                                        </TableRow>
-                                    );
-                                })}
-                            </TableBody>
-                        </Table>
+                                                            <AdminTooltip title="View Details">
+                                                                <IconButton
+                                                                    sx={
+                                                                        iconButtonStyle
+                                                                    }
+                                                                >
+                                                                    <InfoIcon />
+                                                                </IconButton>
+                                                            </AdminTooltip>
+                                                            <AdminTooltip title="Disable">
+                                                                <IconButton
+                                                                    onClick={
+                                                                        handleDisableUser
+                                                                    }
+                                                                    sx={
+                                                                        iconButtonStyle
+                                                                    }
+                                                                >
+                                                                    <PersonOffIcon />
+                                                                </IconButton>
+                                                            </AdminTooltip>
+                                                        </Box>
+                                                    </TableCell>
+                                                </TableRow>
+                                            );
+                                        }
+                                    )}
+                                </TableBody>
+                            </Table>
+                        )}
                     </TableContainer>
-                    <TablePagination
-                        rowsPerPageOptions={[5, 10, 25]}
-                        component="div"
-                        count={rows.length}
-                        rowsPerPage={rowsPerPage}
-                        page={page}
-                        onPageChange={handleChangePage}
-                        onRowsPerPageChange={handleChangeRowsPerPage}
-                    />
+                    {!isLoading && (
+                        <Box
+                            sx={{
+                                padding: "10px",
+                                display: "flex",
+                                justifyContent: "flex-end",
+                                alignItems: "center",
+                            }}
+                        >
+                            <Typography
+                                sx={{
+                                    fontSize: "0.85rem",
+                                    marginRight: "1rem",
+                                }}
+                            >
+                                {page} of {data?.data.totalPages} pages
+                            </Typography>
+                            <IconButton
+                                disabled={page === 1}
+                                onClick={() =>
+                                    setPage((prev: number) => prev - 1)
+                                }
+                            >
+                                <ChevronLeftIcon />
+                            </IconButton>
+                            <IconButton
+                                disabled={page === data?.data.totalPages}
+                                onClick={() =>
+                                    setPage((prev: number) => prev + 1)
+                                }
+                            >
+                                <ChevronRightIcon />
+                            </IconButton>
+                        </Box>
+                    )}
                 </Paper>
             </Box>
         </>

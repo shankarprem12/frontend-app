@@ -5,7 +5,8 @@ export const iconButtonStyle = {
 export const TableCellBoxStyle = {
     display: "flex",
     alignItems: "center",
-    justifyContent: "space-between",
+    justifyContent: "center",
+    gap: "1rem",
 };
 
 export const optionTableCellStyle = {
