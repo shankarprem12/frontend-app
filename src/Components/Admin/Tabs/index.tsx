@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Box, Tabs, Tab } from "@mui/material";
 
 import { TabsContainerDiv } from "./style";
@@ -15,12 +16,17 @@ export const userTabsStyle = {
     },
 };
 
-export default function BasicTabs({ children, setUserRole }: any) {
-    const [value, setValue] = useState<number>(0);
+export default function BasicTabs({ userRole }: any) {
+    const initialValue = userRole === "player" ? 0 : 1;
+
+    const [value, setValue] = useState<number>(initialValue);
+    const [searchParams, setSearchParams] = useSearchParams();
 
     const handleChange = (event: any, newValue: number) => {
+        const role = event.target.id.split("-")[0];
         setValue(newValue);
-        setUserRole(event.target.id);
+        searchParams.set("role", role);
+        setSearchParams(searchParams);
     };
 
     return (
@@ -49,8 +55,6 @@ export default function BasicTabs({ children, setUserRole }: any) {
                     />
                     <Tab label="Coaches" sx={userTabsStyle} id="coach-tab" />
                 </Tabs>
-
-                {children}
             </Box>
         </TabsContainerDiv>
     );

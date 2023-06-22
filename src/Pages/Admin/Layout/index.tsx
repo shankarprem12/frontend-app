@@ -425,7 +425,7 @@ function Layout(props: any) {
                                             padding: "3px 10px",
                                         }}
                                     >
-                                        {item}
+                                        {title.map((item) => item.concat(" "))}
                                     </Typography>
                                 ) : (
                                     <ButtonBase

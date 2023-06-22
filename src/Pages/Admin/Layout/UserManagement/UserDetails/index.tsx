@@ -1,5 +1,8 @@
 import { useEffect, useState, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useParams } from "react-router";
+import { useSelector } from "react-redux";
+
 import {
     Box,
     Chip,
@@ -16,17 +19,21 @@ import EditIcon from "@mui/icons-material/Edit";
 
 import { borderRadius } from "../../";
 import { boxShadow } from "../../index";
+import Urls from "../../../../../utils/Urls";
+import { SelectorInterface } from "../../../../..";
 import { scrollToTop } from "../../../../../global";
+import UserRoles from "../../../../../utils/UserRoles";
+// import { useGetAllUsersQuery } from "../../../../../Redux/Api/api";
+
 import CoachDetails from "../CoachProfile/CoachDetails";
-import PlayerDetails from "../PlayerProfile/PlayerDetails";
 import CoachEditForm from "../CoachProfile/CoachEditForm";
+import PlayerDetails from "../PlayerProfile/PlayerDetails";
 import PlayerEditForm from "../PlayerProfile/PlayerEditForm";
+import PlayerSessionTable from "../PlayerProfile/PlayerSessionTable";
+
 import avatarCoach from "../../../../../Assets/avatarCoach.webp";
 import avatarPlayer from "../../../../../Assets/avatarPlayer.webp";
 import SideDrawer from "../../../../../Components/Admin/SideDrawer";
-import PlayerSessionTable from "../PlayerProfile/PlayerSessionTable";
-import { useSearchParams } from "react-router-dom";
-import UserRoles from "../../../../../utils/UserRoles";
 
 const defaultValues = {
     fullName: "player name",
@@ -57,14 +64,22 @@ const defaultValuesCoach = {
 function UserDetails() {
     const params = useParams();
     const [searchParams] = useSearchParams();
+    const selector = useSelector((store: SelectorInterface) => store);
+    const [open, setOpen] = useState<boolean>(false);
 
-    const userType = useMemo(() => {
+    const userRole = useMemo(() => {
         return searchParams.get("role");
     }, [searchParams]);
 
-    const isUserTypePlayer = userType === UserRoles.PLAYER;
+    const reqObj = {
+        url: `${Urls.ADMIN_URL}/${Urls.ADMIN_USERS}/${params.id}/profile`,
+        headers: {
+            Authorization: `Bearer ${selector.authSlice.userAccessToken}`,
+        },
+    };
+    // const { data, isLoading } = useGetAllUsersQuery(reqObj);
 
-    const [open, setOpen] = useState<boolean>(false);
+    const isUserTypePlayer = userRole === UserRoles.PLAYER;
 
     useEffect(() => {
         scrollToTop();
@@ -149,7 +164,6 @@ function UserDetails() {
                             height: "5rem",
                         }}
                         src={avatarCoach}
-                        // src={avatarPlayer}
                     />
                     <Typography
                         variant="h2"
