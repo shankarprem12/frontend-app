@@ -285,7 +285,9 @@ function Layout(props: any) {
                 </Menu>
             </AppBar>
             <Drawer variant="permanent" open={open}>
-                <DrawerHeader sx={{ gap: "10px" }}>
+                <DrawerHeader
+                    sx={{ gap: "10px", justifyContent: "space-between" }}
+                >
                     <Avatar alt="SportZentric logo" src={mainLogo} />
                     <IconButton onClick={() => setOpen(false)}>
                         {theme.direction === "rtl" ? (
@@ -408,46 +410,70 @@ function Layout(props: any) {
                             .slice(0, index + 1)
                             .join("/")}`;
 
+                        const isLastItem =
+                            breadCrumbsArray[breadCrumbsArray.length - 1] ===
+                            item;
+
                         return (
-                            <ButtonBase
-                                key={index}
-                                color="inherit"
-                                sx={{
-                                    borderRadius: "30px",
-                                    padding:
-                                        item !== UserRoles.ADMIN
-                                            ? "3px 10px"
-                                            : "",
-                                }}
-                            >
-                                <Link to={routeTo}>
-                                    {item === UserRoles.ADMIN ? (
-                                        <Chip
-                                            icon={
-                                                <HomeIcon
-                                                    sx={{ width: "1.2rem" }}
+                            <div key={item}>
+                                {isLastItem && breadCrumbsArray.length > 1 ? (
+                                    <Typography
+                                        sx={{
+                                            textTransform: "capitalize",
+                                            fontSize: "0.8rem",
+                                            cursor: "default",
+                                            padding: "3px 10px",
+                                        }}
+                                    >
+                                        {item}
+                                    </Typography>
+                                ) : (
+                                    <ButtonBase
+                                        color="inherit"
+                                        sx={{
+                                            borderRadius: "30px",
+                                            padding:
+                                                item !== UserRoles.ADMIN
+                                                    ? "3px 10px"
+                                                    : "",
+                                        }}
+                                    >
+                                        <Link to={routeTo}>
+                                            {item === UserRoles.ADMIN ? (
+                                                <Chip
+                                                    icon={
+                                                        <HomeIcon
+                                                            sx={{
+                                                                width: "1.2rem",
+                                                            }}
+                                                        />
+                                                    }
+                                                    label="Home"
+                                                    style={{
+                                                        textTransform:
+                                                            "capitalize",
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        cursor: "pointer",
+                                                        fontSize: "0.8rem",
+                                                    }}
                                                 />
-                                            }
-                                            label="Home"
-                                            style={{
-                                                textTransform: "capitalize",
-                                                display: "flex",
-                                                alignItems: "center",
-                                                cursor: "pointer",
-                                                fontSize: "0.8rem",
-                                            }}
-                                        />
-                                    ) : (
-                                        <Typography
-                                            className={
-                                                props.classes.myTextStyle
-                                            }
-                                        >
-                                            {title.map((item) => item + " ")}
-                                        </Typography>
-                                    )}
-                                </Link>
-                            </ButtonBase>
+                                            ) : (
+                                                <Typography
+                                                    className={
+                                                        props.classes
+                                                            .myTextStyle
+                                                    }
+                                                >
+                                                    {title.map(
+                                                        (item) => item + " "
+                                                    )}
+                                                </Typography>
+                                            )}
+                                        </Link>
+                                    </ButtonBase>
+                                )}
+                            </div>
                         );
                     })}
                 </Breadcrumbs>
