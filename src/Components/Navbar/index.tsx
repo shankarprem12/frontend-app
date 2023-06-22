@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Container } from "@mui/material";
 
@@ -19,14 +19,14 @@ import location_circle from "../../Assets/location_circle.svg";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
 
 function Navbar() {
-
-    const [sidebar,setSidebar]=useState(false);
+    const [sidebar, setSidebar] = useState(false);
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const urlLocation = useLocation();
     const selector = useSelector((store: SelectorInterface) => store);
 
     const [top, setTop] = useState<boolean>(true);
+    const sidebarRef = useRef(null);
 
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
     const homePage = urlLocation.pathname === "/";
@@ -58,6 +58,18 @@ function Navbar() {
         } else setTop(true);
     }, [termsPage, privacyPolicyPage]);
 
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (sidebarRef.current && !sidebarRef.current.contains(event.target)) {
+                setSidebar(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
+
     return (
         <NavbarMainHeader top={!top}>
             <Container>
@@ -66,7 +78,7 @@ function Navbar() {
                         {!welcomePage &&
                             !registrationPage &&
                             !authenticationPage && (
-                                <div onClick={()=>{setSidebar(true)}} className="burger-menu">
+                                <div onClick={() => setSidebar(true)} className="burger-menu">
                                     <div></div>
                                     <div></div>
                                     <div></div>
@@ -159,12 +171,10 @@ function Navbar() {
                     )}
                 </nav>
                 {/* side menu  */}
-                <div className={`side-bar ${
-                    sidebar === true ? 'left-0 transition-all':'left-[-18rem] transition-all' 
-                }`}>
+                <div ref={sidebarRef} className={`side-bar ${sidebar ? 'left-0 transition-all' : 'left-[-18rem] transition-all'}`}>
                     <div className="container">
                         <div className="top-section">
-                            <span onClick={()=>{setSidebar(false)}}>X</span>
+                            <span onClick={() => setSidebar(false)}>X</span>
                         </div>
                         <div className="profile-section">
                             <div className="profile-capsule">
@@ -180,20 +190,20 @@ function Navbar() {
                         <div className="side-link">
                             <div className="link-container">
                                 <div className="link-wrapper">
-                                <Link to='./home'>Home</Link>
+                                    <Link to="./home">Home</Link>
                                 </div>
                                 <div className="link-wrapper">
-                                <Link to='./about'>About Us</Link>
+                                    <Link to="./about">About Us</Link>
                                 </div>
                                 <div className="link-wrapper">
-                                <Link to='./work'>How it Works?</Link>
+                                    <Link to="./work">How it Works?</Link>
                                 </div>
-                               <div className="link-wrapper">
-                               <Link to='./test'>Testimonials</Link>
-                               </div>
-                               <div className="link-wrapper">
-                               <Link to='./help'>Help</Link>
-                               </div>
+                                <div className="link-wrapper">
+                                    <Link to="./test">Testimonials</Link>
+                                </div>
+                                <div className="link-wrapper">
+                                    <Link to="./help">Help</Link>
+                                </div>
                             </div>
                         </div>
                     </div>
