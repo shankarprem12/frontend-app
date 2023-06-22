@@ -89,7 +89,7 @@ function PrivacyPolicy() {
                     </ul>
                 </div>
                 <div id="content-container">
-                    <div id="scroll-window">
+                    <div>
                         {styleElement === "privacy-policy" ? (
                             <section>
                                 <h2>Introduction</h2>
