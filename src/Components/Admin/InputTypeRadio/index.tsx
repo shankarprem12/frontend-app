@@ -54,6 +54,10 @@ function InputTypeRadio({
                                         width: "16px",
                                     },
                                 },
+
+                                "& span": {
+                                    fontSize: "0.9rem",
+                                },
                             }}
                         >
                             {children}

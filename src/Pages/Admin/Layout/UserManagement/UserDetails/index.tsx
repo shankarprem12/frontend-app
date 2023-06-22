@@ -36,29 +36,32 @@ import avatarPlayer from "../../../../../Assets/avatarPlayer.webp";
 import SideDrawer from "../../../../../Components/Admin/SideDrawer";
 
 const defaultValues = {
-    fullName: "player name",
-    dob: "10/08/1990",
-    email: "hello_world@gmail.com",
-    goals: "A basket ball player",
-    gender: "male",
-    injuries: "yes",
-    injuriesDescription: "Hello world I am not injured.",
-    healthIssues: "yes",
-    healthIssuesDescription: "Hello world I don't have any issue.",
-    phone: 9876543210,
+    fullName: "",
+    dob: "",
+    email: "",
+    phone: "",
+    goals: "",
+    gender: "",
+    preferredSports: "",
+    injuries: "",
+    injuriesDescription: "",
+    healthIssues: "",
+    healthIssuesDescription: "",
 };
 
 const defaultValuesCoach = {
-    fullName: "coach name",
-    dob: "10/08/1990",
-    email: "hello_world@gmail.com",
-    goals: "A basket ball coach",
-    gender: "male",
-    injuries: "yes",
-    injuriesDescription: "Hello world I am not injured.",
-    healthIssues: "yes",
-    healthIssuesDescription: "Hello world I don't have any issue.",
-    phone: 9876543210,
+    fullName: "",
+    dob: "",
+    ifsc: "",
+    upiId: "",
+    email: "",
+    phone: "",
+    gender: "",
+    idProof: "",
+    bankName: "",
+    accountNo: "",
+    sportsExpertise: "",
+    trainingLocations: "",
 };
 
 function UserDetails() {

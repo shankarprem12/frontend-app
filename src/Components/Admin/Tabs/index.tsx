@@ -26,6 +26,7 @@ export default function BasicTabs({ userRole }: any) {
         const role = event.target.id.split("-")[0];
         setValue(newValue);
         searchParams.set("role", role);
+        searchParams.set("page", "1");
         setSearchParams(searchParams);
     };
 
