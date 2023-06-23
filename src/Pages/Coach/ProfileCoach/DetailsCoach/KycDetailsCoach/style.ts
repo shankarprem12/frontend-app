@@ -6,6 +6,11 @@ export const KycDetailsSection = styled.section`
     width: 80%;
     float: right;
 
+    @media (max-width:465px){
+        width: 100%;
+        float: none; 
+    }
+
     form {
         width: var(--card-width);
         margin-left: 17%;
@@ -76,6 +81,10 @@ export const KycDetailsSection = styled.section`
             width: 100px;
             float: left;
             height: 25px;
+        }
+        @media(max-width:465px){
+            width: 80%;
+    margin: 0 auto;
         }
     }
 `;
