@@ -129,7 +129,8 @@ div.view-details-button-container {
 }
 @media (max-width: 465px) {
     div.view-details-button-container {
-        height: 1.5rem;
+        /* height: 1.5rem; */
+        margin: 0 0 0 -2rem;
     }
 }
 
@@ -149,6 +150,11 @@ div.view-details-button-container button {
     visibility: hidden;
     opacity: 0;
     transform: translateY(100%);
+}
+@media(max-width:465px) {
+    div.view-details-button-container button {
+        height: 60%;
+    } 
 }
 
 .something-went-wrong {

@@ -24,7 +24,7 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
     letter-spacing: 0.5px;
 
     @media (max-width:476px){
-        font-size: 8px;
+        font-size: clamp(8px, 3vw, 1rem);
         padding:0.8em 0.8em;
     }
 
@@ -47,6 +47,7 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
                 : "rgb(0 138 181)"};
     }
 
+    
     &:active {
         background-color: ${({ disabled, name }) =>
             disabled
