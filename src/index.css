@@ -93,6 +93,10 @@ html {
     border-radius: 12px;
 } */
 
+.MuiAutocomplete-listbox * {
+    font-family: var(--admin-font) !important;
+}
+
 .invalid_form_error {
     color: red;
     font-size: 10px !important;

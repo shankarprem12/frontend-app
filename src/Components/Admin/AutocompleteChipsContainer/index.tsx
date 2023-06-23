@@ -1,89 +1,65 @@
+import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { Controller } from "react-hook-form";
-import CheckIcon from "@mui/icons-material/Check";
-import CloseIcon from "@mui/icons-material/Close";
-import useAutocomplete from "@mui/base/useAutocomplete";
+import { Autocomplete, TextField, FormHelperText } from "@mui/material";
 
-import { InputWrapper, Label, Listbox, Root, StyledChips } from "./style";
-import {
-    TagProps,
-    AutocompleteChipsContainerInterface,
-} from "./AutocompleteChipsContainer";
-
-export function Tag(props: TagProps) {
-    const { label, onDelete, ...other } = props;
-    return (
-        <div {...other}>
-            <span>{label}</span>
-            <CloseIcon onClick={onDelete} />
-        </div>
-    );
-}
+import { Root } from "./style";
+import { AutocompleteChipsContainerInterface } from "./AutocompleteChipsContainer";
+import { storePlayerPreferredSportsArray } from "../../../Redux/Slices/AdminSlice";
 
 function AutocompleteChipsContainer({
     label,
+    error,
     control,
+    trigger,
+    errorMsg,
     listArray,
     clearErrors,
     registerWith,
 }: AutocompleteChipsContainerInterface) {
-    const {
-        getRootProps,
-        getInputLabelProps,
-        getInputProps,
-        getTagProps,
-        getListboxProps,
-        getOptionProps,
-        groupedOptions,
-        value,
-        focused,
-        setAnchorEl,
-    } = useAutocomplete({
-        id: "autocomplete-custom",
-        defaultValue: [listArray[0], listArray[1], listArray[2]],
-        multiple: true,
-        options: listArray,
-        getOptionLabel: (option) => option,
-    });
+    const dispatch = useDispatch();
+    const [selectSport, setSelectSport] = useState<any[]>([]);
+
+    useEffect(() => {
+        if (!selectSport.length && !!error) {
+            trigger(registerWith);
+        } else {
+            clearErrors(registerWith);
+        }
+        dispatch(storePlayerPreferredSportsArray(selectSport));
+    }, [selectSport.length]);
 
     return (
         <Root>
-            <div {...getRootProps()}>
-                <Label {...getInputLabelProps()}>{label}</Label>
-                <Controller
-                    name={registerWith}
-                    rules={{ required: "* Please choose a field" }}
-                    control={control}
-                    render={({ field }) => {
-                        return (
-                            <InputWrapper
-                                {...field}
-                                ref={setAnchorEl}
-                                className={focused ? "focused" : ""}
-                            >
-                                {value.map((option: string, index: number) => (
-                                    <StyledChips
-                                        label={option}
-                                        {...getTagProps({ index })}
-                                    />
-                                ))}
-                                <input {...getInputProps()} />
-                            </InputWrapper>
-                        );
-                    }}
-                />
-            </div>
-            {groupedOptions.length > 0 ? (
-                <Listbox {...getListboxProps()}>
-                    {(groupedOptions as typeof listArray).map(
-                        (option, index) => (
-                            <li {...getOptionProps({ option, index })}>
-                                <span>{option}</span>
-                                <CheckIcon fontSize="small" />
-                            </li>
-                        )
-                    )}
-                </Listbox>
-            ) : null}
+            <Controller
+                name={registerWith}
+                rules={{ required: selectSport.length ? false : errorMsg }}
+                control={control}
+                render={() => {
+                    return (
+                        <Autocomplete
+                            multiple
+                            options={listArray}
+                            getOptionLabel={(option) => option.name}
+                            defaultValue={undefined}
+                            onChange={(event, sport: any) => {
+                                setSelectSport(sport);
+                            }}
+                            renderInput={(params) => (
+                                <TextField
+                                    {...params}
+                                    label={label}
+                                    placeholder="Sports"
+                                    error={!!error}
+                                />
+                            )}
+                        />
+                    );
+                }}
+            />
+            <FormHelperText sx={{ color: "var(--admin-mui-error)" }}>
+                {error}
+            </FormHelperText>
         </Root>
     );
 }

@@ -7,6 +7,10 @@ export interface AuthInterface {
     isRefreshRefetching: boolean | null;
 }
 
+export interface AdminSliceInterface {
+    playerPreferredSportsArray: any[];
+}
+
 export interface SnackbarInterface {
     showAlert: boolean;
     message: string;

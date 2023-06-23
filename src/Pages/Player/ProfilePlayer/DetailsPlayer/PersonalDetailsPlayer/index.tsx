@@ -89,7 +89,10 @@ function PersonalDetailsPlayer() {
             delete rawData["idProofType"];
             delete rawData["idProofs"];
         }
-        if (
+
+        if (submitData.vaccinationStatus !== "yes") {
+            null;
+        } else if (
             data?.vaccineCertificateUrls?.length &&
             !submitData.vaccineCertificates?.length
         ) {
@@ -113,9 +116,9 @@ function PersonalDetailsPlayer() {
                     "Personal details updated",
                     "success"
                 );
+                navigate(Paths.PROFILE);
             }
             setLoading(false);
-            navigate(Paths.PROFILE);
         } catch (error: any) {
             console.log(error);
             openSnackbarFunction(dispatch, error as string, "error");

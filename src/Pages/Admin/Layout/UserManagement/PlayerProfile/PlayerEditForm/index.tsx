@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import { useSelector } from "react-redux";
 import {
     Box,
     Stack,
@@ -8,6 +9,8 @@ import {
     Typography,
     FormControlLabel,
 } from "@mui/material";
+
+import { SelectorInterface } from "../../../../../..";
 import InputTypeRadio from "../../../../../../Components/Admin/InputTypeRadio";
 import InputTypeTextAndEmail from "../../../../../../Components/Admin/InputTypeTextAndEmail";
 import AutocompleteChipsContainer from "../../../../../../Components/Admin/AutocompleteChipsContainer";
@@ -21,6 +24,7 @@ function PlayerEditForm({
     const {
         watch,
         control,
+        trigger,
         register,
         clearErrors,
         handleSubmit,
@@ -29,13 +33,23 @@ function PlayerEditForm({
 
     const injuries = watch("injuries");
     const healthIssues = watch("healthIssues");
-    const allSportsArray = ["basketball", "cricket", "boxing", "chess"];
+    const selector = useSelector((store: SelectorInterface) => store);
+    const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
+    const playerPreferredSportsArray =
+        selector.adminSlice.playerPreferredSportsArray;
+
+    console.log("errors", errors);
 
     return (
         <Stack
             component="form"
             spacing={4}
-            onSubmit={handleSubmit((data) => handleFormSubmit(data))}
+            onSubmit={handleSubmit((data) => {
+                handleFormSubmit({
+                    ...data,
+                    preferredSports: playerPreferredSportsArray,
+                });
+            })}
         >
             <Stack
                 alignItems="center"
@@ -124,11 +138,14 @@ function PlayerEditForm({
             />
 
             <AutocompleteChipsContainer
-                control={control}
                 label="Preferred Sports"
                 registerWith="preferredSports"
+                control={control}
+                trigger={trigger}
                 clearErrors={clearErrors}
+                errorMsg="* Please choose a sport"
                 listArray={allSportsArray}
+                error={errors?.preferredSports?.message}
             />
 
             <InputTypeRadio

@@ -1,4 +1,5 @@
 import { ChangeEvent, MouseEvent, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 
@@ -80,7 +81,7 @@ const headCells: readonly HeadCell[] = [
     },
 ];
 
-const recordsPerPage = 10;
+const recordsPerPage = 4;
 
 const useStyles = makeStyles({
     cell: {
@@ -133,8 +134,7 @@ function EnhancedTableToolbar({
     userRole,
     numSelected,
 }: EnhancedTableToolbarProps) {
-    const userType =
-        userRole.split("-")[0] === UserRoles.PLAYER ? "players" : "coaches";
+    const userType = userRole === UserRoles.PLAYER ? "players" : "coaches";
 
     return (
         <Toolbar
@@ -163,7 +163,7 @@ function EnhancedTableToolbar({
                 <Typography
                     sx={{
                         flex: "1 1 100%",
-                        fontSize: "1.5rem",
+                        fontSize: "1.8rem",
                         fontWeight: "var(--font700)",
                         fontFamily: "var(--fontPoppins) !important",
                         textTransform: "capitalize",
@@ -205,17 +205,17 @@ function EnhancedTableToolbar({
 export default function EnhancedTable() {
     const navigate = useNavigate();
     const classes = useStyles();
-
     const selector = useSelector((store: SelectorInterface) => store);
-    const [page, setPage] = useState<number>(1);
-    const [userRole, setUserRole] = useState<string>("player-tab");
+    const [searchParams, setSearchParams] = useSearchParams();
+
     const [selected, setSelected] = useState<readonly string[]>([]);
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");
 
+    const pageFromParams = searchParams.get("page") || "1";
+    const roleFromParams = searchParams.get("role") || "player";
+
     const reqObj = {
-        url: `${Urls.ADMIN_URL}/users?role=${
-            userRole.split("-")[0]
-        }&page=${page}&recordsPerPage=${recordsPerPage}`,
+        url: `${Urls.ADMIN_URL}/${Urls.ADMIN_USERS}?role=${roleFromParams}&page=${pageFromParams}&recordsPerPage=${recordsPerPage}`,
         headers: {
             Authorization: `Bearer ${selector.authSlice.userAccessToken}`,
         },
@@ -226,6 +226,12 @@ export default function EnhancedTable() {
     useEffect(() => {
         scrollToTop();
     }, []);
+
+    useEffect(() => {
+        searchParams.set("page", pageFromParams);
+        searchParams.set("role", roleFromParams);
+        setSearchParams(searchParams);
+    }, [pageFromParams, roleFromParams]);
 
     const visibleRows = useMemo(
         () => data?.data?.players || data?.data.coaches,
@@ -264,6 +270,11 @@ export default function EnhancedTable() {
 
     const isSelected = (name: string) => selected.indexOf(name) !== -1;
 
+    const handlePageChange = (value: number) => {
+        searchParams.set("page", String(value));
+        setSearchParams(searchParams);
+    };
+
     const handleDisableUser = (e: MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
         console.log("disable user");
@@ -271,7 +282,7 @@ export default function EnhancedTable() {
 
     return (
         <>
-            <BasicTabs setUserRole={setUserRole} />
+            <BasicTabs userRole={roleFromParams} />
             <Box sx={{ width: "100%" }}>
                 <Paper
                     sx={{
@@ -282,7 +293,7 @@ export default function EnhancedTable() {
                     }}
                 >
                     <EnhancedTableToolbar
-                        userRole={userRole}
+                        userRole={roleFromParams}
                         numSelected={selected.length}
                     />
                     <TableContainer
@@ -350,11 +361,7 @@ export default function EnhancedTable() {
                                                         navigate(
                                                             `${String(
                                                                 row._id
-                                                            )}?role=${
-                                                                userRole.split(
-                                                                    "-"
-                                                                )[0]
-                                                            }`
+                                                            )}?role=${roleFromParams}`
                                                         )
                                                     }
                                                 >
@@ -502,20 +509,23 @@ export default function EnhancedTable() {
                                     marginRight: "1rem",
                                 }}
                             >
-                                {page} of {data?.data.totalPages} pages
+                                {pageFromParams} of {data?.data.totalPages}{" "}
+                                pages
                             </Typography>
                             <IconButton
-                                disabled={page === 1}
+                                disabled={pageFromParams === "1"}
                                 onClick={() =>
-                                    setPage((prev: number) => prev - 1)
+                                    handlePageChange(Number(pageFromParams) - 1)
                                 }
                             >
                                 <ChevronLeftIcon />
                             </IconButton>
                             <IconButton
-                                disabled={page === data?.data.totalPages}
+                                disabled={
+                                    pageFromParams == data?.data.totalPages
+                                }
                                 onClick={() =>
-                                    setPage((prev: number) => prev + 1)
+                                    handlePageChange(Number(pageFromParams) + 1)
                                 }
                             >
                                 <ChevronRightIcon />
