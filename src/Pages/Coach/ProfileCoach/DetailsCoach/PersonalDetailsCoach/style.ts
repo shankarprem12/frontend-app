@@ -4,7 +4,11 @@ export const PersonalDetailsSection = styled.div`
     border-left: 1.5px solid var(--color-input-border);
     width: 80%;
     float: right;
-
+@media (max-width:465px){
+    margin-top: 5rem;
+    width: 100%;
+    float: none;
+}
     form {
         width: var(--card-width);
         margin-left: 17%;
@@ -27,6 +31,12 @@ export const PersonalDetailsSection = styled.div`
             -moz-appearance: textfield;
             background-color: white;
             border: 1px solid transparent;
+        }
+
+        @media(max-width:465px){
+margin-left:0;
+width: 70%;
+    margin: 0 auto;
         }
     }
 `;

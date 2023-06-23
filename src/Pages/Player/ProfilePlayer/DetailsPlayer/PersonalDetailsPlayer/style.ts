@@ -4,7 +4,7 @@ export const PersonalDetailSection = styled.section`
     padding: 3rem 0 5rem;
     border-left: 1.5px solid var(--color-input-border);
     width: 80%;
-    float: right;
+    /* float: right; */
 
     form {
         width: var(--card-width);

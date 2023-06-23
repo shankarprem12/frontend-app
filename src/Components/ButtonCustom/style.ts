@@ -24,8 +24,8 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
     letter-spacing: 0.5px;
 
     @media (max-width:476px){
-        font-size: 12px;
-        padding:0.8em 0.2em;
+        font-size: 8px;
+        padding:0.8em 0.8em;
     }
 
     span {

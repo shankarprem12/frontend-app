@@ -57,7 +57,7 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
 
         > div:nth-child(2) {
             padding: ${({ addPadding }) =>
-                addPadding ? "0 20px 10px" : "0 20px 0"};
+                addPadding ? "0 0 10px 15px" : "0 10px 0"};
             display: flex;
             flex-direction: column;
 
@@ -102,7 +102,7 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
             }
         }
         @media (max-width: 465px) {
-            padding: 10rem 2rem 0rem 2rem;
+            padding: 2rem 1rem 0rem;
             > div:first-child {
                 > img {
                     height: 4rem;
@@ -127,6 +127,9 @@ export const ProfileProgressDiv = styled.div<ProfileProgressDivInterface>`
     display: flex;
     gap: 1.5rem;
     width: 70%;
+    @media (max-width:465px){
+        width: 100%;
+    }
 
     div.profile-progress-value {
         position: relative;
@@ -162,6 +165,17 @@ export const ProfileProgressDiv = styled.div<ProfileProgressDivInterface>`
             }
         }
     }
+
+    @media (max-width:465px){
+        gap: 2.5rem;
+        div.profile-progress-value {
+        width: 40%;
+        display: flex;
+    align-items: end;
+        }
+    }
+
+
 
     > button {
         width: max-content;
