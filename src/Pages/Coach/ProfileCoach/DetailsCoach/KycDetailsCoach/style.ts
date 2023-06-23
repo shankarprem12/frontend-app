@@ -49,6 +49,9 @@ export const KycDetailsSection = styled.section`
                     width: 80%;
                 }
             }
+            @media(max-width:465px){
+                width: 100%;
+            }
         }
 
         div.bank_details_br {

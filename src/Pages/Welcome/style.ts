@@ -41,7 +41,7 @@ export const WelcomeSection = styled.section`
             margin: auto;
 
             @media (max-width: 465px) {
-                width: 80%;
+                width: 100%;
                 padding: 0;
                 margin: 2rem auto 1rem;
             }

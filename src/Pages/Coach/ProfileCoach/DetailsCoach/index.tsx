@@ -202,7 +202,7 @@ function DetailsCoach() {
                         </ProfileProgressDiv>
                     )}
 
-                    <div className="hidden md:block">
+                    <div className="block">
                         {isEditingPage && (
                             <label
                                 htmlFor="update-banner"
