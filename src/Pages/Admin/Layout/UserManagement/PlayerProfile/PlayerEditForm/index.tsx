@@ -17,8 +17,8 @@ import AutocompleteChipsContainer from "../../../../../../Components/Admin/Autoc
 
 function PlayerEditForm({
     defaultValues,
-    handleFormSubmit,
     playerProfilePic,
+    handleFormSubmit,
     handleChangeProfile,
 }: any) {
     const {
@@ -35,10 +35,7 @@ function PlayerEditForm({
     const healthIssues = watch("healthIssues");
     const selector = useSelector((store: SelectorInterface) => store);
     const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
-    const playerPreferredSportsArray =
-        selector.adminSlice.playerPreferredSportsArray;
-
-    console.log("errors", errors);
+    const preferredSportsArray = selector.adminSlice.playerPreferredSportsArray;
 
     return (
         <Stack
@@ -47,7 +44,7 @@ function PlayerEditForm({
             onSubmit={handleSubmit((data) => {
                 handleFormSubmit({
                     ...data,
-                    preferredSports: playerPreferredSportsArray,
+                    preferredSports: preferredSportsArray,
                 });
             })}
         >
@@ -103,7 +100,7 @@ function PlayerEditForm({
             <InputTypeTextAndEmail
                 type="text"
                 registerWith="dob"
-                label="Date or birth"
+                label="Date of birth"
                 control={control}
                 register={register}
                 isError={!!errors?.dob?.message}
@@ -148,6 +145,7 @@ function PlayerEditForm({
                 error={errors?.preferredSports?.message}
             />
 
+            {/********* GENDER *********/}
             <InputTypeRadio
                 label="gender"
                 registerWith="gender"
@@ -167,6 +165,7 @@ function PlayerEditForm({
                 />
             </InputTypeRadio>
 
+            {/********* PAST INJURIES *********/}
             <InputTypeRadio
                 label="past injury / injuries"
                 registerWith="injuries"
@@ -198,6 +197,7 @@ function PlayerEditForm({
                 </Box>
             )}
 
+            {/********* PAST HEALTH ISSUES *********/}
             <InputTypeRadio
                 label="past health issues"
                 registerWith="healthIssues"

@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Controller } from "react-hook-form";
 
-import { makeStyles } from "@material-ui/core";
 import { ButtonBase, TextField } from "@mui/material";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 
 import { InputStyledDiv } from "./style";
+import { useStyles } from "../../../Style/Theme";
 import { borderRadius } from "../../../Pages/Admin/Layout";
 import {
     emailRegex,
@@ -19,13 +19,6 @@ const text = "text";
 const email = "email";
 const password = "password";
 const playerGoalsHelper = "Tell us what do you want to achieve?";
-
-const useStyles: any = makeStyles({
-    helperText: {
-        fontSize: "10px",
-        margin: "3px 0 0 0",
-    },
-});
 
 const inputTypeTextAndEmailStyle = {
     borderRadius,

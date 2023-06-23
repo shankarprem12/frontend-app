@@ -1,3 +1,4 @@
+import { makeStyles } from "@material-ui/core";
 import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
@@ -13,5 +14,11 @@ const theme = createTheme({
         fontFamily: ["Roboto", "sans-serif"].join(","),
     },
 });
-
 export default theme;
+
+export const useStyles: any = makeStyles({
+    helperText: {
+        fontSize: "10px",
+        margin: "3px 0 0 0",
+    },
+});

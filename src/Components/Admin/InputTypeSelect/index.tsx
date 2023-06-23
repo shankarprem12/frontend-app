@@ -1,44 +1,53 @@
-import { useState } from "react";
-import {
-    Box,
-    Select,
-    MenuItem,
-    InputLabel,
-    FormControl,
-    SelectChangeEvent,
-} from "@mui/material";
-import { borderRadius } from "../../../Pages/Admin/Layout";
+import { Box, MenuItem, TextField } from "@mui/material";
+import { useStyles } from "../../../Style/Theme";
+import { InputTypeSelectInterface } from "./InputTypeSelect";
 
-function InputTypeSelect({ array, label }: any) {
-    const [selectValue, setSelectValue] = useState<string>("");
-
-    const handleChange = (event: SelectChangeEvent) => {
-        setSelectValue(event.target.value as string);
-    };
+function InputTypeSelect({
+    label,
+    error,
+    array,
+    register,
+    errorMsg,
+    registerWith,
+}: InputTypeSelectInterface) {
+    const classes = useStyles();
 
     return (
-        <Box sx={{ minWidth: 120 }}>
-            <FormControl fullWidth>
-                <InputLabel id="demo-simple-select-label">{label}</InputLabel>
-                <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    value={selectValue}
-                    label={label}
-                    onChange={handleChange}
-                    sx={{ borderRadius }}
-                >
-                    {array.map((items: string, index: number) => (
-                        <MenuItem
-                            key={index}
-                            value={items}
-                            sx={{ fontFamily: "var(--admin-font) !important" }}
-                        >
-                            {items}
-                        </MenuItem>
-                    ))}
-                </Select>
-            </FormControl>
+        <Box
+            sx={{
+                minWidth: 120,
+                "& .css-ih3dyp-MuiInputBase-root-MuiOutlinedInput-root": {
+                    borderRadius: "12px",
+                },
+            }}
+        >
+            <TextField
+                select
+                fullWidth
+                label={label}
+                defaultValue=""
+                inputProps={register(registerWith, {
+                    required: errorMsg,
+                })}
+                error={!!error}
+                helperText={error}
+                sx={{ borderRadius: "12px !important" }}
+                FormHelperTextProps={{
+                    classes: {
+                        root: classes.helperText,
+                    },
+                }}
+            >
+                {array.map((option) => (
+                    <MenuItem
+                        key={option}
+                        value={option}
+                        sx={{ fontFamily: "var(--admin-font) !important" }}
+                    >
+                        {option}
+                    </MenuItem>
+                ))}
+            </TextField>
         </Box>
     );
 }
