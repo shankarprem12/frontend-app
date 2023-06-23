@@ -64,12 +64,12 @@ export const TermsOfServicesSection = styled.section`
 
                 ::-webkit-scrollbar {
                     width: 8px;
-                    background: var(--color-third);
+                    background: var(--color-third) !important;
                     border-radius: 12px;
                 }
 
                 ::-webkit-scrollbar-thumb {
-                    background: var(--color-primary);
+                    background: var(--color-primary) !important;
                     border-radius: 12px;
                 }
 

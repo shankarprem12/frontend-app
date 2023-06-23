@@ -88,11 +88,6 @@ function KycDetailsCoach() {
             delete rawData["idProofType"];
             delete rawData["idProofs"];
         }
-        if (!bankName && !ifscCode && !accountNumber) {
-            delete rawData["bankName"];
-            delete rawData["ifscCode"];
-            delete rawData["accountNumber"];
-        }
         const finalFormData = convertObjectToFormData(rawData);
         const reqObject = {
             url: Urls.UPDATE_COACH_PROFILE,

@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { Outlet, useLocation, useNavigate } from "react-router";
 import { styled, useTheme, Theme, CSSObject } from "@mui/material/styles";
@@ -40,10 +41,9 @@ import { StyledDiv } from "./style";
 import { AppBarProps } from "./Layout";
 import Paths from "../../../utils/Paths";
 import Loader from "../../../Components/Loader";
+import UserRoles from "../../../utils/UserRoles";
 import mainLogo from "../../../Assets/mainLogo.webp";
 import avatarAdmin from "../../../Assets/avatarAdmin.webp";
-import UserRoles from "../../../utils/UserRoles";
-import { useDispatch } from "react-redux";
 import { setShowModal } from "../../../Redux/Slices/ModalSlice";
 
 const drawerWidth = 240;
@@ -425,7 +425,7 @@ function Layout(props: any) {
                                             padding: "3px 10px",
                                         }}
                                     >
-                                        {item}
+                                        {title.map((item) => item.concat(" "))}
                                     </Typography>
                                 ) : (
                                     <ButtonBase

@@ -1,5 +1,6 @@
 export interface SelectorInterface {
     authSlice: AuthInterface;
+    adminSlice: AdminSliceInterface;
     modalSlice: ModalSliceInterface;
     snackbarSlice: SnackbarInterface;
     selectOptionSlice: SelectOptionInterface;
