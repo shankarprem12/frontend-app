@@ -36,6 +36,9 @@ export const MyBatchesArticle = styled.article`
                 -webkit-box-orient: vertical;
                 -webkit-line-clamp: 2;
                 overflow: hidden;
+                @media(max-width:465px){
+                    font-size: 1rem;
+                }
             }
         }
 
@@ -89,5 +92,8 @@ export const MyBatchesArticle = styled.article`
                 transform: translateY(0);
             }
         }
+    }
+    @media(max-width:465px){
+        height: 20rem;
     }
 `;

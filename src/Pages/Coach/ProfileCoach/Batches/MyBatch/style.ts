@@ -35,6 +35,17 @@ export const MyBatchDiv = styled.div`
         :hover > span {
             border-bottom: 1.5px solid var(--color-primary);
         }
+        @media(max-width:465px){
+            height: 20rem;
+            span {
+            font-size: clamp(12px, 4vw, 1.2rem);
+        }
+        img {
+            width: 2rem;
+        }
+
+
+        }
     }
 
     /* button[type="button"] {
@@ -51,4 +62,8 @@ export const MyBatchDiv = styled.div`
             box-shadow: 0 0 5px rgba(255, 255, 255, 0.9);
         }
     } */
+    @media (max-width:465px){
+        grid-template-columns:repeat(2, 1fr);
+        gap: 0.5rem;
+    }
 `;
