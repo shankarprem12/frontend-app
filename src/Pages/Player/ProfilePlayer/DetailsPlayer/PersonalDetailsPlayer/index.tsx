@@ -89,10 +89,8 @@ function PersonalDetailsPlayer() {
             delete rawData["idProofType"];
             delete rawData["idProofs"];
         }
-
-        if (submitData.vaccinationStatus !== "yes") {
-            null;
-        } else if (
+        if (
+            submitData.vaccinationStatus === "yes" &&
             data?.vaccineCertificateUrls?.length &&
             !submitData.vaccineCertificates?.length
         ) {
