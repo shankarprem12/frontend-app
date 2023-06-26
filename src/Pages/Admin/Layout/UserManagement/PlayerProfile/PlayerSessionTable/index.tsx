@@ -1,71 +1,86 @@
 import {
-    Paper,
     Table,
     TableRow,
     TableCell,
     TableHead,
     TableBody,
+    Typography,
     TableContainer,
 } from "@mui/material";
-import { boxShadow, borderRadius } from "../../../index";
+import { PlayerSessionTableInterface } from "./PlayerSessionTable";
 
-function PlayerSessionTable() {
+function PlayerSessionTable({ sessions }: PlayerSessionTableInterface) {
     return (
         <TableContainer
-            component={Paper}
-            sx={{ boxShadow, borderRadius, marginTop: "1rem" }}
+            sx={{
+                width: "calc(100% + 3rem)",
+                margin: "1rem 0 0 -1.5rem",
+            }}
         >
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                <TableHead>
-                    <TableRow>
-                        <TableCell>Dessert (100g serving)</TableCell>
-                        <TableCell align="right">Calories</TableCell>
-                        <TableCell align="right">Fat&nbsp;(g)</TableCell>
-                        <TableCell align="right">Carbs&nbsp;(g)</TableCell>
-                        <TableCell align="right">Protein&nbsp;(g)</TableCell>
-                    </TableRow>
-                </TableHead>
-                <TableBody>
-                    {rows.map((row) => (
-                        <TableRow
-                            key={row.name}
-                            sx={{
-                                "&:last-child td, &:last-child th": {
-                                    border: 0,
-                                },
-                            }}
-                        >
-                            <TableCell component="th" scope="row">
-                                {row.name}
-                            </TableCell>
-                            <TableCell align="right">{row.calories}</TableCell>
-                            <TableCell align="right">{row.fat}</TableCell>
-                            <TableCell align="right">{row.carbs}</TableCell>
-                            <TableCell align="right">{row.protein}</TableCell>
+            <Typography
+                variant="h5"
+                sx={{
+                    marginLeft: "1.5rem",
+                    fontWeight: "var(--font500)",
+                    textDecoration: "underline",
+                    fontSize: "1.2rem",
+                    marginBottom: "1rem",
+                }}
+            >
+                Joined Sessions
+            </Typography>
+
+            {sessions?.length ? (
+                <Table
+                    sx={{
+                        minWidth: 650,
+                        tableLayout: "fixed",
+                        "& >*": { textTransform: "capitalize" },
+                        "& td, & th": { padding: "1rem 1.5rem" },
+                    }}
+                    aria-label="player-session-table"
+                >
+                    <TableHead>
+                        <TableRow>
+                            <TableCell>Batch Name</TableCell>
+                            <TableCell align="center">Coach</TableCell>
+                            <TableCell align="center">Sport</TableCell>
+                            <TableCell align="center">Status</TableCell>
                         </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
+                    </TableHead>
+                    <TableBody>
+                        {sessions?.map((item) => (
+                            <TableRow
+                                key={item._id}
+                                sx={{
+                                    "&:last-child td, &:last-child th": {
+                                        border: 0,
+                                    },
+                                }}
+                            >
+                                <TableCell component="th" scope="row">
+                                    {item.batchName}
+                                </TableCell>
+                                <TableCell align="center">
+                                    {item.coach.fullName}
+                                </TableCell>
+                                <TableCell align="center">
+                                    {item.sport.name}
+                                </TableCell>
+                                <TableCell align="center">
+                                    {item.status}
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            ) : (
+                <p style={{ paddingLeft: "1.5rem" }}>
+                    No batch joined till now
+                </p>
+            )}
         </TableContainer>
     );
 }
 
 export default PlayerSessionTable;
-
-function createData(
-    name: string,
-    calories: number,
-    fat: number,
-    carbs: number,
-    protein: number
-) {
-    return { name, calories, fat, carbs, protein };
-}
-
-const rows = [
-    createData("Frozen yoghurt", 159, 6.0, 24, 4.0),
-    createData("Ice cream sandwich", 237, 9.0, 37, 4.3),
-    createData("Eclair", 262, 16.0, 24, 6.0),
-    createData("Cupcake", 305, 3.7, 67, 4.3),
-    createData("Gingerbread", 356, 16.0, 49, 3.9),
-];

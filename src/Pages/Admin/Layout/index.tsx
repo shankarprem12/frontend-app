@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { Outlet, useLocation, useNavigate } from "react-router";
 import { styled, useTheme, Theme, CSSObject } from "@mui/material/styles";
@@ -40,6 +40,7 @@ import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import { StyledDiv } from "./style";
 import { AppBarProps } from "./Layout";
 import Paths from "../../../utils/Paths";
+import { SelectorInterface } from "../../..";
 import Loader from "../../../Components/Loader";
 import UserRoles from "../../../utils/UserRoles";
 import mainLogo from "../../../Assets/mainLogo.webp";
@@ -140,12 +141,33 @@ function Layout(props: any) {
     const url = useLocation();
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const selector = useSelector((store: SelectorInterface) => store);
+
     const [open, setOpen] = useState<boolean>(true);
     const [activeSidenavLink, setActiveSidenavLink] = useState<string>("");
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+    const [breadCrumbsArray, setBreadCrumbsArray] = useState<string[]>([]);
 
     const openMenu = Boolean(anchorEl);
-    const breadCrumbsArray = url.pathname.split("/").filter((item) => item);
+    const userDetails = selector.adminSlice.userProfileDetails;
+    const arr = url.pathname.split("/").filter((item) => item);
+
+    useEffect(() => {
+        const urlPathArray = arr.map((item) => {
+            if (item === userDetails?._id) {
+                return (
+                    userDetails?.fullName.split(" ")[0] +
+                    " " +
+                    userDetails?.fullName.split(" ")[1] +
+                    "'s Profile"
+                );
+            } else {
+                return item;
+            }
+        });
+        setBreadCrumbsArray(urlPathArray);
+    }, [userDetails, url.pathname]);
+
     const isDashboardLinkActive =
         url.pathname === Paths.ADMIN || url.pathname === `${Paths.ADMIN}/`;
 
@@ -402,9 +424,13 @@ function Layout(props: any) {
                         marginLeft: "-24px !important",
                         mb: "20px !important",
                         mt: "-10px !important",
+
+                        "> ol": {
+                            gap: "0.5rem",
+                        },
                     }}
                 >
-                    {breadCrumbsArray.map((item, index) => {
+                    {breadCrumbsArray?.map((item, index) => {
                         const title = item.split("-");
                         const routeTo = `/${breadCrumbsArray
                             .slice(0, index + 1)
@@ -422,24 +448,23 @@ function Layout(props: any) {
                                             textTransform: "capitalize",
                                             fontSize: "0.8rem",
                                             cursor: "default",
-                                            padding: "3px 10px",
                                         }}
                                     >
                                         {title.map((item) => item.concat(" "))}
                                     </Typography>
                                 ) : (
-                                    <ButtonBase
-                                        color="inherit"
-                                        sx={{
-                                            borderRadius: "30px",
-                                            padding:
-                                                item !== UserRoles.ADMIN
-                                                    ? "3px 10px"
-                                                    : "",
-                                        }}
-                                    >
-                                        <Link to={routeTo}>
-                                            {item === UserRoles.ADMIN ? (
+                                    <Link to={routeTo}>
+                                        {item === UserRoles.ADMIN ? (
+                                            <ButtonBase
+                                                color="inherit"
+                                                sx={{
+                                                    borderRadius: "30px",
+                                                    padding:
+                                                        item !== UserRoles.ADMIN
+                                                            ? "3px 10px"
+                                                            : "",
+                                                }}
+                                            >
                                                 <Chip
                                                     icon={
                                                         <HomeIcon
@@ -458,20 +483,19 @@ function Layout(props: any) {
                                                         fontSize: "0.8rem",
                                                     }}
                                                 />
-                                            ) : (
-                                                <Typography
-                                                    className={
-                                                        props.classes
-                                                            .myTextStyle
-                                                    }
-                                                >
-                                                    {title.map(
-                                                        (item) => item + " "
-                                                    )}
-                                                </Typography>
-                                            )}
-                                        </Link>
-                                    </ButtonBase>
+                                            </ButtonBase>
+                                        ) : (
+                                            <Typography
+                                                className={
+                                                    props.classes.myTextStyle
+                                                }
+                                            >
+                                                {title.map(
+                                                    (item) => item + " "
+                                                )}
+                                            </Typography>
+                                        )}
+                                    </Link>
                                 )}
                             </div>
                         );

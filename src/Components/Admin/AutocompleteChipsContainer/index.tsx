@@ -18,32 +18,36 @@ function AutocompleteChipsContainer({
     registerWith,
 }: AutocompleteChipsContainerInterface) {
     const dispatch = useDispatch();
-    const [selectSport, setSelectSport] = useState<any[]>([]);
+    const [selectedValueArray, setSelectedValueArray] = useState<any[]>([]);
 
     useEffect(() => {
-        if (!selectSport.length && !!error) {
+        if (!selectedValueArray.length && !!error) {
             trigger(registerWith);
         } else {
             clearErrors(registerWith);
         }
-        dispatch(storePlayerPreferredSportsArray(selectSport));
-    }, [selectSport.length]);
+        dispatch(storePlayerPreferredSportsArray(selectedValueArray));
+    }, [selectedValueArray.length]);
 
     return (
         <Root>
             <Controller
                 name={registerWith}
-                rules={{ required: selectSport.length ? false : errorMsg }}
+                rules={{
+                    required: selectedValueArray.length ? false : errorMsg,
+                }}
                 control={control}
                 render={() => {
                     return (
                         <Autocomplete
                             multiple
                             options={listArray}
-                            getOptionLabel={(option) => option.name}
+                            getOptionLabel={(option) =>
+                                option.name || option.title
+                            }
                             defaultValue={undefined}
                             onChange={(event, sport: any) => {
-                                setSelectSport(sport);
+                                setSelectedValueArray(sport);
                             }}
                             renderInput={(params) => (
                                 <TextField

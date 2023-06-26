@@ -182,6 +182,14 @@ export const api = createApi({
                 method: "GET",
             }),
         }),
+
+        getSingleUserDetails: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
     }),
 });
 
@@ -206,4 +214,5 @@ export const {
     useGetCoachByCoachIdQuery,
     useSendOrderResponseMutation,
     useGetAllUsersQuery,
+    useGetSingleUserDetailsQuery,
 } = api;

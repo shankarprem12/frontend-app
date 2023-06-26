@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { ThemeProvider } from "@mui/material/styles";
 
 import Urls from "./utils/Urls";
+import Paths from "./utils/Paths";
 import theme from "./Style/Theme";
 import { SelectorInterface } from ".";
 import { RootMain } from "./Style/style";
@@ -11,7 +12,11 @@ import UserRoles from "./utils/UserRoles";
 import LoggedInRoute from "./Routes/LoggedInRoute";
 import LoggedOutRoute from "./Routes/LoggedOutRoute";
 import { setUserLocation } from "./Redux/Slices/GetUserDetails";
-import { useGetAllSportsQuery, useGetUserDetailsQuery } from "./Redux/Api/api";
+import {
+    useGetAcademiesQuery,
+    useGetAllSportsQuery,
+    useGetUserDetailsQuery,
+} from "./Redux/Api/api";
 
 import {
     DEFAULT_LATITUDE,
@@ -22,7 +27,6 @@ import {
 import Navbar from "./Components/Navbar";
 import Loader from "./Components/Loader";
 import AdminRoute from "./Routes/AdminRoutes";
-import Paths from "./utils/Paths";
 
 function App() {
     const url = useLocation();
@@ -43,6 +47,7 @@ function App() {
     };
     useGetUserDetailsQuery(getUserDataReqObj, { skip: !isPlayer });
     useGetAllSportsQuery({ url: Urls.GET_SPORTS });
+    useGetAcademiesQuery({ url: Urls.GET_ACADEMIES });
 
     useEffect(() => {
         const userLocation = localStorage.getItem("userLocation");

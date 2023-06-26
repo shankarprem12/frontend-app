@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import { useSelector } from "react-redux";
 import {
     Box,
     Stack,
@@ -8,11 +9,13 @@ import {
     Typography,
     FormControlLabel,
 } from "@mui/material";
+import { SelectorInterface } from "../../../../../..";
+import { bankNames } from "../../../../../../utils/BankNames";
+
 import InputTypeRadio from "../../../../../../Components/Admin/InputTypeRadio";
+import InputTypeSelect from "../../../../../../Components/Admin/InputTypeSelect";
 import InputTypeTextAndEmail from "../../../../../../Components/Admin/InputTypeTextAndEmail";
 import AutocompleteChipsContainer from "../../../../../../Components/Admin/AutocompleteChipsContainer";
-import InputTypeSelect from "../../../../../../Components/Admin/InputTypeSelect";
-import { bankNames } from "../../../../../../utils/BankNames";
 
 function CoachEditForm({
     defaultValues,
@@ -23,11 +26,17 @@ function CoachEditForm({
     const {
         watch,
         control,
+        trigger,
         register,
         clearErrors,
         handleSubmit,
         formState: { errors },
     } = useForm<any>({ defaultValues });
+
+    const selector = useSelector((store: SelectorInterface) => store);
+    const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
+    const allTrainingLocationsArray =
+        selector.selectOptionSlice.allTrainingLocationsArray;
 
     return (
         <Stack
@@ -113,19 +122,25 @@ function CoachEditForm({
             />
 
             <AutocompleteChipsContainer
-                control={control}
                 label="Training Locaitons"
                 registerWith="trainingLocations"
+                control={control}
+                trigger={trigger}
                 clearErrors={clearErrors}
-                listArray={["academy1", "academy2", "academy3", "academy4"]}
+                errorMsg="* Please choose training location(s)"
+                error={errors?.trainingLocations?.message}
+                listArray={allTrainingLocationsArray}
             />
 
             <AutocompleteChipsContainer
-                control={control}
                 label="Sports Expertise"
                 registerWith="sportsExpertise"
+                control={control}
+                trigger={trigger}
                 clearErrors={clearErrors}
-                listArray={["basketball", "cricket", "boxing", "chess"]}
+                errorMsg="* Please choose a sport"
+                error={errors?.sportsExpertise?.message}
+                listArray={allSportsArray}
             />
 
             <InputTypeRadio
@@ -151,8 +166,8 @@ function CoachEditForm({
                 label="ID Proof"
                 registerWith="idProof"
                 control={control}
-                isError={!!errors?.injuries?.message}
-                helperText={errors?.injuries?.message}
+                isError={!!errors?.idProof?.message}
+                helperText={errors?.idProof?.message}
             >
                 <FormControlLabel
                     value="aadhaarCard"
@@ -169,15 +184,22 @@ function CoachEditForm({
 
             <Stack gap="1rem">
                 <Typography>Bank Details</Typography>
-                <InputTypeSelect array={bankNames} label="Bank Name" />
+                <InputTypeSelect
+                    array={bankNames}
+                    label="Bank Name"
+                    errorMsg="* Please select a bank"
+                    registerWith="bankName"
+                    error={errors?.bankName?.message}
+                    register={register}
+                />
                 <InputTypeTextAndEmail
                     type="text"
                     registerWith="accountNo"
                     label="Account Number"
                     control={control}
                     register={register}
-                    isError={!!errors?.email?.message}
-                    helperText={errors?.email?.message}
+                    isError={!!errors?.accountNo?.message}
+                    helperText={errors?.accountNo?.message}
                 />
                 <InputTypeTextAndEmail
                     type="text"
@@ -185,8 +207,8 @@ function CoachEditForm({
                     label="IFSC Code"
                     control={control}
                     register={register}
-                    isError={!!errors?.email?.message}
-                    helperText={errors?.email?.message}
+                    isError={!!errors?.ifscCode?.message}
+                    helperText={errors?.ifscCode?.message}
                 />
                 <Typography variant="h5" textAlign="center">
                     OR
@@ -198,8 +220,8 @@ function CoachEditForm({
                     label="UPI ID"
                     control={control}
                     register={register}
-                    isError={!!errors?.email?.message}
-                    helperText={errors?.email?.message}
+                    isError={!!errors?.upiId?.message}
+                    helperText={errors?.upiId?.message}
                 />
             </Stack>
 

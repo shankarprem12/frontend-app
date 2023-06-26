@@ -19,6 +19,7 @@ import { openAlert } from "./Redux/Slices/SnackbarSlice";
 import { emptyUserData } from "./Redux/Slices/GetUserDetails";
 
 export const SPACE_BAR = " ";
+export const typePdf = "application/pdf";
 export const BATCH_ENROL_MESSAGE = "You have been enroled for this Batch.";
 export const BATCH_CREATE_MESSAGE = "Your batch has been created successfully.";
 

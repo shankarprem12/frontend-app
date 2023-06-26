@@ -81,7 +81,7 @@ const headCells: readonly HeadCell[] = [
     },
 ];
 
-const recordsPerPage = 4;
+const recordsPerPage = 10;
 
 const useStyles = makeStyles({
     cell: {
@@ -90,12 +90,13 @@ const useStyles = makeStyles({
 });
 
 function EnhancedTableHead(props: EnhancedTableProps) {
-    const { onSelectAllClick, numSelected, rowCount } = props;
+    // const { onSelectAllClick, numSelected, rowCount } = props;
+    // const { numSelected, rowCount } = props;
 
     return (
         <TableHead>
             <TableRow>
-                <TableCell padding="checkbox">
+                {/* <TableCell padding="checkbox">
                     <Checkbox
                         color="primary"
                         indeterminate={
@@ -107,7 +108,7 @@ function EnhancedTableHead(props: EnhancedTableProps) {
                             "aria-label": "select all users",
                         }}
                     />
-                </TableCell>
+                </TableCell> */}
                 {headCells.map((headCell: HeadCell) => (
                     <TableCell
                         key={headCell.id}
@@ -132,23 +133,23 @@ function EnhancedTableHead(props: EnhancedTableProps) {
 
 function EnhancedTableToolbar({
     userRole,
-    numSelected,
-}: EnhancedTableToolbarProps) {
+}: // numSelected,
+EnhancedTableToolbarProps) {
     const userType = userRole === UserRoles.PLAYER ? "players" : "coaches";
 
     return (
         <Toolbar
-            sx={{
-                ...(numSelected > 0 && {
-                    bgcolor: (theme) =>
-                        alpha(
-                            theme.palette.primary.main,
-                            theme.palette.action.activatedOpacity
-                        ),
-                }),
-            }}
+        // sx={{
+        //     ...(numSelected > 0 && {
+        //         bgcolor: (theme) =>
+        //             alpha(
+        //                 theme.palette.primary.main,
+        //                 theme.palette.action.activatedOpacity
+        //             ),
+        //     }),
+        // }}
         >
-            {numSelected > 0 ? (
+            {/* {numSelected > 0 ? (
                 <Typography
                     sx={{
                         flex: "1 1 100%",
@@ -159,45 +160,45 @@ function EnhancedTableToolbar({
                 >
                     {numSelected} selected
                 </Typography>
-            ) : (
-                <Typography
-                    sx={{
-                        flex: "1 1 100%",
-                        fontSize: "1.8rem",
-                        fontWeight: "var(--font700)",
-                        fontFamily: "var(--fontPoppins) !important",
-                        textTransform: "capitalize",
-                    }}
-                    id="tableTitle"
-                    component="h1"
-                >
-                    {userType}
-                </Typography>
-            )}
+            ) : ( */}
+            <Typography
+                sx={{
+                    flex: "1 1 100%",
+                    fontSize: "1.8rem",
+                    fontWeight: "var(--font700)",
+                    fontFamily: "var(--fontPoppins) !important",
+                    textTransform: "capitalize",
+                }}
+                id="tableTitle"
+                component="h1"
+            >
+                {userType}
+            </Typography>
+            {/* )}
             {numSelected > 0 ? (
                 <AdminTooltip title="Disable Users">
                     <IconButton>
                         <PersonOffIcon />
                     </IconButton>
                 </AdminTooltip>
-            ) : (
-                <Button
-                    color="inherit"
-                    startIcon={
-                        <SvgIcon fontSize="small">
-                            <IosShareIcon />
-                        </SvgIcon>
-                    }
-                    sx={{
-                        textTransform: "capitalize",
-                        borderRadius,
-                        padding: "8px",
-                        width: "150px",
-                    }}
-                >
-                    Export all
-                </Button>
-            )}
+            ) : ( */}
+            <Button
+                color="inherit"
+                startIcon={
+                    <SvgIcon fontSize="small">
+                        <IosShareIcon />
+                    </SvgIcon>
+                }
+                sx={{
+                    textTransform: "capitalize",
+                    borderRadius,
+                    padding: "8px",
+                    width: "150px",
+                }}
+            >
+                Export all
+            </Button>
+            {/* )} */}
         </Toolbar>
     );
 }
@@ -238,37 +239,37 @@ export default function EnhancedTable() {
         [data?.data]
     );
 
-    const handleSelectAllClick = (event: ChangeEvent<HTMLInputElement>) => {
-        if (event.target.checked) {
-            const newSelected = visibleRows?.map((n: any) => n.fullName);
-            setSelected(newSelected);
-            return;
-        }
-        setSelected([]);
-    };
+    // const handleSelectAllClick = (event: ChangeEvent<HTMLInputElement>) => {
+    //     if (event.target.checked) {
+    //         const newSelected = visibleRows?.map((n: any) => n.fullName);
+    //         setSelected(newSelected);
+    //         return;
+    //     }
+    //     setSelected([]);
+    // };
 
-    const handleCheckboxClick = (event: MouseEvent<unknown>, name: string) => {
-        event.stopPropagation();
-        const selectedIndex = selected.indexOf(name);
-        let newSelected: readonly string[] = [];
+    // const handleCheckboxClick = (event: MouseEvent<unknown>, name: string) => {
+    //     event.stopPropagation();
+    //     const selectedIndex = selected.indexOf(name);
+    //     let newSelected: readonly string[] = [];
 
-        if (selectedIndex === -1) {
-            newSelected = newSelected.concat(selected, name);
-        } else if (selectedIndex === 0) {
-            newSelected = newSelected.concat(selected.slice(1));
-        } else if (selectedIndex === selected.length - 1) {
-            newSelected = newSelected.concat(selected.slice(0, -1));
-        } else if (selectedIndex > 0) {
-            newSelected = newSelected.concat(
-                selected.slice(0, selectedIndex),
-                selected.slice(selectedIndex + 1)
-            );
-        }
+    //     if (selectedIndex === -1) {
+    //         newSelected = newSelected.concat(selected, name);
+    //     } else if (selectedIndex === 0) {
+    //         newSelected = newSelected.concat(selected.slice(1));
+    //     } else if (selectedIndex === selected.length - 1) {
+    //         newSelected = newSelected.concat(selected.slice(0, -1));
+    //     } else if (selectedIndex > 0) {
+    //         newSelected = newSelected.concat(
+    //             selected.slice(0, selectedIndex),
+    //             selected.slice(selectedIndex + 1)
+    //         );
+    //     }
 
-        setSelected(newSelected);
-    };
+    //     setSelected(newSelected);
+    // };
 
-    const isSelected = (name: string) => selected.indexOf(name) !== -1;
+    // const isSelected = (name: string) => selected.indexOf(name) !== -1;
 
     const handlePageChange = (value: number) => {
         searchParams.set("page", String(value));
@@ -294,7 +295,7 @@ export default function EnhancedTable() {
                 >
                     <EnhancedTableToolbar
                         userRole={roleFromParams}
-                        numSelected={selected.length}
+                        // numSelected={selected.length}
                     />
                     <TableContainer
                         sx={{
@@ -320,38 +321,40 @@ export default function EnhancedTable() {
                             >
                                 Something went wrong !
                             </Typography>
-                        ) : (
+                        ) : visibleRows.length ? (
                             <Table
                                 sx={{ minWidth: 750 }}
                                 aria-labelledby="tableTitle"
                             >
                                 <EnhancedTableHead
-                                    numSelected={selected.length}
-                                    onSelectAllClick={handleSelectAllClick}
-                                    rowCount={visibleRows?.length}
+                                // numSelected={selected.length}
+                                // onSelectAllClick={handleSelectAllClick}
+                                // rowCount={visibleRows?.length}
                                 />
                                 <TableBody>
                                     {visibleRows?.map(
                                         (row: any, index: number) => {
-                                            const isItemSelected = isSelected(
-                                                row.fullName
-                                            );
+                                            // const isItemSelected = isSelected(
+                                            //     row.fullName
+                                            // );
                                             const labelId = `enhanced-table-checkbox-${index}`;
 
                                             return (
                                                 <TableRow
                                                     hover
                                                     role="checkbox"
-                                                    aria-checked={
-                                                        isItemSelected
-                                                    }
+                                                    // aria-checked={
+                                                    //     isItemSelected
+                                                    // }
+                                                    // selected={isItemSelected}
                                                     tabIndex={-1}
-                                                    key={row._id}
-                                                    selected={isItemSelected}
-                                                    sx={{ cursor: "pointer" }}
+                                                    key={row?._id}
+                                                    sx={{
+                                                        cursor: "pointer",
+                                                    }}
                                                     onMouseEnter={() =>
                                                         setShowMoreOptions(
-                                                            row._id
+                                                            row?._id
                                                         )
                                                     }
                                                     onMouseLeave={() =>
@@ -360,12 +363,12 @@ export default function EnhancedTable() {
                                                     onClick={() =>
                                                         navigate(
                                                             `${String(
-                                                                row._id
+                                                                row?._id
                                                             )}?role=${roleFromParams}`
                                                         )
                                                     }
                                                 >
-                                                    <TableCell padding="checkbox">
+                                                    {/* <TableCell padding="checkbox">
                                                         <Checkbox
                                                             color="primary"
                                                             checked={
@@ -382,7 +385,7 @@ export default function EnhancedTable() {
                                                                 )
                                                             }
                                                         />
-                                                    </TableCell>
+                                                    </TableCell> */}
                                                     <TableCell
                                                         component="th"
                                                         id={labelId}
@@ -406,11 +409,11 @@ export default function EnhancedTable() {
                                                         >
                                                             <Avatar
                                                                 alt={
-                                                                    row.fullName
+                                                                    row?.fullName
                                                                 }
                                                                 src={
-                                                                    row.profileImage ||
-                                                                    row.fullName.charAt(
+                                                                    row?.profileImage ||
+                                                                    row?.fullName?.charAt(
                                                                         0
                                                                     )
                                                                 }
@@ -419,21 +422,20 @@ export default function EnhancedTable() {
                                                                     height: "1.8rem",
                                                                 }}
                                                             />
-                                                            {row.fullName}
+                                                            {row?.fullName}
                                                         </Box>
                                                     </TableCell>
                                                     <TableCell
                                                         align="left"
                                                         className={classes.cell}
                                                     >
-                                                        {row.email}
+                                                        {row?.email}
                                                     </TableCell>
                                                     <TableCell
                                                         align="center"
                                                         className={classes.cell}
                                                     >
-                                                        {row.contact}
-                                                        +91-9999999999
+                                                        {row?.registeredNumber}
                                                     </TableCell>
                                                     <TableCell
                                                         align="center"
@@ -443,7 +445,7 @@ export default function EnhancedTable() {
                                                                 "capitalize",
                                                         }}
                                                     >
-                                                        {row.gender}Male
+                                                        {row?.gender}
                                                     </TableCell>
                                                     <TableCell
                                                         align="center"
@@ -458,7 +460,7 @@ export default function EnhancedTable() {
                                                                 ...TableCellBoxStyle,
                                                                 visibility:
                                                                     showMoreOptions ===
-                                                                    row._id
+                                                                    row?._id
                                                                         ? "visible"
                                                                         : "hidden",
                                                             }}
@@ -492,46 +494,55 @@ export default function EnhancedTable() {
                                     )}
                                 </TableBody>
                             </Table>
+                        ) : (
+                            <p style={{ paddingLeft: "1.5rem" }}>
+                                Nothing to show
+                            </p>
                         )}
                     </TableContainer>
-                    {!isLoading && (
-                        <Box
-                            sx={{
-                                padding: "10px",
-                                display: "flex",
-                                justifyContent: "flex-end",
-                                alignItems: "center",
-                            }}
-                        >
-                            <Typography
+                    {!isLoading &&
+                        (visibleRows.length ? (
+                            <Box
                                 sx={{
-                                    fontSize: "0.85rem",
-                                    marginRight: "1rem",
+                                    padding: "10px",
+                                    display: "flex",
+                                    justifyContent: "flex-end",
+                                    alignItems: "center",
                                 }}
                             >
-                                {pageFromParams} of {data?.data.totalPages}{" "}
-                                pages
-                            </Typography>
-                            <IconButton
-                                disabled={pageFromParams === "1"}
-                                onClick={() =>
-                                    handlePageChange(Number(pageFromParams) - 1)
-                                }
-                            >
-                                <ChevronLeftIcon />
-                            </IconButton>
-                            <IconButton
-                                disabled={
-                                    pageFromParams == data?.data.totalPages
-                                }
-                                onClick={() =>
-                                    handlePageChange(Number(pageFromParams) + 1)
-                                }
-                            >
-                                <ChevronRightIcon />
-                            </IconButton>
-                        </Box>
-                    )}
+                                <Typography
+                                    sx={{
+                                        fontSize: "0.85rem",
+                                        marginRight: "1rem",
+                                    }}
+                                >
+                                    {pageFromParams} of {data?.data.totalPages}{" "}
+                                    pages
+                                </Typography>
+                                <IconButton
+                                    disabled={pageFromParams === "1"}
+                                    onClick={() =>
+                                        handlePageChange(
+                                            Number(pageFromParams) - 1
+                                        )
+                                    }
+                                >
+                                    <ChevronLeftIcon />
+                                </IconButton>
+                                <IconButton
+                                    disabled={
+                                        pageFromParams == data?.data.totalPages
+                                    }
+                                    onClick={() =>
+                                        handlePageChange(
+                                            Number(pageFromParams) + 1
+                                        )
+                                    }
+                                >
+                                    <ChevronRightIcon />
+                                </IconButton>
+                            </Box>
+                        ) : null)}
                 </Paper>
             </Box>
         </>
