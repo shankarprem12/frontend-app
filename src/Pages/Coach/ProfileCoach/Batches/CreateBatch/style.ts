@@ -4,6 +4,9 @@ import { BatchTimeDivStyledInterface } from "./CreateBatch";
 
 export const CreateBatchStyledSection = styled.section`
     padding: var(--padding-top-right-left) 60px;
+    @media (max-width:465px){
+    padding:40px;
+}
 
     header {
         h1 {
@@ -27,12 +30,18 @@ export const CreateBatchStyledSection = styled.section`
         flex-direction: column;
         gap: 30px;
         width: 100%;
+@media (max-width:465px){
+    padding:0;
+}
 
         label {
             text-transform: capitalize;
             width: 200px;
             margin-bottom: 0;
             font-size: 18px;
+            @media (max-width:465px){
+                width: 215px;
+            }
         }
 
         input {
@@ -72,6 +81,9 @@ export const CreateBatchStyledSection = styled.section`
                 select {
                     width: 120px;
                 }
+            }
+            @media (max-width:465px){
+                flex-direction: column;
             }
         }
 

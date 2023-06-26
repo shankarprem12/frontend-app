@@ -95,7 +95,10 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
                 align-items: center;
                 justify-content: center;
                 border-radius: 100%;
-
+@media(max-width:465px){
+    width: 1.5rem;    
+    bottom: 45px;
+}
                 img {
                     width: 100%;
                 }
@@ -201,5 +204,8 @@ export const CompleteProfileDiv = styled.div`
             border-bottom: 1.5px solid white;
             margin-bottom: 2px;
         }
+    }
+    @media(max-width:465px){
+        width: 100%;
     }
 `;
