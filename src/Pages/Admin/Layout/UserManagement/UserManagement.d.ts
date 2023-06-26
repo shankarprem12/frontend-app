@@ -6,12 +6,12 @@ export interface HeadCell {
 }
 
 export interface EnhancedTableProps {
-    rowCount: number;
-    numSelected: number;
-    onSelectAllClick: (event: React.ChangeEvent<HTMLInputElement>) => void;
+    // rowCount: number;
+    // numSelected: number;
+    // onSelectAllClick: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export interface EnhancedTableToolbarProps {
     userRole: string;
-    numSelected: number;
+    // numSelected: number;
 }

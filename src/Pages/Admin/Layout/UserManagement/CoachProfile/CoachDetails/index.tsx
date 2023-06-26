@@ -1,6 +1,11 @@
 import { Box, Typography } from "@mui/material";
+import { CoachDetailsInterface } from "./CoachDetails";
+import { docsImageStyle } from "../../../../../../Style/style";
+import UserDocsImgContainer from "../../../../../../Components/Admin/UserDocsImgContainer";
 
-function CoachDetails() {
+function CoachDetails({ userDetails }: CoachDetailsInterface) {
+    console.log(userDetails);
+
     return (
         <Box
             sx={{
@@ -13,57 +18,129 @@ function CoachDetails() {
                 <KeyTypography>Full Name</KeyTypography>
                 <ValueTypography>
                     <span style={{ textTransform: "capitalize" }}>
-                        coach name
+                        {userDetails?.fullName}
                     </span>
                 </ValueTypography>
             </Box>
+
             <Box>
                 <KeyTypography>Date of birth</KeyTypography>
-                <ValueTypography>10/08/1995</ValueTypography>
+                <ValueTypography>
+                    {userDetails?.dob.split("T")[0]}
+                </ValueTypography>
             </Box>
+
             <Box>
                 <KeyTypography>Gender</KeyTypography>
-                <ValueTypography>Male</ValueTypography>
+                <ValueTypography>{userDetails?.gender}</ValueTypography>
             </Box>
+
             <Box>
                 <KeyTypography>Email</KeyTypography>
-                <ValueTypography>hello_world@gmail.com</ValueTypography>
+                <ValueTypography isEmail>{userDetails?.email}</ValueTypography>
             </Box>
-            <Box>
-                <KeyTypography>Covid Vaccination Certificate</KeyTypography>
-                <ValueTypography>true</ValueTypography>
-            </Box>
-            <Box>
-                <KeyTypography>Academic Certificate</KeyTypography>
-                <ValueTypography>true</ValueTypography>
-            </Box>
+
             <Box>
                 <KeyTypography>Training Locations</KeyTypography>
-                <ValueTypography>chips array</ValueTypography>
+                <ValueTypography col>
+                    {userDetails?.trainingLocations.length
+                        ? userDetails?.trainingLocations.map((item: any) => (
+                              <span>&#x2022; {item.title}</span>
+                          ))
+                        : "* not updated yet"}
+                </ValueTypography>
             </Box>
-            <Box>
-                <KeyTypography>ID Proof</KeyTypography>
-                <ValueTypography>true</ValueTypography>
-            </Box>
-            <Box>
-                <KeyTypography>Pan Card</KeyTypography>
-                <ValueTypography>true</ValueTypography>
-            </Box>
+
             <Box>
                 <KeyTypography>Bank Name</KeyTypography>
-                <ValueTypography>Kotak Mahindra Bank Ltd.</ValueTypography>
+                <ValueTypography>
+                    {userDetails?.bankName || "* not updated"}
+                </ValueTypography>
             </Box>
+
             <Box>
                 <KeyTypography>Account No.</KeyTypography>
-                <ValueTypography>012345678912345</ValueTypography>
+                <ValueTypography>
+                    {userDetails?.accountNumber || "* not updated"}
+                </ValueTypography>
             </Box>
+
             <Box>
                 <KeyTypography>IFSC Code</KeyTypography>
-                <ValueTypography>KKBK0000181</ValueTypography>
+                <ValueTypography>
+                    {userDetails?.ifscCode || "* not updated"}
+                </ValueTypography>
             </Box>
+
             <Box>
                 <KeyTypography>UPI ID</KeyTypography>
-                <ValueTypography>hello_world@ybl</ValueTypography>
+                <ValueTypography isEmail>
+                    {userDetails?.upiId || "* not updated"}
+                </ValueTypography>
+            </Box>
+
+            <Box>
+                <KeyTypography>Vaccination Certificate</KeyTypography>
+                <ValueTypography>
+                    {userDetails?.vaccineCertificateUrls.length
+                        ? userDetails?.vaccineCertificateUrls.map(
+                              (item: string, index: number) => (
+                                  <UserDocsImgContainer
+                                      key={index}
+                                      item={item}
+                                  />
+                              )
+                          )
+                        : "* not updated yet"}
+                </ValueTypography>
+            </Box>
+
+            <Box>
+                <KeyTypography>Academic Certificate</KeyTypography>
+                <ValueTypography>
+                    {userDetails?.academicCertificateUrls.length
+                        ? userDetails?.academicCertificateUrls.map(
+                              (item: string, index: number) => (
+                                  <UserDocsImgContainer
+                                      key={index}
+                                      item={item}
+                                  />
+                              )
+                          )
+                        : "* not updated yet"}
+                </ValueTypography>
+            </Box>
+
+            <Box>
+                <KeyTypography>ID Proof</KeyTypography>
+                <ValueTypography>
+                    {userDetails?.idProofUrls.length
+                        ? userDetails?.idProofUrls.map(
+                              (item: string, index: number) => (
+                                  <UserDocsImgContainer
+                                      key={index}
+                                      item={item}
+                                  />
+                              )
+                          )
+                        : "* not updated yet"}
+                </ValueTypography>
+            </Box>
+
+            <Box>
+                <KeyTypography>Pan Card</KeyTypography>
+                <ValueTypography>
+                    {userDetails?.panCardUrls.length
+                        ? userDetails?.panCardUrls.map(
+                              (item: string, index: number) => (
+                                  <UserDocsImgContainer
+                                      key={index}
+                                      item={item}
+                                  />
+                              )
+                          )
+                        : "* not updated yet"}
+                </ValueTypography>
             </Box>
         </Box>
     );
@@ -75,11 +152,15 @@ const KeyTypography = ({ children }: any) => (
     <Typography sx={{ fontWeight: "var(--font500)" }}>{children}</Typography>
 );
 
-const ValueTypography = ({ children }: any) => (
+const ValueTypography = ({ children, col, isEmail }: any) => (
     <Typography
         sx={{
             fontWeight: "var(--font400)",
             fontSize: "0.9rem",
+            textTransform: isEmail ? "" : "capitalize",
+            display: "flex",
+            flexDirection: col ? "column" : "row",
+            gap: col ? 0 : "1rem",
         }}
     >
         {children}

@@ -9,6 +9,7 @@ export interface AuthInterface {
 
 export interface AdminSliceInterface {
     playerPreferredSportsArray: any[];
+    userProfileDetails: any;
 }
 
 export interface SnackbarInterface {

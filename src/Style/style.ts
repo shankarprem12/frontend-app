@@ -70,3 +70,11 @@ export const AdminRootDiv = styled.div`
         font-family: var(--admin-font) !important;
     }
 `;
+
+// USED IN ADMIN PANEL TO SHOW DOCUMENTS IMAGES
+export const docsImageStyle: any = {
+    width: "4rem",
+    objectFit: "cover",
+    borderRadius: "8px",
+    marginTop: "0.5rem",
+};

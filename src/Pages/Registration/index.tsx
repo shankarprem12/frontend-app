@@ -87,6 +87,12 @@ function Registration() {
                     ),
                     "error"
                 );
+            } else if (error.status === 500) {
+                openSnackbarFunction(
+                    dispatch,
+                    String(error.data.message),
+                    "error"
+                );
             } else {
                 openSnackbarFunction(dispatch, String(error.error), "error");
             }

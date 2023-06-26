@@ -9,7 +9,7 @@ import UserRoles from "../../utils/UserRoles";
 import { StyledInputDiv } from "../../Style/style";
 import { InputFileInterface } from "./InputWithTypeFile";
 import { FileInput, InputFileLabel, PreviewImageDiv } from "./style";
-import { ACCEPT_IMAGE_TYPE, openSnackbarFunction } from "../../global";
+import { ACCEPT_IMAGE_TYPE, openSnackbarFunction, typePdf } from "../../global";
 
 function InputWithTypeFile({
     id,
@@ -28,7 +28,6 @@ function InputWithTypeFile({
     const [imageUrlArray, setImageUrlArray] = useState<string[]>([]);
     const [showButton, setShowButton] = useState<string>("");
 
-    const typePdf = "application/pdf";
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
 
     useEffect(() => {

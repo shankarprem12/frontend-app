@@ -96,7 +96,7 @@ function Home() {
                                                 ? athletics
                                                 : name === "Badminton"
                                                 ? badminton
-                                                : name === "Basketball"
+                                                : name === "Basket Ball"
                                                 ? basketball
                                                 : name === "Boxing"
                                                 ? boxing
