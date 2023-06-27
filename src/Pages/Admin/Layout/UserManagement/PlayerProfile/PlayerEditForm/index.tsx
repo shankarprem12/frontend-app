@@ -12,6 +12,7 @@ import {
 
 import { SelectorInterface } from "../../../../../..";
 import useDateValidate from "../../../../../../Hooks/useDateValidate";
+import InputTypeFile from "../../../../../../Components/Admin/InputTypeFile";
 import InputTypeRadio from "../../../../../../Components/Admin/InputTypeRadio";
 import InputTypeTextAndEmail from "../../../../../../Components/Admin/InputTypeTextAndEmail";
 import AutocompleteChipsContainer from "../../../../../../Components/Admin/AutocompleteChipsContainer";
@@ -245,6 +246,8 @@ function PlayerEditForm({ handleChangeProfile }: any) {
                     />
                 </Box>
             )}
+
+            <InputTypeFile />
 
             <Box>
                 <Button

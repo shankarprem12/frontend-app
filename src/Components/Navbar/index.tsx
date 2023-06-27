@@ -26,7 +26,7 @@ function Navbar() {
     const selector = useSelector((store: SelectorInterface) => store);
 
     const [top, setTop] = useState<boolean>(true);
-    const sidebarRef = useRef(null);
+    const sidebarRef = useRef<any>(null);
 
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
     const homePage = urlLocation.pathname === "/";
@@ -44,7 +44,7 @@ function Navbar() {
     // NAVBAR SHADOW AND COLOR CHANGE
     useEffect(() => {
         const scrollHandler = () => {
-            window.pageYOffset > 30 && !registrationPage
+            window.scrollY > 30 && !registrationPage
                 ? setTop(false)
                 : setTop(true);
         };
@@ -59,8 +59,11 @@ function Navbar() {
     }, [termsPage, privacyPolicyPage]);
 
     useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (sidebarRef.current && !sidebarRef.current.contains(event.target)) {
+        const handleClickOutside = (event: any) => {
+            if (
+                sidebarRef.current &&
+                !sidebarRef.current.contains(event.target)
+            ) {
                 setSidebar(false);
             }
         };
@@ -78,7 +81,10 @@ function Navbar() {
                         {!welcomePage &&
                             !registrationPage &&
                             !authenticationPage && (
-                                <div onClick={() => setSidebar(true)} className="burger-menu">
+                                <div
+                                    onClick={() => setSidebar(true)}
+                                    className="burger-menu"
+                                >
                                     <div></div>
                                     <div></div>
                                     <div></div>
@@ -171,7 +177,14 @@ function Navbar() {
                     )}
                 </nav>
                 {/* side menu  */}
-                <div ref={sidebarRef} className={`side-bar ${sidebar ? 'left-0 transition-all' : 'left-[-18rem] transition-all'}`}>
+                <div
+                    ref={sidebarRef}
+                    className={`side-bar ${
+                        sidebar
+                            ? "left-0 transition-all"
+                            : "left-[-18rem] transition-all"
+                    }`}
+                >
                     <div className="container">
                         <div className="top-section">
                             <span onClick={() => setSidebar(false)}>X</span>
