@@ -395,7 +395,7 @@ function CreateBatch() {
                 </div>
                 {/******* FEES ENDS *******/}
 
-                <hr className="hidden md:block"/>
+                <hr className="hidden md:block" />
 
                 <footer>
                     <button
@@ -442,8 +442,8 @@ const BatchDay = ({
     const handleDeleteTimeSlot = (id: string) => {
         const index = timeSlotsArray.findIndex((item: string) => item === id);
         const array = [...batchDayAndTime[day]];
-        const newTimeSlotsArray = timeSlotsArray.splice(index, 1);
-        setTimeSlotsArray(newTimeSlotsArray);
+        timeSlotsArray.splice(index, 1);
+        setTimeSlotsArray([...timeSlotsArray]);
         array.splice(index, 1);
         setBatchDayAndTime((prev: BatchDayAndTimeInterface) => {
             return {

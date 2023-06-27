@@ -47,7 +47,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                             <TableCell align="center">
                                 Current Strength
                             </TableCell>
-                            <TableCell align="center">Status</TableCell>
+                            <TableCell align="center">Gender</TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -67,7 +67,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                                     {item?.batchStrength}
                                 </TableCell>
                                 <TableCell align="center">
-                                    {item?.currentStrength}
+                                    {item?.currentStrength || "0"}
                                 </TableCell>
                                 <TableCell align="center">
                                     {item?.gender}

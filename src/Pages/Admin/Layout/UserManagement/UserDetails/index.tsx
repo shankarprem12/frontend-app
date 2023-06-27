@@ -271,10 +271,12 @@ function UserDetails() {
                             {isUserTypePlayer ? (
                                 <PlayerEditForm
                                     handleChangeProfile={handleChangeProfile}
+                                    setOpen={setOpen}
                                 />
                             ) : (
                                 <CoachEditForm
                                     handleChangeProfile={handleChangeProfile}
+                                    setOpen={setOpen}
                                 />
                             )}
                         </Stack>

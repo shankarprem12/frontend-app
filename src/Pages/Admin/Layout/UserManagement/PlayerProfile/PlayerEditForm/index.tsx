@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
     Box,
     Stack,
@@ -10,19 +11,31 @@ import {
     FormControlLabel,
 } from "@mui/material";
 
+import {
+    openSnackbarFunction,
+    convertObjectToFormData,
+} from "../../../../../../global";
+import Urls from "../../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../../..";
 import useDateValidate from "../../../../../../Hooks/useDateValidate";
+import { useUpdateUserFromAdminMutation } from "../../../../../../Redux/Api/api";
+import { storePlayerPreferredSportsArray } from "../../../../../../Redux/Slices/AdminSlice";
+
 import InputTypeFile from "../../../../../../Components/Admin/InputTypeFile";
 import InputTypeRadio from "../../../../../../Components/Admin/InputTypeRadio";
 import InputTypeTextAndEmail from "../../../../../../Components/Admin/InputTypeTextAndEmail";
 import AutocompleteChipsContainer from "../../../../../../Components/Admin/AutocompleteChipsContainer";
-import { storePlayerPreferredSportsArray } from "../../../../../../Redux/Slices/AdminSlice";
 
-function PlayerEditForm({ handleChangeProfile }: any) {
+function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
     const selector = useSelector((store: SelectorInterface) => store);
     const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
     const preferredSportsArray = selector.adminSlice.playerPreferredSportsArray;
     const userDetails = selector.adminSlice.userProfileDetails;
+    const userAccessToken = selector.authSlice.userAccessToken;
+
+    const dispatch = useDispatch();
+    const [loading, setLoading] = useState<boolean>(false);
+    const [updateUserFromAdmin] = useUpdateUserFromAdminMutation();
 
     const a = userDetails?.dob.split("T")[0].split("-").reverse();
     const newDate = `${a[0] + "/" + a[1] + "/" + a[2]}`;
@@ -38,6 +51,10 @@ function PlayerEditForm({ handleChangeProfile }: any) {
         injuriesDescription: userDetails?.injuriesDescription || "",
         healthIssues: userDetails?.healthIssues,
         healthIssuesDescription: userDetails?.healthIssuesDescription || "",
+        idProofs: "",
+        idProofType: userDetails?.idProofType,
+        vaccineCertificates: "",
+        vaccinationStatus: userDetails?.vaccinationStatus,
     };
 
     const {
@@ -52,12 +69,69 @@ function PlayerEditForm({ handleChangeProfile }: any) {
 
     const injuries = watch("injuries");
     const healthIssues = watch("healthIssues");
+    const vaccinationStatus = watch("vaccinationStatus");
     const [customFieldError] = useDateValidate(watch("dob"));
 
-    const handleFormSubmit = (data: any) => {
+    const handleFormSubmit = async (submitData: any) => {
         if (customFieldError) return;
-        console.log(data);
+        setLoading(true);
+        const idProofType = submitData.idProofType?.split(" ")[0].toLowerCase();
+        const newDate = submitData.dob?.split("/");
+        const arr = submitData.preferredSports.map((item: any) => item._id);
+
+        const rawData = {
+            ...submitData,
+            idProofType,
+            preferredSports: JSON.stringify(arr),
+            dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
+        };
+        // TO DELETE BELOW FIELDS FROM SUBMITTING DATA
+        // WHEN USER WANTS TO SUBMIT THE FORM WITHOUT UPDATING HIS ID PROOFS
+        if (userDetails?.idProofUrls?.length && !submitData.idProofs?.length) {
+            delete rawData["idProofType"];
+            delete rawData["idProofs"];
+        }
+        if (
+            submitData.vaccinationStatus === "yes" &&
+            userDetails?.vaccineCertificateUrls?.length &&
+            !submitData.vaccineCertificates?.length
+        ) {
+            delete rawData["vaccinationStatus"];
+            delete rawData["vaccineCertificates"];
+        }
+        const finalFormData = convertObjectToFormData(rawData);
+        const reqObject = {
+            url: `${Urls.ADMIN_URL}/players/${userDetails._id}/profile`,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: finalFormData,
+        };
+        try {
+            const response: any = await updateUserFromAdmin(reqObject).unwrap();
+            if (response?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Personal details updated",
+                    "success"
+                );
+                setOpen(false);
+            }
+            setLoading(false);
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(
+                dispatch,
+                String(error?.data.message),
+                "error"
+            );
+            setLoading(false);
+        }
     };
+
+    useEffect(() => {
+        trigger();
+    }, []);
 
     return (
         <Stack
@@ -247,11 +321,72 @@ function PlayerEditForm({ handleChangeProfile }: any) {
                 </Box>
             )}
 
-            <InputTypeFile />
+            {/********* ID PROOF DOCUMENTS *********/}
+            <InputTypeRadio
+                label="ID Proof"
+                registerWith="idProofType"
+                control={control}
+                isError={!!errors?.idProofType?.message}
+                helperText={errors?.idProofType?.message}
+            >
+                <FormControlLabel
+                    value="aadhaar"
+                    control={<Radio />}
+                    label="Aadhaar Card"
+                />
+                <FormControlLabel
+                    value="pan"
+                    control={<Radio />}
+                    label="Pan Card"
+                />
+                <FormControlLabel value="dl" control={<Radio />} label="DL" />
+            </InputTypeRadio>
+
+            <InputTypeFile
+                id="idProof"
+                isError={errors.idProofs?.message}
+                errorMsg="* ID proof is required"
+                register={register}
+                trigger={trigger}
+                clearErrors={clearErrors}
+                registerWith="idProofs"
+                urls={userDetails?.idProofUrls}
+            />
+
+            {/********* COVID VACCINATION CERTIFICATE *********/}
+            <InputTypeRadio
+                label="Have you been covid vaccinated?"
+                registerWith="vaccinationStatus"
+                control={control}
+                isError={!!errors?.vaccinationStatus?.message}
+                helperText={errors?.vaccinationStatus?.message}
+            >
+                <FormControlLabel value="yes" control={<Radio />} label="Yes" />
+                <FormControlLabel value="no" control={<Radio />} label="No" />
+                <FormControlLabel
+                    value="dnd"
+                    control={<Radio />}
+                    label="Don't Want To Disclose"
+                />
+            </InputTypeRadio>
+
+            {vaccinationStatus === "yes" && (
+                <InputTypeFile
+                    id="vaccineCertificates"
+                    isError={errors.vaccineCertificates?.message}
+                    errorMsg="* Vaccine Certificates is required"
+                    register={register}
+                    trigger={trigger}
+                    clearErrors={clearErrors}
+                    registerWith="vaccineCertificates"
+                    urls={userDetails?.vaccineCertificateUrls}
+                />
+            )}
 
             <Box>
                 <Button
                     disableElevation
+                    disabled={loading}
                     size="large"
                     type="submit"
                     variant="contained"
@@ -259,10 +394,10 @@ function PlayerEditForm({ handleChangeProfile }: any) {
                         borderRadius: "12px",
                         textTransform: "capitalize",
                         float: "right",
-                        width: "max-content",
+                        width: "130px",
                     }}
                 >
-                    Save details
+                    {loading ? "Saving..." : "Save details"}
                 </Button>
             </Box>
         </Stack>
