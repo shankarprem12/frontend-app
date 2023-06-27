@@ -1,8 +1,15 @@
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import { PlayerDetailsInterface } from "./PlayerDetails";
+import useConvertDateFormat from "../../../../../../Hooks/useConvertDateFormat";
 import UserDocsImgContainer from "../../../../../../Components/Admin/UserDocsImgContainer";
+import {
+    KeyTypography,
+    ValueTypography,
+} from "../../CoachProfile/CoachDetails";
 
 function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
+    const [formattedDate] = useConvertDateFormat(userDetails?.dob);
+
     return (
         <Box
             sx={{
@@ -21,9 +28,7 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
             </Box>
             <Box>
                 <KeyTypography>Date of birth</KeyTypography>
-                <ValueTypography>
-                    {userDetails?.dob?.split("T")[0]}
-                </ValueTypography>
+                <ValueTypography>{formattedDate}</ValueTypography>
             </Box>
             <Box>
                 <KeyTypography>Gender</KeyTypography>
@@ -75,11 +80,12 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
                     {userDetails?.idProofType || "* not updated yet"}
                 </ValueTypography>
             </Box>
+            <span></span>
             {userDetails?.idProofType && (
                 <Box>
                     <KeyTypography>ID Proof</KeyTypography>
                     <ValueTypography>
-                        {userDetails?.idProofUrls.length
+                        {userDetails?.idProofUrls?.length
                             ? userDetails?.idProofUrls.map(
                                   (item: string, index: number) => (
                                       <UserDocsImgContainer
@@ -94,7 +100,7 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
             )}
             {userDetails?.vaccinationStatus?.toLowerCase() === "yes" ? null : (
                 <Box>
-                    <KeyTypography>Vaccination Status</KeyTypography>
+                    <KeyTypography nowrap>Vaccination Status</KeyTypography>
                     <ValueTypography>
                         {userDetails?.vaccinationStatus?.toLowerCase() === "dnd"
                             ? "don't want to disclose"
@@ -107,9 +113,11 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
             )}
             {userDetails?.vaccinationStatus?.toLowerCase() === "yes" && (
                 <Box>
-                    <KeyTypography>Vaccination Certificate</KeyTypography>
+                    <KeyTypography nowrap>
+                        Vaccination Certificate
+                    </KeyTypography>
                     <ValueTypography>
-                        {userDetails?.vaccineCertificateUrls.length
+                        {userDetails?.vaccineCertificateUrls?.length
                             ? userDetails?.vaccineCertificateUrls.map(
                                   (item: string, index: number) => (
                                       <UserDocsImgContainer
@@ -127,21 +135,3 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
 }
 
 export default PlayerDetails;
-
-const KeyTypography = ({ children }: any) => (
-    <Typography sx={{ fontWeight: "var(--font500)" }}>{children}</Typography>
-);
-
-const ValueTypography = ({ children, isEmail }: any) => (
-    <Typography
-        sx={{
-            fontWeight: "var(--font400)",
-            fontSize: "0.9rem",
-            textTransform: isEmail ? "" : "capitalize",
-            display: "flex",
-            gap: "1rem",
-        }}
-    >
-        {children}
-    </Typography>
-);

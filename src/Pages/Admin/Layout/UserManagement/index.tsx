@@ -209,7 +209,7 @@ export default function EnhancedTable() {
     const selector = useSelector((store: SelectorInterface) => store);
     const [searchParams, setSearchParams] = useSearchParams();
 
-    const [selected, setSelected] = useState<readonly string[]>([]);
+    // const [selected, setSelected] = useState<readonly string[]>([]);
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");
 
     const pageFromParams = searchParams.get("page") || "1";

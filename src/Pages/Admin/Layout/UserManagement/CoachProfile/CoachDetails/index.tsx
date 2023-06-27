@@ -1,10 +1,10 @@
 import { Box, Typography } from "@mui/material";
 import { CoachDetailsInterface } from "./CoachDetails";
-import { docsImageStyle } from "../../../../../../Style/style";
+import useConvertDateFormat from "../../../../../../Hooks/useConvertDateFormat";
 import UserDocsImgContainer from "../../../../../../Components/Admin/UserDocsImgContainer";
 
 function CoachDetails({ userDetails }: CoachDetailsInterface) {
-    console.log(userDetails);
+    const [formattedDate] = useConvertDateFormat(userDetails?.dob);
 
     return (
         <Box
@@ -25,9 +25,7 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
 
             <Box>
                 <KeyTypography>Date of birth</KeyTypography>
-                <ValueTypography>
-                    {userDetails?.dob.split("T")[0]}
-                </ValueTypography>
+                <ValueTypography>{formattedDate}</ValueTypography>
             </Box>
 
             <Box>
@@ -43,10 +41,12 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
             <Box>
                 <KeyTypography>Training Locations</KeyTypography>
                 <ValueTypography col>
-                    {userDetails?.trainingLocations.length
-                        ? userDetails?.trainingLocations.map((item: any) => (
-                              <span>&#x2022; {item.title}</span>
-                          ))
+                    {userDetails?.trainingLocations?.length
+                        ? userDetails?.trainingLocations.map(
+                              (item: any, index: number) => (
+                                  <span key={index}>&#x2022; {item.title}</span>
+                              )
+                          )
                         : "* not updated yet"}
                 </ValueTypography>
             </Box>
@@ -79,10 +79,12 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
                 </ValueTypography>
             </Box>
 
+            <span></span>
+
             <Box>
-                <KeyTypography>Vaccination Certificate</KeyTypography>
+                <KeyTypography nowrap>Vaccination Certificate</KeyTypography>
                 <ValueTypography>
-                    {userDetails?.vaccineCertificateUrls.length
+                    {userDetails?.vaccineCertificateUrls?.length
                         ? userDetails?.vaccineCertificateUrls.map(
                               (item: string, index: number) => (
                                   <UserDocsImgContainer
@@ -98,7 +100,7 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
             <Box>
                 <KeyTypography>Academic Certificate</KeyTypography>
                 <ValueTypography>
-                    {userDetails?.academicCertificateUrls.length
+                    {userDetails?.academicCertificateUrls?.length
                         ? userDetails?.academicCertificateUrls.map(
                               (item: string, index: number) => (
                                   <UserDocsImgContainer
@@ -114,7 +116,7 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
             <Box>
                 <KeyTypography>ID Proof</KeyTypography>
                 <ValueTypography>
-                    {userDetails?.idProofUrls.length
+                    {userDetails?.idProofUrls?.length
                         ? userDetails?.idProofUrls.map(
                               (item: string, index: number) => (
                                   <UserDocsImgContainer
@@ -130,7 +132,7 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
             <Box>
                 <KeyTypography>Pan Card</KeyTypography>
                 <ValueTypography>
-                    {userDetails?.panCardUrls.length
+                    {userDetails?.panCardUrls?.length
                         ? userDetails?.panCardUrls.map(
                               (item: string, index: number) => (
                                   <UserDocsImgContainer
@@ -148,11 +150,18 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
 
 export default CoachDetails;
 
-const KeyTypography = ({ children }: any) => (
-    <Typography sx={{ fontWeight: "var(--font500)" }}>{children}</Typography>
+export const KeyTypography = ({ children, nowrap }: any) => (
+    <Typography
+        sx={{
+            fontWeight: "var(--font500)",
+            whiteSpace: nowrap ? "nowrap" : "",
+        }}
+    >
+        {children}
+    </Typography>
 );
 
-const ValueTypography = ({ children, col, isEmail }: any) => (
+export const ValueTypography = ({ children, col, isEmail }: any) => (
     <Typography
         sx={{
             fontWeight: "var(--font400)",

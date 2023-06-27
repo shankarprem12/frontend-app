@@ -12,17 +12,42 @@ import {
 import { SelectorInterface } from "../../../../../..";
 import { bankNames } from "../../../../../../utils/BankNames";
 
+import useDateValidate from "../../../../../../Hooks/useDateValidate";
 import InputTypeRadio from "../../../../../../Components/Admin/InputTypeRadio";
 import InputTypeSelect from "../../../../../../Components/Admin/InputTypeSelect";
 import InputTypeTextAndEmail from "../../../../../../Components/Admin/InputTypeTextAndEmail";
 import AutocompleteChipsContainer from "../../../../../../Components/Admin/AutocompleteChipsContainer";
+import {
+    storeSportExpertiseArray,
+    storeTrainingLocationsArray,
+} from "../../../../../../Redux/Slices/AdminSlice";
 
-function CoachEditForm({
-    defaultValues,
-    handleFormSubmit,
-    playerProfilePic,
-    handleChangeProfile,
-}: any) {
+function CoachEditForm({ handleChangeProfile }: any) {
+    const selector = useSelector((store: SelectorInterface) => store);
+    const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
+    const allTrainingLocationsArray =
+        selector.selectOptionSlice.allTrainingLocationsArray;
+    const userDetails = selector.adminSlice.userProfileDetails;
+    const sportExpertiseArray = selector.adminSlice.sportExpertiseArray;
+    const trainingLocationsArray = selector.adminSlice.trainingLocationsArray;
+
+    const a = userDetails?.dob.split("T")[0].split("-").reverse();
+    const newDate = `${a[0] + "/" + a[1] + "/" + a[2]}`;
+
+    const defaultValues = {
+        fullName: userDetails?.fullName,
+        dob: newDate,
+        ifscCode: userDetails?.ifscCode,
+        upiId: userDetails?.upiId,
+        email: userDetails?.email,
+        gender: userDetails?.gender,
+        idProof: userDetails?.idProofType,
+        bankName: userDetails?.bankName,
+        accountNo: userDetails?.accountNumber,
+        sportsExpertise: "",
+        trainingLocations: "",
+    };
+
     const {
         watch,
         control,
@@ -33,16 +58,24 @@ function CoachEditForm({
         formState: { errors },
     } = useForm<any>({ defaultValues });
 
-    const selector = useSelector((store: SelectorInterface) => store);
-    const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
-    const allTrainingLocationsArray =
-        selector.selectOptionSlice.allTrainingLocationsArray;
+    const [customFieldError] = useDateValidate(watch("dob"));
+
+    const handleFormSubmit = (data: any) => {
+        if (customFieldError) return;
+        console.log(data);
+    };
 
     return (
         <Stack
             component="form"
             spacing={4}
-            onSubmit={handleSubmit((data) => handleFormSubmit(data))}
+            onSubmit={handleSubmit((data) => {
+                handleFormSubmit({
+                    ...data,
+                    sportsExpertise: sportExpertiseArray,
+                    trainingLocations: trainingLocationsArray,
+                });
+            })}
         >
             <Stack
                 alignItems="center"
@@ -58,7 +91,7 @@ function CoachEditForm({
                         width: "6rem",
                         height: "6rem",
                     }}
-                    src={playerProfilePic}
+                    src={userDetails?.profileImageUrl}
                 />
                 <Typography
                     component="label"
@@ -93,15 +126,17 @@ function CoachEditForm({
                 isError={!!errors?.fullName?.message}
                 helperText={errors?.fullName?.message}
             />
+
             <InputTypeTextAndEmail
                 type="text"
                 registerWith="dob"
-                label="Date or birth"
+                label="Date of birth"
                 control={control}
                 register={register}
-                isError={!!errors?.dob?.message}
-                helperText={errors?.dob?.message}
+                isError={!!errors?.dob?.message || !!customFieldError}
+                helperText={errors?.dob?.message || customFieldError}
             />
+
             <InputTypeTextAndEmail
                 type="email"
                 registerWith="email"
@@ -111,15 +146,6 @@ function CoachEditForm({
                 isError={!!errors?.email?.message}
                 helperText={errors?.email?.message}
             />
-            <InputTypeTextAndEmail
-                type="text"
-                registerWith="phone"
-                label="Phone No."
-                control={control}
-                register={register}
-                isError={!!errors?.phone?.message}
-                helperText={errors?.phone?.message}
-            />
 
             <AutocompleteChipsContainer
                 label="Training Locaitons"
@@ -127,9 +153,11 @@ function CoachEditForm({
                 control={control}
                 trigger={trigger}
                 clearErrors={clearErrors}
+                defaultValues={userDetails?.trainingLocations}
                 errorMsg="* Please choose training location(s)"
                 error={errors?.trainingLocations?.message}
                 listArray={allTrainingLocationsArray}
+                storeArrayInRedux={storeTrainingLocationsArray}
             />
 
             <AutocompleteChipsContainer
@@ -138,9 +166,11 @@ function CoachEditForm({
                 control={control}
                 trigger={trigger}
                 clearErrors={clearErrors}
+                defaultValues={userDetails?.sportsExperties}
                 errorMsg="* Please choose a sport"
                 error={errors?.sportsExpertise?.message}
                 listArray={allSportsArray}
+                storeArrayInRedux={storeSportExpertiseArray}
             />
 
             <InputTypeRadio
@@ -170,12 +200,12 @@ function CoachEditForm({
                 helperText={errors?.idProof?.message}
             >
                 <FormControlLabel
-                    value="aadhaarCard"
+                    value="aadhaar"
                     control={<Radio />}
                     label="Aadhaar Card"
                 />
                 <FormControlLabel
-                    value="panCard"
+                    value="pan"
                     control={<Radio />}
                     label="Pan Card"
                 />
@@ -186,6 +216,7 @@ function CoachEditForm({
                 <Typography>Bank Details</Typography>
                 <InputTypeSelect
                     array={bankNames}
+                    value={userDetails?.bankName}
                     label="Bank Name"
                     errorMsg="* Please select a bank"
                     registerWith="bankName"

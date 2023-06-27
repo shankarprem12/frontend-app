@@ -5,7 +5,6 @@ import { Autocomplete, TextField, FormHelperText } from "@mui/material";
 
 import { Root } from "./style";
 import { AutocompleteChipsContainerInterface } from "./AutocompleteChipsContainer";
-import { storePlayerPreferredSportsArray } from "../../../Redux/Slices/AdminSlice";
 
 function AutocompleteChipsContainer({
     label,
@@ -16,25 +15,37 @@ function AutocompleteChipsContainer({
     listArray,
     clearErrors,
     registerWith,
+    defaultValues,
+    storeArrayInRedux,
 }: AutocompleteChipsContainerInterface) {
     const dispatch = useDispatch();
     const [selectedValueArray, setSelectedValueArray] = useState<any[]>([]);
 
     useEffect(() => {
-        if (!selectedValueArray.length && !!error) {
+        if (!selectedValueArray?.length && !!error) {
             trigger(registerWith);
         } else {
             clearErrors(registerWith);
         }
-        dispatch(storePlayerPreferredSportsArray(selectedValueArray));
-    }, [selectedValueArray.length]);
+        dispatch(storeArrayInRedux(selectedValueArray));
+
+        return () => dispatch(storeArrayInRedux([]));
+    }, [selectedValueArray?.length]);
+
+    useEffect(() => {
+        if (defaultValues?.length) {
+            setSelectedValueArray(defaultValues);
+        }
+
+        return () => setSelectedValueArray([]);
+    }, []);
 
     return (
         <Root>
             <Controller
                 name={registerWith}
                 rules={{
-                    required: selectedValueArray.length ? false : errorMsg,
+                    required: selectedValueArray?.length ? false : errorMsg,
                 }}
                 control={control}
                 render={() => {
@@ -45,10 +56,15 @@ function AutocompleteChipsContainer({
                             getOptionLabel={(option) =>
                                 option.name || option.title
                             }
-                            defaultValue={undefined}
+                            value={selectedValueArray}
                             onChange={(event, sport: any) => {
                                 setSelectedValueArray(sport);
                             }}
+                            isOptionEqualToValue={(option, value) =>
+                                option.name
+                                    ? option.name === value.name
+                                    : option.title === value.title
+                            }
                             renderInput={(params) => (
                                 <TextField
                                     {...params}

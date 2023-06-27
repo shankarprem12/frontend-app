@@ -3,8 +3,10 @@ import { AdminSliceInterface } from "./Slices";
 import { api } from "../Api/api";
 
 const initialState: AdminSliceInterface = {
-    playerPreferredSportsArray: [],
     userProfileDetails: {},
+    playerPreferredSportsArray: [],
+    trainingLocationsArray: [],
+    sportExpertiseArray: [],
 };
 
 const adminSlice: Slice = createSlice({
@@ -13,6 +15,12 @@ const adminSlice: Slice = createSlice({
     reducers: {
         storePlayerPreferredSportsArray: (state, action) => {
             state.playerPreferredSportsArray = action.payload;
+        },
+        storeTrainingLocationsArray: (state, action) => {
+            state.trainingLocationsArray = action.payload;
+        },
+        storeSportExpertiseArray: (state, action) => {
+            state.sportExpertiseArray = action.payload;
         },
     },
     extraReducers: (builder) => {
@@ -25,5 +33,9 @@ const adminSlice: Slice = createSlice({
     },
 });
 
-export const { storePlayerPreferredSportsArray } = adminSlice.actions;
+export const {
+    storePlayerPreferredSportsArray,
+    storeTrainingLocationsArray,
+    storeSportExpertiseArray,
+} = adminSlice.actions;
 export default adminSlice.reducer;

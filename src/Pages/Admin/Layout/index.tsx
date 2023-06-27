@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Outlet, useLocation, useNavigate } from "react-router";
 import { styled, useTheme, Theme, CSSObject } from "@mui/material/styles";
 import {
@@ -143,6 +143,7 @@ function Layout(props: any) {
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
 
+    const [searchParams, setSearchParams] = useSearchParams();
     const [open, setOpen] = useState<boolean>(true);
     const [activeSidenavLink, setActiveSidenavLink] = useState<string>("");
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -415,92 +416,117 @@ function Layout(props: any) {
                 }}
             >
                 <DrawerHeader />
-                <Breadcrumbs
-                    separator={<NavigateNextIcon fontSize="small" />}
-                    aria-label="breadcrumb"
-                    sx={{
-                        width: "calc(100% + 48px)",
-                        padding: "5px 15px",
-                        marginLeft: "-24px !important",
-                        mb: "20px !important",
-                        mt: "-10px !important",
-
-                        "> ol": {
-                            gap: "0.5rem",
-                        },
-                    }}
+                <Box
+                // sx={{
+                //     display: "flex",
+                //     gap: "1rem",
+                //     alignItems: "flex-start",
+                // }}
                 >
-                    {breadCrumbsArray?.map((item, index) => {
-                        const title = item.split("-");
-                        const routeTo = `/${breadCrumbsArray
-                            .slice(0, index + 1)
-                            .join("/")}`;
+                    {/* {breadCrumbsArray.length > 1 && (
+                        <IconButton
+                            sx={{ margin: "-5px -6px 0 -1rem" }}
+                            onClick={() => navigate(-1)}
+                        >
+                            <ChevronLeftIcon fontSize="small" />
+                        </IconButton>
+                    )} */}
 
-                        const isLastItem =
-                            breadCrumbsArray[breadCrumbsArray.length - 1] ===
-                            item;
+                    <Breadcrumbs
+                        separator={<NavigateNextIcon fontSize="small" />}
+                        aria-label="breadcrumb"
+                        sx={{
+                            width: "calc(100% + 48px)",
+                            padding: "5px 15px",
+                            marginLeft: "-24px !important",
+                            mb: "20px !important",
+                            mt: "-10px !important",
 
-                        return (
-                            <div key={item}>
-                                {isLastItem && breadCrumbsArray.length > 1 ? (
-                                    <Typography
-                                        sx={{
-                                            textTransform: "capitalize",
-                                            fontSize: "0.8rem",
-                                            cursor: "default",
-                                        }}
-                                    >
-                                        {title.map((item) => item.concat(" "))}
-                                    </Typography>
-                                ) : (
-                                    <Link to={routeTo}>
-                                        {item === UserRoles.ADMIN ? (
-                                            <ButtonBase
-                                                color="inherit"
-                                                sx={{
-                                                    borderRadius: "30px",
-                                                    padding:
-                                                        item !== UserRoles.ADMIN
-                                                            ? "3px 10px"
-                                                            : "",
-                                                }}
-                                            >
-                                                <Chip
-                                                    icon={
-                                                        <HomeIcon
-                                                            sx={{
-                                                                width: "1.2rem",
-                                                            }}
-                                                        />
-                                                    }
-                                                    label="Home"
-                                                    style={{
-                                                        textTransform:
-                                                            "capitalize",
-                                                        display: "flex",
-                                                        alignItems: "center",
-                                                        cursor: "pointer",
-                                                        fontSize: "0.8rem",
+                            "> ol": {
+                                gap: "0.5rem",
+                            },
+                        }}
+                    >
+                        {breadCrumbsArray?.map((item, index) => {
+                            const title = item.split("-");
+                            const routeTo = `/${breadCrumbsArray
+                                .slice(0, index + 1)
+                                .join("/")}`;
+
+                            const isLastItem =
+                                breadCrumbsArray[
+                                    breadCrumbsArray.length - 1
+                                ] === item;
+
+                            return (
+                                <div key={item}>
+                                    {isLastItem &&
+                                    breadCrumbsArray.length > 1 ? (
+                                        <Typography
+                                            sx={{
+                                                textTransform: "capitalize",
+                                                fontSize: "0.8rem",
+                                                cursor: "default",
+                                            }}
+                                        >
+                                            {title.map((item) =>
+                                                item.concat(" ")
+                                            )}
+                                        </Typography>
+                                    ) : (
+                                        <Link to={routeTo}>
+                                            {item === UserRoles.ADMIN ? (
+                                                <ButtonBase
+                                                    color="inherit"
+                                                    sx={{
+                                                        borderRadius: "30px",
+                                                        padding:
+                                                            item !==
+                                                            UserRoles.ADMIN
+                                                                ? "3px 10px"
+                                                                : "",
                                                     }}
-                                                />
-                                            </ButtonBase>
-                                        ) : (
-                                            <Typography
-                                                className={
-                                                    props.classes.myTextStyle
-                                                }
-                                            >
-                                                {title.map(
-                                                    (item) => item + " "
-                                                )}
-                                            </Typography>
-                                        )}
-                                    </Link>
-                                )}
-                            </div>
-                        );
-                    })}
-                </Breadcrumbs>
+                                                >
+                                                    <Chip
+                                                        icon={
+                                                            <HomeIcon
+                                                                sx={{
+                                                                    width: "1.2rem",
+                                                                }}
+                                                            />
+                                                        }
+                                                        label="Home"
+                                                        style={{
+                                                            textTransform:
+                                                                "capitalize",
+                                                            display: "flex",
+                                                            alignItems:
+                                                                "center",
+                                                            cursor: "pointer",
+                                                            fontSize: "0.8rem",
+                                                            marginTop: "2px",
+                                                        }}
+                                                    />
+                                                </ButtonBase>
+                                            ) : (
+                                                <Typography
+                                                    className={
+                                                        props.classes
+                                                            .myTextStyle
+                                                    }
+                                                >
+                                                    {title.map(
+                                                        (item) => item + " "
+                                                    )}
+                                                </Typography>
+                                            )}
+                                        </Link>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </Breadcrumbs>
+                </Box>
                 <section>
                     <Suspense fallback={<Loader />}>
                         <Outlet />

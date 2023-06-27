@@ -74,6 +74,7 @@ export const AdminRootDiv = styled.div`
 // USED IN ADMIN PANEL TO SHOW DOCUMENTS IMAGES
 export const docsImageStyle: any = {
     width: "4rem",
+    height: "4rem",
     objectFit: "cover",
     borderRadius: "8px",
     marginTop: "0.5rem",

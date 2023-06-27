@@ -12,6 +12,7 @@ import {
     emailRegex,
     passwordRegex,
     min8Max40LetterRegex,
+    dobRegex,
 } from "../../../utils/Regex";
 import { AdminInputTypeWithTextAndEmail } from "./InputTypeTextAndEmail";
 
@@ -120,6 +121,10 @@ function InputTypeTextAndEmail({
                                             ? (value: string) =>
                                                   passwordRegex.test(value) ||
                                                   "* Password must have at least 8 letters"
+                                            : label === "Date of birth"
+                                            ? (value: string) =>
+                                                  dobRegex.test(value) ||
+                                                  "* Please enter in DD/MM/YYYY format"
                                             : null,
                                 })}
                                 InputProps={{

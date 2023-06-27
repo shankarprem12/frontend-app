@@ -11,16 +11,35 @@ import {
 } from "@mui/material";
 
 import { SelectorInterface } from "../../../../../..";
+import useDateValidate from "../../../../../../Hooks/useDateValidate";
+import InputTypeFile from "../../../../../../Components/Admin/InputTypeFile";
 import InputTypeRadio from "../../../../../../Components/Admin/InputTypeRadio";
 import InputTypeTextAndEmail from "../../../../../../Components/Admin/InputTypeTextAndEmail";
 import AutocompleteChipsContainer from "../../../../../../Components/Admin/AutocompleteChipsContainer";
+import { storePlayerPreferredSportsArray } from "../../../../../../Redux/Slices/AdminSlice";
 
-function PlayerEditForm({
-    defaultValues,
-    playerProfilePic,
-    handleFormSubmit,
-    handleChangeProfile,
-}: any) {
+function PlayerEditForm({ handleChangeProfile }: any) {
+    const selector = useSelector((store: SelectorInterface) => store);
+    const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
+    const preferredSportsArray = selector.adminSlice.playerPreferredSportsArray;
+    const userDetails = selector.adminSlice.userProfileDetails;
+
+    const a = userDetails?.dob.split("T")[0].split("-").reverse();
+    const newDate = `${a[0] + "/" + a[1] + "/" + a[2]}`;
+
+    let defaultValues = {
+        fullName: userDetails?.fullName,
+        dob: newDate,
+        email: userDetails?.email,
+        goals: userDetails?.goals,
+        gender: userDetails?.gender,
+        preferredSports: "",
+        injuries: userDetails?.injuries,
+        injuriesDescription: userDetails?.injuriesDescription || "",
+        healthIssues: userDetails?.healthIssues,
+        healthIssuesDescription: userDetails?.healthIssuesDescription || "",
+    };
+
     const {
         watch,
         control,
@@ -33,9 +52,12 @@ function PlayerEditForm({
 
     const injuries = watch("injuries");
     const healthIssues = watch("healthIssues");
-    const selector = useSelector((store: SelectorInterface) => store);
-    const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
-    const preferredSportsArray = selector.adminSlice.playerPreferredSportsArray;
+    const [customFieldError] = useDateValidate(watch("dob"));
+
+    const handleFormSubmit = (data: any) => {
+        if (customFieldError) return;
+        console.log(data);
+    };
 
     return (
         <Stack
@@ -62,7 +84,7 @@ function PlayerEditForm({
                         width: "6rem",
                         height: "6rem",
                     }}
-                    src={playerProfilePic}
+                    src={userDetails?.profileImageUrl}
                 />
                 <Typography
                     component="label"
@@ -97,15 +119,17 @@ function PlayerEditForm({
                 isError={!!errors?.fullName?.message}
                 helperText={errors?.fullName?.message}
             />
+
             <InputTypeTextAndEmail
                 type="text"
                 registerWith="dob"
                 label="Date of birth"
                 control={control}
                 register={register}
-                isError={!!errors?.dob?.message}
-                helperText={errors?.dob?.message}
+                isError={!!errors?.dob?.message || !!customFieldError}
+                helperText={errors?.dob?.message || customFieldError}
             />
+
             <InputTypeTextAndEmail
                 type="email"
                 registerWith="email"
@@ -115,15 +139,7 @@ function PlayerEditForm({
                 isError={!!errors?.email?.message}
                 helperText={errors?.email?.message}
             />
-            <InputTypeTextAndEmail
-                type="text"
-                registerWith="phone"
-                label="Phone No."
-                control={control}
-                register={register}
-                isError={!!errors?.phone?.message}
-                helperText={errors?.phone?.message}
-            />
+
             <InputTypeTextAndEmail
                 type="text"
                 registerWith="goals"
@@ -140,9 +156,11 @@ function PlayerEditForm({
                 control={control}
                 trigger={trigger}
                 clearErrors={clearErrors}
+                defaultValues={userDetails?.preferredSports}
                 errorMsg="* Please choose a sport"
                 listArray={allSportsArray}
                 error={errors?.preferredSports?.message}
+                storeArrayInRedux={storePlayerPreferredSportsArray}
             />
 
             {/********* GENDER *********/}
@@ -228,6 +246,8 @@ function PlayerEditForm({
                     />
                 </Box>
             )}
+
+            <InputTypeFile />
 
             <Box>
                 <Button

@@ -6,6 +6,8 @@ export interface AutocompleteChipsContainerInterface {
     errorMsg: string;
     registerWith: string;
     listArray: any[];
+    defaultValues: any[];
+    storeArrayInRedux: any;
     error:
         | string
         | FieldError

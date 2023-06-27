@@ -175,8 +175,7 @@ function DetailsCoach() {
                                     .isProfileComplete
                             }
                         >
-                            {/* {!data.isProfileComplete && ( */}
-                            {true && (
+                            {!data.isProfileComplete && (
                                 <>
                                     <div className="profile-progress-value">
                                         <p>{progressValue}%</p>
