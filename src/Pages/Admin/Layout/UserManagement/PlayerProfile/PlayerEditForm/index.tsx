@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useSelector } from "react-redux";
 import {
@@ -38,6 +39,10 @@ function PlayerEditForm({ handleChangeProfile }: any) {
         injuriesDescription: userDetails?.injuriesDescription || "",
         healthIssues: userDetails?.healthIssues,
         healthIssuesDescription: userDetails?.healthIssuesDescription || "",
+        idProofs: "",
+        idProofType: userDetails?.idProofType,
+        vaccineCertificates: "",
+        vaccinationStatus: userDetails?.vaccinationStatus,
     };
 
     const {
@@ -52,12 +57,17 @@ function PlayerEditForm({ handleChangeProfile }: any) {
 
     const injuries = watch("injuries");
     const healthIssues = watch("healthIssues");
+    const vaccinationStatus = watch("vaccinationStatus");
     const [customFieldError] = useDateValidate(watch("dob"));
 
     const handleFormSubmit = (data: any) => {
         if (customFieldError) return;
         console.log(data);
     };
+
+    useEffect(() => {
+        trigger();
+    }, []);
 
     return (
         <Stack
@@ -247,7 +257,67 @@ function PlayerEditForm({ handleChangeProfile }: any) {
                 </Box>
             )}
 
-            <InputTypeFile />
+            {/********* ID PROOF DOCUMENTS *********/}
+            <InputTypeRadio
+                label="ID Proof"
+                registerWith="idProofType"
+                control={control}
+                isError={!!errors?.idProofType?.message}
+                helperText={errors?.idProofType?.message}
+            >
+                <FormControlLabel
+                    value="aadhaar"
+                    control={<Radio />}
+                    label="Aadhaar Card"
+                />
+                <FormControlLabel
+                    value="pan"
+                    control={<Radio />}
+                    label="Pan Card"
+                />
+                <FormControlLabel value="dl" control={<Radio />} label="DL" />
+            </InputTypeRadio>
+
+            <InputTypeFile
+                id="idProof"
+                isError={errors.idProofs?.message}
+                errorMsg="* ID proof is required"
+                register={register}
+                trigger={trigger}
+                clearErrors={clearErrors}
+                registerWith="idProofs"
+                urls={userDetails?.idProofUrls}
+            />
+
+            {/********* COVID VACCINATION CERTIFICATE *********/}
+            <InputTypeRadio
+                label="Have you been covid vaccinated?"
+                registerWith="vaccinationStatus"
+                control={control}
+                isError={!!errors?.vaccinationStatus?.message}
+                helperText={errors?.vaccinationStatus?.message}
+            >
+                <FormControlLabel value="yes" control={<Radio />} label="Yes" />
+                <FormControlLabel value="no" control={<Radio />} label="No" />
+                <FormControlLabel
+                    value="dnd"
+                    control={<Radio />}
+                    label="Don't Want To Disclose"
+                />
+            </InputTypeRadio>
+
+            {vaccinationStatus === "yes" && (
+                <InputTypeFile
+                    id="vaccineCertificates"
+                    isError={errors.vaccineCertificates?.message}
+                    errorMsg="* Vaccine Certificates is required"
+                    register={register}
+                    trigger={trigger}
+                    clearErrors={clearErrors}
+                    registerWith="vaccineCertificates"
+                    urls={userDetails?.vaccineCertificateUrls}
+                />
+            )}
 
             <Box>
                 <Button

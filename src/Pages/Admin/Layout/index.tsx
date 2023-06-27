@@ -143,7 +143,6 @@ function Layout(props: any) {
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const [searchParams, setSearchParams] = useSearchParams();
     const [open, setOpen] = useState<boolean>(true);
     const [activeSidenavLink, setActiveSidenavLink] = useState<string>("");
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);

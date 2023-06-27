@@ -21,6 +21,7 @@ import {
     storeSportExpertiseArray,
     storeTrainingLocationsArray,
 } from "../../../../../../Redux/Slices/AdminSlice";
+import InputTypeFile from "../../../../../../Components/Admin/InputTypeFile";
 
 function CoachEditForm({ handleChangeProfile }: any) {
     const selector = useSelector((store: SelectorInterface) => store);
@@ -41,11 +42,14 @@ function CoachEditForm({ handleChangeProfile }: any) {
         upiId: userDetails?.upiId,
         email: userDetails?.email,
         gender: userDetails?.gender,
-        idProof: userDetails?.idProofType,
+        idProofs: "",
+        idProofType: userDetails?.idProofType,
         bankName: userDetails?.bankName,
         accountNo: userDetails?.accountNumber,
         sportsExpertise: "",
         trainingLocations: "",
+        vaccinationCertificates: "",
+        academicCertificates: "",
     };
 
     const {
@@ -192,12 +196,13 @@ function CoachEditForm({ handleChangeProfile }: any) {
                 />
             </InputTypeRadio>
 
+            {/********* ID PROOF DOCUMENTS *********/}
             <InputTypeRadio
                 label="ID Proof"
-                registerWith="idProof"
+                registerWith="idProofType"
                 control={control}
-                isError={!!errors?.idProof?.message}
-                helperText={errors?.idProof?.message}
+                isError={!!errors?.idProofType?.message}
+                helperText={errors?.idProofType?.message}
             >
                 <FormControlLabel
                     value="aadhaar"
@@ -211,6 +216,60 @@ function CoachEditForm({ handleChangeProfile }: any) {
                 />
                 <FormControlLabel value="dl" control={<Radio />} label="DL" />
             </InputTypeRadio>
+
+            <InputTypeFile
+                id="idProofs"
+                isError={errors.idProofs?.message}
+                errorMsg="* ID proof is required"
+                register={register}
+                trigger={trigger}
+                clearErrors={clearErrors}
+                registerWith="idProofs"
+                // urls={userDetails?.idProofUrls}
+                urls={[]}
+            />
+
+            {/********* PAN CARD DOCUMENTS *********/}
+            <Typography>Pan Card</Typography>
+            <InputTypeFile
+                id="panCard"
+                isError={errors.panCard?.message}
+                errorMsg="* Pan Card document is required"
+                register={register}
+                trigger={trigger}
+                clearErrors={clearErrors}
+                registerWith="panCard"
+                // urls={userDetails?.panCardUrls}
+                urls={[]}
+            />
+
+            {/********* ACADEMIC CERTIFICATE *********/}
+            <Typography>Academic Certificate</Typography>
+            <InputTypeFile
+                id="academicCertificates"
+                isError={errors.academicCertificates?.message}
+                errorMsg="* Pan Card document is required"
+                register={register}
+                trigger={trigger}
+                clearErrors={clearErrors}
+                registerWith="academicCertificates"
+                // urls={userDetails?.academicCertificateUrls}
+                urls={[]}
+            />
+
+            {/********* ACADEMIC CERTIFICATE *********/}
+            <Typography>Vaccination Certificate</Typography>
+            <InputTypeFile
+                id="vaccinationCertificates"
+                isError={errors.vaccinationCertificates?.message}
+                errorMsg="* Pan Card document is required"
+                register={register}
+                trigger={trigger}
+                clearErrors={clearErrors}
+                registerWith="vaccinationCertificates"
+                // urls={userDetails?.vaccineCertificateUrls}
+                urls={[]}
+            />
 
             <Stack gap="1rem">
                 <Typography>Bank Details</Typography>
