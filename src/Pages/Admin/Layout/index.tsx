@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Outlet, useLocation, useNavigate } from "react-router";
 import { styled, useTheme, Theme, CSSObject } from "@mui/material/styles";
 import {
@@ -60,12 +60,10 @@ const listItemLinks = [
 const styles = {
     myTextStyle: {
         textTransform: "capitalize",
-        borderBottom: "1px solid transparent",
-        paddingBottom: "-2px",
         fontSize: "0.8rem",
 
         "&:hover": {
-            borderBottom: "1px solid",
+            color: "black",
         },
     },
 };
@@ -153,17 +151,9 @@ function Layout(props: any) {
     const arr = url.pathname.split("/").filter((item) => item);
 
     useEffect(() => {
-        const urlPathArray = arr.map((item) => {
-            if (item === userDetails?._id) {
-                return (
-                    userDetails?.fullName.split(" ")[0] +
-                    " " +
-                    userDetails?.fullName.split(" ")[1] +
-                    "'s Profile"
-                );
-            } else {
-                return item;
-            }
+        const urlPathArray = arr.map((item, index) => {
+            if (index === 2) return "User Profile";
+            else return item;
         });
         setBreadCrumbsArray(urlPathArray);
     }, [userDetails, url.pathname]);

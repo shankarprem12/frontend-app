@@ -4,7 +4,12 @@ import { apiRoot, baseQueryWithReAuth } from "../../global";
 export const api = createApi({
     reducerPath: "api",
     baseQuery: baseQueryWithReAuth,
-    tagTypes: ["getUserDataModule", "getPlayerSession", "getBatch"],
+    tagTypes: [
+        "getBatch",
+        "getPlayerSession",
+        "getUserDataModule",
+        "getUserDetailsInAdminPanel",
+    ],
 
     endpoints: (builder) => ({
         // USED FOR USERS AND ADMIN
@@ -189,6 +194,17 @@ export const api = createApi({
                 headers: data.headers,
                 method: "GET",
             }),
+            providesTags: ["getUserDetailsInAdminPanel"],
+        }),
+
+        updateUserFromAdmin: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDetailsInAdminPanel"],
         }),
     }),
 });
@@ -215,4 +231,5 @@ export const {
     useSendOrderResponseMutation,
     useGetAllUsersQuery,
     useGetSingleUserDetailsQuery,
+    useUpdateUserFromAdminMutation,
 } = api;

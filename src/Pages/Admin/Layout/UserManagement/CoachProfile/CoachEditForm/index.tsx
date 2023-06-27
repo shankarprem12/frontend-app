@@ -23,7 +23,7 @@ import {
 } from "../../../../../../Redux/Slices/AdminSlice";
 import InputTypeFile from "../../../../../../Components/Admin/InputTypeFile";
 
-function CoachEditForm({ handleChangeProfile }: any) {
+function CoachEditForm({ handleChangeProfile, setOpen }: any) {
     const selector = useSelector((store: SelectorInterface) => store);
     const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
     const allTrainingLocationsArray =

@@ -155,7 +155,7 @@ function InputTypeFile({
                         : !imageUrlArray.length
                         ? errorMsg
                         : false,
-                    onChange: (e: any) => handleFileChange(e),
+                    onChange: handleFileChange,
                 })}
             />
             <FormHelperText
