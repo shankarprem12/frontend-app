@@ -31,42 +31,12 @@ import PlayerDetails from "../PlayerProfile/PlayerDetails";
 import PlayerEditForm from "../PlayerProfile/PlayerEditForm";
 import PlayerSessionTable from "../PlayerProfile/PlayerSessionTable";
 
-import Loader from "../../../../../Components/Loader";
 import verify from "../../../../../Assets/verify.svg";
-import avatarCoach from "../../../../../Assets/avatarCoach.webp";
-import avatarPlayer from "../../../../../Assets/avatarPlayer.webp";
-import SideDrawer from "../../../../../Components/Admin/SideDrawer";
-import AdminTooltip from "../../../../../Components/Admin/AdminTooltip";
 import CoachBatchesTable from "../CoachProfile/CoachBatchTable";
 
-const defaultValues = {
-    fullName: "",
-    dob: "",
-    email: "",
-    phone: "",
-    goals: "",
-    gender: "",
-    preferredSports: "",
-    injuries: "",
-    injuriesDescription: "",
-    healthIssues: "",
-    healthIssuesDescription: "",
-};
-
-const defaultValuesCoach = {
-    fullName: "",
-    dob: "",
-    ifsc: "",
-    upiId: "",
-    email: "",
-    phone: "",
-    gender: "",
-    idProof: "",
-    bankName: "",
-    accountNo: "",
-    sportsExpertise: "",
-    trainingLocations: "",
-};
+import Loader from "../../../../../Components/Loader";
+import SideDrawer from "../../../../../Components/Admin/SideDrawer";
+import AdminTooltip from "../../../../../Components/Admin/AdminTooltip";
 
 function UserDetails() {
     const params = useParams();
@@ -91,10 +61,6 @@ function UserDetails() {
     useEffect(() => {
         scrollToTop();
     }, []);
-
-    const handleFormSubmit = (data: any) => {
-        console.log("data", data);
-    };
 
     const handleChangeProfile = () => {
         console.log("profile pic changed");
@@ -222,7 +188,12 @@ function UserDetails() {
                                     )}
                                 </Box>
                                 <Box component="span">
-                                    {userDetails?.gender}
+                                    {userDetails?.gender}{" "}
+                                    <span
+                                        style={{ textTransform: "lowercase" }}
+                                    >
+                                        ({userRole})
+                                    </span>
                                 </Box>
                                 <Box component="span">{userDetails?.email}</Box>
                                 <Box
@@ -236,7 +207,7 @@ function UserDetails() {
                                     {(
                                         userDetails?.preferredSports ||
                                         userDetails?.sportsExperties
-                                    ).map((sports: any) => {
+                                    )?.map((sports: any) => {
                                         return (
                                             <Chip
                                                 variant="outlined"
@@ -300,16 +271,10 @@ function UserDetails() {
                             {isUserTypePlayer ? (
                                 <PlayerEditForm
                                     handleChangeProfile={handleChangeProfile}
-                                    handleFormSubmit={handleFormSubmit}
-                                    defaultValues={defaultValues}
-                                    playerProfilePic={avatarPlayer}
                                 />
                             ) : (
                                 <CoachEditForm
                                     handleChangeProfile={handleChangeProfile}
-                                    handleFormSubmit={handleFormSubmit}
-                                    defaultValues={defaultValuesCoach}
-                                    playerProfilePic={avatarCoach}
                                 />
                             )}
                         </Stack>

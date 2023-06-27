@@ -9,6 +9,8 @@ export interface AuthInterface {
 
 export interface AdminSliceInterface {
     playerPreferredSportsArray: any[];
+    trainingLocationsArray: any[];
+    sportExpertiseArray: any[];
     userProfileDetails: any;
 }
 

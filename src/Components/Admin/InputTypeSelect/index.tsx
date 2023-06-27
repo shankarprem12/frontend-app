@@ -6,6 +6,7 @@ function InputTypeSelect({
     label,
     error,
     array,
+    value,
     register,
     errorMsg,
     registerWith,
@@ -25,7 +26,7 @@ function InputTypeSelect({
                 select
                 fullWidth
                 label={label}
-                defaultValue=""
+                value={value}
                 inputProps={register(registerWith, {
                     required: errorMsg,
                 })}

@@ -3,6 +3,7 @@ export interface InputTypeSelectInterface {
     array: any[];
     errorMsg: string;
     registerWith: string;
+    value: string;
     error:
         | string
         | FieldError
