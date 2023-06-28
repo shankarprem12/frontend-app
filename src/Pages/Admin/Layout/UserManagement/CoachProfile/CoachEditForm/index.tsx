@@ -1,29 +1,45 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
     Box,
     Stack,
     Radio,
     Avatar,
     Button,
+    Divider,
     Typography,
     FormControlLabel,
 } from "@mui/material";
-import { SelectorInterface } from "../../../../../..";
-import { bankNames } from "../../../../../../utils/BankNames";
-
-import useDateValidate from "../../../../../../Hooks/useDateValidate";
-import InputTypeRadio from "../../../../../../Components/Admin/InputTypeRadio";
-import InputTypeSelect from "../../../../../../Components/Admin/InputTypeSelect";
-import InputTypeTextAndEmail from "../../../../../../Components/Admin/InputTypeTextAndEmail";
-import AutocompleteChipsContainer from "../../../../../../Components/Admin/AutocompleteChipsContainer";
+import {
+    openSnackbarFunction,
+    convertObjectToFormData,
+} from "../../../../../../global";
 import {
     storeSportExpertiseArray,
     storeTrainingLocationsArray,
 } from "../../../../../../Redux/Slices/AdminSlice";
-import InputTypeFile from "../../../../../../Components/Admin/InputTypeFile";
 
-function CoachEditForm({ handleChangeProfile, setOpen }: any) {
+import Urls from "../../../../../../utils/Urls";
+import { SelectorInterface } from "../../../../../..";
+import { bankNames } from "../../../../../../utils/BankNames";
+import useDateValidate from "../../../../../../Hooks/useDateValidate";
+import { useUpdateUserFromAdminMutation } from "../../../../../../Redux/Api/api";
+
+import Loader from "../../../../../../Components/Loader";
+import InputTypeFile from "../../../../../../Components/Admin/InputTypeFile";
+import InputTypeRadio from "../../../../../../Components/Admin/InputTypeRadio";
+import InputTypeSelect from "../../../../../../Components/Admin/InputTypeSelect";
+import InputTypeTextAndEmail from "../../../../../../Components/Admin/InputTypeTextAndEmail";
+import AutocompleteChipsContainer from "../../../../../../Components/Admin/AutocompleteChipsContainer";
+
+function CoachEditForm({
+    setOpen,
+    isLoading,
+    userDpBlobUrl,
+    handleChangeProfile,
+}: any) {
+    const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
     const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
     const allTrainingLocationsArray =
@@ -31,6 +47,7 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
     const userDetails = selector.adminSlice.userProfileDetails;
     const sportExpertiseArray = selector.adminSlice.sportExpertiseArray;
     const trainingLocationsArray = selector.adminSlice.trainingLocationsArray;
+    const userAccessToken = selector.authSlice.userAccessToken;
 
     const a = userDetails?.dob.split("T")[0].split("-").reverse();
     const newDate = `${a[0] + "/" + a[1] + "/" + a[2]}`;
@@ -45,8 +62,8 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
         idProofs: "",
         idProofType: userDetails?.idProofType,
         bankName: userDetails?.bankName,
-        accountNo: userDetails?.accountNumber,
-        sportsExpertise: "",
+        accountNumber: userDetails?.accountNumber,
+        sportsExperties: "",
         trainingLocations: "",
         vaccinationCertificates: "",
         academicCertificates: "",
@@ -63,10 +80,59 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
     } = useForm<any>({ defaultValues });
 
     const [customFieldError] = useDateValidate(watch("dob"));
+    const [updateUserFromAdmin] = useUpdateUserFromAdminMutation();
+    const [loading, setLoading] = useState<boolean>(false);
 
-    const handleFormSubmit = (data: any) => {
+    const handleFormSubmit = async (data: any) => {
         if (customFieldError) return;
-        console.log(data);
+        setLoading(true);
+
+        const newDate = data.dob?.split("/");
+        const trainingLocations = trainingLocationsArray.map(
+            (item: any) => item._id
+        );
+        const arr = data.sportsExperties.map((item: any) => item._id);
+        const rawData = {
+            ...data,
+            sportsExperties: JSON.stringify(arr),
+            trainingLocations: JSON.stringify([...trainingLocations]),
+            dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
+        };
+        if (
+            userDetails.academicCertificateUrls?.length &&
+            !data.academicCertificates?.length
+        ) {
+            delete rawData["academicCertificates"];
+        }
+        if (userDetails?.idProofUrls?.length && !data.idProofs?.length) {
+            delete rawData["idProofType"];
+            delete rawData["idProofs"];
+        }
+        const finalFormData = convertObjectToFormData(rawData);
+        const reqObject = {
+            url: `${Urls.ADMIN_URL}/coaches/${userDetails._id}/profile`,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: finalFormData,
+        };
+
+        try {
+            const response: any = await updateUserFromAdmin(reqObject).unwrap();
+            if (response?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Personal details updated",
+                    "success"
+                );
+                setOpen(false);
+            }
+            setLoading(false);
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, error?.data.message, "error");
+            setLoading(false);
+        }
     };
 
     return (
@@ -76,7 +142,7 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
             onSubmit={handleSubmit((data) => {
                 handleFormSubmit({
                     ...data,
-                    sportsExpertise: sportExpertiseArray,
+                    sportsExperties: sportExpertiseArray,
                     trainingLocations: trainingLocationsArray,
                 });
             })}
@@ -88,6 +154,11 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
                     position: "relative",
                     width: "max-content",
                     margin: "auto",
+
+                    "& > div:nth-of-type(2)": {
+                        position: "absolute",
+                        top: "1.6rem",
+                    },
                 }}
             >
                 <Avatar
@@ -95,8 +166,9 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
                         width: "6rem",
                         height: "6rem",
                     }}
-                    src={userDetails?.profileImageUrl}
+                    src={isLoading ? "" : userDpBlobUrl}
                 />
+                {isLoading && <Loader minHeight="0" color="primary" />}
                 <Typography
                     component="label"
                     htmlFor="admin-change-profile"
@@ -110,7 +182,6 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
                             color: "red",
                         },
                     }}
-                    onClick={handleChangeProfile}
                 >
                     Change profile pic
                 </Typography>
@@ -118,8 +189,18 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
                     type="file"
                     id="admin-change-profile"
                     style={{ display: "none" }}
+                    onChange={handleChangeProfile}
                 />
             </Stack>
+
+            <Divider
+                sx={{
+                    // width: "calc(100% + 4rem)",
+                    // marginLeft: "-2rem !important",
+                    marginBottom: "1rem !important",
+                    borderTop: "1px solid var(--admin-mui-input-border)",
+                }}
+            />
 
             <InputTypeTextAndEmail
                 type="text"
@@ -166,13 +247,13 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
 
             <AutocompleteChipsContainer
                 label="Sports Expertise"
-                registerWith="sportsExpertise"
+                registerWith="sportsExperties"
                 control={control}
                 trigger={trigger}
                 clearErrors={clearErrors}
                 defaultValues={userDetails?.sportsExperties}
                 errorMsg="* Please choose a sport"
-                error={errors?.sportsExpertise?.message}
+                error={errors?.sportsExperties?.message}
                 listArray={allSportsArray}
                 storeArrayInRedux={storeSportExpertiseArray}
             />
@@ -225,8 +306,7 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
                 trigger={trigger}
                 clearErrors={clearErrors}
                 registerWith="idProofs"
-                // urls={userDetails?.idProofUrls}
-                urls={[]}
+                urls={userDetails?.idProofUrls}
             />
 
             {/********* PAN CARD DOCUMENTS *********/}
@@ -239,8 +319,7 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
                 trigger={trigger}
                 clearErrors={clearErrors}
                 registerWith="panCard"
-                // urls={userDetails?.panCardUrls}
-                urls={[]}
+                urls={userDetails?.panCardUrls}
             />
 
             {/********* ACADEMIC CERTIFICATE *********/}
@@ -253,8 +332,7 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
                 trigger={trigger}
                 clearErrors={clearErrors}
                 registerWith="academicCertificates"
-                // urls={userDetails?.academicCertificateUrls}
-                urls={[]}
+                urls={userDetails?.academicCertificateUrls}
             />
 
             {/********* ACADEMIC CERTIFICATE *********/}
@@ -267,8 +345,7 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
                 trigger={trigger}
                 clearErrors={clearErrors}
                 registerWith="vaccinationCertificates"
-                // urls={userDetails?.vaccineCertificateUrls}
-                urls={[]}
+                urls={userDetails?.vaccineCertificateUrls}
             />
 
             <Stack gap="1rem">
@@ -284,12 +361,12 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
                 />
                 <InputTypeTextAndEmail
                     type="text"
-                    registerWith="accountNo"
+                    registerWith="accountNumber"
                     label="Account Number"
                     control={control}
                     register={register}
-                    isError={!!errors?.accountNo?.message}
-                    helperText={errors?.accountNo?.message}
+                    isError={!!errors?.accountNumber?.message}
+                    helperText={errors?.accountNumber?.message}
                 />
                 <InputTypeTextAndEmail
                     type="text"
@@ -318,6 +395,7 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
             <Box>
                 <Button
                     disableElevation
+                    disabled={loading}
                     size="large"
                     type="submit"
                     variant="contained"
@@ -325,10 +403,10 @@ function CoachEditForm({ handleChangeProfile, setOpen }: any) {
                         borderRadius: "12px",
                         textTransform: "capitalize",
                         float: "right",
-                        width: "max-content",
+                        width: "130px",
                     }}
                 >
-                    Save details
+                    {loading ? "Saving..." : "Save details"}
                 </Button>
             </Box>
         </Stack>

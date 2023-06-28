@@ -27,7 +27,7 @@ export const ShowImagesDiv = styled.div`
 export const FileUploadLabel = styled.label<any>`
     border: 1px solid;
     border-color: ${({ isError }) =>
-        isError ? "var(--admin-mui-error)" : "#e5e7eb"};
+        isError ? "var(--admin-mui-error)" : "var(--admin-mui-input-border)"};
     padding: 5px 14px;
     border-radius: 12px;
     width: 100%;

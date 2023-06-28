@@ -60,6 +60,7 @@ html {
     --admin-mui-error: #d32f2f;
     --admin-font: "Roboto", sans-serif;
     --admin-mui-primary: #1976d2;
+    --admin-mui-input-border: #e5e7eb;
 
     --fontPoppins: "Poppins", sans-serif;
     --font100: 100;
@@ -151,10 +152,10 @@ div.view-details-button-container button {
     opacity: 0;
     transform: translateY(100%);
 }
-@media(max-width:465px) {
+@media (max-width: 465px) {
     div.view-details-button-container button {
         height: 60%;
-    } 
+    }
 }
 
 .something-went-wrong {
