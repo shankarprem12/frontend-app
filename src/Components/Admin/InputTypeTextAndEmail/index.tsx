@@ -9,10 +9,10 @@ import { InputStyledDiv } from "./style";
 import { useStyles } from "../../../Style/Theme";
 import { borderRadius } from "../../../Pages/Admin/Layout";
 import {
+    dobRegex,
     emailRegex,
     passwordRegex,
     min8Max40LetterRegex,
-    dobRegex,
 } from "../../../utils/Regex";
 import { AdminInputTypeWithTextAndEmail } from "./InputTypeTextAndEmail";
 
@@ -34,8 +34,8 @@ function InputTypeTextAndEmail({
     isError,
     control,
     register,
-    fullWidth,
     helperText,
+    isRequired,
     registerWith,
     isElementTextArea,
 }: AdminInputTypeWithTextAndEmail) {
@@ -61,7 +61,7 @@ function InputTypeTextAndEmail({
                             <TextField
                                 multiline
                                 rows={5.5}
-                                fullWidth={fullWidth ? fullWidth : true}
+                                fullWidth={true}
                                 type={type}
                                 label={label}
                                 error={isError || false}
@@ -93,7 +93,7 @@ function InputTypeTextAndEmail({
                     } else {
                         return (
                             <TextField
-                                fullWidth={fullWidth ? fullWidth : true}
+                                fullWidth={true}
                                 type={type === password ? inputType : type}
                                 label={label}
                                 error={isError || false}
@@ -111,12 +111,14 @@ function InputTypeTextAndEmail({
                                     },
                                 }}
                                 {...register(registerWith, {
-                                    required: `* ${label} is required`,
+                                    required: isRequired
+                                        ? `* ${label} is required`
+                                        : false,
                                     validate:
                                         type === email
                                             ? (value: string) =>
                                                   emailRegex.test(value) ||
-                                                  "* Please enter Valid Email !!"
+                                                  "* Please enter a Valid Email !!"
                                             : type === password
                                             ? (value: string) =>
                                                   passwordRegex.test(value) ||

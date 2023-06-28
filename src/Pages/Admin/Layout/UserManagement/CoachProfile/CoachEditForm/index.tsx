@@ -60,7 +60,7 @@ function CoachEditForm({
         email: userDetails?.email,
         gender: userDetails?.gender,
         idProofs: "",
-        idProofType: userDetails?.idProofType,
+        idProofType: userDetails?.idProofType || "",
         bankName: userDetails?.bankName,
         accountNumber: userDetails?.accountNumber,
         sportsExperties: "",
@@ -98,15 +98,12 @@ function CoachEditForm({
             trainingLocations: JSON.stringify([...trainingLocations]),
             dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
         };
-        if (
-            userDetails.academicCertificateUrls?.length &&
-            !data.academicCertificates?.length
-        ) {
-            delete rawData["academicCertificates"];
-        }
         if (userDetails?.idProofUrls?.length && !data.idProofs?.length) {
             delete rawData["idProofType"];
             delete rawData["idProofs"];
+        }
+        if (!data.idProofType) {
+            delete rawData["idProofType"];
         }
         const finalFormData = convertObjectToFormData(rawData);
         const reqObject = {
@@ -195,8 +192,6 @@ function CoachEditForm({
 
             <Divider
                 sx={{
-                    // width: "calc(100% + 4rem)",
-                    // marginLeft: "-2rem !important",
                     marginBottom: "1rem !important",
                     borderTop: "1px solid var(--admin-mui-input-border)",
                 }}
@@ -208,6 +203,7 @@ function CoachEditForm({
                 label="Full Name"
                 control={control}
                 register={register}
+                isRequired={true}
                 isError={!!errors?.fullName?.message}
                 helperText={errors?.fullName?.message}
             />
@@ -235,35 +231,35 @@ function CoachEditForm({
             <AutocompleteChipsContainer
                 label="Training Locaitons"
                 registerWith="trainingLocations"
+                errorMsg="* Please choose training location(s)"
                 control={control}
                 trigger={trigger}
                 clearErrors={clearErrors}
-                defaultValues={userDetails?.trainingLocations}
-                errorMsg="* Please choose training location(s)"
-                error={errors?.trainingLocations?.message}
                 listArray={allTrainingLocationsArray}
+                error={errors?.trainingLocations?.message}
+                defaultValues={userDetails?.trainingLocations}
                 storeArrayInRedux={storeTrainingLocationsArray}
+                isRequired={false}
             />
 
             <AutocompleteChipsContainer
                 label="Sports Expertise"
                 registerWith="sportsExperties"
+                errorMsg="* Please choose a sport"
                 control={control}
                 trigger={trigger}
                 clearErrors={clearErrors}
                 defaultValues={userDetails?.sportsExperties}
-                errorMsg="* Please choose a sport"
                 error={errors?.sportsExperties?.message}
                 listArray={allSportsArray}
                 storeArrayInRedux={storeSportExpertiseArray}
+                isRequired={true}
             />
 
             <InputTypeRadio
                 label="gender"
                 registerWith="gender"
                 control={control}
-                isError={!!errors?.gender?.message}
-                helperText={errors?.gender?.message}
             >
                 <FormControlLabel
                     value="female"
@@ -282,8 +278,6 @@ function CoachEditForm({
                 label="ID Proof"
                 registerWith="idProofType"
                 control={control}
-                isError={!!errors?.idProofType?.message}
-                helperText={errors?.idProofType?.message}
             >
                 <FormControlLabel
                     value="aadhaar"
@@ -300,11 +294,7 @@ function CoachEditForm({
 
             <InputTypeFile
                 id="idProofs"
-                isError={errors.idProofs?.message}
-                errorMsg="* ID proof is required"
                 register={register}
-                trigger={trigger}
-                clearErrors={clearErrors}
                 registerWith="idProofs"
                 urls={userDetails?.idProofUrls}
             />
@@ -313,11 +303,7 @@ function CoachEditForm({
             <Typography>Pan Card</Typography>
             <InputTypeFile
                 id="panCard"
-                isError={errors.panCard?.message}
-                errorMsg="* Pan Card document is required"
                 register={register}
-                trigger={trigger}
-                clearErrors={clearErrors}
                 registerWith="panCard"
                 urls={userDetails?.panCardUrls}
             />
@@ -326,11 +312,7 @@ function CoachEditForm({
             <Typography>Academic Certificate</Typography>
             <InputTypeFile
                 id="academicCertificates"
-                isError={errors.academicCertificates?.message}
-                errorMsg="* Pan Card document is required"
                 register={register}
-                trigger={trigger}
-                clearErrors={clearErrors}
                 registerWith="academicCertificates"
                 urls={userDetails?.academicCertificateUrls}
             />
@@ -339,11 +321,7 @@ function CoachEditForm({
             <Typography>Vaccination Certificate</Typography>
             <InputTypeFile
                 id="vaccinationCertificates"
-                isError={errors.vaccinationCertificates?.message}
-                errorMsg="* Pan Card document is required"
                 register={register}
-                trigger={trigger}
-                clearErrors={clearErrors}
                 registerWith="vaccinationCertificates"
                 urls={userDetails?.vaccineCertificateUrls}
             />
@@ -354,9 +332,7 @@ function CoachEditForm({
                     array={bankNames}
                     value={userDetails?.bankName}
                     label="Bank Name"
-                    errorMsg="* Please select a bank"
                     registerWith="bankName"
-                    error={errors?.bankName?.message}
                     register={register}
                 />
                 <InputTypeTextAndEmail

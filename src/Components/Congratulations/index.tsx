@@ -43,8 +43,8 @@ function Congratulations() {
             })
         );
         if (showCongratulations.content === BATCH_ENROL_MESSAGE) {
-            navigate(`${Paths.PROFILE}/${Paths.BATCHES}`);
-        }
+            navigate(Paths.PROFILE);
+        } else navigate(`${Paths.PROFILE}/${Paths.BATCHES}`);
     };
 
     return (

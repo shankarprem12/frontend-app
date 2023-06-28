@@ -13,6 +13,7 @@ function AutocompleteChipsContainer({
     trigger,
     errorMsg,
     listArray,
+    isRequired,
     clearErrors,
     registerWith,
     defaultValues,
@@ -20,14 +21,17 @@ function AutocompleteChipsContainer({
 }: AutocompleteChipsContainerInterface) {
     const dispatch = useDispatch();
     const [selectedValueArray, setSelectedValueArray] = useState<any[]>([]);
+    const isLabelTrainingLocation = label === "Training Locaitons";
 
     useEffect(() => {
-        if (!selectedValueArray?.length && !!error) {
-            trigger(registerWith);
-        } else {
-            clearErrors(registerWith);
+        if (trigger && clearErrors) {
+            if (!selectedValueArray?.length && isRequired) {
+                trigger(registerWith);
+            } else {
+                clearErrors(registerWith);
+            }
+            dispatch(storeArrayInRedux(selectedValueArray));
         }
-        dispatch(storeArrayInRedux(selectedValueArray));
 
         return () => dispatch(storeArrayInRedux([]));
     }, [selectedValueArray?.length]);
@@ -45,7 +49,12 @@ function AutocompleteChipsContainer({
             <Controller
                 name={registerWith}
                 rules={{
-                    required: selectedValueArray?.length ? false : errorMsg,
+                    required:
+                        selectedValueArray?.length && isRequired
+                            ? false
+                            : isLabelTrainingLocation
+                            ? false
+                            : errorMsg,
                 }}
                 control={control}
                 render={() => {

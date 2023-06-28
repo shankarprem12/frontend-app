@@ -2,11 +2,11 @@ export interface AdminInputTypeWithTextAndEmail {
     type: string;
     control: any;
     label: string;
-    isError: boolean;
-    fullWidth?: boolean;
+    isError?: boolean;
+    isRequired?: boolean;
     registerWith: string;
     isElementTextArea?: boolean;
-    helperText:
+    helperText?:
         | string
         | undefined
         | FieldError

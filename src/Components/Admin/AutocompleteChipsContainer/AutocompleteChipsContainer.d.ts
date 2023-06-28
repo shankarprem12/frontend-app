@@ -6,6 +6,7 @@ export interface AutocompleteChipsContainerInterface {
     errorMsg: string;
     registerWith: string;
     listArray: any[];
+    isRequired: boolean;
     defaultValues: any[];
     storeArrayInRedux: any;
     error:

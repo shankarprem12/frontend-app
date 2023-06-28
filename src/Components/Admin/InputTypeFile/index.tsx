@@ -17,11 +17,9 @@ import { AdminInputTypeFileInterface } from "./InputTypeFile";
 function InputTypeFile({
     id,
     urls,
-    isError,
-    trigger,
     errorMsg,
     register,
-    clearErrors,
+    isRequired,
     registerWith,
 }: AdminInputTypeFileInterface) {
     const dispatch = useDispatch();
@@ -31,16 +29,8 @@ function InputTypeFile({
         if (urls.length) {
             const arr = arrangeItemsInArray();
             setImageUrlArray(arr);
-            setTimeout(() => {
-                clearErrors(registerWith);
-            }, 5);
         }
     }, []);
-
-    useEffect(() => {
-        if (!imageUrlArray.length) trigger(registerWith);
-        else clearErrors(registerWith);
-    }, [imageUrlArray.length]);
 
     const arrangeItemsInArray = () => {
         const arr: string[] = [];
@@ -139,7 +129,10 @@ function InputTypeFile({
                     ) : null}
                 </ShowImagesDiv>
             ) : null}
-            <FileUploadLabel isError={!!isError} htmlFor={id}>
+            <FileUploadLabel
+                isError={isRequired && !imageUrlArray.length}
+                htmlFor={id}
+            >
                 Upload File
                 <IosShareIcon sx={{ width: "1rem", margin: "-8px 0 0 5px" }} />
             </FileUploadLabel>
@@ -150,19 +143,21 @@ function InputTypeFile({
                 multiple
                 accept={`${ACCEPT_IMAGE_TYPE}, application/pdf`}
                 {...register(registerWith, {
-                    required: !urls.length
-                        ? errorMsg
-                        : !imageUrlArray.length
-                        ? errorMsg
-                        : false,
+                    required:
+                        isRequired && !imageUrlArray.length ? true : false,
                     onChange: handleFileChange,
                 })}
             />
-            <FormHelperText
-                sx={{ color: "var(--admin-mui-error)", margin: "-7px 0 0 0" }}
-            >
-                {isError}
-            </FormHelperText>
+            {isRequired && !imageUrlArray.length ? (
+                <FormHelperText
+                    sx={{
+                        color: "var(--admin-mui-error)",
+                        margin: "-7px 0 0 0",
+                    }}
+                >
+                    {errorMsg}
+                </FormHelperText>
+            ) : null}
         </Box>
     );
 }

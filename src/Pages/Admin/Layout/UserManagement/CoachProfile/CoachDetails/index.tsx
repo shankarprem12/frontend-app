@@ -54,7 +54,9 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
             <Box>
                 <KeyTypography>Bank Name</KeyTypography>
                 <ValueTypography>
-                    {userDetails?.bankName || "* not updated"}
+                    {userDetails?.bankName === "None"
+                        ? "* not updated"
+                        : userDetails?.bankName || "* not updated"}
                 </ValueTypography>
             </Box>
 
