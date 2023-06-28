@@ -98,12 +98,6 @@ function CoachEditForm({
             trainingLocations: JSON.stringify([...trainingLocations]),
             dob: newDate[2] + "-" + newDate[1] + "-" + newDate[0],
         };
-        if (
-            userDetails.academicCertificateUrls?.length &&
-            !data.academicCertificates?.length
-        ) {
-            delete rawData["academicCertificates"];
-        }
         if (userDetails?.idProofUrls?.length && !data.idProofs?.length) {
             delete rawData["idProofType"];
             delete rawData["idProofs"];
