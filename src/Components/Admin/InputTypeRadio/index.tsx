@@ -9,10 +9,10 @@ import { AdminInputTypeRadioInterface } from "./InputTypeRadio";
 
 function InputTypeRadio({
     label,
-    isError,
+    // isError,
     control,
     children,
-    helperText,
+    // helperText,
     registerWith,
 }: AdminInputTypeRadioInterface) {
     return (
@@ -21,14 +21,15 @@ function InputTypeRadio({
                 id={`${label}-radio-buttons-group`}
                 sx={{
                     textTransform: "capitalize",
-                    color: isError ? "var(--admin-mui-error)" : "",
+                    // color: isError ? "var(--admin-mui-error)" : "",
                 }}
             >
                 {label}
             </FormLabel>
             <Controller
                 name={registerWith}
-                rules={{ required: "* Please choose a field" }}
+                // rules={{ required: "* Please choose a field" }}
+                rules={{ required: false }}
                 control={control}
                 render={({ field }) => {
                     return (
@@ -45,9 +46,9 @@ function InputTypeRadio({
                                 "& > *": {
                                     "& > span:first-of-type": {
                                         padding: "0 3px 0 0",
-                                        color: isError
-                                            ? "var(--admin-mui-error)"
-                                            : "",
+                                        // color: isError
+                                        //     ? "var(--admin-mui-error)"
+                                        //     : "",
                                     },
 
                                     "& .MuiSvgIcon-root": {
@@ -65,11 +66,11 @@ function InputTypeRadio({
                     );
                 }}
             />
-            <FormHelperText
+            {/* <FormHelperText
                 sx={{ color: "var(--admin-mui-error)", margin: "-7px 0 0 0" }}
             >
                 {helperText}
-            </FormHelperText>
+            </FormHelperText> */}
         </FormControl>
     );
 }

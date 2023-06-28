@@ -40,22 +40,39 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
     const a = userDetails?.dob.split("T")[0].split("-").reverse();
     const newDate = `${a[0] + "/" + a[1] + "/" + a[2]}`;
 
-    let defaultValues = {
+    const defaultValues = {
         fullName: userDetails?.fullName,
         dob: newDate,
         email: userDetails?.email,
         goals: userDetails?.goals,
         gender: userDetails?.gender,
         preferredSports: "",
-        injuries: userDetails?.injuries,
+        injuries: userDetails?.injuries || "",
         injuriesDescription: userDetails?.injuriesDescription || "",
-        healthIssues: userDetails?.healthIssues,
+        healthIssues: userDetails?.healthIssues || "",
         healthIssuesDescription: userDetails?.healthIssuesDescription || "",
         idProofs: "",
-        idProofType: userDetails?.idProofType,
+        idProofType: userDetails?.idProofType || "",
         vaccineCertificates: "",
-        vaccinationStatus: userDetails?.vaccinationStatus,
+        vaccinationStatus: userDetails?.vaccinationStatus || "",
     };
+
+    // const defaultValues = {
+    //     fullName: "",
+    //     dob: "",
+    //     email: "",
+    //     goals: "",
+    //     gender: "",
+    //     preferredSports: "",
+    //     injuries: "",
+    //     injuriesDescription: "",
+    //     healthIssues: "",
+    //     healthIssuesDescription: "",
+    //     idProofs: "",
+    //     idProofType: "",
+    //     vaccineCertificates: "",
+    //     vaccinationStatus: "",
+    // };
 
     const {
         watch,
@@ -99,6 +116,20 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
             delete rawData["vaccinationStatus"];
             delete rawData["vaccineCertificates"];
         }
+
+        if (!submitData.healthIssues) {
+            delete rawData["healthIssues"];
+        }
+        if (!submitData.idProofType) {
+            delete rawData["idProofType"];
+        }
+        if (!submitData.injuries) {
+            delete rawData["injuries"];
+        }
+        if (!submitData.vaccinationStatus) {
+            delete rawData["vaccinationStatus"];
+        }
+
         const finalFormData = convertObjectToFormData(rawData);
         const reqObject = {
             url: `${Urls.ADMIN_URL}/players/${userDetails._id}/profile`,
@@ -107,6 +138,7 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
             },
             body: finalFormData,
         };
+
         try {
             const response: any = await updateUserFromAdmin(reqObject).unwrap();
             if (response?.success) {
@@ -128,10 +160,6 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
             setLoading(false);
         }
     };
-
-    useEffect(() => {
-        trigger();
-    }, []);
 
     return (
         <Stack
@@ -190,6 +218,7 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                 label="Full Name"
                 control={control}
                 register={register}
+                isRequired={true}
                 isError={!!errors?.fullName?.message}
                 helperText={errors?.fullName?.message}
             />
@@ -220,20 +249,14 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                 label="Goals"
                 control={control}
                 register={register}
-                isError={!!errors?.goals?.message}
-                helperText={errors?.goals?.message}
             />
 
             <AutocompleteChipsContainer
                 label="Preferred Sports"
                 registerWith="preferredSports"
                 control={control}
-                trigger={trigger}
-                clearErrors={clearErrors}
                 defaultValues={userDetails?.preferredSports}
-                errorMsg="* Please choose a sport"
                 listArray={allSportsArray}
-                error={errors?.preferredSports?.message}
                 storeArrayInRedux={storePlayerPreferredSportsArray}
             />
 
@@ -242,8 +265,6 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                 label="gender"
                 registerWith="gender"
                 control={control}
-                isError={!!errors?.gender?.message}
-                helperText={errors?.gender?.message}
             >
                 <FormControlLabel
                     value="female"
@@ -262,8 +283,6 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                 label="past injury / injuries"
                 registerWith="injuries"
                 control={control}
-                isError={!!errors?.injuries?.message}
-                helperText={errors?.injuries?.message}
             >
                 <FormControlLabel value="yes" control={<Radio />} label="Yes" />
                 <FormControlLabel value="no" control={<Radio />} label="No" />
@@ -294,8 +313,6 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                 label="past health issues"
                 registerWith="healthIssues"
                 control={control}
-                isError={!!errors?.healthIssues?.message}
-                helperText={errors?.healthIssues?.message}
             >
                 <FormControlLabel value="yes" control={<Radio />} label="Yes" />
                 <FormControlLabel value="no" control={<Radio />} label="No" />
@@ -326,8 +343,6 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                 label="ID Proof"
                 registerWith="idProofType"
                 control={control}
-                isError={!!errors?.idProofType?.message}
-                helperText={errors?.idProofType?.message}
             >
                 <FormControlLabel
                     value="aadhaar"
@@ -345,10 +360,7 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
             <InputTypeFile
                 id="idProof"
                 isError={errors.idProofs?.message}
-                errorMsg="* ID proof is required"
                 register={register}
-                trigger={trigger}
-                clearErrors={clearErrors}
                 registerWith="idProofs"
                 urls={userDetails?.idProofUrls}
             />
@@ -358,8 +370,6 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                 label="Have you been covid vaccinated?"
                 registerWith="vaccinationStatus"
                 control={control}
-                isError={!!errors?.vaccinationStatus?.message}
-                helperText={errors?.vaccinationStatus?.message}
             >
                 <FormControlLabel value="yes" control={<Radio />} label="Yes" />
                 <FormControlLabel value="no" control={<Radio />} label="No" />
@@ -378,6 +388,7 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                     register={register}
                     trigger={trigger}
                     clearErrors={clearErrors}
+                    isRequired={true}
                     registerWith="vaccineCertificates"
                     urls={userDetails?.vaccineCertificateUrls}
                 />

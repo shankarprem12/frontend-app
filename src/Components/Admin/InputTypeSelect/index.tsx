@@ -28,7 +28,8 @@ function InputTypeSelect({
                 label={label}
                 value={value}
                 inputProps={register(registerWith, {
-                    required: errorMsg,
+                    // required: errorMsg,
+                    required: false,
                 })}
                 error={!!error}
                 helperText={error}

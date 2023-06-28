@@ -8,12 +8,12 @@ import { AutocompleteChipsContainerInterface } from "./AutocompleteChipsContaine
 
 function AutocompleteChipsContainer({
     label,
-    error,
+    // error,
     control,
-    trigger,
-    errorMsg,
+    // trigger,
+    // errorMsg,
     listArray,
-    clearErrors,
+    // clearErrors,
     registerWith,
     defaultValues,
     storeArrayInRedux,
@@ -22,11 +22,11 @@ function AutocompleteChipsContainer({
     const [selectedValueArray, setSelectedValueArray] = useState<any[]>([]);
 
     useEffect(() => {
-        if (!selectedValueArray?.length && !!error) {
-            trigger(registerWith);
-        } else {
-            clearErrors(registerWith);
-        }
+        // if (!selectedValueArray?.length && !!error) {
+        //     trigger(registerWith);
+        // } else {
+        //     clearErrors(registerWith);
+        // }
         dispatch(storeArrayInRedux(selectedValueArray));
 
         return () => dispatch(storeArrayInRedux([]));
@@ -45,7 +45,8 @@ function AutocompleteChipsContainer({
             <Controller
                 name={registerWith}
                 rules={{
-                    required: selectedValueArray?.length ? false : errorMsg,
+                    // required: selectedValueArray?.length ? false : errorMsg,
+                    required: false,
                 }}
                 control={control}
                 render={() => {
@@ -70,16 +71,16 @@ function AutocompleteChipsContainer({
                                     {...params}
                                     label={label}
                                     placeholder="Sports"
-                                    error={!!error}
+                                    // error={!!error}
                                 />
                             )}
                         />
                     );
                 }}
             />
-            <FormHelperText sx={{ color: "var(--admin-mui-error)" }}>
+            {/* <FormHelperText sx={{ color: "var(--admin-mui-error)" }}>
                 {error}
-            </FormHelperText>
+            </FormHelperText> */}
         </Root>
     );
 }

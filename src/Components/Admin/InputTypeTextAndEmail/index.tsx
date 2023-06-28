@@ -36,6 +36,7 @@ function InputTypeTextAndEmail({
     register,
     fullWidth,
     helperText,
+    isRequired,
     registerWith,
     isElementTextArea,
 }: AdminInputTypeWithTextAndEmail) {
@@ -105,18 +106,23 @@ function InputTypeTextAndEmail({
                                         ? playerGoalsHelper
                                         : ""
                                 }
+                                // helperText={
+                                //     label === "Goals" ? playerGoalsHelper : ""
+                                // }
                                 FormHelperTextProps={{
                                     classes: {
                                         root: classes.helperText,
                                     },
                                 }}
                                 {...register(registerWith, {
-                                    required: `* ${label} is required`,
+                                    required: isRequired
+                                        ? `* ${label} is required`
+                                        : false,
                                     validate:
                                         type === email
                                             ? (value: string) =>
                                                   emailRegex.test(value) ||
-                                                  "* Please enter Valid Email !!"
+                                                  "* Please enter a Valid Email !!"
                                             : type === password
                                             ? (value: string) =>
                                                   passwordRegex.test(value) ||
