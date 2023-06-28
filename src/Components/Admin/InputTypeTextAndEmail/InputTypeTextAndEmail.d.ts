@@ -4,7 +4,6 @@ export interface AdminInputTypeWithTextAndEmail {
     label: string;
     isError?: boolean;
     isRequired?: boolean;
-    fullWidth?: boolean;
     registerWith: string;
     isElementTextArea?: boolean;
     helperText?:

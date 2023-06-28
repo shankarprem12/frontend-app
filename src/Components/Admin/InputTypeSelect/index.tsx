@@ -1,18 +1,14 @@
 import { useEffect, useState } from "react";
 import { Box, MenuItem, TextField } from "@mui/material";
-import { useStyles } from "../../../Style/Theme";
 import { InputTypeSelectInterface } from "./InputTypeSelect";
 
 function InputTypeSelect({
     label,
-    error,
     array,
     value,
     register,
-    errorMsg,
     registerWith,
 }: InputTypeSelectInterface) {
-    const classes = useStyles();
     const [valueName, setValueName] = useState<string>("");
 
     useEffect(() => {
@@ -35,17 +31,10 @@ function InputTypeSelect({
                 fullWidth
                 label={label}
                 value={valueName}
-                inputProps={register(registerWith, {
-                    // required: errorMsg,
-                    required: false,
-                })}
-                error={!!error}
-                helperText={error}
-                sx={{ borderRadius: "12px !important" }}
-                FormHelperTextProps={{
-                    classes: {
-                        root: classes.helperText,
-                    },
+                inputProps={register(registerWith, { required: false })}
+                sx={{
+                    borderRadius: "12px !important",
+                    fontStyle: valueName === "None" ? "italic" : "",
                 }}
                 onChange={(e) => setValueName(e.target.value)}
             >
@@ -53,7 +42,10 @@ function InputTypeSelect({
                     <MenuItem
                         key={option}
                         value={option}
-                        sx={{ fontFamily: "var(--admin-font) !important" }}
+                        sx={{
+                            fontFamily: "var(--admin-font) !important",
+                            fontStyle: option === "None" ? "italic" : "",
+                        }}
                     >
                         {option}
                     </MenuItem>

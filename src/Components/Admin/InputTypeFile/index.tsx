@@ -17,12 +17,9 @@ import { AdminInputTypeFileInterface } from "./InputTypeFile";
 function InputTypeFile({
     id,
     urls,
-    isError,
-    trigger,
     errorMsg,
     register,
     isRequired,
-    clearErrors,
     registerWith,
 }: AdminInputTypeFileInterface) {
     const dispatch = useDispatch();
@@ -32,20 +29,8 @@ function InputTypeFile({
         if (urls.length) {
             const arr = arrangeItemsInArray();
             setImageUrlArray(arr);
-            // if (clearErrors) {
-            //     setTimeout(() => {
-            //         clearErrors(registerWith);
-            //     }, 5);
-            // }
         }
     }, []);
-
-    // useEffect(() => {
-    //     if (isRequired) {
-    //         if (!imageUrlArray.length) trigger(registerWith);
-    //         else clearErrors(registerWith);
-    //     }
-    // }, [imageUrlArray.length]);
 
     const arrangeItemsInArray = () => {
         const arr: string[] = [];
@@ -158,11 +143,6 @@ function InputTypeFile({
                 multiple
                 accept={`${ACCEPT_IMAGE_TYPE}, application/pdf`}
                 {...register(registerWith, {
-                    // required: !urls.length
-                    //     ? errorMsg
-                    //     : !imageUrlArray.length
-                    //     ? errorMsg
-                    //     : false,
                     required:
                         isRequired && !imageUrlArray.length ? true : false,
                     onChange: handleFileChange,

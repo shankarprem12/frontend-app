@@ -9,10 +9,10 @@ import { InputStyledDiv } from "./style";
 import { useStyles } from "../../../Style/Theme";
 import { borderRadius } from "../../../Pages/Admin/Layout";
 import {
+    dobRegex,
     emailRegex,
     passwordRegex,
     min8Max40LetterRegex,
-    dobRegex,
 } from "../../../utils/Regex";
 import { AdminInputTypeWithTextAndEmail } from "./InputTypeTextAndEmail";
 
@@ -34,7 +34,6 @@ function InputTypeTextAndEmail({
     isError,
     control,
     register,
-    fullWidth,
     helperText,
     isRequired,
     registerWith,
@@ -62,7 +61,7 @@ function InputTypeTextAndEmail({
                             <TextField
                                 multiline
                                 rows={5.5}
-                                fullWidth={fullWidth ? fullWidth : true}
+                                fullWidth={true}
                                 type={type}
                                 label={label}
                                 error={isError || false}
@@ -94,7 +93,7 @@ function InputTypeTextAndEmail({
                     } else {
                         return (
                             <TextField
-                                fullWidth={fullWidth ? fullWidth : true}
+                                fullWidth={true}
                                 type={type === password ? inputType : type}
                                 label={label}
                                 error={isError || false}
@@ -106,9 +105,6 @@ function InputTypeTextAndEmail({
                                         ? playerGoalsHelper
                                         : ""
                                 }
-                                // helperText={
-                                //     label === "Goals" ? playerGoalsHelper : ""
-                                // }
                                 FormHelperTextProps={{
                                     classes: {
                                         root: classes.helperText,

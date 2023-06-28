@@ -3,17 +3,18 @@ export interface TagProps extends ReturnType<AutocompleteGetTagProps> {
 }
 export interface AutocompleteChipsContainerInterface {
     label: string;
-    // errorMsg: string;
+    errorMsg: string;
     registerWith: string;
     listArray: any[];
+    isRequired: boolean;
     defaultValues: any[];
     storeArrayInRedux: any;
-    // error:
-    //     | string
-    //     | FieldError
-    //     | Merge<FieldError, FieldErrorsImpl<any>>
-    //     | undefined;
-    // trigger: UseFormTrigger<TFieldValues>;
+    error:
+        | string
+        | FieldError
+        | Merge<FieldError, FieldErrorsImpl<any>>
+        | undefined;
+    trigger: UseFormTrigger<TFieldValues>;
     control: Control<TFieldValues, TContext>;
-    // clearErrors: UseFormClearErrors<TFieldValues>;
+    clearErrors: UseFormClearErrors<TFieldValues>;
 }

@@ -35,10 +35,10 @@ function PlayerEditForm({
     handleChangeProfile,
 }: any) {
     const selector = useSelector((store: SelectorInterface) => store);
-    const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
-    const preferredSportsArray = selector.adminSlice.playerPreferredSportsArray;
     const userDetails = selector.adminSlice.userProfileDetails;
     const userAccessToken = selector.authSlice.userAccessToken;
+    const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
+    const preferredSportsArray = selector.adminSlice.playerPreferredSportsArray;
 
     const dispatch = useDispatch();
     const [loading, setLoading] = useState<boolean>(false);
@@ -64,23 +64,6 @@ function PlayerEditForm({
         vaccinationStatus: userDetails?.vaccinationStatus || "",
     };
 
-    // const defaultValues = {
-    //     fullName: "",
-    //     dob: "",
-    //     email: "",
-    //     goals: "",
-    //     gender: "",
-    //     preferredSports: "",
-    //     injuries: "",
-    //     injuriesDescription: "",
-    //     healthIssues: "",
-    //     healthIssuesDescription: "",
-    //     idProofs: "",
-    //     idProofType: "",
-    //     vaccineCertificates: "",
-    //     vaccinationStatus: "",
-    // };
-
     const {
         watch,
         control,
@@ -95,10 +78,6 @@ function PlayerEditForm({
     const healthIssues = watch("healthIssues");
     const vaccinationStatus = watch("vaccinationStatus");
     const [customFieldError] = useDateValidate(watch("dob"));
-
-    useEffect(() => {
-        trigger();
-    }, []);
 
     const handleFormSubmit = async (submitData: any) => {
         if (customFieldError) return;
@@ -231,8 +210,6 @@ function PlayerEditForm({
 
             <Divider
                 sx={{
-                    // width: "calc(100% + 4rem)",
-                    // marginLeft: "-2rem !important",
                     marginBottom: "1rem !important",
                     borderTop: "1px solid var(--admin-mui-input-border)",
                 }}
@@ -255,6 +232,7 @@ function PlayerEditForm({
                 label="Date of birth"
                 control={control}
                 register={register}
+                isRequired={true}
                 isError={!!errors?.dob?.message || !!customFieldError}
                 helperText={errors?.dob?.message || customFieldError}
             />
@@ -265,6 +243,7 @@ function PlayerEditForm({
                 label="E-mail"
                 control={control}
                 register={register}
+                isRequired={true}
                 isError={!!errors?.email?.message}
                 helperText={errors?.email?.message}
             />
@@ -280,10 +259,15 @@ function PlayerEditForm({
             <AutocompleteChipsContainer
                 label="Preferred Sports"
                 registerWith="preferredSports"
+                errorMsg="* At least one sport is required"
                 control={control}
-                defaultValues={userDetails?.preferredSports}
+                trigger={trigger}
+                clearErrors={clearErrors}
                 listArray={allSportsArray}
+                error={errors?.preferredSports?.message}
+                defaultValues={userDetails?.preferredSports}
                 storeArrayInRedux={storePlayerPreferredSportsArray}
+                isRequired={true}
             />
 
             {/********* GENDER *********/}
@@ -385,7 +369,6 @@ function PlayerEditForm({
 
             <InputTypeFile
                 id="idProof"
-                isError={errors.idProofs?.message}
                 register={register}
                 registerWith="idProofs"
                 urls={userDetails?.idProofUrls}
@@ -409,11 +392,8 @@ function PlayerEditForm({
             {vaccinationStatus === "yes" && (
                 <InputTypeFile
                     id="vaccineCertificates"
-                    isError={errors.vaccineCertificates?.message}
                     errorMsg="* Vaccine Certificates is required"
                     register={register}
-                    trigger={trigger}
-                    clearErrors={clearErrors}
                     isRequired={true}
                     registerWith="vaccineCertificates"
                     urls={userDetails?.vaccineCertificateUrls}

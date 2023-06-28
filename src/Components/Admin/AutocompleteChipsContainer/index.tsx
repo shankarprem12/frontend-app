@@ -8,26 +8,30 @@ import { AutocompleteChipsContainerInterface } from "./AutocompleteChipsContaine
 
 function AutocompleteChipsContainer({
     label,
-    // error,
+    error,
     control,
-    // trigger,
-    // errorMsg,
+    trigger,
+    errorMsg,
     listArray,
-    // clearErrors,
+    isRequired,
+    clearErrors,
     registerWith,
     defaultValues,
     storeArrayInRedux,
 }: AutocompleteChipsContainerInterface) {
     const dispatch = useDispatch();
     const [selectedValueArray, setSelectedValueArray] = useState<any[]>([]);
+    const isLabelTrainingLocation = label === "Training Locaitons";
 
     useEffect(() => {
-        // if (!selectedValueArray?.length && !!error) {
-        //     trigger(registerWith);
-        // } else {
-        //     clearErrors(registerWith);
-        // }
-        dispatch(storeArrayInRedux(selectedValueArray));
+        if (trigger && clearErrors) {
+            if (!selectedValueArray?.length && isRequired) {
+                trigger(registerWith);
+            } else {
+                clearErrors(registerWith);
+            }
+            dispatch(storeArrayInRedux(selectedValueArray));
+        }
 
         return () => dispatch(storeArrayInRedux([]));
     }, [selectedValueArray?.length]);
@@ -45,8 +49,12 @@ function AutocompleteChipsContainer({
             <Controller
                 name={registerWith}
                 rules={{
-                    // required: selectedValueArray?.length ? false : errorMsg,
-                    required: false,
+                    required:
+                        selectedValueArray?.length && isRequired
+                            ? false
+                            : isLabelTrainingLocation
+                            ? false
+                            : errorMsg,
                 }}
                 control={control}
                 render={() => {
@@ -71,16 +79,16 @@ function AutocompleteChipsContainer({
                                     {...params}
                                     label={label}
                                     placeholder="Sports"
-                                    // error={!!error}
+                                    error={!!error}
                                 />
                             )}
                         />
                     );
                 }}
             />
-            {/* <FormHelperText sx={{ color: "var(--admin-mui-error)" }}>
+            <FormHelperText sx={{ color: "var(--admin-mui-error)" }}>
                 {error}
-            </FormHelperText> */}
+            </FormHelperText>
         </Root>
     );
 }
