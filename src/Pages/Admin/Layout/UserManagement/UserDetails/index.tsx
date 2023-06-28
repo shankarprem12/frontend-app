@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useParams } from "react-router";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import {
     Box,
@@ -21,9 +21,16 @@ import { borderRadius } from "../../";
 import { boxShadow } from "../../index";
 import Urls from "../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../..";
-import { scrollToTop } from "../../../../../global";
+import {
+    convertObjectToFormData,
+    openSnackbarFunction,
+    scrollToTop,
+} from "../../../../../global";
 import UserRoles from "../../../../../utils/UserRoles";
-import { useGetSingleUserDetailsQuery } from "../../../../../Redux/Api/api";
+import {
+    useGetSingleUserDetailsQuery,
+    useUpdateProfilePicMutation,
+} from "../../../../../Redux/Api/api";
 
 import CoachDetails from "../CoachProfile/CoachDetails";
 import CoachEditForm from "../CoachProfile/CoachEditForm";
@@ -40,9 +47,13 @@ import AdminTooltip from "../../../../../Components/Admin/AdminTooltip";
 
 function UserDetails() {
     const params = useParams();
+    const dispatch = useDispatch();
     const [searchParams] = useSearchParams();
     const selector = useSelector((store: SelectorInterface) => store);
+
     const [open, setOpen] = useState<boolean>(false);
+    const [userDpBlobUrl, setUserDpBlobUrl] = useState<string>("");
+    const userAccessToken = selector.authSlice.userAccessToken;
 
     const userRole = useMemo(() => {
         return searchParams.get("role");
@@ -55,6 +66,9 @@ function UserDetails() {
         },
     };
     const { data, isLoading } = useGetSingleUserDetailsQuery(reqObj);
+    const [updateProfilePic, { isLoading: isProfilePicUpdating }] =
+        useUpdateProfilePicMutation();
+
     const userDetails = data?.data;
     const isUserTypePlayer = userRole === UserRoles.PLAYER;
 
@@ -62,8 +76,55 @@ function UserDetails() {
         scrollToTop();
     }, []);
 
-    const handleChangeProfile = () => {
-        console.log("profile pic changed");
+    useEffect(() => {
+        if (userDetails?.profileImageUrl) {
+            setUserDpBlobUrl(userDetails?.profileImageUrl);
+        }
+    }, [userDetails]);
+
+    const handleChangeProfile = async (e: any) => {
+        e.preventDefault();
+        const image = e.target.files[0];
+        const maxSize = 1048580;
+
+        if (image.size > maxSize) {
+            openSnackbarFunction(dispatch, "Maximum file size is 1MB", "error");
+            e.target.value = null;
+            return;
+        }
+
+        const rawData = {
+            role: userRole,
+            uploadType: "profile",
+            profileImage: image,
+            ...(isUserTypePlayer
+                ? { playerId: userDetails._id }
+                : { coachId: userDetails._id }),
+        };
+
+        const finalFormData = convertObjectToFormData(rawData);
+        const reqObject = {
+            url: Urls.UPDATE_PROFILE_PIC,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: finalFormData,
+        };
+
+        try {
+            const response: any = await updateProfilePic(reqObject).unwrap();
+            if (response?.success) {
+                setUserDpBlobUrl(URL.createObjectURL(image));
+                openSnackbarFunction(
+                    dispatch,
+                    "Profile picture updated",
+                    "success"
+                );
+            }
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, String(error.data.message), "error");
+        }
     };
 
     return (
@@ -270,13 +331,17 @@ function UserDetails() {
 
                             {isUserTypePlayer ? (
                                 <PlayerEditForm
-                                    handleChangeProfile={handleChangeProfile}
                                     setOpen={setOpen}
+                                    userDpBlobUrl={userDpBlobUrl}
+                                    isLoading={isProfilePicUpdating}
+                                    handleChangeProfile={handleChangeProfile}
                                 />
                             ) : (
                                 <CoachEditForm
-                                    handleChangeProfile={handleChangeProfile}
                                     setOpen={setOpen}
+                                    userDpBlobUrl={userDpBlobUrl}
+                                    isLoading={isProfilePicUpdating}
+                                    handleChangeProfile={handleChangeProfile}
                                 />
                             )}
                         </Stack>

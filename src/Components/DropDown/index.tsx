@@ -109,9 +109,10 @@ function DropDown({
                                                 <p
                                                     key={item._id}
                                                     id={item._id}
-                                                    onClick={(e) =>
-                                                        onClickFunc(e)
-                                                    }
+                                                    onClick={(e) => {
+                                                        onClickFunc(e);
+                                                        setShow(false);
+                                                    }}
                                                 >
                                                     {item.name}
                                                 </p>

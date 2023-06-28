@@ -11,6 +11,9 @@ import {
     min8Max40LetterRegex,
 } from "../../utils/Regex";
 
+const injuryLabel = "What are your Past Injury / Injuries?";
+const healthIssueLabel = "Briefly describe your health issues";
+
 function InputTextAndEmail({
     id,
     type,
@@ -29,8 +32,7 @@ function InputTextAndEmail({
                 {label}
             </label>
             <div>
-                {label === "What are your Past Injury / Injuries?" ||
-                label === "Briefly describe your health issues" ? (
+                {label === injuryLabel || label === healthIssueLabel ? (
                     <>
                         <textarea
                             id={id}
