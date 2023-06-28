@@ -474,7 +474,7 @@ export default function EnhancedTable() {
                                                                     <InfoIcon />
                                                                 </IconButton>
                                                             </AdminTooltip>
-                                                            <AdminTooltip title="Disable">
+                                                            <AdminTooltip title="Blacklist">
                                                                 <IconButton
                                                                     onClick={
                                                                         handleDisableUser

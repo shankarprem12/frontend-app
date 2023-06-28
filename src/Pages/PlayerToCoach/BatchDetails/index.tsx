@@ -129,7 +129,7 @@ function BatchDetails({ batchObject }: any) {
                             content: BATCH_ENROL_MESSAGE,
                         })
                     );
-                    api.util.invalidateTags(["getPlayerSession"]);
+                    api.endpoints.getPlayerSessions;
                     dispatch(setUserTabination(MY_SESSION));
                     navigate(Paths.PROFILE);
                 } else {
