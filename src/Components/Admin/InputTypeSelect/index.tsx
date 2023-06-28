@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Box, MenuItem, TextField } from "@mui/material";
 import { useStyles } from "../../../Style/Theme";
 import { InputTypeSelectInterface } from "./InputTypeSelect";
@@ -12,6 +13,13 @@ function InputTypeSelect({
     registerWith,
 }: InputTypeSelectInterface) {
     const classes = useStyles();
+    const [valueName, setValueName] = useState<string>("");
+
+    useEffect(() => {
+        if (value) {
+            setValueName(value);
+        }
+    }, []);
 
     return (
         <Box
@@ -26,7 +34,7 @@ function InputTypeSelect({
                 select
                 fullWidth
                 label={label}
-                value={value}
+                value={valueName}
                 inputProps={register(registerWith, {
                     required: errorMsg,
                 })}
@@ -38,6 +46,7 @@ function InputTypeSelect({
                         root: classes.helperText,
                     },
                 }}
+                onChange={(e) => setValueName(e.target.value)}
             >
                 {array.map((option) => (
                     <MenuItem

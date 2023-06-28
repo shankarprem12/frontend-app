@@ -9,6 +9,7 @@ import {
     Button,
     Typography,
     FormControlLabel,
+    Divider,
 } from "@mui/material";
 
 import {
@@ -21,12 +22,18 @@ import useDateValidate from "../../../../../../Hooks/useDateValidate";
 import { useUpdateUserFromAdminMutation } from "../../../../../../Redux/Api/api";
 import { storePlayerPreferredSportsArray } from "../../../../../../Redux/Slices/AdminSlice";
 
+import Loader from "../../../../../../Components/Loader";
 import InputTypeFile from "../../../../../../Components/Admin/InputTypeFile";
 import InputTypeRadio from "../../../../../../Components/Admin/InputTypeRadio";
 import InputTypeTextAndEmail from "../../../../../../Components/Admin/InputTypeTextAndEmail";
 import AutocompleteChipsContainer from "../../../../../../Components/Admin/AutocompleteChipsContainer";
 
-function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
+function PlayerEditForm({
+    setOpen,
+    isLoading,
+    userDpBlobUrl,
+    handleChangeProfile,
+}: any) {
     const selector = useSelector((store: SelectorInterface) => store);
     const allSportsArray: any[] = selector.getUserDetailsSlice.allSports;
     const preferredSportsArray = selector.adminSlice.playerPreferredSportsArray;
@@ -71,6 +78,10 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
     const healthIssues = watch("healthIssues");
     const vaccinationStatus = watch("vaccinationStatus");
     const [customFieldError] = useDateValidate(watch("dob"));
+
+    useEffect(() => {
+        trigger();
+    }, []);
 
     const handleFormSubmit = async (submitData: any) => {
         if (customFieldError) return;
@@ -129,10 +140,6 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
         }
     };
 
-    useEffect(() => {
-        trigger();
-    }, []);
-
     return (
         <Stack
             component="form"
@@ -151,6 +158,11 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                     position: "relative",
                     width: "max-content",
                     margin: "auto",
+
+                    "& > div:nth-of-type(2)": {
+                        position: "absolute",
+                        top: "1.6rem",
+                    },
                 }}
             >
                 <Avatar
@@ -158,8 +170,9 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                         width: "6rem",
                         height: "6rem",
                     }}
-                    src={userDetails?.profileImageUrl}
+                    src={isLoading ? "" : userDpBlobUrl}
                 />
+                {isLoading && <Loader minHeight="0" color="primary" />}
                 <Typography
                     component="label"
                     htmlFor="admin-change-profile"
@@ -173,7 +186,6 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                             color: "red",
                         },
                     }}
-                    onClick={handleChangeProfile}
                 >
                     Change profile pic
                 </Typography>
@@ -181,8 +193,18 @@ function PlayerEditForm({ handleChangeProfile, setOpen }: any) {
                     type="file"
                     id="admin-change-profile"
                     style={{ display: "none" }}
+                    onChange={handleChangeProfile}
                 />
             </Stack>
+
+            <Divider
+                sx={{
+                    // width: "calc(100% + 4rem)",
+                    // marginLeft: "-2rem !important",
+                    marginBottom: "1rem !important",
+                    borderTop: "1px solid var(--admin-mui-input-border)",
+                }}
+            />
 
             <InputTypeTextAndEmail
                 type="text"

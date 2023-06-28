@@ -12,6 +12,7 @@ import {
     storeDeleteSelectItem,
     storeSelectOptionValue,
     storeTrainingLocations,
+    storeDeleteTrainingLocations,
 } from "../../Redux/Slices/SelectOption";
 import Urls from "../../utils/Urls";
 import { CoachRegForm } from "./style";
@@ -35,7 +36,6 @@ import InputTextAndEmail from "../InputTextAndEmail";
 import useDateValidate from "../../Hooks/useDateValidate";
 import { CoachRegisterFormPropsInterface } from "./CoachRegisterForm";
 import { SelectOptionChipsInterface } from "../ChipsContainer/ChipsContainer";
-import { storeDeleteTrainingLocations } from "../../Redux/Slices/SelectOption";
 
 const placeLibraries: any = ["places"];
 
