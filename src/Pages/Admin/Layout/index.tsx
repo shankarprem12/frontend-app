@@ -162,6 +162,8 @@ function Layout(props: any) {
 
     const isDashboardLinkActive =
         url.pathname === Paths.ADMIN || url.pathname === `${Paths.ADMIN}/`;
+    const isPageUserManagemant =
+        url.pathname === `${Paths.ADMIN}/${Paths.USER_MANAGEMENT}`;
 
     useEffect(() => {
         if (isDashboardLinkActive) setActiveSidenavLink("Dashboard");
@@ -171,8 +173,15 @@ function Layout(props: any) {
     const handleAvatarClick = (event: any) => {
         setAnchorEl(event.currentTarget);
     };
+
     const handleClose = () => {
         setAnchorEl(null);
+    };
+
+    const handleNavigateBack = () => {
+        if (isPageUserManagemant) {
+            navigate(`${Paths.ADMIN}`);
+        } else navigate(-1);
     };
 
     return (
@@ -433,7 +442,7 @@ function Layout(props: any) {
                         <AdminTooltip title="Back">
                             <IconButton
                                 sx={{ margin: "-5px -6px 0 -1rem" }}
-                                onClick={() => navigate(-1)}
+                                onClick={handleNavigateBack}
                             >
                                 <ChevronLeftIcon fontSize="small" />
                             </IconButton>
