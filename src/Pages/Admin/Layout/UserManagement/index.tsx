@@ -415,7 +415,8 @@ export default function EnhancedTable() {
                                                                     row?.profileImage ||
                                                                     row?.fullName?.charAt(
                                                                         0
-                                                                    )
+                                                                    ) ||
+                                                                    ""
                                                                 }
                                                                 sx={{
                                                                     width: "1.8rem",

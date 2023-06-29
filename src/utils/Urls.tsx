@@ -24,6 +24,9 @@ enum Urls {
 
     ADMIN_URL = "admin",
     ADMIN_USERS = "users",
+    ADMIN_TRANSFERABLES = "transferrables",
+    ADMIN_PLAYERS = "players",
 }
 
 export default Urls;
+// URLS ARE USED FOR API ENDPOINTS

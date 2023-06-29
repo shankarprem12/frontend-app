@@ -122,7 +122,7 @@ function PlayerEditForm({
 
         const finalFormData = convertObjectToFormData(rawData);
         const reqObject = {
-            url: `${Urls.ADMIN_URL}/players/${userDetails._id}/profile`,
+            url: `${Urls.ADMIN_URL}/${Urls.ADMIN_PLAYERS}/${userDetails._id}/profile`,
             headers: {
                 Authorization: `Bearer ${userAccessToken}`,
             },
