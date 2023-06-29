@@ -4,13 +4,13 @@ import Autocomplete from "@mui/material/Autocomplete";
 
 import Urls from "../../../utils/Urls";
 import { SelectorInterface } from "../../..";
-import { AsyncAutocompleteInterface } from "./AdminAutocomplete";
+import { AdminAutocompleteInterface } from "./AdminAutocomplete";
 import { useGetTransferableBatchesQuery } from "../../../Redux/Api/api";
 
 function AdminAutocomplete({
     coachId,
     setBatchName,
-}: AsyncAutocompleteInterface) {
+}: AdminAutocompleteInterface) {
     const selector = useSelector((store: SelectorInterface) => store);
 
     const userAccessToken = selector.authSlice.userAccessToken;

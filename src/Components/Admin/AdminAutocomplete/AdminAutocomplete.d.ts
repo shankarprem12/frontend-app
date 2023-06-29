@@ -1,4 +1,4 @@
-export interface AsyncAutocompleteInterface {
+export interface AdminAutocompleteInterface {
     coachId: string;
     setBatchName: (value: any) => void;
 }
