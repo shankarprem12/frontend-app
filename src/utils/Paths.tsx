@@ -24,3 +24,4 @@ enum Paths {
 }
 
 export default Paths;
+// PATHS ARE USED FOR ROUTES

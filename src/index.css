@@ -96,6 +96,7 @@ html {
 
 .MuiAutocomplete-listbox * {
     font-family: var(--admin-font) !important;
+    text-transform: capitalize;
 }
 
 .invalid_form_error {

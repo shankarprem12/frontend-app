@@ -206,6 +206,24 @@ export const api = createApi({
             }),
             invalidatesTags: ["getUserDetailsInAdminPanel"],
         }),
+
+        getTransferableBatches: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
+
+        transferPlayer: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDetailsInAdminPanel"],
+        }),
     }),
 });
 
@@ -232,4 +250,6 @@ export const {
     useGetAllUsersQuery,
     useGetSingleUserDetailsQuery,
     useUpdateUserFromAdminMutation,
+    useGetTransferableBatchesQuery,
+    useTransferPlayerMutation,
 } = api;

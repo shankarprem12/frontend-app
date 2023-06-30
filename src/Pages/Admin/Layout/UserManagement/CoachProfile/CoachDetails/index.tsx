@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Chip, Typography } from "@mui/material";
 import { CoachDetailsInterface } from "./CoachDetails";
 import useConvertDateFormat from "../../../../../../Hooks/useConvertDateFormat";
 import UserDocsImgContainer from "../../../../../../Components/Admin/UserDocsImgContainer";
@@ -81,7 +81,20 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
                 </ValueTypography>
             </Box>
 
-            <span></span>
+            <Box>
+                <KeyTypography>Profile status</KeyTypography>
+                <Chip
+                    size="small"
+                    variant="outlined"
+                    label={
+                        userDetails?.isProfileComplete
+                            ? "complete"
+                            : "incomplete"
+                    }
+                    color={userDetails?.isProfileComplete ? "success" : "error"}
+                    sx={{ textTransform: "capitalize" }}
+                />
+            </Box>
 
             <Box>
                 <KeyTypography nowrap>Vaccination Certificate</KeyTypography>

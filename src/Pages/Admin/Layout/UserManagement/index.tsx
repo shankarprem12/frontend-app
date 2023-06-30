@@ -1,4 +1,4 @@
-import { ChangeEvent, MouseEvent, useEffect, useMemo, useState } from "react";
+import { MouseEvent, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
@@ -415,7 +415,8 @@ export default function EnhancedTable() {
                                                                     row?.profileImage ||
                                                                     row?.fullName?.charAt(
                                                                         0
-                                                                    )
+                                                                    ) ||
+                                                                    ""
                                                                 }
                                                                 sx={{
                                                                     width: "1.8rem",

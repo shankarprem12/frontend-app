@@ -46,6 +46,7 @@ import UserRoles from "../../../utils/UserRoles";
 import mainLogo from "../../../Assets/mainLogo.webp";
 import avatarAdmin from "../../../Assets/avatarAdmin.webp";
 import { setShowModal } from "../../../Redux/Slices/ModalSlice";
+import AdminTooltip from "../../../Components/Admin/AdminTooltip";
 
 const drawerWidth = 240;
 export const borderRadius = "12px";
@@ -141,7 +142,8 @@ function Layout(props: any) {
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const [open, setOpen] = useState<boolean>(false);
+    const [open, setOpen] = useState<boolean>(true);
+    const [idForTooltip, setIdForTooltip] = useState<string>("");
     const [activeSidenavLink, setActiveSidenavLink] = useState<string>("");
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const [breadCrumbsArray, setBreadCrumbsArray] = useState<string[]>([]);
@@ -160,6 +162,8 @@ function Layout(props: any) {
 
     const isDashboardLinkActive =
         url.pathname === Paths.ADMIN || url.pathname === `${Paths.ADMIN}/`;
+    const isPageUserManagemant =
+        url.pathname === `${Paths.ADMIN}/${Paths.USER_MANAGEMENT}`;
 
     useEffect(() => {
         if (isDashboardLinkActive) setActiveSidenavLink("Dashboard");
@@ -169,8 +173,15 @@ function Layout(props: any) {
     const handleAvatarClick = (event: any) => {
         setAnchorEl(event.currentTarget);
     };
+
     const handleClose = () => {
         setAnchorEl(null);
+    };
+
+    const handleNavigateBack = () => {
+        if (isPageUserManagemant) {
+            navigate(`${Paths.ADMIN}`);
+        } else navigate(-1);
     };
 
     return (
@@ -318,74 +329,89 @@ function Layout(props: any) {
                     {listItemLinks.map(
                         (item: { title: string; route: string }) => {
                             return (
-                                <ListItem
+                                <AdminTooltip
                                     key={item.title}
-                                    disablePadding
-                                    sx={{
-                                        display: "block",
-                                        color: "white",
-                                        borderRadius,
-                                        overflow: "hidden",
-                                        mb: 1,
-                                        transition: "300ms ease",
-                                        bgcolor: (theme) =>
-                                            activeSidenavLink === item.title
-                                                ? alpha(
-                                                      theme.palette.primary
-                                                          .main,
-                                                      1
-                                                  )
-                                                : "",
-                                        "&:hover": {
+                                    placement="right"
+                                    title={item.title}
+                                    shouldOpen={
+                                        !open && idForTooltip === item.title
+                                    }
+                                >
+                                    <ListItem
+                                        disablePadding
+                                        onClick={() => setIdForTooltip("")}
+                                        onMouseEnter={() =>
+                                            setIdForTooltip(item.title)
+                                        }
+                                        onMouseLeave={() => setIdForTooltip("")}
+                                        sx={{
+                                            display: "block",
+                                            color: "white",
+                                            borderRadius,
+                                            overflow: "hidden",
+                                            mb: 1,
+                                            transition: "300ms ease",
                                             bgcolor: (theme) =>
                                                 activeSidenavLink === item.title
-                                                    ? ""
-                                                    : alpha(
+                                                    ? alpha(
                                                           theme.palette.primary
                                                               .main,
-                                                          theme.palette.action
-                                                              .activatedOpacity
-                                                      ),
-                                        },
-                                    }}
-                                >
-                                    <ListItemButton
-                                        sx={{
-                                            minHeight: 35,
-                                            justifyContent: open
-                                                ? "initial"
-                                                : "center",
-                                            padding: "5px 20px",
-                                            borderRadius,
+                                                          1
+                                                      )
+                                                    : "",
+                                            "&:hover": {
+                                                bgcolor: (theme) =>
+                                                    activeSidenavLink ===
+                                                    item.title
+                                                        ? ""
+                                                        : alpha(
+                                                              theme.palette
+                                                                  .primary.main,
+                                                              theme.palette
+                                                                  .action
+                                                                  .activatedOpacity
+                                                          ),
+                                            },
                                         }}
-                                        onClick={() => navigate(item.route)}
                                     >
-                                        <ListItemIcon
+                                        <ListItemButton
                                             sx={{
-                                                minWidth: 0,
-                                                mr: open ? "10px" : "auto",
-                                                justifyContent: "center",
+                                                minHeight: 35,
+                                                justifyContent: open
+                                                    ? "initial"
+                                                    : "center",
+                                                padding: "5px 20px",
+                                                borderRadius,
                                             }}
+                                            onClick={() => navigate(item.route)}
                                         >
-                                            {item.title === "Dashboard" ? (
-                                                <BarChartIcon
-                                                    sx={{ color: "white" }}
-                                                />
-                                            ) : item.title ===
-                                              "User Management" ? (
-                                                <GroupIcon
-                                                    sx={{ color: "white" }}
-                                                />
-                                            ) : null}
-                                        </ListItemIcon>
-                                        <ListItemText
-                                            primary={item.title}
-                                            sx={{
-                                                opacity: open ? 1 : 0,
-                                            }}
-                                        />
-                                    </ListItemButton>
-                                </ListItem>
+                                            <ListItemIcon
+                                                sx={{
+                                                    minWidth: 0,
+                                                    mr: open ? "10px" : "auto",
+                                                    justifyContent: "center",
+                                                }}
+                                            >
+                                                {item.title === "Dashboard" ? (
+                                                    <BarChartIcon
+                                                        sx={{ color: "white" }}
+                                                    />
+                                                ) : item.title ===
+                                                  "User Management" ? (
+                                                    <GroupIcon
+                                                        sx={{ color: "white" }}
+                                                    />
+                                                ) : null}
+                                            </ListItemIcon>
+                                            <ListItemText
+                                                primary={item.title}
+                                                sx={{
+                                                    opacity: open ? 1 : 0,
+                                                }}
+                                            />
+                                        </ListItemButton>
+                                    </ListItem>
+                                </AdminTooltip>
                             );
                         }
                     )}
@@ -406,20 +432,22 @@ function Layout(props: any) {
             >
                 <DrawerHeader />
                 <Box
-                // sx={{
-                //     display: "flex",
-                //     gap: "1rem",
-                //     alignItems: "flex-start",
-                // }}
+                    sx={{
+                        display: "flex",
+                        gap: "1rem",
+                        alignItems: "flex-start",
+                    }}
                 >
-                    {/* {breadCrumbsArray.length > 1 && (
-                        <IconButton
-                            sx={{ margin: "-5px -6px 0 -1rem" }}
-                            onClick={() => navigate(-1)}
-                        >
-                            <ChevronLeftIcon fontSize="small" />
-                        </IconButton>
-                    )} */}
+                    {breadCrumbsArray.length > 1 && (
+                        <AdminTooltip title="Back">
+                            <IconButton
+                                sx={{ margin: "-5px -6px 0 -1rem" }}
+                                onClick={handleNavigateBack}
+                            >
+                                <ChevronLeftIcon fontSize="small" />
+                            </IconButton>
+                        </AdminTooltip>
+                    )}
 
                     <Breadcrumbs
                         separator={<NavigateNextIcon fontSize="small" />}
@@ -433,6 +461,7 @@ function Layout(props: any) {
 
                             "> ol": {
                                 gap: "0.5rem",
+                                marginTop: "2px",
                             },
                         }}
                     >
@@ -493,7 +522,6 @@ function Layout(props: any) {
                                                                 "center",
                                                             cursor: "pointer",
                                                             fontSize: "0.8rem",
-                                                            marginTop: "2px",
                                                         }}
                                                     />
                                                 </ButtonBase>

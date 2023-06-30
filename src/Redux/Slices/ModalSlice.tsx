@@ -12,6 +12,7 @@ const initialState: ModalSliceInterface = {
         show: false,
         batch: {},
     },
+    showAdminModal: false,
 };
 
 const modalSlice: Slice = createSlice({
@@ -31,6 +32,9 @@ const modalSlice: Slice = createSlice({
             state.showCongratulations.show = action.payload.show;
             state.showCongratulations.content = action.payload.content;
         },
+        setShowAdminModal: (state, action) => {
+            state.showAdminModal = action.payload;
+        },
     },
 });
 
@@ -39,5 +43,6 @@ export const {
     setLocationModal,
     setBatchDetailsModal,
     setShowCongratulations,
+    setShowAdminModal,
 } = modalSlice.actions;
 export default modalSlice.reducer;

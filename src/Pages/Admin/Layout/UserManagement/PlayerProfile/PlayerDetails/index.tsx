@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import { Box, Chip } from "@mui/material";
 import { PlayerDetailsInterface } from "./PlayerDetails";
 import useConvertDateFormat from "../../../../../../Hooks/useConvertDateFormat";
 import UserDocsImgContainer from "../../../../../../Components/Admin/UserDocsImgContainer";
@@ -44,6 +44,7 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
                 <KeyTypography>Email</KeyTypography>
                 <ValueTypography isEmail>{userDetails?.email}</ValueTypography>
             </Box>
+
             <Box>
                 <KeyTypography>Past Injury / Injuries</KeyTypography>
                 <ValueTypography>
@@ -56,6 +57,7 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
                         : "* not described yet"}
                 </ValueTypography>
             </Box>
+
             <Box>
                 <KeyTypography>Past Health Issues</KeyTypography>
                 <ValueTypography>
@@ -68,19 +70,31 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
                         : "* not described yet"}
                 </ValueTypography>
             </Box>
-            <Box>
-                <KeyTypography>Profile status</KeyTypography>
-                <ValueTypography>
-                    {userDetails?.isProfileComplete ? "complete" : "incomplete"}
-                </ValueTypography>
-            </Box>
+
             <Box>
                 <KeyTypography>ID Proof type</KeyTypography>
                 <ValueTypography>
                     {userDetails?.idProofType || "* not updated yet"}
                 </ValueTypography>
             </Box>
+
+            <Box>
+                <KeyTypography>Profile status</KeyTypography>
+                <Chip
+                    size="small"
+                    variant="outlined"
+                    label={
+                        userDetails?.isProfileComplete
+                            ? "complete"
+                            : "incomplete"
+                    }
+                    color={userDetails?.isProfileComplete ? "success" : "error"}
+                    sx={{ textTransform: "capitalize" }}
+                />
+            </Box>
+
             <span></span>
+
             {userDetails?.idProofType && (
                 <Box>
                     <KeyTypography>ID Proof</KeyTypography>
@@ -98,6 +112,7 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
                     </ValueTypography>
                 </Box>
             )}
+
             {userDetails?.vaccinationStatus?.toLowerCase() === "yes" ? null : (
                 <Box>
                     <KeyTypography nowrap>Vaccination Status</KeyTypography>
@@ -111,6 +126,7 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
                     </ValueTypography>
                 </Box>
             )}
+
             {userDetails?.vaccinationStatus?.toLowerCase() === "yes" && (
                 <Box>
                     <KeyTypography nowrap>

@@ -54,4 +54,5 @@ export interface ModalSliceInterface {
         show: boolean;
         batch: any;
     };
+    showAdminModal: boolean;
 }
