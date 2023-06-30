@@ -203,7 +203,7 @@ function DetailsCoach() {
 
                     <div className="block">
                         {isEditingPage && (
-                            <label
+                            <label                           
                                 htmlFor="update-banner"
                                 style={{
                                     cursor: isLoading ? "default" : "pointer",

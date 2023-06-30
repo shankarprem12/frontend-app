@@ -4,6 +4,7 @@ import LocationChip from "../../LocationChip";
 import ButtonCustom from "../../ButtonCustom";
 import { PlayerMyBatchPropInterface } from "./PlayerMyBatch";
 import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon.svg";
+import { Typography } from "@mui/material";
 
 function PlayerMyBatch({
     days,
@@ -12,6 +13,7 @@ function PlayerMyBatch({
     gender,
     batchName,
     sportName,
+    userBatchName,
     showMoreDetails,
 }: PlayerMyBatchPropInterface) {
     return (
@@ -21,6 +23,8 @@ function PlayerMyBatch({
                     {batchName}
                 </h3>
                 <SportsChip alt={sportName} title={sportName} />
+                <Typography style={{ display: !showMoreDetails ? "block" : "none" }}>{userBatchName}</Typography>
+               
                 <LocationChip
                     image={playerMyBatchLocationIcon}
                     alt="location"
