@@ -1,10 +1,10 @@
+import { Typography } from "@mui/material";
 import { PlayerBatchArticle } from "./style";
 import SportsChip from "../../SportsChip";
 import LocationChip from "../../LocationChip";
 import ButtonCustom from "../../ButtonCustom";
 import { PlayerMyBatchPropInterface } from "./PlayerMyBatch";
 import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon.svg";
-import { Typography } from "@mui/material";
 
 function PlayerMyBatch({
     days,
