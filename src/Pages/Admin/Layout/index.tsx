@@ -479,7 +479,7 @@ function Layout(props: any) {
                             return (
                                 <div key={item}>
                                     {isLastItem &&
-                                    breadCrumbsArray.length > 1 ? (
+                                    breadCrumbsArray?.length > 1 ? (
                                         <Typography
                                             sx={{
                                                 textTransform: "capitalize",

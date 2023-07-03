@@ -97,7 +97,7 @@ function CreateBatch() {
         reset,
         register,
         handleSubmit,
-        formState: { errors, isSubmitting, isDirty, isValid },
+        formState: { errors, isDirty, isValid },
     } = useForm<CreateBatchInterface>({ defaultValues });
 
     // ASK USER FOR CONFIRMATION BEFORE PAGE RELOAD IF ANY FIELD IS FILLED
