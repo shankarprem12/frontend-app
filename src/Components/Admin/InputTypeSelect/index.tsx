@@ -18,6 +18,7 @@ function InputTypeSelect({
         <Box
             sx={{
                 minWidth: 120,
+                // width: "100%",
                 "& .css-ih3dyp-MuiInputBase-root-MuiOutlinedInput-root": {
                     borderRadius: "12px",
                 },

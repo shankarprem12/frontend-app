@@ -168,7 +168,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                                                     <EditIcon />
                                                 </IconButton>
                                             </AdminTooltip>
-                                            <AdminTooltip title="Deactivate">
+                                            <AdminTooltip title="De-activate">
                                                 <IconButton>
                                                     <DoNotDisturbAltIcon />
                                                 </IconButton>
@@ -186,7 +186,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                 )}
             </TableContainer>
 
-            <SideDrawer open={open} setOpen={setOpen}>
+            <SideDrawer open={open} setOpen={setOpen} width={600}>
                 <Stack
                     component="div"
                     sx={{ padding: "0 2rem 2rem", width: "100%" }}
