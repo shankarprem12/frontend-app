@@ -1,3 +1,4 @@
+import { Typography } from "@mui/material";
 import { PlayerBatchArticle } from "./style";
 import SportsChip from "../../SportsChip";
 import LocationChip from "../../LocationChip";
@@ -12,6 +13,7 @@ function PlayerMyBatch({
     gender,
     batchName,
     sportName,
+    userBatchName,
     showMoreDetails,
 }: PlayerMyBatchPropInterface) {
     return (
@@ -21,6 +23,8 @@ function PlayerMyBatch({
                     {batchName}
                 </h3>
                 <SportsChip alt={sportName} title={sportName} />
+                <Typography style={{ display: !showMoreDetails ? "block" : "none" }}>{userBatchName}</Typography>
+               
                 <LocationChip
                     image={playerMyBatchLocationIcon}
                     alt="location"

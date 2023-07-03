@@ -9,4 +9,5 @@ export interface PlayerMyBatchPropInterface {
     venue: string;
     gender: string;
     sportName: string;
+    userBatchName: string;
 }
