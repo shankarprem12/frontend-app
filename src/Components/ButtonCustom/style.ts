@@ -23,9 +23,9 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
     transition: 150ms ease background-color;
     letter-spacing: 0.5px;
 
-    @media (max-width:476px){
+    @media (max-width: 476px) {
         font-size: clamp(8px, 3vw, 1rem);
-        padding:0.8em 0.8em;
+        padding: 0.8em 0.8em;
     }
 
     span {
@@ -40,20 +40,11 @@ export const ButtonStyled = styled.button<ButtonStyledInterface>`
 
     &:hover {
         background-color: ${({ disabled, name }) =>
-            disabled
-                ? ""
-                : name === "view details"
-                ? ""
-                : "rgb(0 138 181)"};
+            disabled || name === "view details" ? "" : "rgb(0 138 181)"};
     }
 
-    
     &:active {
         background-color: ${({ disabled, name }) =>
-            disabled
-                ? ""
-                : name === "view details"
-                ? ""
-                : "rgb(0 126 164)"};
+            disabled || name === "view details" ? "" : "rgb(0 126 164)"};
     }
 `;

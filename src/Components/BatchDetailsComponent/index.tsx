@@ -11,8 +11,6 @@ import skating_icon from "../../Assets/SportsIcons/skating_icon.svg";
 import swimming_icon from "../../Assets/SportsIcons/swimming_icon.svg";
 import football_icon from "../../Assets/SportsIcons/football_icon.svg";
 
-// import archery_icon from "../../Assets/SportsIcons/archery_icon.svg";
-// import horse_riding_icon from "../../Assets/SportsIcons/horse_riding_icon.svg";
 
 function BatchDetailsComponent({ batch, children }: any) {
     const title = batch?.sport.name.toLowerCase();

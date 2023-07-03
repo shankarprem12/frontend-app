@@ -34,6 +34,11 @@ export const PlayerBatchArticle = styled.article<any>`
             &:nth-child(3) {
                 color: white;
                 background: transparent;
+                font-size: 20px
+            }
+            &:nth-child(4) {
+                color: white;
+                background: transparent;
             }
             &:last-child {
                 color: white;

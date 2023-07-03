@@ -216,7 +216,7 @@ function DetailsPlayer() {
                         </ProfileProgressDiv>
                     )}
 
-                    <div className="hidden md:block">
+                    <div className="block">
                         {isEditingPage && (
                             <label
                                 className="md:col-start-4 md:col-end-6 "
