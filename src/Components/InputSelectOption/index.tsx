@@ -10,7 +10,25 @@ function InputSelectOption({
     register,
     isRequired,
     registerWith,
-}: SelectOptionInterface) {
+}: SelectOptionInterface)
+{
+    const sportsArray = (array:any[])=>{
+       return (
+            array ? (
+                array.map((item: SelectOptionChipsInterface) => (
+                    <option
+                        key={item._id}
+                        id={item._id}
+                        value={item.name}
+                    >
+                        {item.name}
+                    </option>
+                ))
+            ) : (
+                <option>Loading...</option>
+            )
+        )
+    }
     return (
         <StyledSelectDiv error={errors}>
             <label>{label}</label>
@@ -23,26 +41,29 @@ function InputSelectOption({
                 >
                     {label !== "Bank Name" && <option disabled></option>}
                     {label === "select sports" ? (
-                        array ? (
-                            array.map((item: SelectOptionChipsInterface) => (
-                                <option
-                                    key={item._id}
-                                    id={item._id}
-                                    value={item.name}
-                                >
-                                    {item.name}
-                                </option>
-                            ))
-                        ) : (
-                            <option>Loading...</option>
-                        )
-                    ) : (
+                        sportsArray(array)
+                        // array ? (
+                        //     array.map((item: SelectOptionChipsInterface) => (
+                        //         <option
+                        //             key={item._id}
+                        //             id={item._id}
+                        //             value={item.name}
+                        //         >
+                        //             {item.name}
+                        //         </option>
+                        //     ))
+                        // ) : (
+                        //     <option>Loading...</option>
+                        // )
+                    ) :
+                     (
                         array?.map((item: string) => (
                             <option key={item} value={item}>
                                 {item}
                             </option>
                         ))
-                    )}
+                    )
+                    }
                 </select>
                 {errors && <p className="invalid_form_error">{errorMsg}</p>}
             </div>
