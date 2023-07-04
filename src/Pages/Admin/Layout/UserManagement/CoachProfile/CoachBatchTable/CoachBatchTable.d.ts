@@ -3,6 +3,7 @@ export interface CoachBatchesTableInterface {
 }
 
 export interface CoachEditBatchDefaultValueInterface {
+    batchId: string;
     batchName: string;
     gender: string;
     minAge: number;
@@ -13,4 +14,5 @@ export interface CoachEditBatchDefaultValueInterface {
     monthlyFee: number;
     quaterlyFee: number;
     halfYearlyFee: number;
+    timeSlots: any[];
 }

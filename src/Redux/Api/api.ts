@@ -232,6 +232,16 @@ export const api = createApi({
                 method: "GET",
             }),
         }),
+
+        updateBatchFromAdmin: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDetailsInAdminPanel"],
+        }),
     }),
 });
 
@@ -261,4 +271,5 @@ export const {
     useGetTransferableBatchesQuery,
     useTransferPlayerMutation,
     useGetBatchesForAdminQuery,
+    useUpdateBatchFromAdminMutation,
 } = api;

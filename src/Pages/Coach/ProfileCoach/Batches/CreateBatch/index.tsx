@@ -219,31 +219,29 @@ function CreateBatch() {
             body: finalObject,
         };
 
-        console.log("finalObject", finalObject);
-
-        // try {
-        //     const response: any = await createBatch(reqObject);
-        //     if (response?.data?.success) {
-        //         dispatch(
-        //             setShowCongratulations({
-        //                 show: true,
-        //                 content: BATCH_CREATE_MESSAGE,
-        //             })
-        //         );
-        //         reset();
-        //         setBatchVenue("");
-        //         setIsFormSubmitted(true);
-        //     } else if (!response?.data?.success) {
-        //         openSnackbarFunction(
-        //             dispatch,
-        //             response?.error?.data.message,
-        //             "error"
-        //         );
-        //     }
-        //     setLoading(false);
-        // } catch (error) {
-        //     console.log(error);
-        // }
+        try {
+            const response: any = await createBatch(reqObject);
+            if (response?.data?.success) {
+                dispatch(
+                    setShowCongratulations({
+                        show: true,
+                        content: BATCH_CREATE_MESSAGE,
+                    })
+                );
+                reset();
+                setBatchVenue("");
+                setIsFormSubmitted(true);
+            } else if (!response?.data?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    response?.error?.data.message,
+                    "error"
+                );
+            }
+            setLoading(false);
+        } catch (error) {
+            console.log(error);
+        }
     };
 
     return (

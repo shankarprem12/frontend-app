@@ -3,13 +3,13 @@ export interface CoachEditBatchPropsInterface {
 }
 
 export interface BatchDaysPropsInterface {
-    register: UseFormRegister<TFieldValues>;
     dayFields: any;
     dayName: string;
+    control: Control<TFieldValues, TContext>;
 }
 
 export interface BatchTimePropsInterface {
-    register: UseFormRegister<TFieldValues>;
     index: number;
     dayName: string;
+    control: Control<TFieldValues, TContext>;
 }

@@ -34,11 +34,13 @@ export const PlayerBatchArticle = styled.article<any>`
             &:nth-child(3) {
                 color: white;
                 background: transparent;
-                font-size: 20px
+                font-size: 1rem;
+                margin-bottom: -0.5rem;
             }
             &:nth-child(4) {
                 color: white;
                 background: transparent;
+                font-size: 14px;
             }
             &:last-child {
                 color: white;
@@ -49,7 +51,7 @@ export const PlayerBatchArticle = styled.article<any>`
                 width: 1.1rem;
             }
         }
-        @media (max-width:465px){
+        @media (max-width: 465px) {
             gap: 0.5rem;
         }
     }
@@ -103,17 +105,17 @@ export const PlayerBatchArticle = styled.article<any>`
         padding: 15px;
         header {
             h3 {
-                font-size:clamp(14px, 3.5vw, 1rem)
+                font-size: clamp(14px, 3.5vw, 1rem);
             }
             p {
                 &:nth-child(2) {
-                    font-size:clamp(10px, 2.5vw, 1rem)
+                    font-size: clamp(10px, 2.5vw, 1rem);
                 }
                 &:nth-child(3) {
-                    font-size:clamp(10px, 3vw, 1rem)
+                    font-size: clamp(10px, 3vw, 1rem);
                 }
                 &:last-child {
-                    font-size:clamp(10px, 3vw, 1rem)
+                    font-size: clamp(10px, 3vw, 1rem);
                 }
             }
         }

@@ -32,6 +32,7 @@ import AdminTooltip from "../../../../../../Components/Admin/AdminTooltip";
 function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
     const selector = useSelector((store: SelectorInterface) => store);
     const userAccessToken = selector.authSlice.userAccessToken;
+    const allSports = selector.getUserDetailsSlice.allSports;
 
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");
     const [open, setOpen] = useState<boolean>(false);
@@ -56,17 +57,23 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
         }
     }, [open]);
 
+    const sport = allSports.find(
+        (item: any) => item._id === batchDetails?.sport._id
+    );
+
     const defaultValues: CoachEditBatchDefaultValueInterface = {
+        batchId: batchDetails?._id,
         batchName: batchDetails?.batchName,
         gender: batchDetails?.gender,
         minAge: Number(batchDetails?.minAge),
         maxAge: Number(batchDetails?.maxAge),
-        sportId: "",
+        sportId: sport?.name,
         batchStrength: Number(batchDetails?.batchStrength),
         venue: batchDetails?.venue?.title,
         monthlyFee: Number(batchDetails?.monthlyFee),
         quaterlyFee: Number(batchDetails?.quaterlyFee),
         halfYearlyFee: Number(batchDetails?.halfYearlyFee),
+        timeSlots: batchDetails?.timeSlots,
     };
 
     return (
