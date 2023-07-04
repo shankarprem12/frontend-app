@@ -1,6 +1,6 @@
 import { MouseEvent, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 
 import { makeStyles } from "@material-ui/core";
@@ -11,14 +11,13 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import {
     Box,
-    alpha,
+    Stack,
     Paper,
     Table,
     Avatar,
     Button,
     SvgIcon,
     Toolbar,
-    Checkbox,
     TableRow,
     TableCell,
     TableHead,
@@ -37,15 +36,20 @@ import {
     EnhancedTableProps,
     EnhancedTableToolbarProps,
 } from "./UserManagement";
-
+import {
+    useGetAllUsersQuery,
+    useBlacklistUserMutation,
+} from "../../../../Redux/Api/api";
 import { borderRadius } from "../index";
 import Urls from "../../../../utils/Urls";
 import { SelectorInterface } from "../../../..";
-import { scrollToTop } from "../../../../global";
-import Loader from "../../../../Components/Loader";
 import UserRoles from "../../../../utils/UserRoles";
+import { openSnackbarFunction, scrollToTop } from "../../../../global";
+import { setShowAdminModal } from "../../../../Redux/Slices/ModalSlice";
+
+import Loader from "../../../../Components/Loader";
 import BasicTabs from "../../../../Components/Admin/Tabs";
-import { useGetAllUsersQuery } from "../../../../Redux/Api/api";
+import AdminModal from "../../../../Components/Admin/AdminModal";
 import AdminTooltip from "../../../../Components/Admin/AdminTooltip";
 
 const headCells: readonly HeadCell[] = [
@@ -82,6 +86,7 @@ const headCells: readonly HeadCell[] = [
 ];
 
 const recordsPerPage = 10;
+let userId = "";
 
 const useStyles = makeStyles({
     cell: {
@@ -204,16 +209,21 @@ EnhancedTableToolbarProps) {
 }
 
 export default function EnhancedTable() {
-    const navigate = useNavigate();
     const classes = useStyles();
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+
     const selector = useSelector((store: SelectorInterface) => store);
     const [searchParams, setSearchParams] = useSearchParams();
+    const [blacklistUser] = useBlacklistUserMutation();
 
     // const [selected, setSelected] = useState<readonly string[]>([]);
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");
+    const [loading, setLoading] = useState<boolean>(false);
 
     const pageFromParams = searchParams.get("page") || "1";
     const roleFromParams = searchParams.get("role") || "player";
+    const userAccessToken = selector.authSlice.userAccessToken;
 
     const reqObj = {
         url: `${Urls.ADMIN_URL}/${Urls.ADMIN_USERS}?role=${roleFromParams}&page=${pageFromParams}&recordsPerPage=${recordsPerPage}`,
@@ -276,9 +286,36 @@ export default function EnhancedTable() {
         setSearchParams(searchParams);
     };
 
-    const handleDisableUser = (e: MouseEvent<HTMLButtonElement>) => {
-        e.stopPropagation();
-        console.log("disable user");
+    const handleBlacklistUser = async (e: MouseEvent<HTMLButtonElement>) => {
+        setLoading(true);
+        const reqObject = {
+            url: `${Urls.ADMIN_URL}/${Urls.ADMIN_USERS}/blacklist`,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: {
+                role: roleFromParams,
+                resourceId: userId,
+            },
+        };
+
+        try {
+            const response: any = await blacklistUser(reqObject).unwrap();
+            if (response?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "User blacklisted successfully",
+                    "success"
+                );
+            }
+            dispatch(setShowAdminModal(false));
+            userId = "";
+            setLoading(false);
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, error?.data.message, "error");
+            setLoading(false);
+        }
     };
 
     return (
@@ -477,9 +514,19 @@ export default function EnhancedTable() {
                                                             </AdminTooltip>
                                                             <AdminTooltip title="Blacklist">
                                                                 <IconButton
-                                                                    onClick={
-                                                                        handleDisableUser
-                                                                    }
+                                                                    onClick={(
+                                                                        e
+                                                                    ) => {
+                                                                        e.stopPropagation();
+                                                                        dispatch(
+                                                                            setShowAdminModal(
+                                                                                true
+                                                                            )
+                                                                        );
+
+                                                                        userId =
+                                                                            row?._id;
+                                                                    }}
                                                                     sx={
                                                                         iconButtonStyle
                                                                     }
@@ -546,6 +593,43 @@ export default function EnhancedTable() {
                         ) : null)}
                 </Paper>
             </Box>
+
+            <AdminModal>
+                <Typography variant="h6">
+                    Are you sure you want to BLACKLIST this user ?
+                </Typography>
+                <Stack
+                    width="100%"
+                    direction="row"
+                    alignItems="center"
+                    justifyContent="flex-end"
+                    gap="1rem"
+                >
+                    <Button
+                        disableElevation
+                        disableRipple
+                        type="button"
+                        variant="outlined"
+                        sx={{ borderRadius: "12px" }}
+                        onClick={() => {
+                            dispatch(setShowAdminModal(false));
+                            userId = "";
+                        }}
+                    >
+                        Cancer
+                    </Button>
+                    <Button
+                        disableElevation
+                        disabled={loading}
+                        type="button"
+                        variant="contained"
+                        sx={{ borderRadius: "12px", width: "90px" }}
+                        onClick={handleBlacklistUser}
+                    >
+                        {loading ? "Loading..." : "Yes"}
+                    </Button>
+                </Stack>
+            </AdminModal>
         </>
     );
 }

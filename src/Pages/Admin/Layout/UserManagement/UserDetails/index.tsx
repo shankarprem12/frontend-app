@@ -307,9 +307,6 @@ function UserDetails() {
                                 <CoachDetails userDetails={userDetails} />
                                 <CoachBatchesTable
                                     batches={userDetails?.batches}
-                                    preferredSports={
-                                        userDetails?.sportsExperties
-                                    }
                                 />
                             </>
                         )}

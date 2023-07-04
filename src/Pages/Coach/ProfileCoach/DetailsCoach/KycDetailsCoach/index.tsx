@@ -98,7 +98,7 @@ function KycDetailsCoach() {
         };
 
         try {
-            const response: any = await updateCoachKyc(reqObject);
+            const response: any = await updateCoachKyc(reqObject).unwrap();
             if (response?.data?.success) {
                 openSnackbarFunction(
                     dispatch,
@@ -117,7 +117,11 @@ function KycDetailsCoach() {
         } catch (error: any) {
             setLoading(false);
             console.log(error);
-            openSnackbarFunction(dispatch, String(error), "error");
+            openSnackbarFunction(
+                dispatch,
+                String(error?.data?.message),
+                "error"
+            );
         }
     };
 
