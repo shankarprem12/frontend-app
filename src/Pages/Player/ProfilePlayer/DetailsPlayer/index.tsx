@@ -112,7 +112,7 @@ function DetailsPlayer() {
 
         try {
             setType(type);
-            const response: any = await updateProfilePic(reqObject);
+            const response: any = await updateProfilePic(reqObject).unwrap();
             if (response?.data?.success) {
                 type === PROFILE
                     ? setUserDpBlobUrl(URL.createObjectURL(image))
@@ -121,7 +121,11 @@ function DetailsPlayer() {
             }
         } catch (error: any) {
             console.log(error);
-            openSnackbarFunction(dispatch, error as string, "error");
+            openSnackbarFunction(
+                dispatch,
+                String(error?.data?.message),
+                "error"
+            );
         }
     };
 

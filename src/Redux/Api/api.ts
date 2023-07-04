@@ -8,6 +8,7 @@ export const api = createApi({
         "getBatch",
         "getPlayerSession",
         "getUserDataModule",
+        "getAllUsersAdminPanel",
         "getUserDetailsInAdminPanel",
     ],
 
@@ -186,6 +187,7 @@ export const api = createApi({
                 headers: data.headers,
                 method: "GET",
             }),
+            providesTags: ["getAllUsersAdminPanel"],
         }),
 
         getSingleUserDetails: builder.query<any, any>({
@@ -242,6 +244,16 @@ export const api = createApi({
             }),
             invalidatesTags: ["getUserDetailsInAdminPanel"],
         }),
+
+        blacklistUser: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getAllUsersAdminPanel"],
+        }),
     }),
 });
 
@@ -272,4 +284,5 @@ export const {
     useTransferPlayerMutation,
     useGetBatchesForAdminQuery,
     useUpdateBatchFromAdminMutation,
+    useBlacklistUserMutation,
 } = api;

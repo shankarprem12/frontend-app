@@ -98,7 +98,7 @@ function DetailsCoach() {
 
         try {
             setType(type);
-            const response: any = await updateProfilePic(reqObject);
+            const response: any = await updateProfilePic(reqObject).unwrap();
             if (response?.data?.success) {
                 type === PROFILE
                     ? setUserDpBlobUrl(URL.createObjectURL(image))
@@ -107,7 +107,11 @@ function DetailsCoach() {
             }
         } catch (error: any) {
             console.log(error);
-            openSnackbarFunction(dispatch, error as string, "error");
+            openSnackbarFunction(
+                dispatch,
+                String(error?.data?.message),
+                "error"
+            );
         }
     };
 
@@ -203,7 +207,7 @@ function DetailsCoach() {
 
                     <div className="block">
                         {isEditingPage && (
-                            <label                           
+                            <label
                                 htmlFor="update-banner"
                                 style={{
                                     cursor: isLoading ? "default" : "pointer",
