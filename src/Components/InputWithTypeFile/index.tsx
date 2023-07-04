@@ -64,18 +64,18 @@ function InputWithTypeFile({
 
         if (!allFiles.length) return;
 
-        for (let i = 0; i < allFiles.length; i++) {
-            const file = allFiles[i];
-            if (file.size > maxSize) {
+        for(let file of allFiles) {
+            if(file.size > maxSize) {
                 openSnackbarFunction(
                     dispatch,
                     "Maximum file size is 1MB",
                     "error"
                 );
-                e.target.value = null;
+                e.target.value=null;
                 return;
             }
         }
+
         if (allFiles.length > 2) {
             openSnackbarFunction(
                 dispatch,
@@ -92,8 +92,9 @@ function InputWithTypeFile({
             return;
         }
         const arr = [];
-        for (let i = 0; i < allFiles.length; i++) {
-            const element = allFiles[i];
+        for(let element of allFiles){
+        // for (let i = 0; i < allFiles.length; i++) {
+            // const element = allFiles[i];
             if (element.type === typePdf) {
                 arr.push(typePdf);
                 continue;

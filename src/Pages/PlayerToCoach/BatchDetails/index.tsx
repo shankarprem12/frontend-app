@@ -121,7 +121,7 @@ function BatchDetails({ batchObject }: any) {
             },
             handler: async (response: any) => {
                 if (response.razorpay_payment_id) {
-                    const obj = returnRequestObject(orderId as string, "paid");
+                    const obj = returnRequestObject(String(orderId), "paid");
                     await sendOrderResponse(obj);
                     dispatch(
                         setShowCongratulations({
@@ -148,7 +148,7 @@ function BatchDetails({ batchObject }: any) {
         paymentObject.on("payment.failed", async (res: any) => {
             console.log("res", res);
 
-            const obj = returnRequestObject(orderId as string, "failed");
+            const obj = returnRequestObject(String(orderId), "failed");
             const request = await sendOrderResponse(obj);
             console.log("backend failure request", request);
         });
