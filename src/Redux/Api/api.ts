@@ -254,6 +254,16 @@ export const api = createApi({
             }),
             invalidatesTags: ["getAllUsersAdminPanel"],
         }),
+
+        deactivateBatch: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDetailsInAdminPanel"],
+        }),
     }),
 });
 
@@ -285,4 +295,5 @@ export const {
     useGetBatchesForAdminQuery,
     useUpdateBatchFromAdminMutation,
     useBlacklistUserMutation,
+    useDeactivateBatchMutation,
 } = api;

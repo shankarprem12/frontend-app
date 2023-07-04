@@ -242,7 +242,7 @@ function PlayerSessionTable({ sessions }: PlayerSessionTableInterface) {
                         </Typography>
                         <AdminAutocomplete
                             coachId={coachId}
-                            setBatchName={setBatchId}
+                            setBatchId={setBatchId}
                         />
                     </Box>
 

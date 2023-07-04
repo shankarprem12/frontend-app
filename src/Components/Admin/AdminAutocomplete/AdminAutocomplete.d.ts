@@ -1,4 +1,5 @@
 export interface AdminAutocompleteInterface {
-    coachId: string;
-    setBatchName: (value: any) => void;
+    coachId?: string;
+    setBatchId: (value: any) => void;
+    transferToBatchList?: any[];
 }
