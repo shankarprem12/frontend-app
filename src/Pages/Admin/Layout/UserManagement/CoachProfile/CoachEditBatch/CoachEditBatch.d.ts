@@ -1,5 +1,7 @@
 export interface CoachEditBatchPropsInterface {
+    setOpen: (value: any) => void;
     defaultValues: any;
+    shouldCreateNewBatch?: boolean;
 }
 
 export interface BatchDaysPropsInterface {
