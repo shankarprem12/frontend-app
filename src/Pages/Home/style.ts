@@ -14,6 +14,7 @@ export const HomeSection = styled.section<any>`
             transition: 200ms ease background-position;
             width: 100%;
             height: ${({ value }) => (value ? "18rem" : "100%")};
+            background-size: cover;
         }
     }
 
@@ -52,25 +53,23 @@ export const HomeSection = styled.section<any>`
                     transform: translateX(10px);
                 }
                 @media (max-width: 465px) {
-                    font-size: clamp(10px, 2.5vw, 1rem); 
+                    font-size: clamp(10px, 2.5vw, 1rem);
                     padding: 1rem 0.5rem;
                     gap: 0.2rem;
-                        img{
-                            width: 0.8rem;
-                        }
-            }
+                    img {
+                        width: 0.8rem;
+                    }
+                }
             }
 
             @media (max-width: 465px) {
-               width: 100%;
-               >img{
-                display: none ;
-               }
-
+                width: 100%;
+                > img {
+                    display: none;
+                }
             }
             @media (max-width: 1040px) {
-               width: 100%;
-
+                width: 100%;
             }
         }
     }
@@ -131,7 +130,7 @@ export const HomeSection = styled.section<any>`
                     }
                     @media (max-width: 465px) {
                         span {
-                            font-size: clamp(8px, 3.5vw, 1rem); 
+                            font-size: clamp(8px, 3.5vw, 1rem);
                         }
                     }
 

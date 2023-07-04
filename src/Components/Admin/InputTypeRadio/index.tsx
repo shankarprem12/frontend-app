@@ -1,24 +1,32 @@
 import { Controller } from "react-hook-form";
+import FormHelperText from "@mui/material/FormHelperText";
 import { FormLabel, RadioGroup, FormControl } from "@mui/material";
 import { AdminInputTypeRadioInterface } from "./InputTypeRadio";
 
 function InputTypeRadio({
     label,
+    error,
     control,
     children,
+    isRequired,
     registerWith,
 }: AdminInputTypeRadioInterface) {
     return (
         <FormControl>
             <FormLabel
                 id={`${label}-radio-buttons-group`}
-                sx={{ textTransform: "capitalize" }}
+                sx={{
+                    textTransform: "capitalize",
+                    color: !!error ? "var(--admin-mui-error)" : "",
+                }}
             >
                 {label}
             </FormLabel>
             <Controller
                 name={registerWith}
-                rules={{ required: false }}
+                rules={{
+                    required: isRequired ? `* ${label} is required` : false,
+                }}
                 control={control}
                 render={({ field }) => {
                     return (
@@ -52,6 +60,11 @@ function InputTypeRadio({
                     );
                 }}
             />
+            {!!error && (
+                <FormHelperText sx={{ margin: "-7px 0 0 0" }} error={!!error}>
+                    {error}
+                </FormHelperText>
+            )}
         </FormControl>
     );
 }

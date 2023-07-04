@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Box, MenuItem, TextField } from "@mui/material";
 import { InputTypeSelectInterface } from "./InputTypeSelect";
 
@@ -6,21 +6,19 @@ function InputTypeSelect({
     label,
     array,
     value,
+    error,
     register,
+    isRequired,
     registerWith,
 }: InputTypeSelectInterface) {
-    const [valueName, setValueName] = useState<string>("");
-
-    useEffect(() => {
-        if (value) {
-            setValueName(value);
-        }
-    }, []);
+    const [valueName, setValueName] = useState<string>(value || "");
+    const isValueString = typeof array[0] === "string";
 
     return (
         <Box
             sx={{
                 minWidth: 120,
+                // width: "100%",
                 "& .css-ih3dyp-MuiInputBase-root-MuiOutlinedInput-root": {
                     borderRadius: "12px",
                 },
@@ -30,26 +28,47 @@ function InputTypeSelect({
                 select
                 fullWidth
                 label={label}
+                error={!!error || false}
+                helperText={error || ""}
                 value={valueName}
-                inputProps={register(registerWith, { required: false })}
+                onChange={(e) => setValueName(e.target.value)}
+                inputProps={register(registerWith, {
+                    required: isRequired ? `* ${label} is required` : false,
+                })}
                 sx={{
                     borderRadius: "12px !important",
                     fontStyle: valueName === "None" ? "italic" : "",
                 }}
-                onChange={(e) => setValueName(e.target.value)}
             >
-                {array.map((option) => (
-                    <MenuItem
-                        key={option}
-                        value={option}
-                        sx={{
-                            fontFamily: "var(--admin-font) !important",
-                            fontStyle: option === "None" ? "italic" : "",
-                        }}
-                    >
-                        {option}
-                    </MenuItem>
-                ))}
+                {array.map((option) => {
+                    if (isValueString) {
+                        return (
+                            <MenuItem
+                                key={option}
+                                value={option}
+                                sx={{
+                                    fontFamily: "var(--admin-font) !important",
+                                    fontStyle:
+                                        option === "None" ? "italic" : "",
+                                }}
+                            >
+                                {option}
+                            </MenuItem>
+                        );
+                    } else {
+                        return (
+                            <MenuItem
+                                key={option._id}
+                                value={option.name || option.title}
+                                sx={{
+                                    fontFamily: "var(--admin-font) !important",
+                                }}
+                            >
+                                {option.name || option.title}
+                            </MenuItem>
+                        );
+                    }
+                })}
             </TextField>
         </Box>
     );

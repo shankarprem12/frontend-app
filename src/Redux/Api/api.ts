@@ -224,6 +224,24 @@ export const api = createApi({
             }),
             invalidatesTags: ["getUserDetailsInAdminPanel"],
         }),
+
+        getBatchesForAdmin: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
+
+        updateBatchFromAdmin: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDetailsInAdminPanel"],
+        }),
     }),
 });
 
@@ -252,4 +270,6 @@ export const {
     useUpdateUserFromAdminMutation,
     useGetTransferableBatchesQuery,
     useTransferPlayerMutation,
+    useGetBatchesForAdminQuery,
+    useUpdateBatchFromAdminMutation,
 } = api;

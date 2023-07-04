@@ -180,27 +180,27 @@ function PlayerSessionTable({ sessions }: PlayerSessionTableInterface) {
                                             />
                                         </TableCell>
                                         <TableCell align="center">
-                                            <AdminTooltip title="Transfer">
-                                                <Box
-                                                    sx={{
-                                                        visibility:
-                                                            showMoreOptions ===
-                                                            item?._id
-                                                                ? "visible"
-                                                                : "hidden",
-                                                    }}
-                                                    onClick={() =>
-                                                        handleTransferModalOpen(
-                                                            item?.coach._id,
-                                                            item?._id
-                                                        )
-                                                    }
-                                                >
+                                            <Box
+                                                sx={{
+                                                    visibility:
+                                                        showMoreOptions ===
+                                                        item?._id
+                                                            ? "visible"
+                                                            : "hidden",
+                                                }}
+                                                onClick={() =>
+                                                    handleTransferModalOpen(
+                                                        item?.coach._id,
+                                                        item?._id
+                                                    )
+                                                }
+                                            >
+                                                <AdminTooltip title="Transfer">
                                                     <IconButton>
                                                         <ExitToAppIcon />
                                                     </IconButton>
-                                                </Box>
-                                            </AdminTooltip>
+                                                </AdminTooltip>
+                                            </Box>
                                         </TableCell>
                                     </TableRow>
                                 );

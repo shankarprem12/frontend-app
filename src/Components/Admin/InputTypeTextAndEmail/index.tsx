@@ -31,6 +31,7 @@ function InputTypeTextAndEmail({
     type,
     label,
     watch,
+    width,
     isError,
     control,
     register,
@@ -93,6 +94,7 @@ function InputTypeTextAndEmail({
                     } else {
                         return (
                             <TextField
+                                // fullWidth={fullWidth === "false" ? false : true}
                                 fullWidth={true}
                                 type={type === password ? inputType : type}
                                 label={label}
@@ -149,6 +151,7 @@ function InputTypeTextAndEmail({
                                     ) : null,
                                 }}
                                 sx={{
+                                    width,
                                     height: "50px",
                                     marginBottom: isError ? "10px" : 0,
                                 }}

@@ -3,7 +3,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { Box, IconButton, SwipeableDrawer } from "@mui/material";
 import { SliderDrawerInterface } from "./SideDrawer";
 
-function SideDrawer({ setOpen, open, children }: SliderDrawerInterface) {
+function SideDrawer({ setOpen, open, children, width }: SliderDrawerInterface) {
     const toggleDrawer =
         (open: boolean) => (event: KeyboardEvent | MouseEvent) => {
             if (
@@ -28,7 +28,7 @@ function SideDrawer({ setOpen, open, children }: SliderDrawerInterface) {
         >
             <Box
                 sx={{
-                    width: 500,
+                    width: width || 500,
                     "& *": { fontFamily: "var(--admin-font) !important" },
                 }}
                 role="presentation"

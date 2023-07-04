@@ -3,6 +3,7 @@ export interface AdminInputTypeWithTextAndEmail {
     control: any;
     label: string;
     isError?: boolean;
+    width?: string;
     isRequired?: boolean;
     registerWith: string;
     isElementTextArea?: boolean;
