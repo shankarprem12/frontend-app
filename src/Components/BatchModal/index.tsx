@@ -8,6 +8,7 @@ import BatchDetailsComponent from "../BatchDetailsComponent";
 import { setBatchDetailsModal } from "../../Redux/Slices/ModalSlice";
 
 function BatchModal() {
+    
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
 
