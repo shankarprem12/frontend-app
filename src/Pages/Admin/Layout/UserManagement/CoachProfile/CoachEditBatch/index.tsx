@@ -46,7 +46,6 @@ function CoachEditBatch({
     const trainingLocations = selector.adminSlice.trainingLocationsArray;
     const userAccessToken = selector.authSlice.userAccessToken;
     const userId = selector.adminSlice.userProfileDetails._id;
-    // const allSports = selector.getUserDetailsSlice.allSports;
 
     const initialBatchDayAndTime: any = {
         monday: defaultValues?.timeSlots?.monday || [],
@@ -58,68 +57,12 @@ function CoachEditBatch({
         sunday: defaultValues?.timeSlots?.sunday || [],
     };
 
-    // console.log("defaultValues", defaultValues);
-
-    // const [arr, setArr] = useState(initialBatchDayAndTime);
-
-    // const convertApiTimeToMuiTypeTime = () => {
-    //     const a: any = [];
-    //     let k: any = "";
-    //     for (const key in initialBatchDayAndTime) {
-    //         const element = initialBatchDayAndTime[key];
-    //         if (element.length) {
-    //             k = key;
-    //             for (const item of element) {
-    //                 const timeParts = item.split(" - ");
-    //                 const startTime = new Date().setHours(
-    //                     // @ts-ignore
-    //                     ...timeParts[0].split(":")
-    //                 );
-    //                 const endTime = new Date().setHours(
-    //                     // @ts-ignore
-    //                     ...timeParts[1].split(":")
-    //                 );
-
-    //                 const formattedStartTime = new Date(
-    //                     startTime
-    //                 ).toLocaleTimeString([], {
-    //                     hour: "2-digit",
-    //                     minute: "2-digit",
-    //                 });
-    //                 const formattedEndTime = new Date(
-    //                     endTime
-    //                 ).toLocaleTimeString([], {
-    //                     hour: "2-digit",
-    //                     minute: "2-digit",
-    //                 });
-    //                 a.push(formattedStartTime, formattedEndTime);
-    //             }
-    //         }
-    //     }
-    //     setArr((prev: any) => ({
-    //         ...prev,
-    //         [k]: a,
-    //     }));
-    // };
-
     const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
     const [batchDayAndTime, setBatchDayAndTime] = useState(
         initialBatchDayAndTime
     );
     const [loading, setLoading] = useState<boolean>(false);
     const [updateBatchFromAdmin] = useUpdateBatchFromAdminMutation();
-
-    // useEffect(() => {
-    //     setBatchDayAndTime(arr);
-    // }, [arr]);
-
-    // useEffect(() => {
-    //     setBatchDayAndTime(arr);
-    // }, [arr]);
-    // useEffect(() => {
-    //     convertApiTimeToMuiTypeTime();
-    // }, []);
-    // console.log("batchDayAndTime", batchDayAndTime);
 
     const {
         reset,
@@ -132,6 +75,11 @@ function CoachEditBatch({
     const handleBatchEdit = async (data: any) => {
         // @ts-ignore
         delete data["batchId"];
+
+        for (const key in batchDayAndTime) {
+            const element = batchDayAndTime[key];
+            if (!element.length) delete batchDayAndTime[key];
+        }
 
         const venue = trainingLocations.find(
             (item: any) => item.title === data.venue
@@ -149,10 +97,7 @@ function CoachEditBatch({
                 ...data,
                 sportId,
                 venue,
-                timeSlots: {
-                    ...defaultValues?.timeSlots,
-                    friday: ["02:00 - 02:10"],
-                }, // TO BE REMOVED IN FUTURE (STATIC FOR NOW)
+                timeSlots: { ...batchDayAndTime },
             }),
         };
 
@@ -451,6 +396,19 @@ const BatchDays = ({
     const [integer, setInteger] = useState<number>(0);
     const [timeSlotsArray, setTimeSlotsArray] = useState<string[]>([]);
 
+    useEffect(() => {
+        for (const i in batchDayAndTime) {
+            if (batchDayAndTime[i].length && day === i) {
+                for (let j = 0; j < batchDayAndTime[i].length; j++) {
+                    setTimeSlotsArray((prev: string[]) => [
+                        ...prev,
+                        `${day}+${integer}`,
+                    ]);
+                }
+            }
+        }
+    }, []);
+
     const handleAddTimeSlot = () => {
         setInteger((prev: number) => prev + 1);
         setTimeSlotsArray((prev: string[]) => [...prev, `${day}+${integer}`]);
@@ -631,5 +589,3 @@ const BatchTime = ({
         </LocalizationProvider>
     );
 };
-
-// const parsedTime = dayjs(value).locale("en-in").format("h:mm A");

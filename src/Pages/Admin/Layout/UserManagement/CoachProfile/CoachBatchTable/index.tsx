@@ -114,7 +114,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
         monthlyFee: Number(batchDetails?.monthlyFee),
         quaterlyFee: Number(batchDetails?.quaterlyFee),
         halfYearlyFee: Number(batchDetails?.halfYearlyFee),
-        timeSlots: batchDetails?.timeSlots,
+        timeSlots: batchDetails?.timeSlots || [],
     };
 
     const handleDeactivateBatch = async () => {
