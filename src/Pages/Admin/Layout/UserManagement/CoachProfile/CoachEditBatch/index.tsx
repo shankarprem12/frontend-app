@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useForm } from "react-hook-form";
+import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { Box, Button, Stack, Typography } from "@mui/material";
 
-import dayjs, { Dayjs } from "dayjs";
+import dayjs from "dayjs";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 
-import Days from "../../../../../../utils/Days";
 import Urls from "../../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../../..";
 import {
@@ -22,16 +21,6 @@ import AdminTooltip from "../../../../../../Components/Admin/AdminTooltip";
 import InputTypeSelect from "../../../../../../Components/Admin/InputTypeSelect";
 import { useUpdateBatchFromAdminMutation } from "../../../../../../Redux/Api/api";
 import InputTypeTextAndEmail from "../../../../../../Components/Admin/InputTypeTextAndEmail";
-
-const days = [
-    Days.MONDAY,
-    Days.TUESDAY,
-    Days.WEDNESDAY,
-    Days.THURSDAY,
-    Days.FRIDAY,
-    Days.SATURDAY,
-    Days.SUNDAY,
-];
 
 const gendersArray = ["male", "female", "both"];
 
@@ -47,20 +36,8 @@ function CoachEditBatch({
     const userAccessToken = selector.authSlice.userAccessToken;
     const userId = selector.adminSlice.userProfileDetails._id;
 
-    const initialBatchDayAndTime: any = {
-        monday: defaultValues?.timeSlots?.monday || [],
-        tuesday: defaultValues?.timeSlots?.tuesday || [],
-        wednesday: defaultValues?.timeSlots?.wednesday || [],
-        thursday: defaultValues?.timeSlots?.thursday || [],
-        friday: defaultValues?.timeSlots?.friday || [],
-        saturday: defaultValues?.timeSlots?.saturday || [],
-        sunday: defaultValues?.timeSlots?.sunday || [],
-    };
-
     const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
-    const [batchDayAndTime, setBatchDayAndTime] = useState(
-        initialBatchDayAndTime
-    );
+    const [batchDayAndTime, setBatchDayAndTime] = useState<any>({});
     const [loading, setLoading] = useState<boolean>(false);
     const [updateBatchFromAdmin] = useUpdateBatchFromAdminMutation();
 
@@ -101,24 +78,26 @@ function CoachEditBatch({
             }),
         };
 
-        try {
-            setLoading(true);
-            const response: any = await updateBatchFromAdmin(
-                reqObject
-            ).unwrap();
-            if (response?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    "Batch updated successfully",
-                    "success"
-                );
-            }
-            setLoading(false);
-        } catch (error: any) {
-            console.log(error);
-            openSnackbarFunction(dispatch, error?.data.message, "error");
-            setLoading(false);
-        }
+        console.log(data);
+
+        // try {
+        //     setLoading(true);
+        //     const response: any = await updateBatchFromAdmin(
+        //         reqObject
+        //     ).unwrap();
+        //     if (response?.success) {
+        //         openSnackbarFunction(
+        //             dispatch,
+        //             "Batch updated successfully",
+        //             "success"
+        //         );
+        //     }
+        //     setLoading(false);
+        // } catch (error: any) {
+        //     console.log(error);
+        //     openSnackbarFunction(dispatch, error?.data.message, "error");
+        //     setLoading(false);
+        // }
     };
 
     const handleBatchCreate = async (data: any) => {
@@ -157,7 +136,6 @@ function CoachEditBatch({
             }
         }
 
-        setLoading(true);
         const timeSlotObj: any = {};
         for (const day in batchDayAndTime) {
             const element = batchDayAndTime[day];
@@ -185,25 +163,155 @@ function CoachEditBatch({
             },
         };
 
-        try {
-            const response: any = await updateBatchFromAdmin(
-                reqObject
-            ).unwrap();
-            if (response?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    "Batch updated successfully",
-                    "success"
-                );
-                reset();
-                setOpen(false);
-            }
-            setLoading(false);
-        } catch (error: any) {
-            console.log(error);
-            openSnackbarFunction(dispatch, error?.data.message, "error");
-            setLoading(false);
-        }
+        console.log(reqObject.body);
+
+        // try {
+        //     setLoading(true);
+        //     const response: any = await updateBatchFromAdmin(
+        //         reqObject
+        //     ).unwrap();
+        //     if (response?.success) {
+        //         openSnackbarFunction(
+        //             dispatch,
+        //             "Batch updated successfully",
+        //             "success"
+        //         );
+        //         reset();
+        //         setOpen(false);
+        //     }
+        //     setLoading(false);
+        // } catch (error: any) {
+        //     console.log(error);
+        //     openSnackbarFunction(dispatch, error?.data.message, "error");
+        //     setLoading(false);
+        // }
+    };
+
+    const {
+        fields: fieldsMon,
+        append: appendMon,
+        remove: removeMon,
+    } = useFieldArray({
+        control,
+        name: "timeSlots.monday",
+    });
+    const {
+        fields: fieldsTues,
+        append: appendTues,
+        remove: removeTues,
+    } = useFieldArray({
+        control,
+        name: "timeSlots.tuesday",
+    });
+    const {
+        fields: fieldsWed,
+        append: appendWed,
+        remove: removeWed,
+    } = useFieldArray({
+        control,
+        name: "timeSlots.wednesday",
+    });
+    const {
+        fields: fieldsThurs,
+        append: appendThurs,
+        remove: removeThurs,
+    } = useFieldArray({
+        control,
+        name: "timeSlots.thursday",
+    });
+    const {
+        fields: fieldsFri,
+        append: appendFri,
+        remove: removeFri,
+    } = useFieldArray({
+        control,
+        name: "timeSlots.friday",
+    });
+    const {
+        fields: fieldsSat,
+        append: appendSat,
+        remove: removeSat,
+    } = useFieldArray({
+        control,
+        name: "timeSlots.saturday",
+    });
+    const {
+        fields: fieldsSun,
+        append: appendSun,
+        remove: removeSun,
+    } = useFieldArray({
+        control,
+        name: "timeSlots.sunday",
+    });
+
+    const handleAddMon = () => {
+        appendMon({
+            start: "",
+            end: "",
+        });
+    };
+    const handleRemoveMon = (index: number) => {
+        removeMon(index);
+    };
+
+    const handleAddTues = () => {
+        appendTues({
+            start: "",
+            end: "",
+        });
+    };
+    const handleRemoveTues = (index: number) => {
+        removeTues(index);
+    };
+
+    const handleAddWed = () => {
+        appendWed({
+            start: "",
+            end: "",
+        });
+    };
+    const handleRemoveWed = (index: number) => {
+        removeWed(index);
+    };
+
+    const handleAddThurs = () => {
+        appendThurs({
+            start: "",
+            end: "",
+        });
+    };
+    const handleRemoveThurs = (index: number) => {
+        removeThurs(index);
+    };
+
+    const handleAddFri = () => {
+        appendFri({
+            start: "",
+            end: "",
+        });
+    };
+    const handleRemoveFri = (index: number) => {
+        removeFri(index);
+    };
+
+    const handleAddSat = () => {
+        appendSat({
+            start: "",
+            end: "",
+        });
+    };
+    const handleRemoveSat = (index: number) => {
+        removeSat(index);
+    };
+
+    const handleAddSun = () => {
+        appendSun({
+            start: "",
+            end: "",
+        });
+    };
+    const handleRemoveSun = (index: number) => {
+        removeSun(index);
     };
 
     return (
@@ -311,16 +419,65 @@ function CoachEditBatch({
                 <Typography sx={{ textDecoration: "underline" }}>
                     Select time slots
                 </Typography>
-                {days.map((item) => (
+
+                <>
                     <BatchDays
-                        key={item}
-                        day={item}
-                        batchDayAndTime={batchDayAndTime}
-                        setBatchDayAndTime={setBatchDayAndTime}
-                        isFormSubmitted={isFormSubmitted}
-                        setIsFormSubmitted={setIsFormSubmitted}
+                        day="monday"
+                        index={1}
+                        control={control}
+                        handleAddTimeSlot={handleAddMon}
+                        handleRemoveTimeSlot={handleRemoveMon}
+                        fields={fieldsMon}
                     />
-                ))}
+                    <BatchDays
+                        day="tuesday"
+                        index={2}
+                        control={control}
+                        handleAddTimeSlot={handleAddTues}
+                        handleRemoveTimeSlot={handleRemoveTues}
+                        fields={fieldsTues}
+                    />
+                    <BatchDays
+                        day="wednesday"
+                        index={3}
+                        control={control}
+                        handleAddTimeSlot={handleAddWed}
+                        handleRemoveTimeSlot={handleRemoveWed}
+                        fields={fieldsWed}
+                    />
+                    <BatchDays
+                        day="thursday"
+                        index={4}
+                        control={control}
+                        handleAddTimeSlot={handleAddThurs}
+                        handleRemoveTimeSlot={handleRemoveThurs}
+                        fields={fieldsThurs}
+                    />
+                    <BatchDays
+                        day="friday"
+                        index={5}
+                        control={control}
+                        handleAddTimeSlot={handleAddFri}
+                        handleRemoveTimeSlot={handleRemoveFri}
+                        fields={fieldsFri}
+                    />
+                    <BatchDays
+                        day="saturday"
+                        index={6}
+                        control={control}
+                        handleAddTimeSlot={handleAddSat}
+                        handleRemoveTimeSlot={handleRemoveSat}
+                        fields={fieldsSat}
+                    />
+                    <BatchDays
+                        day="sunday"
+                        index={7}
+                        control={control}
+                        handleAddTimeSlot={handleAddSun}
+                        handleRemoveTimeSlot={handleRemoveSun}
+                        fields={fieldsSun}
+                    />
+                </>
             </Box>
 
             <Stack>
@@ -388,53 +545,12 @@ export default CoachEditBatch;
 
 const BatchDays = ({
     day,
-    batchDayAndTime,
-    isFormSubmitted,
-    setBatchDayAndTime,
-    setIsFormSubmitted,
+    fields,
+    control,
+    register,
+    handleAddTimeSlot,
+    handleRemoveTimeSlot,
 }: any) => {
-    const [integer, setInteger] = useState<number>(0);
-    const [timeSlotsArray, setTimeSlotsArray] = useState<string[]>([]);
-
-    useEffect(() => {
-        for (const i in batchDayAndTime) {
-            if (batchDayAndTime[i].length && day === i) {
-                for (let j = 0; j < batchDayAndTime[i].length; j++) {
-                    setTimeSlotsArray((prev: string[]) => [
-                        ...prev,
-                        `${day}+${integer}`,
-                    ]);
-                }
-            }
-        }
-    }, []);
-
-    const handleAddTimeSlot = () => {
-        setInteger((prev: number) => prev + 1);
-        setTimeSlotsArray((prev: string[]) => [...prev, `${day}+${integer}`]);
-    };
-
-    const handleDeleteTimeSlot = (id: string) => {
-        const index = timeSlotsArray.findIndex((item: string) => item === id);
-        const array = [...batchDayAndTime[day]];
-        timeSlotsArray.splice(index, 1);
-        setTimeSlotsArray([...timeSlotsArray]);
-        array.splice(index, 1);
-        setBatchDayAndTime((prev: any) => {
-            return {
-                ...prev,
-                [day]: array,
-            };
-        });
-    };
-
-    useEffect(() => {
-        if (isFormSubmitted) {
-            setTimeSlotsArray([]);
-            setIsFormSubmitted(false);
-        }
-    }, [isFormSubmitted]);
-
     return (
         <Box
             sx={{
@@ -462,10 +578,10 @@ const BatchDays = ({
                     gap: "0.5rem",
                 }}
             >
-                {timeSlotsArray.map((item: string, index: number) => {
+                {fields.map((item: any, index: number) => {
                     return (
                         <Box
-                            key={index}
+                            key={item.id}
                             sx={{
                                 display: "flex",
                                 alignItems: "flex-start",
@@ -485,20 +601,21 @@ const BatchDays = ({
                             }}
                         >
                             <BatchTime
-                                key={item}
+                                key={index}
                                 day={day}
-                                id={item}
-                                timeSlotsArray={timeSlotsArray}
-                                batchDayAndTime={batchDayAndTime}
-                                setBatchDayAndTime={setBatchDayAndTime}
+                                item={item}
+                                index={index}
+                                control={control}
+                                register={register}
                             />
+
                             <AdminTooltip title="Remove">
                                 <Button
                                     variant="outlined"
                                     size="small"
                                     color="inherit"
                                     disableRipple
-                                    onClick={() => handleDeleteTimeSlot(item)}
+                                    onClick={() => handleRemoveTimeSlot(index)}
                                     sx={{
                                         borderRadius: "50%",
                                         width: "25px",
@@ -535,57 +652,51 @@ const BatchDays = ({
     );
 };
 
-const BatchTime = ({
-    id,
-    day,
-    timeSlotsArray,
-    batchDayAndTime,
-    setBatchDayAndTime,
-}: any) => {
-    const [startTime, setStartTime] = useState<Dayjs | null>(null);
-    const [endTime, setEndTime] = useState<Dayjs | null>(null);
+const BatchTime = ({ day, item, index, control }: any) => {
+    const [start, setStart] = useState<any>(null);
+    const [end, setEnd] = useState<any>(null);
 
-    const convertTimeFormatWhileSubmit = (time: any) => {
-        const newTime = dayjs(time).locale("en-in").format("h:mm A");
-        return newTime;
-    };
+    const time = Object.values(item).join("").slice(0, 13).split("-");
 
     useEffect(() => {
-        const index = timeSlotsArray.findIndex((item: string) => item === id);
-        const array = [...batchDayAndTime[day]];
-        array[index] = `${convertTimeFormatWhileSubmit(
-            startTime
-        )} - ${convertTimeFormatWhileSubmit(endTime)}`;
-        setBatchDayAndTime((prev: any) => {
-            return {
-                ...prev,
-                [day]: array,
-            };
-        });
-    }, [startTime, endTime]);
+        setStart(`2022-04-17T${time[0].trim()}`);
+        setEnd(`2022-04-17T${time[1].trim()}`);
+    }, []);
 
     return (
-        <LocalizationProvider dateAdapter={AdapterDayjs}>
-            <DemoContainer
-                components={["TimePicker", "TimePicker"]}
-                sx={{
-                    flexDirection: "row !important",
-                    gap: "0.5rem",
-
-                    "& *": { marginTop: "0 !important" },
+        <>
+            <Controller
+                name={`timeSlots.${day}.${index}.start`}
+                control={control}
+                render={() => (
+                    <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DemoContainer components={["TimePicker"]}>
+                            <TimePicker
+                                sx={timePickerStyle}
+                                onChange={(value: any) => setStart(value)}
+                                value={start}
+                            />
+                        </DemoContainer>
+                    </LocalizationProvider>
+                )}
+            />
+            <Controller
+                name={`timeSlots.${day}.${index}.end`}
+                control={control}
+                render={() => {
+                    return (
+                        <LocalizationProvider dateAdapter={AdapterDayjs}>
+                            <DemoContainer components={["TimePicker"]}>
+                                <TimePicker
+                                    sx={timePickerStyle}
+                                    onChange={(value: any) => setEnd(value)}
+                                    value={end}
+                                />
+                            </DemoContainer>
+                        </LocalizationProvider>
+                    );
                 }}
-            >
-                <TimePicker
-                    sx={timePickerStyle}
-                    value={startTime}
-                    onChange={(value: any) => setStartTime(value)}
-                />
-                <TimePicker
-                    sx={timePickerStyle}
-                    value={endTime}
-                    onChange={(value: any) => setEndTime(value)}
-                />
-            </DemoContainer>
-        </LocalizationProvider>
+            />
+        </>
     );
 };
