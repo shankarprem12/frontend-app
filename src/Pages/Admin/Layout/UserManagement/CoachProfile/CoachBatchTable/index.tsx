@@ -108,7 +108,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
         gender: batchDetails?.gender,
         minAge: Number(batchDetails?.minAge),
         maxAge: Number(batchDetails?.maxAge),
-        sportId: sport?.name,
+        sportName: sport?.name,
         batchStrength: Number(batchDetails?.batchStrength),
         venue: batchDetails?.venue?.title,
         monthlyFee: Number(batchDetails?.monthlyFee),

@@ -1,6 +1,6 @@
 export interface CoachEditBatchPropsInterface {
     setOpen: (value: any) => void;
-    defaultValues: any;
+    defaultValues: CoachEditBatchDefaultValueInterface;
     shouldCreateNewBatch?: boolean;
 }
 

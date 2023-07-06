@@ -16,6 +16,7 @@ import {
     loopThroughObject,
     openSnackbarFunction,
 } from "../../../../../../global";
+import { timePickerStyle } from "./style";
 import { CoachEditBatchPropsInterface } from "./CoachEditBatch";
 import AdminTooltip from "../../../../../../Components/Admin/AdminTooltip";
 import InputTypeSelect from "../../../../../../Components/Admin/InputTypeSelect";
@@ -131,7 +132,6 @@ function CoachEditBatch({
     const handleBatchEdit = async (data: any) => {
         // @ts-ignore
         delete data["batchId"];
-        setLoading(true);
 
         const venue = trainingLocations.find(
             (item: any) => item.title === data.venue
@@ -157,6 +157,7 @@ function CoachEditBatch({
         };
 
         try {
+            setLoading(true);
             const response: any = await updateBatchFromAdmin(
                 reqObject
             ).unwrap();
@@ -332,7 +333,7 @@ function CoachEditBatch({
             >
                 <InputTypeSelect
                     array={preferredSports}
-                    value={defaultValues?.sportId}
+                    value={defaultValues?.sportName}
                     isRequired={true}
                     error={errors?.sportId?.message}
                     label="Select Sport"
@@ -631,8 +632,4 @@ const BatchTime = ({
     );
 };
 
-const timePickerStyle = {
-    "& > div": { borderRadius: "10px" },
-    "& input": { padding: "4px 8px" },
-};
 // const parsedTime = dayjs(value).locale("en-in").format("h:mm A");

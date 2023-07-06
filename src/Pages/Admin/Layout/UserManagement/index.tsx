@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 
 import { makeStyles } from "@material-ui/core";
 import InfoIcon from "@mui/icons-material/Info";
+import CloseIcon from "@mui/icons-material/Close";
 import IosShareIcon from "@mui/icons-material/IosShare";
 import PersonOffIcon from "@mui/icons-material/PersonOff";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
@@ -286,6 +287,11 @@ export default function EnhancedTable() {
         setSearchParams(searchParams);
     };
 
+    const handleBlacklistModalClose = () => {
+        dispatch(setShowAdminModal(false));
+        userId = "";
+    };
+
     const handleBlacklistUser = async (e: MouseEvent<HTMLButtonElement>) => {
         setLoading(true);
         const reqObject = {
@@ -308,8 +314,7 @@ export default function EnhancedTable() {
                     "success"
                 );
             }
-            dispatch(setShowAdminModal(false));
-            userId = "";
+            handleBlacklistModalClose();
             setLoading(false);
         } catch (error: any) {
             console.log(error);
@@ -548,6 +553,7 @@ export default function EnhancedTable() {
                             </p>
                         )}
                     </TableContainer>
+
                     {!isLoading &&
                         (visibleRows.length ? (
                             <Box
@@ -595,40 +601,53 @@ export default function EnhancedTable() {
             </Box>
 
             <AdminModal>
-                <Typography variant="h6">
-                    Are you sure you want to BLACKLIST this user ?
-                </Typography>
-                <Stack
-                    width="100%"
-                    direction="row"
-                    alignItems="center"
-                    justifyContent="flex-end"
-                    gap="1rem"
+                <Box
+                    sx={{
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "flex-end",
+                    }}
                 >
-                    <Button
-                        disableElevation
-                        disableRipple
-                        type="button"
-                        variant="outlined"
-                        sx={{ borderRadius: "12px" }}
-                        onClick={() => {
-                            dispatch(setShowAdminModal(false));
-                            userId = "";
+                    <CloseIcon
+                        sx={{
+                            margin: "-8px -20px 0 0",
+                            cursor: "pointer",
+                            fontSize: "1.5rem",
                         }}
+                        onClick={handleBlacklistModalClose}
+                    />
+                    <Typography variant="h6">
+                        Are you sure you want to BLACKLIST this user ?
+                    </Typography>
+                    <Stack
+                        width="100%"
+                        direction="row"
+                        alignItems="center"
+                        justifyContent="flex-end"
+                        gap="1rem"
                     >
-                        Cancer
-                    </Button>
-                    <Button
-                        disableElevation
-                        disabled={loading}
-                        type="button"
-                        variant="contained"
-                        sx={{ borderRadius: "12px", width: "90px" }}
-                        onClick={handleBlacklistUser}
-                    >
-                        {loading ? "Loading..." : "Yes"}
-                    </Button>
-                </Stack>
+                        <Button
+                            disableElevation
+                            disableRipple
+                            type="button"
+                            variant="outlined"
+                            sx={{ borderRadius: "12px" }}
+                            onClick={handleBlacklistModalClose}
+                        >
+                            Cancel
+                        </Button>
+                        <Button
+                            disableElevation
+                            disabled={loading}
+                            type="button"
+                            variant="contained"
+                            sx={{ borderRadius: "12px", width: "90px" }}
+                            onClick={handleBlacklistUser}
+                        >
+                            {loading ? "Loading..." : "Yes"}
+                        </Button>
+                    </Stack>
+                </Box>
             </AdminModal>
         </>
     );
