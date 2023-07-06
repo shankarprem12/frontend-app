@@ -27,16 +27,28 @@ function KycDetailsCoach() {
     const selector = useSelector((store: SelectorInterface) => store);
     const [loading, setLoading] = useState<boolean>(false);
 
+    const getIdProofType = (type: string) => {
+        if (type === "aadhaar") {
+            return "Aadhaar Card";
+        } else if (type === "pan") {
+            return "Pan Card";
+        } else if (type === "dl") {
+            return "DL";
+        } else {
+            return "";
+        }
+    };
+
     const userData = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
-    const idProofType =
-        userData.idProofType === "aadhaar"
-            ? "Aadhaar Card"
-            : userData.idProofType === "pan"
-            ? "Pan Card"
-            : userData.idProofType === "dl"
-            ? "DL"
-            : "";
+    const idProofType = getIdProofType(userData.idProofType);
+    // userData.idProofType === "aadhaar"
+    //     ? "Aadhaar Card"
+    //     : userData.idProofType === "pan"
+    //     ? "Pan Card"
+    //     : userData.idProofType === "dl"
+    //     ? "DL"
+    //     : "";
 
     const defaultValues: KycCoachInterface = {
         accountNumber: userData.accountNumber,
@@ -171,15 +183,22 @@ function KycDetailsCoach() {
                         registerWith="idProofs"
                         urls={userData.idProofUrls}
                     />
-                    {errors.idProofType ? (
+                    {errors.idProofType || errors.idProofs ? (
+                        <p className="invalid_form_error">
+                            {errors.idProofType?.message || errors.idProofs?.message }
+                        </p>
+                    ) : null}
+                    {/* {errors.idProofType ? (
                         <p className="invalid_form_error">
                             {errors.idProofType?.message}
+                           
                         </p>
                     ) : errors.idProofs ? (
                         <p className="invalid_form_error">
                             {errors.idProofs?.message}
+                            
                         </p>
-                    ) : null}
+                    ) : null} */}
                 </div>
                 {/****** ID PROOF: AADHAAR, PAN, DRIVING LICENSE ENDS ******/}
 

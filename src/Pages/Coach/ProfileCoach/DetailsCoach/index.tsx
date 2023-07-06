@@ -47,12 +47,25 @@ function DetailsCoach() {
         urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}` ||
         urlLocation.pathname === `${Paths.PROFILE}/${Paths.KYC_DETAILS}`;
 
-    const progressValue = selector.getUserDetailsSlice.userData
-        .isProfileComplete
-        ? 100
-        : data?.trainingLocations.length && data?.academicCertificateUrls.length
-        ? 60
-        : 40;
+    const getProgressValue =(value:any)=>{
+        if(value.getUserDetailsSlice.userData.isProfileComplete){
+            return 100;
+        }
+        else if(data?.trainingLocations.length && data?.academicCertificateUrls.length){
+            return 60
+        }
+        else {
+           return 40;
+        }
+    }
+
+    const progressValue = getProgressValue(selector);
+    // const progressValue = selector.getUserDetailsSlice.userData
+    //     .isProfileComplete
+    //     ? 100
+    //     : data?.trainingLocations.length && data?.academicCertificateUrls.length
+    //     ? 60
+    //     : 40;
 
     useEffect(() => {
         if (data?.profileImageUrl) {
