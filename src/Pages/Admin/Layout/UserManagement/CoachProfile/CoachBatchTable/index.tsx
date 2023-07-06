@@ -14,6 +14,7 @@ import {
     IconButton,
     TableContainer,
 } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import DoNotDisturbAltIcon from "@mui/icons-material/DoNotDisturbAlt";
 
@@ -44,6 +45,21 @@ import SideDrawer from "../../../../../../Components/Admin/SideDrawer";
 import AdminTooltip from "../../../../../../Components/Admin/AdminTooltip";
 import AdminAutocomplete from "../../../../../../Components/Admin/AdminAutocomplete";
 
+const emptyDefaultValues = {
+    batchId: "",
+    batchName: "",
+    gender: "",
+    minAge: "",
+    maxAge: "",
+    sportId: "",
+    batchStrength: "",
+    venue: "",
+    monthlyFee: "",
+    quaterlyFee: "",
+    halfYearlyFee: "",
+    timeSlots: "",
+};
+
 function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
@@ -59,6 +75,8 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
     const [batchIdForDeactivate, setBatchIdForDeactivate] =
         useState<string>("");
     const [dateValue, setDateValue] = useState<Dayjs | null>(null);
+    const [shouldCreateNewBatch, setShouldCreateNewBatch] =
+        useState<boolean>(false);
     const transferDate = dayjs(dateValue).format("YYYY-MM-DD");
 
     const { currentData, isLoading, isFetching, isError } =
@@ -144,18 +162,49 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                     margin: "1rem 0 0 -1.5rem",
                 }}
             >
-                <Typography
-                    variant="h5"
-                    sx={{
-                        marginLeft: "1.5rem",
-                        fontWeight: "var(--font500)",
-                        textDecoration: "underline",
-                        fontSize: "1.2rem",
-                        marginBottom: "1rem",
-                    }}
+                <Stack
+                    direction="row"
+                    alignItems="center"
+                    marginBottom="1rem"
+                    padding="1rem 1.5rem"
+                    gap="0.5rem"
+                    justifyContent="space-between"
                 >
-                    Batches
-                </Typography>
+                    <Typography
+                        variant="h5"
+                        sx={{
+                            fontWeight: "var(--font500)",
+                            textDecoration: "underline",
+                            fontSize: "1.2rem",
+                        }}
+                    >
+                        Batches
+                    </Typography>
+
+                    {/* <AdminTooltip title="Create Batch">
+                        <IconButton sx={{ padding: "5px" }}>
+                            <AddIcon />
+                        </IconButton>
+                    </AdminTooltip> */}
+                    <Button
+                        color="inherit"
+                        variant="outlined"
+                        startIcon={<AddIcon />}
+                        sx={{
+                            textTransform: "capitalize",
+                            borderRadius: "12px",
+                            gap: "5px",
+
+                            "& > span": { marginRight: 0 },
+                        }}
+                        onClick={() => {
+                            setOpen(true);
+                            setShouldCreateNewBatch(true);
+                        }}
+                    >
+                        Create Batch
+                    </Button>
+                </Stack>
 
                 {batches?.length ? (
                     <Table
@@ -236,6 +285,9 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                                                         }}
                                                         onClick={() => {
                                                             setOpen(true);
+                                                            setShouldCreateNewBatch(
+                                                                false
+                                                            );
                                                             setBatchId(
                                                                 item._id
                                                             );
@@ -305,8 +357,19 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                         <Loader />
                     ) : (
                         batchDetails && (
-                            <CoachEditBatch defaultValues={defaultValues} />
+                            <CoachEditBatch
+                                setOpen={setOpen}
+                                defaultValues={defaultValues}
+                            />
                         )
+                    )}
+
+                    {shouldCreateNewBatch && (
+                        <CoachEditBatch
+                            setOpen={setOpen}
+                            defaultValues={emptyDefaultValues}
+                            shouldCreateNewBatch={shouldCreateNewBatch}
+                        />
                     )}
                 </Stack>
             </SideDrawer>

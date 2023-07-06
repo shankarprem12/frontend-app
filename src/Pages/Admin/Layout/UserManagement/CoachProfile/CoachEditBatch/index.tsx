@@ -12,7 +12,10 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import Days from "../../../../../../utils/Days";
 import Urls from "../../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../../..";
-import { openSnackbarFunction } from "../../../../../../global";
+import {
+    loopThroughObject,
+    openSnackbarFunction,
+} from "../../../../../../global";
 import { CoachEditBatchPropsInterface } from "./CoachEditBatch";
 import AdminTooltip from "../../../../../../Components/Admin/AdminTooltip";
 import InputTypeSelect from "../../../../../../Components/Admin/InputTypeSelect";
@@ -31,12 +34,18 @@ const days = [
 
 const gendersArray = ["male", "female", "both"];
 
-function CoachEditBatch({ defaultValues }: CoachEditBatchPropsInterface) {
+function CoachEditBatch({
+    setOpen,
+    defaultValues,
+    shouldCreateNewBatch,
+}: CoachEditBatchPropsInterface) {
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
     const preferredSports = selector.adminSlice.sportExpertiseArray;
     const trainingLocations = selector.adminSlice.trainingLocationsArray;
     const userAccessToken = selector.authSlice.userAccessToken;
+    const userId = selector.adminSlice.userProfileDetails._id;
+    // const allSports = selector.getUserDetailsSlice.allSports;
 
     const initialBatchDayAndTime: any = {
         monday: defaultValues?.timeSlots?.monday || [],
@@ -112,13 +121,14 @@ function CoachEditBatch({ defaultValues }: CoachEditBatchPropsInterface) {
     // console.log("batchDayAndTime", batchDayAndTime);
 
     const {
+        reset,
         control,
         register,
         handleSubmit,
         formState: { errors },
     } = useForm<any>({ defaultValues });
 
-    const handleFormSubmit = async (data: any) => {
+    const handleBatchEdit = async (data: any) => {
         // @ts-ignore
         delete data["batchId"];
         setLoading(true);
@@ -165,11 +175,100 @@ function CoachEditBatch({ defaultValues }: CoachEditBatchPropsInterface) {
         }
     };
 
+    const handleBatchCreate = async (data: any) => {
+        // @ts-ignore
+        delete data["batchId"];
+
+        const venue = trainingLocations.find(
+            (item: any) => item.title === data.venue
+        )._id;
+        const sportId = preferredSports.find(
+            (item: any) => item.name === data.sportId
+        )._id;
+
+        const timeSlotArray = loopThroughObject(batchDayAndTime);
+        if (!timeSlotArray.length) {
+            openSnackbarFunction(
+                dispatch,
+                "Please select TIME SLOT for training !",
+                "info"
+            );
+            return;
+        }
+        for (let i = 0; i < timeSlotArray.length; i++) {
+            const arr = batchDayAndTime[timeSlotArray[i]];
+            const timeSlotIsEmpty = arr
+                .map((item: string) => item.includes("Invalid Date"))
+                .filter((item: boolean) => item);
+
+            if (timeSlotIsEmpty.length) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Time slot can't be empty !",
+                    "error"
+                );
+                return;
+            }
+        }
+
+        setLoading(true);
+        const timeSlotObj: any = {};
+        for (const day in batchDayAndTime) {
+            const element = batchDayAndTime[day];
+            if (element.length) {
+                timeSlotObj[day] = element;
+            }
+        }
+
+        const reqObject = {
+            url: `${Urls.ADMIN_URL}/${Urls.BATCHES}/${userId}/create`,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: {
+                ...data,
+                timeSlots: { ...timeSlotObj },
+                venue,
+                sportId,
+                minAge: Number(data.minAge),
+                maxAge: Number(data.maxAge),
+                monthlyFee: Number(data.monthlyFee),
+                quaterlyFee: Number(data.quaterlyFee),
+                halfYearlyFee: Number(data.halfYearlyFee),
+                batchStrength: Number(data.batchStrength),
+            },
+        };
+
+        try {
+            const response: any = await updateBatchFromAdmin(
+                reqObject
+            ).unwrap();
+            if (response?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Batch updated successfully",
+                    "success"
+                );
+                reset();
+                setOpen(false);
+            }
+            setLoading(false);
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, error?.data.message, "error");
+            setLoading(false);
+        }
+    };
+
     return (
         <Stack
             component="form"
             onSubmit={handleSubmit((data) => {
-                handleFormSubmit(data);
+                if (shouldCreateNewBatch) {
+                    handleBatchCreate(data);
+                } else {
+                    handleBatchEdit(data);
+                }
             })}
             gap="1.5rem"
         >
