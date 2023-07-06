@@ -200,7 +200,7 @@ export const convertObjectToFormData = (obj: any) => {
                 key === "panCard" ||
                 key === "vaccineCertificates" ||
                 key === "vaccinationCertificates" ||
-                (key === "academicCertificates" && Array.isArray(obj[key]))
+                (key === "academicCertificates" && obj[key].length)
             ) {
                 for (const iterator of obj[key]) {
                     formData.append(key, iterator);
