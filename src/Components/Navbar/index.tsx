@@ -17,6 +17,7 @@ import searchMobo from "../../Assets/searchquery.svg";
 import sidebarProfile from "../../Assets/profile-space.png";
 import location_circle from "../../Assets/location_circle.svg";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
+import { ClickAwayListener } from "@material-ui/core";
 
 function Navbar() {
     const [sidebar, setSidebar] = useState(false);
@@ -67,9 +68,6 @@ function Navbar() {
             ) {
                 setSidebar(false);
             }
-            // if (event?.y >= 70) {
-            //     setMobileSearch(false);
-            // }
         };
         document.addEventListener("mousedown", handleClickOutside);
         return () => {
@@ -77,8 +75,16 @@ function Navbar() {
         };
     }, []);
 
+    const handleClickAway = (e: any) => {
+        if (e.target.id === "search-input-id") {
+            return;
+        }
+        setMobileSearch(false);
+    };
+
     return (
         <NavbarMainHeader top={!top}>
+            <ClickAwayListener onClickAway={handleClickAway}>
             <Container>
                 <nav>
                     <div className="first-child-div">
@@ -156,6 +162,7 @@ function Navbar() {
                                         <img
                                             src={searchMobo}
                                             alt="search_icon"
+                                           
                                             onClick={() =>
                                                 setMobileSearch(true)
                                             }
@@ -243,6 +250,7 @@ function Navbar() {
                     </div>
                 </div>
             </Container>
+            </ClickAwayListener>
         </NavbarMainHeader>
     );
 }
