@@ -129,15 +129,13 @@ function Navbar() {
 
                             {!mobileSearch && <div
                             className="navLocation hidden"
-                                // className="hidden"
-                                // className="location-child"
                                 onClick={() =>
                                     dispatch(setLocationModal(true))
                                 }
                             >
                                 <img src={location} alt="location" />
                                 <p>{userLocation || "Set Location"}</p>
-                                <img src={location_circle} alt="location" />
+                                <img src={location_circle} alt="location" className="locationCircle" />
                             </div>}
                         </div>
                         ) : null}

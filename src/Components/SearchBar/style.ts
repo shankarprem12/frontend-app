@@ -27,6 +27,8 @@ export const StyledSearchBar = styled.div<any>`
             background: url(${searchIcon}) 10px center no-repeat white;
             @media (max-width:768px){
                 width: clamp(1rem, 45vw, 8.5rem);
+                height:38px;
+               
             }
             ::placeholder {
                 color: black;
