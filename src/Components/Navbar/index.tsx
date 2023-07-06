@@ -26,6 +26,7 @@ function Navbar() {
     const selector = useSelector((store: SelectorInterface) => store);
 
     const [top, setTop] = useState<boolean>(true);
+    const [mobileSearch, setMobileSearch] = useState<boolean>(false);
     const sidebarRef = useRef<any>(null);
 
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
@@ -66,6 +67,9 @@ function Navbar() {
             ) {
                 setSidebar(false);
             }
+            // if (event?.y >= 70) {
+            //     setMobileSearch(false);
+            // }
         };
         document.addEventListener("mousedown", handleClickOutside);
         return () => {
@@ -108,19 +112,28 @@ function Navbar() {
                         !authenticationPage &&
                         !termsOfServicePage &&
                         !privacyPolicyPage ? (
-                            <>
-                                <SearchBar top={top} />
-                                <div
-                                    className="hidden"
-                                    onClick={() =>
-                                        dispatch(setLocationModal(true))
-                                    }
-                                >
-                                    <img src={location} alt="location" />
-                                    <p>{userLocation || "Set Location"}</p>
-                                    <img src={location_circle} alt="location" />
+                            <div>  
+                            <div className="navSearchBar">
+
+                            <SearchBar
+                                top={top}
+                                mobileSearch={mobileSearch}
+                                />
                                 </div>
-                            </>
+
+                            {!mobileSearch && <div
+                            className="navLocation hidden"
+                                // className="hidden"
+                                // className="location-child"
+                                onClick={() =>
+                                    dispatch(setLocationModal(true))
+                                }
+                            >
+                                <img src={location} alt="location" />
+                                <p>{userLocation || "Set Location"}</p>
+                                <img src={location_circle} alt="location" />
+                            </div>}
+                        </div>
                         ) : null}
                     </div>
                     {!welcomePage &&
@@ -139,7 +152,15 @@ function Navbar() {
                                     </Link>
                                 ) : null}
                                 <div className="block md:hidden">
-                                    <img src={searchMobo} alt="search_icon" />
+                                {!mobileSearch && (
+                                        <img
+                                            src={searchMobo}
+                                            alt="search_icon"
+                                            onClick={() =>
+                                                setMobileSearch(true)
+                                            }
+                                        />
+                                    )}
                                 </div>
                             </div>
                             {userAccessToken ? (
