@@ -142,7 +142,7 @@ function Layout(props: any) {
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const [open, setOpen] = useState<boolean>(false);
+    const [open, setOpen] = useState<boolean>(true);
     const [idForTooltip, setIdForTooltip] = useState<string>("");
     const [activeSidenavLink, setActiveSidenavLink] = useState<string>("");
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
