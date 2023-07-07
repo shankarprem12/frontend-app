@@ -43,6 +43,7 @@ function CoachEditBatch({
 
     const {
         reset,
+        watch,
         control,
         register,
         handleSubmit,
@@ -653,15 +654,10 @@ const BatchDays = ({
 };
 
 const BatchTime = ({ day, item, index, control }: any) => {
-    const [start, setStart] = useState<any>(null);
-    const [end, setEnd] = useState<any>(null);
-
     const time = Object.values(item).join("").slice(0, 13).split("-");
 
-    useEffect(() => {
-        setStart(`2022-04-17T${time[0].trim()}`);
-        setEnd(`2022-04-17T${time[1].trim()}`);
-    }, []);
+    const [start, setStart] = useState<any>(`2022-04-17T${time[0].trim()}`);
+    const [end, setEnd] = useState<any>(`2022-04-17T${time[1].trim()}`);
 
     return (
         <>
