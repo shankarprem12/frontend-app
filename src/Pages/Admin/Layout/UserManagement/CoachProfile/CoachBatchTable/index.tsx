@@ -360,6 +360,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                             <CoachEditBatch
                                 setOpen={setOpen}
                                 defaultValues={defaultValues}
+                                makeFieldDisabled={true}
                             />
                         )
                     )}
@@ -369,6 +370,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                             setOpen={setOpen}
                             defaultValues={emptyDefaultValues}
                             shouldCreateNewBatch={shouldCreateNewBatch}
+                            makeFieldDisabled={false}
                         />
                     )}
                 </Stack>
