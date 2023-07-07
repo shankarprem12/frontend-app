@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { Box, Button, Stack, Typography } from "@mui/material";
 
-import dayjs, { Dayjs } from "dayjs";
+import dayjs from "dayjs";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
@@ -199,9 +199,6 @@ function CoachEditBatch({
             setLoading(false);
         }
     };
-
-    console.log(defaultValues);
-    
 
     return (
         <Stack
