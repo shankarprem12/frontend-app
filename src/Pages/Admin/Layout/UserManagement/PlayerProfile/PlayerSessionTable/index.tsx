@@ -279,6 +279,7 @@ function PlayerSessionTable({ sessions }: PlayerSessionTableInterface) {
                         <Button
                             variant="outlined"
                             color="inherit"
+                            disableRipple
                             sx={{ borderRadius: "10px" }}
                             onClick={handleCloseModal}
                         >

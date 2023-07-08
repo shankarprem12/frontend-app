@@ -181,11 +181,6 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                         Batches
                     </Typography>
 
-                    {/* <AdminTooltip title="Create Batch">
-                        <IconButton sx={{ padding: "5px" }}>
-                            <AddIcon />
-                        </IconButton>
-                    </AdminTooltip> */}
                     <Button
                         color="inherit"
                         variant="outlined"
@@ -338,13 +333,12 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                     <Typography
                         variant="h4"
                         sx={{
-                            fontSize: "20px",
+                            fontSize: "1.5rem",
                             fontWeight: "var(--font500)",
-                            textDecoration: "underline",
                             marginBottom: "2rem",
                         }}
                     >
-                        Edit Batch
+                        {shouldCreateNewBatch ? "Create Batch" : "Edit Batch"}
                     </Typography>
 
                     {isError ? (

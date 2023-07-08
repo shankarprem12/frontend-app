@@ -77,6 +77,7 @@ export const StyledSearchBar = styled.div<any>`
         li {
             cursor: pointer;
             padding: 3px 10px;
+            text-transform: capitalize;
 
             &:hover {
                 background: var(--color-third);

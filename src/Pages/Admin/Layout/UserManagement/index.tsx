@@ -1,8 +1,11 @@
-import { MouseEvent, useEffect, useMemo, useState } from "react";
+import { MouseEvent, useEffect, useMemo, useState, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
+import dayjs from "dayjs";
+import { Data } from "react-csv/components/CommonPropTypes";
 
+import { CSVLink } from "react-csv";
 import { makeStyles } from "@material-ui/core";
 import InfoIcon from "@mui/icons-material/Info";
 import CloseIcon from "@mui/icons-material/Close";
@@ -27,6 +30,7 @@ import {
     IconButton,
     TableContainer,
 } from "@mui/material";
+
 import {
     iconButtonStyle,
     TableCellBoxStyle,
@@ -34,17 +38,20 @@ import {
 } from "./style";
 import {
     HeadCell,
+    CsvHeaders,
     EnhancedTableProps,
     EnhancedTableToolbarProps,
 } from "./UserManagement";
 import {
     useGetAllUsersQuery,
     useBlacklistUserMutation,
+    useGetUserCsvDataMutation,
 } from "../../../../Redux/Api/api";
 import { borderRadius } from "../index";
 import Urls from "../../../../utils/Urls";
 import { SelectorInterface } from "../../../..";
 import UserRoles from "../../../../utils/UserRoles";
+import { usersCsvHeaders } from "../../../../utils/CsvFileHeaders";
 import { openSnackbarFunction, scrollToTop } from "../../../../global";
 import { setShowAdminModal } from "../../../../Redux/Slices/ModalSlice";
 
@@ -139,9 +146,92 @@ function EnhancedTableHead(props: EnhancedTableProps) {
 
 function EnhancedTableToolbar({
     userRole,
+    showExportCsvButton,
 }: // numSelected,
 EnhancedTableToolbarProps) {
+    const dispatch = useDispatch();
+    const csvButtonRef = useRef<any>(null);
+    const selector = useSelector((store: SelectorInterface) => store);
+    const userAccessToken = selector.authSlice.userAccessToken;
+
     const userType = userRole === UserRoles.PLAYER ? "players" : "coaches";
+    const userCsvType =
+        userRole === UserRoles.PLAYER ? "getPlayers" : "getCoaches";
+    const [getUserCsvData, { isLoading }] = useGetUserCsvDataMutation();
+    const [userCsvData, setUserCsvData] = useState<Data[]>([]);
+    const [csvHeaderList, setCsvHeaderList] = useState<readonly CsvHeaders[]>(
+        []
+    );
+
+    useEffect(() => {
+        if (userCsvData.length) {
+            csvButtonRef.current.link.click();
+        }
+    }, [userCsvData.length]);
+
+    useEffect(() => {
+        const headerList = usersCsvHeaders.filter((item) =>
+            userCsvType === "getPlayers" ? item.isPlayer : item.isCoach
+        );
+        setCsvHeaderList(headerList);
+    }, [userCsvType]);
+
+    const handleExportCsv = async () => {
+        const reqObject = {
+            url: `${Urls.ADMIN_URL}/${Urls.ADMIN_CSV_REPORT}?reportType=${userCsvType}`,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+        };
+
+        try {
+            const response: any = await getUserCsvData(reqObject).unwrap();
+            if (response?.success) {
+                const newData = response?.data.map(({ dob, ...rest }: any) => ({
+                    ...rest,
+                    dob: dayjs(dob).format("DD/MM/YYYY"),
+                    registeredNumber: Number(rest.registeredNumber)
+                        .toLocaleString()
+                        .replace(/,/g, " "),
+
+                    // ***** COACH SPECIFIC DETAILS *****
+                    batches: rest.batches?.map(
+                        (item: { batchName: string }) => item?.batchName
+                    ),
+                    location: rest.location?.formattedAddress,
+                    sportsExperties: rest.sportsExperties?.map(
+                        (item: { name: string }) => item?.name
+                    ),
+                    trainingLocations: rest.trainingLocations?.map(
+                        (item: any) => item?.location?.formattedAddress
+                    ),
+
+                    // ***** PLAYER SPECIFIC DETAILS *****
+                    preferredSports: rest.preferredSports?.map(
+                        (item: { name: string }) => item?.name
+                    ),
+                    sessions: rest.sessions?.map(
+                        (item: {
+                            batchName: string;
+                            coachName: string;
+                            sportName: string;
+                            status: string;
+                        }) =>
+                            `BATCH: ${item?.batchName}, COACH: ${item?.coachName}, SPORTS: ${item?.sportName}, STATUS: ${item?.status} \n`
+                    ),
+                }));
+                setUserCsvData(newData);
+                openSnackbarFunction(
+                    dispatch,
+                    "CSV downloaded successfully",
+                    "success"
+                );
+            }
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, error?.data.message, "error");
+        }
+    };
 
     return (
         <Toolbar
@@ -167,6 +257,7 @@ EnhancedTableToolbarProps) {
                     {numSelected} selected
                 </Typography>
             ) : ( */}
+
             <Typography
                 sx={{
                     flex: "1 1 100%",
@@ -180,6 +271,7 @@ EnhancedTableToolbarProps) {
             >
                 {userType}
             </Typography>
+
             {/* )}
             {numSelected > 0 ? (
                 <AdminTooltip title="Disable Users">
@@ -188,22 +280,34 @@ EnhancedTableToolbarProps) {
                     </IconButton>
                 </AdminTooltip>
             ) : ( */}
-            <Button
-                color="inherit"
-                startIcon={
-                    <SvgIcon fontSize="small">
-                        <IosShareIcon />
-                    </SvgIcon>
-                }
-                sx={{
-                    textTransform: "capitalize",
-                    borderRadius,
-                    padding: "8px",
-                    width: "150px",
-                }}
-            >
-                Export all
-            </Button>
+
+            {showExportCsvButton && (
+                <>
+                    <CSVLink
+                        data={userCsvData}
+                        headers={csvHeaderList as any}
+                        filename="sportZentric-users.csv"
+                        ref={csvButtonRef}
+                    />
+                    <Button
+                        color="inherit"
+                        disabled={isLoading}
+                        onClick={handleExportCsv}
+                        startIcon={
+                            <SvgIcon fontSize="small">
+                                <IosShareIcon />
+                            </SvgIcon>
+                        }
+                        sx={{
+                            borderRadius,
+                            padding: "8px",
+                            width: "150px",
+                        }}
+                    >
+                        {isLoading ? "Exporting..." : "Export as CSV"}
+                    </Button>
+                </>
+            )}
             {/* )} */}
         </Toolbar>
     );
@@ -337,6 +441,7 @@ export default function EnhancedTable() {
                 >
                     <EnhancedTableToolbar
                         userRole={roleFromParams}
+                        showExportCsvButton={visibleRows?.length}
                         // numSelected={selected.length}
                     />
                     <TableContainer
