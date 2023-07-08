@@ -167,7 +167,7 @@ EnhancedTableToolbarProps) {
         if (userCsvData.length) {
             csvButtonRef.current.link.click();
         }
-    }, [userCsvData.length]);
+    }, [userCsvData]);
 
     useEffect(() => {
         const headerList = usersCsvHeaders.filter((item) =>
@@ -210,7 +210,7 @@ EnhancedTableToolbarProps) {
                     preferredSports: rest.preferredSports?.map(
                         (item: { name: string }) => item?.name
                     ),
-                    sessions: rest.sessions?.map(
+                    sessions: rest?.sessions?.map(
                         (item: {
                             batchName: string;
                             coachName: string;
@@ -286,7 +286,7 @@ EnhancedTableToolbarProps) {
                     <CSVLink
                         data={userCsvData}
                         headers={csvHeaderList as any}
-                        filename="sportZentric-users.csv"
+                        filename={`sportZ-all-${userType}.csv`}
                         ref={csvButtonRef}
                     />
                     <Button
@@ -304,7 +304,7 @@ EnhancedTableToolbarProps) {
                             width: "150px",
                         }}
                     >
-                        {isLoading ? "Exporting..." : "Export as CSV"}
+                        {isLoading ? "Exporting..." : "Export all"}
                     </Button>
                 </>
             )}

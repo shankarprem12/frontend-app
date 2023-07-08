@@ -390,7 +390,7 @@ function CoachEditBatch({
                         width: "130px",
                     }}
                 >
-                    {loading ? "Saving..." : "Save details"}
+                    {loading ? "Submitting..." : "Submit"}
                 </Button>
             </Box>
         </Stack>

@@ -154,3 +154,81 @@ export const usersCsvHeaders = [
         isCoach: true,
     },
 ];
+
+export const playerSessionCsvHeaders = [
+    {
+        label: "Name",
+        key: "playerName",
+    },
+    {
+        label: "Batch",
+        key: "batchName",
+    },
+    {
+        label: "Valid Till Date",
+        key: "validTill",
+    },
+    {
+        label: "Joining Date",
+        key: "joiningDate",
+    },
+    {
+        label: "Status",
+        key: "status",
+    },
+    {
+        label: "Session Payments",
+        key: "sessionPayments",
+    },
+];
+
+export const coachBatchesCsvHeaders = [
+    {
+        label: "Batch Name",
+        key: "batchName",
+    },
+    {
+        label: "Sport Name",
+        key: "sportName",
+    },
+    {
+        label: "Batch Strength",
+        key: "batchStrength",
+    },
+    {
+        label: "Current Strength",
+        key: "currentStrength",
+    },
+    {
+        label: "Gender",
+        key: "gender",
+    },
+    {
+        label: "Min Age",
+        key: "minAge",
+    },
+    {
+        label: "Max Age",
+        key: "maxAge",
+    },
+    {
+        label: "Monthly Fee",
+        key: "monthlyFee",
+    },
+    {
+        label: "Quaterly Fee",
+        key: "quaterlyFee",
+    },
+    {
+        label: "Half Yearly Fee",
+        key: "halfYearlyFee",
+    },
+    {
+        label: "Time Slots",
+        key: "timeSlots",
+    },
+    {
+        label: "Venue",
+        key: "venue",
+    },
+];

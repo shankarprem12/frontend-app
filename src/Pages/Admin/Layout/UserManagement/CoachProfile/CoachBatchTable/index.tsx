@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import dayjs, { Dayjs } from "dayjs";
+import { CSVLink } from "react-csv";
+import { Data } from "react-csv/components/CommonPropTypes";
 import {
     Box,
     Stack,
@@ -16,6 +18,7 @@ import {
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
+import IosShareIcon from "@mui/icons-material/IosShare";
 import DoNotDisturbAltIcon from "@mui/icons-material/DoNotDisturbAlt";
 
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
@@ -32,12 +35,14 @@ import Urls from "../../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../../..";
 import UserRoles from "../../../../../../utils/UserRoles";
 import {
+    useGetUserCsvDataMutation,
     useDeactivateBatchMutation,
     useGetBatchesForAdminQuery,
 } from "../../../../../../Redux/Api/api";
 import { openSnackbarFunction } from "../../../../../../global";
-import { setShowAdminModal } from "../../../../../../Redux/Slices/ModalSlice";
 import { transferStyle } from "../../PlayerProfile/PlayerSessionTable/style";
+import { setShowAdminModal } from "../../../../../../Redux/Slices/ModalSlice";
+import { coachBatchesCsvHeaders } from "../../../../../../utils/CsvFileHeaders";
 
 import Loader from "../../../../../../Components/Loader";
 import AdminModal from "../../../../../../Components/Admin/AdminModal";
@@ -65,8 +70,9 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
     const selector = useSelector((store: SelectorInterface) => store);
     const userAccessToken = selector.authSlice.userAccessToken;
     const allSports = selector.getUserDetailsSlice.allSports;
-    const [deactivateBatch] = useDeactivateBatchMutation();
+    const coachId = selector.adminSlice.userProfileDetails?._id;
 
+    const csvButtonRef = useRef<any>(null);
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(false);
     const [open, setOpen] = useState<boolean>(false);
@@ -77,8 +83,14 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
     const [dateValue, setDateValue] = useState<Dayjs | null>(null);
     const [shouldCreateNewBatch, setShouldCreateNewBatch] =
         useState<boolean>(false);
+    const [coachBatchesCsvData, setCoachBatchesCsvData] = useState<Data[]>([]);
     const transferDate = dayjs(dateValue).format("YYYY-MM-DD");
 
+    const [deactivateBatch] = useDeactivateBatchMutation();
+
+    const [getUserCsvData, { isLoading: isCsvDataLoading }] =
+        useGetUserCsvDataMutation();
+        
     const { currentData, isLoading, isFetching, isError } =
         useGetBatchesForAdminQuery(
             {
@@ -97,6 +109,12 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
             setBatchId("");
         }
     }, [open]);
+
+    useEffect(() => {
+        if (coachBatchesCsvData.length) {
+            csvButtonRef.current.link.click();
+        }
+    }, [coachBatchesCsvData]);
 
     const sport = allSports.find(
         (item: any) => item._id === batchDetails?.sport._id
@@ -154,6 +172,46 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
         }
     };
 
+    const handleExportCsv = async () => {
+        const reqObject = {
+            url: `${Urls.ADMIN_URL}/${Urls.ADMIN_CSV_REPORT}?reportType=getCoachBatches&coachId=${coachId}`,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+        };
+
+        try {
+            const response: any = await getUserCsvData(reqObject).unwrap();
+            if (response?.success) {
+                const newData = response?.data.map(
+                    ({ timeSlots, venue, ...rest }: any) => {
+                        const ts: string[] = [];
+
+                        for (const key in timeSlots) {
+                            const element = timeSlots[key];
+                            ts.push(`${key.toUpperCase()}: ${element}`);
+                        }
+
+                        return {
+                            ...rest,
+                            timeSlots: ts,
+                            venue: venue?.location?.formattedAddress,
+                        };
+                    }
+                );
+                setCoachBatchesCsvData(newData);
+                openSnackbarFunction(
+                    dispatch,
+                    "CSV downloaded successfully",
+                    "success"
+                );
+            }
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, error?.data.message, "error");
+        }
+    };
+
     return (
         <>
             <TableContainer
@@ -175,30 +233,48 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                         sx={{
                             fontWeight: "var(--font500)",
                             textDecoration: "underline",
-                            fontSize: "1.2rem",
+                            fontSize: "1.3rem",
+                            marginBottom: "1rem",
+                            width: "max-content",
                         }}
                     >
                         Batches
                     </Typography>
 
-                    <Button
-                        color="inherit"
-                        variant="outlined"
-                        startIcon={<AddIcon />}
-                        sx={{
-                            textTransform: "capitalize",
-                            borderRadius: "12px",
-                            gap: "5px",
+                    <Stack direction="row" alignItems="center" gap="1rem">
+                        <CSVLink
+                            data={coachBatchesCsvData}
+                            headers={coachBatchesCsvHeaders}
+                            filename="sportZ-coach-batches.csv"
+                            ref={csvButtonRef}
+                        />
+                        <AdminTooltip title="Export batches as csv">
+                            <IconButton
+                                disabled={isCsvDataLoading}
+                                onClick={handleExportCsv}
+                            >
+                                <IosShareIcon />
+                            </IconButton>
+                        </AdminTooltip>
+                        <Button
+                            color="inherit"
+                            variant="outlined"
+                            startIcon={<AddIcon />}
+                            sx={{
+                                textTransform: "capitalize",
+                                borderRadius: "12px",
+                                gap: "5px",
 
-                            "& > span": { marginRight: 0 },
-                        }}
-                        onClick={() => {
-                            setOpen(true);
-                            setShouldCreateNewBatch(true);
-                        }}
-                    >
-                        Create Batch
-                    </Button>
+                                "& > span": { marginRight: 0 },
+                            }}
+                            onClick={() => {
+                                setOpen(true);
+                                setShouldCreateNewBatch(true);
+                            }}
+                        >
+                            Create Batch
+                        </Button>
+                    </Stack>
                 </Stack>
 
                 {batches?.length ? (
