@@ -91,9 +91,11 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
                 font-weight: var(--font300);
                 width: calc(100% + 80px);
                 margin-left: -40px;
-
+                
                 a {
                     color: var(--color-primary);
+                    font-weight: var(--font400);
+                    font-size: 10px;
 
                     :hover {
                         text-decoration: underline;

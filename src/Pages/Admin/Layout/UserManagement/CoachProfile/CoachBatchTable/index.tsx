@@ -90,7 +90,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
 
     const [getUserCsvData, { isLoading: isCsvDataLoading }] =
         useGetUserCsvDataMutation();
-        
+
     const { currentData, isLoading, isFetching, isError } =
         useGetBatchesForAdminQuery(
             {
@@ -242,20 +242,24 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                     </Typography>
 
                     <Stack direction="row" alignItems="center" gap="1rem">
-                        <CSVLink
-                            data={coachBatchesCsvData}
-                            headers={coachBatchesCsvHeaders}
-                            filename="sportZ-coach-batches.csv"
-                            ref={csvButtonRef}
-                        />
-                        <AdminTooltip title="Export batches as csv">
-                            <IconButton
-                                disabled={isCsvDataLoading}
-                                onClick={handleExportCsv}
-                            >
-                                <IosShareIcon />
-                            </IconButton>
-                        </AdminTooltip>
+                        {batches?.length ? (
+                            <>
+                                <CSVLink
+                                    data={coachBatchesCsvData}
+                                    headers={coachBatchesCsvHeaders}
+                                    filename="sportZ-coach-batches.csv"
+                                    ref={csvButtonRef}
+                                />
+                                <AdminTooltip title="Export batches as csv">
+                                    <IconButton
+                                        disabled={isCsvDataLoading}
+                                        onClick={handleExportCsv}
+                                    >
+                                        <IosShareIcon />
+                                    </IconButton>
+                                </AdminTooltip>
+                            </>
+                        ) : null}
                         <Button
                             color="inherit"
                             variant="outlined"

@@ -1,7 +1,11 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Container } from "@mui/material";
+
+import { Container, IconButton } from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import SearchIcon from "@mui/icons-material/Search";
 
 import SearchBar from "../SearchBar";
 import { SelectorInterface } from "../..";
@@ -13,7 +17,6 @@ import Paths from "../../utils/Paths";
 import UserRoles from "../../utils/UserRoles";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
-import searchMobo from "../../Assets/searchquery.svg";
 import sidebarProfile from "../../Assets/profile-space.png";
 import location_circle from "../../Assets/location_circle.svg";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
@@ -79,17 +82,18 @@ function Navbar() {
                 <nav>
                     <div className="first-child-div">
                         {!welcomePage &&
-                            !registrationPage &&
-                            !authenticationPage && (
-                                <div
-                                    onClick={() => setSidebar(true)}
-                                    className="burger-menu"
-                                >
-                                    <div></div>
-                                    <div></div>
-                                    <div></div>
-                                </div>
-                            )}
+                        !registrationPage &&
+                        !authenticationPage
+                            ? screen.width < 465 && (
+                                  <IconButton onClick={() => setSidebar(true)}>
+                                      <MenuIcon
+                                          sx={{
+                                              color: top ? "white" : "black",
+                                          }}
+                                      />
+                                  </IconButton>
+                              )
+                            : null}
                         <img
                             alt="logo"
                             className="mr-1"
@@ -123,6 +127,7 @@ function Navbar() {
                             </>
                         ) : null}
                     </div>
+
                     {!welcomePage &&
                     !registrationPage &&
                     !authenticationPage &&
@@ -139,7 +144,9 @@ function Navbar() {
                                     </Link>
                                 ) : null}
                                 <div className="block md:hidden">
-                                    <img src={searchMobo} alt="search_icon" />
+                                    <SearchIcon
+                                        sx={{ color: top ? "white" : "black" }}
+                                    />
                                 </div>
                             </div>
                             {userAccessToken ? (
@@ -176,19 +183,21 @@ function Navbar() {
                         </p>
                     )}
                 </nav>
-                {/* side menu  */}
+
+                {/* SIDE MENU DRAWER  */}
                 <div
                     ref={sidebarRef}
                     className={`side-bar ${
                         sidebar
                             ? "left-0 transition-all"
-                            : "left-[-18rem] transition-all"
+                            : "left-[-100%] transition-all"
                     }`}
                 >
                     <div className="container">
-                        <div className="top-section">
-                            <span onClick={() => setSidebar(false)}>X</span>
-                        </div>
+                        <CloseIcon
+                            sx={{ margin: "0.75rem" }}
+                            onClick={() => setSidebar(false)}
+                        />
                         <div className="profile-section">
                             <div className="profile-capsule">
                                 <div>

@@ -57,11 +57,17 @@ function Sports() {
                             <span>{sportsName} coaches</span>
                         </p>
                         <h1>{sportsName} coaches</h1>
-                        <h2>
-                            Results for {allCoachesArray?.length}
-                            {SPACE_BAR}
-                            {sportsName} coaches
-                        </h2>
+                        {allCoachesArray?.length ? (
+                            <h2>
+                                Results for {allCoachesArray?.length}
+                                {SPACE_BAR}
+                                {sportsName} coaches
+                            </h2>
+                        ) : (
+                            <h2>
+                                No results found
+                            </h2>
+                        )}
                     </header>
 
                     <section>
@@ -91,8 +97,11 @@ function Sports() {
                                     No coaches found for{" "}
                                     <span>{sportsName}</span>
                                 </h3>
-                                <h4>
+                                {/* <h4>
                                     No results for <span>{sportsName}</span>
+                                </h4> */}
+                                <h4>
+                                    Nothing to show
                                 </h4>
                             </NothingToShow>
                         )}

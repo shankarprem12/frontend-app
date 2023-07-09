@@ -44,8 +44,6 @@ function DetailsPlayer() {
 
     const [type, setType] = useState<string>("");
     const [tabination, setTabination] = useState<string>(PROFILE);
-    const [userDpBlobUrl, setUserDpBlobUrl] = useState<string>("");
-    const [userBannerBlobUrl, setUserBannerBlobUrl] = useState<string>("");
 
     const progressValue = selector.getUserDetailsSlice.userData
         .isProfileComplete
@@ -66,15 +64,6 @@ function DetailsPlayer() {
         }
 
         return () => dispatch(setUserTabination(""));
-    }, []);
-
-    useEffect(() => {
-        if (data?.profileImageUrl) {
-            setUserDpBlobUrl(data?.profileImageUrl);
-        }
-        if (data?.bannerImageUrl) {
-            setUserBannerBlobUrl(data?.bannerImageUrl);
-        }
     }, []);
 
     const handleChangeProfileImages = async (
@@ -113,30 +102,26 @@ function DetailsPlayer() {
         try {
             setType(type);
             const response: any = await updateProfilePic(reqObject).unwrap();
-            if (response?.data?.success) {
-                type === PROFILE
-                    ? setUserDpBlobUrl(URL.createObjectURL(image))
-                    : setUserBannerBlobUrl(URL.createObjectURL(image));
+            if (response?.success) {
                 openSnackbarFunction(dispatch, msg, "success");
             }
         } catch (error: any) {
             console.log(error);
-            openSnackbarFunction(
-                dispatch,
-                String(error?.data?.message),
-                "error"
-            );
+            openSnackbarFunction(dispatch, String(error?.message), "error");
         }
     };
 
     return (
         <ProfilePlayerDiv
             addPadding={pathIsProfileDetails}
-            bannerUrl={userBannerBlobUrl}
+            bannerUrl={data?.bannerImageUrl}
         >
             <header>
                 <div>
-                    <img src={userDpBlobUrl || coachProfilePic} alt="player" />
+                    <img
+                        src={data?.profileImageUrl || coachProfilePic}
+                        alt="player"
+                    />
                     {isEditingPage && (
                         <label
                             htmlFor="update-dp"

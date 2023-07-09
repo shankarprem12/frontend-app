@@ -58,7 +58,7 @@ function Welcome() {
     return (
         <WelcomeSection>
             <header>
-                <h2>Welcome to Sportzentric</h2>
+                <h2>Welcome to SportZentric</h2>
                 <h3>Let's begin by signing you up!</h3>
             </header>
             <SectionWrapper>

@@ -16,11 +16,10 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
     z-index: 100;
 
     @media (max-width: 465px) {
-        padding: 2px 5px;
+        padding: 0;
         border-bottom: 0.5px solid rgba(255, 255, 255, 0.5);
-        position: sticky;
-        background-color: transparent;
-        box-shadow: none;
+        /* background-color: transparent; */
+        /* box-shadow: none; */
     }
     > div {
         .side-bar {
@@ -44,10 +43,6 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                     img {
                         width: 100%;
                     }
-                    .top-section {
-                        margin: 0.75rem;
-                    }
-                    /* margin: 1.2rem; */
                     .profile-section {
                         margin: 1rem;
                         width: 12rem;
@@ -84,11 +79,12 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 align-items: center;
                 justify-content: space-between;
 
-                div.burger-menu {
+                /* div.burger-menu {
                     display: none;
                 }
                 @media (max-width: 465px) {
                     div.burger-menu {
+                        display: block;
                         display: flex;
                         flex-direction: column;
                         gap: 6px;
@@ -98,7 +94,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                             background-color: gray;
                         }
                     }
-                }
+                } */
 
                 img[alt="logo"] {
                     width: 3.5rem;

@@ -171,7 +171,7 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                                     <p className="have_an_account">
                                         Already have an Account?
                                         <span onClick={handleIsRegistered}>
-                                            {SPACE_BAR}Login
+                                            Login
                                         </span>
                                     </p>
                                 )}

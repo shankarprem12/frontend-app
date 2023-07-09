@@ -36,7 +36,7 @@ function InputTypeSelect({
                 })}
                 sx={{
                     borderRadius: "12px !important",
-                    fontStyle: valueName === "None" ? "italic" : "",
+                    // fontStyle: valueName === "None" ? "italic" : "",
                     textTransform: "capitalize",
                 }}
             >
@@ -48,8 +48,7 @@ function InputTypeSelect({
                                 value={option}
                                 sx={{
                                     fontFamily: "var(--admin-font) !important",
-                                    fontStyle:
-                                        option === "None" ? "italic" : "",
+                                    // fontStyle: option === "None" ? "italic" : "",
                                     textTransform: "capitalize",
                                 }}
                             >
