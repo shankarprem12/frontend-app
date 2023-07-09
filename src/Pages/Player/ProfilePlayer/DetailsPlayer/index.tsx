@@ -160,7 +160,7 @@ function DetailsPlayer() {
 
                 <div className="col-span-2">
                     <h1>
-                        {data.fullName}
+                        <span>{data.fullName}</span>
                         {data?.isProfileComplete && (
                             <TooltipCustom
                                 title="Profile Completed"
@@ -205,46 +205,41 @@ function DetailsPlayer() {
                         </ProfileProgressDiv>
                     )}
 
-                    <div className="block">
-                        {isEditingPage && (
-                            <label
-                                className="md:col-start-4 md:col-end-6 "
-                                htmlFor="update-banner"
-                                style={{
-                                    cursor: isLoading ? "default" : "pointer",
-                                }}
-                            >
-                                {isLoading && type === BANNER ? (
-                                    <Loader minHeight="45px" color="inherit" />
-                                ) : (
-                                    <TooltipCustom
-                                        title="Edit cover photo"
-                                        placement="top"
-                                        children={
-                                            <img
-                                                src={profileEditIcon}
-                                                alt="edit"
-                                            />
-                                        }
-                                    />
-                                )}
-                            </label>
-                        )}
-                        <input
-                            type="file"
-                            id="update-banner"
-                            accept={ACCEPT_IMAGE_TYPE}
-                            disabled={isLoading}
-                            style={{ display: "none" }}
-                            onChange={(e) =>
-                                handleChangeProfileImages(
-                                    e,
-                                    BANNER,
-                                    "Cover photo updated"
-                                )
-                            }
-                        />
-                    </div>
+                    {isEditingPage && (
+                        <label
+                            className="md:col-start-4 md:col-end-6 "
+                            htmlFor="update-banner"
+                            style={{
+                                cursor: isLoading ? "default" : "pointer",
+                            }}
+                        >
+                            {isLoading && type === BANNER ? (
+                                <Loader minHeight="45px" color="inherit" />
+                            ) : (
+                                <TooltipCustom
+                                    title="Edit cover photo"
+                                    placement="top"
+                                    children={
+                                        <img src={profileEditIcon} alt="edit" />
+                                    }
+                                />
+                            )}
+                        </label>
+                    )}
+                    <input
+                        type="file"
+                        id="update-banner"
+                        accept={ACCEPT_IMAGE_TYPE}
+                        disabled={isLoading}
+                        style={{ display: "none" }}
+                        onChange={(e) =>
+                            handleChangeProfileImages(
+                                e,
+                                BANNER,
+                                "Cover photo updated"
+                            )
+                        }
+                    />
 
                     {pathIsProfileDetails && (
                         <CompleteProfileDiv>

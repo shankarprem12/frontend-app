@@ -1,8 +1,8 @@
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect, useState, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import { Container, IconButton } from "@mui/material";
+import { Box, Container, IconButton, Avatar, Stack } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import SearchIcon from "@mui/icons-material/Search";
@@ -14,12 +14,37 @@ import ButtonCustom from "../ButtonCustom";
 import ProfileButton from "../ProfileButton";
 
 import Paths from "../../utils/Paths";
+import SideDrawer from "../Admin/SideDrawer";
 import UserRoles from "../../utils/UserRoles";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
 import sidebarProfile from "../../Assets/profile-space.png";
 import location_circle from "../../Assets/location_circle.svg";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
+import { SideNavListInterface } from "./Navbar";
+
+const listItemsArr: readonly SideNavListInterface[] = [
+    {
+        title: "Home",
+        link: "#",
+    },
+    {
+        title: "About Us",
+        link: "#",
+    },
+    {
+        title: "How it Works?",
+        link: "#",
+    },
+    {
+        title: "Testimonials",
+        link: "#",
+    },
+    {
+        title: "Help",
+        link: "#",
+    },
+];
 
 function Navbar() {
     const [sidebar, setSidebar] = useState(false);
@@ -29,7 +54,6 @@ function Navbar() {
     const selector = useSelector((store: SelectorInterface) => store);
 
     const [top, setTop] = useState<boolean>(true);
-    const sidebarRef = useRef<any>(null);
 
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
     const homePage = urlLocation.pathname === "/";
@@ -60,21 +84,6 @@ function Navbar() {
             setTop(false);
         } else setTop(true);
     }, [termsPage, privacyPolicyPage]);
-
-    useEffect(() => {
-        const handleClickOutside = (event: any) => {
-            if (
-                sidebarRef.current &&
-                !sidebarRef.current.contains(event.target)
-            ) {
-                setSidebar(false);
-            }
-        };
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
-    }, []);
 
     return (
         <NavbarMainHeader top={!top}>
@@ -184,52 +193,61 @@ function Navbar() {
                     )}
                 </nav>
 
-                {/* SIDE MENU DRAWER  */}
-                <div
-                    ref={sidebarRef}
-                    className={`side-bar ${
-                        sidebar
-                            ? "left-0 transition-all"
-                            : "left-[-100%] transition-all"
-                    }`}
+                <SideDrawer
+                    open={sidebar}
+                    direction="left"
+                    setOpen={setSidebar}
+                    width={300}
                 >
-                    <div className="container">
-                        <CloseIcon
-                            sx={{ margin: "0.75rem" }}
-                            onClick={() => setSidebar(false)}
-                        />
-                        <div className="profile-section">
-                            <div className="profile-capsule">
-                                <div>
-                                    <img src={sidebarProfile} alt="" />
-                                </div>
-                                <div className="profile-text">
-                                    <p>Rahul Sharma</p>
-                                    <span>9958789938</span>
-                                </div>
+                    <CloseIcon
+                        sx={{ margin: "0.75rem" }}
+                        onClick={() => setSidebar(false)}
+                    />
+                    <Box
+                        sx={{
+                            margin: "1rem",
+                            width: "12rem",
+                            backgroundColor: "whitesmoke",
+                            padding: "0.5rem",
+                            borderRadius: "4rem",
+                            "& p, span": {
+                                fontFamily: "var(--fontPoppins) !important",
+                            },
+                        }}
+                    >
+                        <Stack direction="row" alignItems="center" gap="1rem">
+                            <Avatar alt="" src={sidebarProfile} />
+                            <div>
+                                <p>Rahul Sharma</p>
+                                <span>9958789938</span>
                             </div>
-                        </div>
-                        <div className="side-link">
-                            <div className="link-container">
-                                <div className="link-wrapper">
-                                    <Link to="./home">Home</Link>
-                                </div>
-                                <div className="link-wrapper">
-                                    <Link to="./about">About Us</Link>
-                                </div>
-                                <div className="link-wrapper">
-                                    <Link to="./work">How it Works?</Link>
-                                </div>
-                                <div className="link-wrapper">
-                                    <Link to="./test">Testimonials</Link>
-                                </div>
-                                <div className="link-wrapper">
-                                    <Link to="./help">Help</Link>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                        </Stack>
+                    </Box>
+                    <Stack
+                        padding="1rem 0"
+                        sx={{
+                            "& a": {
+                                fontFamily: "var(--fontPoppins) !important",
+
+                                ":active": { color: "var(--color-primary)" },
+                            },
+                        }}
+                    >
+                        {listItemsArr.map((item: SideNavListInterface) => (
+                            <Link
+                                key={item.title}
+                                style={{
+                                    padding: "1rem",
+                                    borderBottom: "0.5px solid #d1d1d1",
+                                    fontWeight: "var(--font500)",
+                                }}
+                                to={item.link}
+                            >
+                                {item.title}
+                            </Link>
+                        ))}
+                    </Stack>
+                </SideDrawer>
             </Container>
         </NavbarMainHeader>
     );

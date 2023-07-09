@@ -11,4 +11,6 @@ export const batchComponentStyle = {
     justifyContent: "center",
     borderRadius: "12px",
     outline: "none",
+    width: "90%",
+    maxWidth: "30rem",
 };

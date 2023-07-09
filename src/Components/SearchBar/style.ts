@@ -2,7 +2,7 @@ import styled from "styled-components";
 import searchIcon from "../../Assets/searchIcon.svg";
 
 export const StyledSearchBar = styled.div<any>`
-    width: 60%;
+    width: 50%;
     position: relative;
     display: flex;
     align-items: center;

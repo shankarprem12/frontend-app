@@ -8,7 +8,6 @@ export const DetailsSection = styled.section`
     grid-template-columns: 1fr;
     gap: 3rem;
 
-   
     article {
         position: relative;
         h2 {
@@ -21,18 +20,6 @@ export const DetailsSection = styled.section`
             font-weight: var(--font400);
             font-size: 14px;
         }
-    }
-    @media (max-width: 465px){
-        padding:4rem 6rem;
-        article {
-        h2 {
-            font-size: 14px;
-            line-height: 3em;
-        }
-        p{
-            font-size: 8px;
-        }
-    }
     }
 
     article::before {
@@ -52,10 +39,25 @@ export const DetailsSection = styled.section`
             background: url(${userAbout}) no-repeat center;
         }
     }
-    /* article:nth-child(2)::before {
-        background: url(${userAward}) no-repeat center;
+
+    @media (max-width: 465px) {
+        padding: 2rem 2rem 0 4rem;
+
+        article {
+            h2 {
+                font-size: 1.1rem;
+                width: max-content;
+                margin-bottom: 0.5rem;
+            }
+            p {
+                font-size: 0.7rem;
+            }
+            &::before {
+                height: 35px;
+                width: 35px;
+                left: -50px;
+                top: 0.4rem;
+            }
+        }
     }
-    article:nth-child(3)::before {
-        background: url(${userAbout}) no-repeat center;
-    } */
 `;

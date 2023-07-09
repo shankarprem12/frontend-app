@@ -21,7 +21,9 @@ export const ProfilePlayerDiv = styled.div<any>`
             padding: 0 1.5rem;
             display: flex;
             justify-content: flex-start;
+            height: var(--all-hero-height-mobile);
         }
+
         > div:first-child {
             position: relative;
 
@@ -59,7 +61,9 @@ export const ProfilePlayerDiv = styled.div<any>`
 
             @media (max-width: 465px) {
                 width: 40%;
+
                 > img {
+                    width: 100%;
                     height: 8rem;
                 }
             }
@@ -78,6 +82,8 @@ export const ProfilePlayerDiv = styled.div<any>`
                 display: flex;
                 gap: 10px;
                 align-items: center;
+                justify-content: flex-start;
+                width: max-content;
 
                 img {
                     width: 1.5rem;
@@ -86,7 +92,7 @@ export const ProfilePlayerDiv = styled.div<any>`
             }
             @media (max-width: 465px) {
                 h1 {
-                    font-size: 10px;
+                    font-size: 1.1rem;
                 }
             }
 
@@ -98,7 +104,8 @@ export const ProfilePlayerDiv = styled.div<any>`
             @media (max-width: 465px) {
                 padding-right: 0;
                 p {
-                    font-size: 8px;
+                    font-size: 0.9rem;
+                    font-weight: var(--font400);
                 }
             }
         }
@@ -119,6 +126,21 @@ export const ProfilePlayerDiv = styled.div<any>`
 
                 img {
                     width: 100%;
+                }
+
+                @media (max-width: 465px) {
+                    width: 2rem;
+                    right: -5px;
+                    bottom: 0px;
+
+                    img {
+                        width: 100%;
+                    }
+
+                    .MuiCircularProgress-indeterminate {
+                        width: 1.5rem !important;
+                        height: 1.5rem !important;
+                    }
                 }
             }
         }
@@ -181,6 +203,7 @@ export const CompleteProfileDiv = styled.div`
     justify-content: space-evenly;
     text-transform: capitalize;
     width: 80%;
+    margin-top: 1.5rem;
 
     a {
         color: black;

@@ -21,10 +21,13 @@ export const MySessionSection = styled.section`
                 width: 2rem;
             }
         }
+        @media (max-width: 465px) {
+            transform: translate(-50%, 50%);
+        }
     }
 
     @media (max-width: 465px) {
-        padding: 40px;
+        padding: 2rem;
         grid-template-columns: 1fr 1fr;
     }
 `;

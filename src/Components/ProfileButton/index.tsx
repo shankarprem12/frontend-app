@@ -56,17 +56,6 @@ function ProfileButton({ top }: any) {
                 alt={"userProfile"}
             />
 
-            {/* <TooltipCustom
-                title="Notifications"
-                placement="bottom"
-                children={
-                    <img
-                        src={ProfileButtonBell}
-                        alt="notification"
-                        id="notification-icon"
-                    />
-                }
-            /> */}
             <div className="dropdown-menu">
                 <button
                     onClick={() => {

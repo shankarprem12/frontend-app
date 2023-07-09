@@ -64,9 +64,7 @@ function Sports() {
                                 {sportsName} coaches
                             </h2>
                         ) : (
-                            <h2>
-                                No results found
-                            </h2>
+                            <h2>No results found</h2>
                         )}
                     </header>
 
@@ -97,12 +95,7 @@ function Sports() {
                                     No coaches found for{" "}
                                     <span>{sportsName}</span>
                                 </h3>
-                                {/* <h4>
-                                    No results for <span>{sportsName}</span>
-                                </h4> */}
-                                <h4>
-                                    Nothing to show
-                                </h4>
+                                <h4>Nothing to show</h4>
                             </NothingToShow>
                         )}
                     </section>

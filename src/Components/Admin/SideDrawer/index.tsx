@@ -3,7 +3,13 @@ import CloseIcon from "@mui/icons-material/Close";
 import { Box, IconButton, SwipeableDrawer } from "@mui/material";
 import { SliderDrawerInterface } from "./SideDrawer";
 
-function SideDrawer({ setOpen, open, children, width }: SliderDrawerInterface) {
+function SideDrawer({
+    setOpen,
+    open,
+    width,
+    children,
+    direction,
+}: SliderDrawerInterface) {
     const toggleDrawer =
         (open: boolean) => (event: KeyboardEvent | MouseEvent) => {
             if (
@@ -20,7 +26,7 @@ function SideDrawer({ setOpen, open, children, width }: SliderDrawerInterface) {
 
     return (
         <SwipeableDrawer
-            anchor="right"
+            anchor={direction || "right"}
             open={open}
             onClose={toggleDrawer(false)}
             onOpen={toggleDrawer(true)}
@@ -33,18 +39,20 @@ function SideDrawer({ setOpen, open, children, width }: SliderDrawerInterface) {
                 }}
                 role="presentation"
             >
-                <IconButton
-                    sx={{
-                        float: "right",
-                        margin: "5px 5px 0 0",
-                        padding: "5px",
-                        marginBottom: "-2rem",
-                        marginTop: "1rem",
-                    }}
-                    onClick={toggleDrawer(false)}
-                >
-                    <CloseIcon />
-                </IconButton>
+                {direction !== "left" && (
+                    <IconButton
+                        sx={{
+                            float: "right",
+                            margin: "5px 5px 0 0",
+                            padding: "5px",
+                            marginBottom: "-2rem",
+                            marginTop: "1rem",
+                        }}
+                        onClick={toggleDrawer(false)}
+                    >
+                        <CloseIcon />
+                    </IconButton>
+                )}
                 {children}
             </Box>
         </SwipeableDrawer>
