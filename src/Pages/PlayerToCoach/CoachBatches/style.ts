@@ -25,8 +25,7 @@ export const CoachBatchesDiv = styled.div<any>`
     }
 
     @media (max-width: 465px) {
-        padding: 4rem 1rem;
-        grid-template-columns: repeat(1, 1fr);
-        gap: 1rem;
+        padding: 2rem;
+        grid-template-columns: 1fr 1fr;
     }
 `;

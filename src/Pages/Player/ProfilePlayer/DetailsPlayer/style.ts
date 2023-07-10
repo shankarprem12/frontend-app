@@ -21,7 +21,6 @@ export const ProfilePlayerDiv = styled.div<any>`
             padding: 0 1.5rem;
             display: flex;
             justify-content: flex-start;
-            height: var(--all-hero-height-mobile);
         }
 
         > div:first-child {
@@ -61,6 +60,7 @@ export const ProfilePlayerDiv = styled.div<any>`
 
             @media (max-width: 465px) {
                 width: 30%;
+                min-width: 110px;
                 > img {
                     width: 100%;
                     height: 7rem;
@@ -214,6 +214,10 @@ export const CompleteProfileDiv = styled.div`
             font-weight: var(--font500);
             border-bottom: 1.5px solid white;
             margin-bottom: 2px;
+        }
+
+        @media (max-width: 465px) {
+            font-size: 0.9rem;
         }
     }
 `;

@@ -31,7 +31,7 @@ export const BatchDetailsDiv = styled.div`
                     }
                 }
                 @media (max-width: 465px) {
-                    padding: 2rem 2rem 3rem;
+                    padding: 0 2rem 3rem;
                 }
             }
         }
@@ -122,11 +122,12 @@ export const BatchDetailsDiv = styled.div`
                     }
                     @media (max-width: 465px) {
                         width: 70%;
-                        font-size: clamp(10px, 2.5vw, 16px);
+                        /* font-size: clamp(10px, 2.5vw, 16px); */
                     }
                 }
             }
             @media (max-width: 465px) {
+                padding: 2rem 2rem;
                 header {
                     h3 {
                         font-size: clamp(16px, 2.5vw, 1.2rem);
@@ -157,7 +158,7 @@ export const BatchDetailsDiv = styled.div`
         }
     }
     @media (max-width: 465px) {
-        padding: 15px;
+        padding: 0;
         grid-template-columns: 1fr;
     }
 `;

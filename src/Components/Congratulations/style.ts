@@ -26,6 +26,8 @@ export const customStyle = {
     justifyContent: "center",
     borderRadius: "12px",
     outline: "none",
+
+    "@media (max-width: 780px)": { width: 400 },
 };
 
 export const typographyH1 = {

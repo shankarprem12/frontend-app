@@ -79,10 +79,14 @@ html {
     --card-width: 450px;
     --padding-top-right-left: 100px 60px;
     --all-hero-height: 16rem;
-    --all-hero-height-mobile: 15rem;
     --landing-page-banner: 20.5rem;
+}
 
-    --mobile-media: 768px;
+@media (max-width: 456px) {
+    :root {
+        --padding-top-right-left: 100px 40px;
+        --all-hero-height: 15rem;
+    }
 }
 
 /* ::-webkit-scrollbar {

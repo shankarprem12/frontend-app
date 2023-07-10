@@ -79,6 +79,7 @@ function DropDown({
                 >
                     <input
                         autoComplete="off"
+                        readOnly
                         onKeyDown={() => {
                             return;
                         }}

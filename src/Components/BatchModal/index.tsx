@@ -63,7 +63,8 @@ function BatchModal() {
                             </div>
                         </footer>
                     ) : (
-                        <div style={{ paddingTop: "0", marginTop: "-1rem" }}>
+                        // <div style={{ paddingTop: "0", marginTop: "-1rem" }}>
+                        <div style={{ paddingTop: "0" }}>
                             <div>
                                 <p>Coach Name</p>
                                 <p>{batchModal?.batch?.ownerName?.fullName}</p>

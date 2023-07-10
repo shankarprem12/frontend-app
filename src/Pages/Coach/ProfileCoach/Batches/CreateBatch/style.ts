@@ -4,9 +4,6 @@ import { BatchTimeDivStyledInterface } from "./CreateBatch";
 
 export const CreateBatchStyledSection = styled.section`
     padding: var(--padding-top-right-left) 60px;
-    @media (max-width: 465px) {
-        padding: 40px;
-    }
 
     header {
         h1 {
@@ -17,11 +14,17 @@ export const CreateBatchStyledSection = styled.section`
             font-size: 1rem;
             font-weight: var(--font400);
             margin-bottom: 2rem;
+            @media (max-width: 465px) {
+                margin-bottom: 1.5rem;
+            }
         }
     }
 
     hr {
         border: 1px solid var(--color-input-border);
+        @media (max-width: 465px) {
+            border-width: 0.5px;
+        }
     }
 
     form {
@@ -31,7 +34,7 @@ export const CreateBatchStyledSection = styled.section`
         gap: 30px;
         width: 100%;
         @media (max-width: 465px) {
-            padding: 0;
+            padding: 1.5rem 0 0;
         }
 
         label {
@@ -40,7 +43,7 @@ export const CreateBatchStyledSection = styled.section`
             margin-bottom: 0;
             font-size: 18px;
             @media (max-width: 465px) {
-                width: 215px;
+                width: max-content;
             }
         }
 
@@ -67,6 +70,14 @@ export const CreateBatchStyledSection = styled.section`
                 justify-content: center;
                 width: 35%;
             }
+
+            @media (max-width: 465px) {
+                justify-content: space-between;
+
+                div {
+                    width: 55%;
+                }
+            }
         }
 
         div.batch_age_gender {
@@ -84,6 +95,15 @@ export const CreateBatchStyledSection = styled.section`
             }
             @media (max-width: 465px) {
                 flex-direction: column;
+                gap: 30px;
+                align-items: initial;
+                > div {
+                    justify-content: space-between;
+
+                    select {
+                        width: 190px;
+                    }
+                }
             }
         }
 
@@ -96,6 +116,12 @@ export const CreateBatchStyledSection = styled.section`
                     flex-direction: column;
                     width: 120px;
                 }
+                @media (max-width: 465px) {
+                    justify-content: space-between;
+                    div {
+                        width: 190px;
+                    }
+                }
             }
         }
 
@@ -103,14 +129,21 @@ export const CreateBatchStyledSection = styled.section`
             display: flex;
             flex-direction: column;
             gap: 12px;
-
             label {
                 margin-bottom: 6px;
+            }
+
+            @media (max-width: 465px) {
+                gap: 1.5rem;
             }
         }
 
         div.batch_venue {
             display: flex;
+
+            @media (max-width: 465px) {
+                display: block;
+            }
 
             label {
                 min-width: 200px;
@@ -120,6 +153,10 @@ export const CreateBatchStyledSection = styled.section`
                 display: flex;
                 flex-wrap: wrap;
                 gap: 12px;
+
+                @media (max-width: 465px) {
+                    margin-top: 1rem;
+                }
 
                 span {
                     border: 1px solid var(--color-input-border);
@@ -169,6 +206,14 @@ export const CreateBatchStyledSection = styled.section`
                         left: 6px;
                         width: 11px;
                         height: 14px;
+                    }
+                }
+
+                @media (max-width: 465px) {
+                    justify-content: space-between;
+
+                    input {
+                        width: 190px;
                     }
                 }
             }

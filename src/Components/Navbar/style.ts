@@ -17,7 +17,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
 
     @media (max-width: 465px) {
         padding: 0;
-        border-bottom: 0.5px solid rgba(255, 255, 255, 0.5);
+        /* border-bottom: 0.5px solid rgba(255, 255, 255, 0.5); */
     }
 
     nav {

@@ -25,7 +25,6 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
             padding: 0 1.5rem;
             display: flex;
             justify-content: flex-start;
-            height: var(--all-hero-height-mobile);
         }
 
         > div:first-child {
@@ -65,6 +64,7 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
 
             @media (max-width: 465px) {
                 width: 30%;
+                min-width: 110px;
                 > img {
                     width: 100%;
                     height: 7rem;
