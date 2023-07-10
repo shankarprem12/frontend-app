@@ -11,7 +11,7 @@ import { SelectorInterface } from "../..";
 import { openSnackbarFunction } from "../../global";
 import { useSearchUserOrSportMutation } from "../../Redux/Api/api";
 
-function SearchBar({ top }: any) {
+function SearchBar({ top,mobileSearch }: any) {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
@@ -101,7 +101,7 @@ function SearchBar({ top }: any) {
     };
 
     return (
-        <StyledSearchBar top={top}>
+        <StyledSearchBar mobileSearch={mobileSearch} top={top}>
             <div>
                 <input
                     type="search"

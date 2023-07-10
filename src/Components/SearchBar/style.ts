@@ -2,7 +2,7 @@ import styled from "styled-components";
 import searchIcon from "../../Assets/searchIcon.svg";
 
 export const StyledSearchBar = styled.div<any>`
-    width: 50%;
+    width: 100%;
     position: relative;
     display: flex;
     align-items: center;
@@ -25,7 +25,11 @@ export const StyledSearchBar = styled.div<any>`
             border-top-right-radius: 8px;
             border: 1px solid ${({ top }) => (top ? "white" : "#979797")};
             background: url(${searchIcon}) 10px center no-repeat white;
-
+            @media (max-width:768px){
+                width: clamp(1rem, 45vw, 8.5rem);
+                height:38px;
+               
+            }
             ::placeholder {
                 color: black;
                 font-weight: var(--font300);
@@ -63,6 +67,9 @@ export const StyledSearchBar = styled.div<any>`
         padding: 20px 0 0;
         overflow: hidden;
         border: 1px solid ${({ top }) => (top ? "white" : "#979797")};
+        @media (max-width:768px){
+            width: clamp(1rem, 45vw, 8.5rem);
+        }
 
         span.search-divide-heading {
             color: rgba(0, 0, 0, 0.4);
@@ -89,6 +96,7 @@ export const StyledSearchBar = styled.div<any>`
     }
 
     @media (max-width: 768px) {
-        display: none;
+        /* display: none; */
+        display: ${({mobileSearch})=>mobileSearch?"block":"none"};
     }
 `;

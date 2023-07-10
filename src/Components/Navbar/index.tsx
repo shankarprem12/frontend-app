@@ -2,7 +2,13 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import { Box, Container, IconButton, Avatar, Stack } from "@mui/material";
+import {
+    Box,
+    Stack,
+    Avatar,
+    Container,
+    ClickAwayListener,
+} from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import SearchIcon from "@mui/icons-material/Search";
@@ -12,6 +18,7 @@ import { SelectorInterface } from "../..";
 import { NavbarMainHeader } from "./style";
 import ButtonCustom from "../ButtonCustom";
 import ProfileButton from "../ProfileButton";
+import { SideNavListInterface } from "./Navbar";
 
 import Paths from "../../utils/Paths";
 import SideDrawer from "../Admin/SideDrawer";
@@ -21,7 +28,6 @@ import mainLogo from "../../Assets/mainLogo.webp";
 import sidebarProfile from "../../Assets/profile-space.png";
 import location_circle from "../../Assets/location_circle.svg";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
-import { SideNavListInterface } from "./Navbar";
 
 const listItemsArr: readonly SideNavListInterface[] = [
     {
@@ -54,6 +60,7 @@ function Navbar() {
     const selector = useSelector((store: SelectorInterface) => store);
 
     const [top, setTop] = useState<boolean>(true);
+    const [mobileSearch, setMobileSearch] = useState<boolean>(false);
 
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
     const homePage = urlLocation.pathname === "/";
@@ -85,170 +92,212 @@ function Navbar() {
         } else setTop(true);
     }, [termsPage, privacyPolicyPage]);
 
+    const handleClickAway = (e: any) => {
+        if (e.target.id === "search-input-id") {
+            return;
+        }
+        setMobileSearch(false);
+    };
+
     return (
         <NavbarMainHeader top={!top}>
-            <Container>
-                <nav>
-                    <div className="first-child-div">
-                        {!welcomePage &&
-                        !registrationPage &&
-                        !authenticationPage
-                            ? screen.width < 465 && (
-                                  <IconButton onClick={() => setSidebar(true)}>
+            <ClickAwayListener onClickAway={handleClickAway}>
+                <Container>
+                    <nav>
+                        <div className="first-child-div">
+                            {!welcomePage &&
+                            !registrationPage &&
+                            !authenticationPage
+                                ? screen.width < 465 && (
                                       <MenuIcon
+                                          onClick={() => setSidebar(true)}
                                           sx={{
                                               color: top ? "white" : "black",
                                           }}
                                       />
-                                  </IconButton>
-                              )
-                            : null}
-                        <img
-                            alt="logo"
-                            className="mr-1"
-                            onClick={() =>
-                                isCoach
-                                    ? navigate(
-                                          Paths.PROFILE + "/" + Paths.BATCHES
-                                      )
-                                    : navigate("/")
-                            }
-                            src={mainLogo}
-                        />
-                        {!isCoach &&
-                        !welcomePage &&
+                                  )
+                                : null}
+                            <img
+                                alt="logo"
+                                className="mr-1"
+                                onClick={() =>
+                                    isCoach
+                                        ? navigate(
+                                              Paths.PROFILE +
+                                                  "/" +
+                                                  Paths.BATCHES
+                                          )
+                                        : navigate("/")
+                                }
+                                src={mainLogo}
+                            />
+                            {!isCoach &&
+                            !welcomePage &&
+                            !registrationPage &&
+                            !authenticationPage &&
+                            !termsOfServicePage &&
+                            !privacyPolicyPage ? (
+                                <div>
+                                    <div className="navSearchBar">
+                                        <SearchBar
+                                            top={top}
+                                            mobileSearch={mobileSearch}
+                                        />
+                                    </div>
+
+                                    {!mobileSearch && (
+                                        <div
+                                            className="navLocation"
+                                            onClick={() =>
+                                                dispatch(setLocationModal(true))
+                                            }
+                                        >
+                                            <img
+                                                src={location}
+                                                alt="location"
+                                            />
+                                            <p>
+                                                {userLocation || "Set Location"}
+                                            </p>
+                                            <img
+                                                src={location_circle}
+                                                alt="location"
+                                                className="locationCircle"
+                                            />
+                                        </div>
+                                    )}
+                                </div>
+                            ) : null}
+                        </div>
+
+                        {!welcomePage &&
                         !registrationPage &&
                         !authenticationPage &&
                         !termsOfServicePage &&
                         !privacyPolicyPage ? (
-                            <>
-                                <SearchBar top={top} />
-                                <div
-                                    className="hidden"
-                                    onClick={() =>
-                                        dispatch(setLocationModal(true))
-                                    }
-                                >
-                                    <img src={location} alt="location" />
-                                    <p>{userLocation || "Set Location"}</p>
-                                    <img src={location_circle} alt="location" />
+                            <div className="flex md:inline-flex items-center gap-1 lg:gap-6 text-white last-child-div">
+                                <div>
+                                    {!userAccessToken || homePage ? (
+                                        <Link
+                                            className="hidden md:block"
+                                            to={Paths.ABOUT_US}
+                                        >
+                                            About us
+                                        </Link>
+                                    ) : null}
+                                    <div className="block md:hidden">
+                                        {!mobileSearch && (
+                                            <SearchIcon
+                                                sx={{
+                                                    color: top
+                                                        ? "white"
+                                                        : "black",
+                                                }}
+                                                onClick={() =>
+                                                    setMobileSearch(true)
+                                                }
+                                            />
+                                        )}
+                                    </div>
                                 </div>
-                            </>
-                        ) : null}
-                    </div>
-
-                    {!welcomePage &&
-                    !registrationPage &&
-                    !authenticationPage &&
-                    !termsOfServicePage &&
-                    !privacyPolicyPage ? (
-                        <div className="flex md:inline-flex items-center gap-6 text-white last-child-div">
-                            <div>
-                                {!userAccessToken || homePage ? (
-                                    <Link
-                                        className="hidden md:block"
-                                        to={Paths.ABOUT_US}
-                                    >
-                                        About us
-                                    </Link>
-                                ) : null}
-                                <div className="block md:hidden">
-                                    <SearchIcon
-                                        sx={{ color: top ? "white" : "black" }}
+                                {userAccessToken ? (
+                                    <ProfileButton top={top} />
+                                ) : (
+                                    <ButtonCustom
+                                        type="button"
+                                        name="get started"
+                                        padding="10px 20px"
+                                        disabled={false}
+                                        applyWidth={false}
+                                        fontSize="16px"
+                                        onClick={() => navigate(Paths.WELCOME)}
                                     />
-                                </div>
+                                )}
                             </div>
-                            {userAccessToken ? (
-                                <ProfileButton top={top} />
-                            ) : (
-                                <ButtonCustom
-                                    type="button"
-                                    name="get started"
-                                    padding="10px 20px"
-                                    disabled={false}
-                                    applyWidth={false}
-                                    fontSize="16px"
-                                    onClick={() => navigate(Paths.WELCOME)}
-                                />
-                            )}
-                        </div>
-                    ) : (
-                        <p id="effective-date-para">
-                            {termsOfServicePage ? (
-                                <>
-                                    <span id="effective-date">
-                                        Effective Date:
-                                    </span>{" "}
-                                    December 15, 2020
-                                </>
-                            ) : privacyPolicyPage ? (
-                                <>
-                                    <span id="effective-date">
-                                        Effective Date:
-                                    </span>{" "}
-                                    July 7, 2021
-                                </>
-                            ) : null}
-                        </p>
-                    )}
-                </nav>
+                        ) : (
+                            <p id="effective-date-para">
+                                {termsOfServicePage ? (
+                                    <>
+                                        <span id="effective-date">
+                                            Effective Date:
+                                        </span>{" "}
+                                        December 15, 2020
+                                    </>
+                                ) : privacyPolicyPage ? (
+                                    <>
+                                        <span id="effective-date">
+                                            Effective Date:
+                                        </span>{" "}
+                                        July 7, 2021
+                                    </>
+                                ) : null}
+                            </p>
+                        )}
+                    </nav>
 
-                <SideDrawer
-                    open={sidebar}
-                    direction="left"
-                    setOpen={setSidebar}
-                    width={300}
-                >
-                    <CloseIcon
-                        sx={{ margin: "0.75rem" }}
-                        onClick={() => setSidebar(false)}
-                    />
-                    <Box
-                        sx={{
-                            margin: "1rem",
-                            width: "12rem",
-                            backgroundColor: "whitesmoke",
-                            padding: "0.5rem",
-                            borderRadius: "4rem",
-                            "& p, span": {
-                                fontFamily: "var(--fontPoppins) !important",
-                            },
-                        }}
+                    <SideDrawer
+                        open={sidebar}
+                        direction="left"
+                        setOpen={setSidebar}
+                        width={300}
                     >
-                        <Stack direction="row" alignItems="center" gap="1rem">
-                            <Avatar alt="" src={sidebarProfile} />
-                            <div>
-                                <p>Rahul Sharma</p>
-                                <span>9958789938</span>
-                            </div>
-                        </Stack>
-                    </Box>
-                    <Stack
-                        padding="1rem 0"
-                        sx={{
-                            "& a": {
-                                fontFamily: "var(--fontPoppins) !important",
-
-                                ":active": { color: "var(--color-primary)" },
-                            },
-                        }}
-                    >
-                        {listItemsArr.map((item: SideNavListInterface) => (
-                            <Link
-                                key={item.title}
-                                style={{
-                                    padding: "1rem",
-                                    borderBottom: "0.5px solid #d1d1d1",
-                                    fontWeight: "var(--font500)",
-                                }}
-                                to={item.link}
+                        <CloseIcon
+                            sx={{ margin: "0.75rem" }}
+                            onClick={() => setSidebar(false)}
+                        />
+                        <Box
+                            sx={{
+                                margin: "1rem",
+                                width: "12rem",
+                                backgroundColor: "whitesmoke",
+                                padding: "0.5rem",
+                                borderRadius: "4rem",
+                                "& p, span": {
+                                    fontFamily: "var(--fontPoppins) !important",
+                                },
+                            }}
+                        >
+                            <Stack
+                                direction="row"
+                                alignItems="center"
+                                gap="1rem"
                             >
-                                {item.title}
-                            </Link>
-                        ))}
-                    </Stack>
-                </SideDrawer>
-            </Container>
+                                <Avatar alt="" src={sidebarProfile} />
+                                <div>
+                                    <p>Rahul Sharma</p>
+                                    <span>9958789938</span>
+                                </div>
+                            </Stack>
+                        </Box>
+                        <Stack
+                            padding="1rem 0"
+                            sx={{
+                                "& a": {
+                                    fontFamily: "var(--fontPoppins) !important",
+
+                                    ":active": {
+                                        color: "var(--color-primary)",
+                                    },
+                                },
+                            }}
+                        >
+                            {listItemsArr.map((item: SideNavListInterface) => (
+                                <Link
+                                    key={item.title}
+                                    style={{
+                                        padding: "1rem",
+                                        borderBottom: "0.5px solid #d1d1d1",
+                                        fontWeight: "var(--font500)",
+                                    }}
+                                    to={item.link}
+                                >
+                                    {item.title}
+                                </Link>
+                            ))}
+                        </Stack>
+                    </SideDrawer>
+                </Container>
+            </ClickAwayListener>
         </NavbarMainHeader>
     );
 }

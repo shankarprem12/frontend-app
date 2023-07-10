@@ -30,143 +30,166 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
             width: 60%;
             display: flex;
             align-items: center;
-            justify-content: space-between;
 
             img[alt="logo"] {
                 width: 3.5rem;
                 cursor: pointer;
                 object-fit: contain;
             }
+
             > div:last-child {
                 display: flex;
                 align-items: center;
                 justify-content: space-evenly;
-                width: 23%;
-                height: 45px;
-                cursor: pointer;
-                padding: 0px 6px;
-                border-radius: 12px;
-                background-color: transparent;
-                transition: 150ms ease;
-                gap: 5px;
-
-                &:hover {
-                    background: ${({ top }) =>
-                        top
-                            ? "rgba(175, 175, 175, 0.3)"
-                            : "rgba(255, 255, 255, 0.3)"};
-                    backdrop-filter: blur(2px);
+                width: 100%;
+                padding-left: 2rem;
+                @media (max-width: 465px) {
+                    flex-direction: row-reverse;
+                    padding: 0;
                 }
 
-                img {
-                    transition: 400ms ease;
-                    filter: ${({ top }) => (top ? "invert(100%)" : "none")};
-                    width: 19px;
+                div.navSearchBar {
+                    width: 70%;
+                    @media (max-width: 465px) {
+                        width: 100%;
+                    }
                 }
+                div.navLocation {
+                    width: 30%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-evenly;
 
-                p {
-                    transition: 400ms ease;
-                    color: ${({ top }) => (top ? "black" : "white")};
-                    text-align: center;
-                    font-size: 13px;
-                    width: 100px;
-                    white-space: nowrap;
-                    overflow: hidden;
-                    text-overflow: ellipsis;
+                    height: 45px;
+                    cursor: pointer;
+                    padding: 0px 20px;
+                    border-radius: 12px;
+                    background-color: transparent;
+                    transition: 150ms ease;
+                    gap: 5px;
+                    @media (max-width: 465px) {
+                        width: 100%;
+                        padding: 0;
+                        height: 38px;
+                    }
+
+                    &:hover {
+                        background: ${({ top }) =>
+                            top
+                                ? "rgba(175, 175, 175, 0.3)"
+                                : "rgba(255, 255, 255, 0.3)"};
+                        backdrop-filter: blur(2px);
+                    }
+
+                    img {
+                        transition: 400ms ease;
+                        filter: ${({ top }) => (top ? "invert(100%)" : "none")};
+                        width: 19px;
+                    }
+
+                    p {
+                        transition: 400ms ease;
+                        color: ${({ top }) => (top ? "black" : "white")};
+                        text-align: center;
+                        font-size: 13px;
+                        width: 100px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                    .locationCircle {
+                        @media (max-width: 465px) {
+                            display: none;
+                        }
+                    }
                 }
             }
             @media (max-width: 465px) {
                 justify-content: start;
                 gap: 0.5rem;
-
                 img[alt="logo"] {
                     width: 2.5rem;
                     cursor: pointer;
                     object-fit: contain;
                 }
-                > div:last-child {
-                    display: none;
-                }
             }
         }
+    }
 
-        > div.last-child-div {
-            width: 40%;
+    > div.last-child-div {
+        width: 40%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.5rem;
+
+        > div:first-child {
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            gap: 0.5rem;
 
-            > div:first-child {
-                display: flex;
-                align-items: center;
-                justify-content: flex-end;
+            > a {
+                transition: 400ms ease;
+                transition-property: color;
+                color: ${({ top }) => (top ? "black" : "white")};
+                font-size: 16px;
+                font-weight: var(--font300);
+                border-bottom: 1px solid transparent;
+                position: relative;
+                margin-right: 2rem;
 
-                > a {
-                    transition: 400ms ease;
-                    transition-property: color;
-                    color: ${({ top }) => (top ? "black" : "white")};
-                    font-size: 16px;
-                    font-weight: var(--font300);
-                    border-bottom: 1px solid transparent;
-                    position: relative;
-                    margin-right: 2rem;
-
-                    &::after {
-                        content: "";
-                        position: absolute;
-                        bottom: 0;
-                        left: 0;
-                        width: 100%;
-                        height: 1.5px;
-                        background: ${({ top }) => (top ? "black" : "white")};
-                        visibility: hidden;
-                        opacity: 0;
-                        transition: 200ms ease;
-                    }
-
-                    :hover::after {
-                        opacity: 1;
-                        visibility: visible;
-                    }
+                &::after {
+                    content: "";
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 1.5px;
+                    background: ${({ top }) => (top ? "black" : "white")};
+                    visibility: hidden;
+                    opacity: 0;
+                    transition: 200ms ease;
                 }
-                > div > img[alt="search_icon"] {
-                    filter: ${({ top }) => (top ? "invert(100%)" : "initial")};
-                }
-                @media (max-width: 465px) {
-                    justify-content: flex-end;
+
+                :hover::after {
+                    opacity: 1;
+                    visibility: visible;
                 }
             }
-
-            > button {
-                margin: 0;
+            > div > img[alt="search_icon"] {
+                filter: ${({ top }) => (top ? "invert(100%)" : "initial")};
             }
             @media (max-width: 465px) {
-                width: 100%;
-                gap: 1rem;
-                /* padding: 0.5rem 0; */
+                justify-content: flex-end;
+            }
+        }
 
-                div:last-child {
-                    p {
-                        font-size: 10px;
-                    }
+        > button {
+            margin: 0;
+        }
+        @media (max-width: 465px) {
+            gap: 1rem;
+
+            div:last-child {
+                p {
+                    font-size: 10px;
                 }
             }
         }
+    }
 
-        @media (max-width: 465px) {
-            padding: 0.5rem 8px 0.5rem 0px;
-        }
+    @media (max-width: 465px) {
+        padding: 0.5rem 8px 0.5rem 0px;
+    }
 
-        p#effective-date-para {
-            color: var(--color-terms-side-link);
-            font-weight: var(--font500);
-            font-size: 1rem;
+    p#effective-date-para {
+        color: var(--color-terms-side-link);
+        font-weight: var(--font500);
+        font-size: 1rem;
 
-            span#effective-date {
-                color: #a8a8a8;
-                font-weight: var(--font400);
-            }
+        span#effective-date {
+            color: #a8a8a8;
+            font-weight: var(--font400);
         }
     }
 `;
