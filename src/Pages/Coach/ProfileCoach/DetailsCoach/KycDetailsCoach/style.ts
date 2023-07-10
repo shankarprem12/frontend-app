@@ -6,9 +6,9 @@ export const KycDetailsSection = styled.section`
     width: 80%;
     float: right;
 
-    @media (max-width:465px){
+    @media (max-width: 465px) {
         width: 100%;
-        float: none; 
+        float: none;
     }
 
     form {
@@ -49,13 +49,22 @@ export const KycDetailsSection = styled.section`
                     width: 80%;
                 }
             }
-            @media(max-width:465px){
+
+            @media (max-width: 465px) {
                 width: 100%;
+                p {
+                    width: 100px;
+                }
             }
         }
 
         div.bank_details_br {
             margin-top: 4rem;
+            @media (max-width: 465px) {
+                p {
+                    width: 190px;
+                }
+            }
         }
 
         div.radio_button_container {
@@ -85,9 +94,9 @@ export const KycDetailsSection = styled.section`
             float: left;
             height: 25px;
         }
-        @media(max-width:465px){
+        @media (max-width: 465px) {
             width: 80%;
-    margin: 0 auto;
+            margin: 0 auto;
         }
     }
 `;

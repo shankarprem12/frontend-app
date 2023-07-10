@@ -9,9 +9,6 @@ export const DetailsSection = styled.section`
     grid-template-columns: 1fr;
     gap: 3rem;
 
-    @media (max-width:465px){
-        /* padding: 4rem 2rem 2rem 6rem; */
-    }
     article {
         position: relative;
         h2 {
@@ -32,22 +29,6 @@ export const DetailsSection = styled.section`
             width: 40px;
             left: -60px;
             top: 2px;
-        }
-        @media (max-width:465px){
-            h2{
-                font-size:clamp(14px, 3.5vw, 2rem)
-            }
-            p{
-                font-size:clamp(8px, 2.5vw, 14px)
-            }
-            &::before {
-            content: "";
-            position: absolute;
-            height: 15px;
-            width: 15px;
-            left: -10%;
-            /* top: 2px; */
-        }
         }
 
         &:nth-child(1) {
@@ -78,7 +59,25 @@ export const DetailsSection = styled.section`
             }
         }
     }
-    @media (max-width:465px){
-        padding: 4rem 3rem;
+
+    @media (max-width: 465px) {
+        padding: 2rem 2rem 0 4rem;
+
+        article {
+            h2 {
+                font-size: 1.3rem;
+                width: max-content;
+                margin-bottom: 0.5rem;
+            }
+            p {
+                font-size: 0.8rem;
+            }
+            &::before {
+                height: 35px;
+                width: 35px;
+                left: -50px;
+                top: 0.4rem;
+            }
+        }
     }
 `;

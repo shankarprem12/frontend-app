@@ -26,6 +26,7 @@ function CoachMyBatch({ batch }: any) {
                 </div>
                 <p>{gender}</p>
             </header>
+
             <footer>
                 <div
                     style={{

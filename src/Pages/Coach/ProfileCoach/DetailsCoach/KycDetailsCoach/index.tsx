@@ -99,29 +99,19 @@ function KycDetailsCoach() {
 
         try {
             const response: any = await updateCoachKyc(reqObject).unwrap();
-            if (response?.data?.success) {
+            if (response?.success) {
                 openSnackbarFunction(
                     dispatch,
                     "KYC details updated",
                     "success"
                 );
                 navigate(`${Paths.PROFILE}/${Paths.BATCHES}`);
-            } else if (!response?.data?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    response?.error?.data.message,
-                    "error"
-                );
             }
             setLoading(false);
         } catch (error: any) {
             setLoading(false);
             console.log(error);
-            openSnackbarFunction(
-                dispatch,
-                String(error?.data?.message),
-                "error"
-            );
+            openSnackbarFunction(dispatch, String(error?.message), "error");
         }
     };
 

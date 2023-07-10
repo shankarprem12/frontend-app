@@ -88,6 +88,7 @@ function CoachEditBatch({
             url: `${Urls.ADMIN_URL}/${Urls.BATCHES}/${defaultValues?.batchId}/update`,
             headers: {
                 Authorization: `Bearer ${userAccessToken}`,
+                "Content-Type": "application/json",
             },
             body: JSON.stringify({
                 ...data,

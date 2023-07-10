@@ -104,6 +104,7 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
             }
         }
     }
+
     @media (max-width: 465px) {
         h1 {
             font-size: clamp(18px, 2.5vw, 1.6rem);
@@ -123,7 +124,7 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
                     padding: 0.75rem;
                 }
                 p:nth-child(2) {
-                    font-size: 10px;
+                    font-weight: var(--font500);
                 }
             }
         }

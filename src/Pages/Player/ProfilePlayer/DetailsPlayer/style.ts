@@ -60,11 +60,10 @@ export const ProfilePlayerDiv = styled.div<any>`
             }
 
             @media (max-width: 465px) {
-                width: 40%;
-
+                width: 30%;
                 > img {
                     width: 100%;
-                    height: 8rem;
+                    height: 7rem;
                 }
             }
         }

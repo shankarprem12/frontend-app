@@ -196,18 +196,12 @@ function CoachRegisterForm({
         };
 
         try {
-            const response: any = await updateCoachProfile(reqObject);
-            if (response?.data?.success) {
+            const response: any = await updateCoachProfile(reqObject).unwrap();
+            if (response?.success) {
                 openSnackbarFunction(
                     dispatch,
                     "Personal details updated",
                     "success"
-                );
-            } else if (!response?.data?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    response?.error?.data.message,
-                    "error"
                 );
             }
             setIsLoading(false);

@@ -118,5 +118,9 @@ export const WelcomeSection = styled.section`
                 text-decoration: underline;
             }
         }
+
+        @media (max-width: 465px) {
+            font-weight: var(--font500);
+        }
     }
 `;

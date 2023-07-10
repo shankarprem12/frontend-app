@@ -45,12 +45,12 @@ export const DetailsSection = styled.section`
 
         article {
             h2 {
-                font-size: 1.1rem;
+                font-size: 1.3rem;
                 width: max-content;
                 margin-bottom: 0.5rem;
             }
             p {
-                font-size: 0.7rem;
+                font-size: 0.8rem;
             }
             &::before {
                 height: 35px;

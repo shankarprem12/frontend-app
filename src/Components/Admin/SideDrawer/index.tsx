@@ -8,7 +8,7 @@ function SideDrawer({
     open,
     width,
     children,
-    direction,
+    direction = "right",
 }: SliderDrawerInterface) {
     const toggleDrawer =
         (open: boolean) => (event: KeyboardEvent | MouseEvent) => {
@@ -26,7 +26,7 @@ function SideDrawer({
 
     return (
         <SwipeableDrawer
-            anchor={direction || "right"}
+            anchor={direction}
             open={open}
             onClose={toggleDrawer(false)}
             onOpen={toggleDrawer(true)}

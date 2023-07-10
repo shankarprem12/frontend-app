@@ -165,7 +165,7 @@ export const HomeSection = styled.section<any>`
         }
 
         section {
-            padding: 30px 30px;
+            padding: 1.5rem;
             > div {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 2rem;
