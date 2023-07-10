@@ -19,21 +19,10 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
             }}
         >
             <Box>
-                <KeyTypography>Full Name</KeyTypography>
-                <ValueTypography>
-                    <span style={{ textTransform: "capitalize" }}>
-                        {userDetails?.fullName}
-                    </span>
-                </ValueTypography>
-            </Box>
-            <Box>
                 <KeyTypography>Date of birth</KeyTypography>
                 <ValueTypography>{formattedDate}</ValueTypography>
             </Box>
-            <Box>
-                <KeyTypography>Gender</KeyTypography>
-                <ValueTypography>{userDetails?.gender}</ValueTypography>
-            </Box>
+
             <Box>
                 <KeyTypography>Goal</KeyTypography>
                 <ValueTypography>
@@ -46,7 +35,7 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
             </Box>
 
             <Box>
-                <KeyTypography>Past Injury / Injuries</KeyTypography>
+                <KeyTypography>Past Injuries</KeyTypography>
                 <ValueTypography>
                     {userDetails?.injuries
                         ? userDetails?.injuries?.toLowerCase() === "yes"
@@ -93,6 +82,8 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
                 />
             </Box>
 
+            <span></span>
+            <span></span>
             <span></span>
 
             {userDetails?.idProofType && (

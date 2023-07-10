@@ -3,11 +3,11 @@ export interface PlayerMyBatchPropInterface {
     gender?: string;
     batchName?: string;
     batchName?: string;
+    userBatchName?: string;
     showMoreDetails?: boolean;
 
     days: any[];
     venue: string;
     gender: string;
     sportName: string;
-    userBatchName: string;
 }

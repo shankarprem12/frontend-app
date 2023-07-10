@@ -123,6 +123,7 @@ function UserDetails() {
             }
         } catch (error: any) {
             console.log(error);
+            e.target.value = null;
             openSnackbarFunction(dispatch, String(error.data.message), "error");
         }
     };

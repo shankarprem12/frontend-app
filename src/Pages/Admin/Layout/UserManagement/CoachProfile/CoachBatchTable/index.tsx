@@ -1,87 +1,554 @@
+import { useEffect, useState, useRef } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import dayjs, { Dayjs } from "dayjs";
+import { CSVLink } from "react-csv";
+import { Data } from "react-csv/components/CommonPropTypes";
 import {
+    Box,
+    Stack,
     Table,
+    Button,
     TableRow,
     TableCell,
     TableHead,
     TableBody,
     Typography,
+    IconButton,
     TableContainer,
 } from "@mui/material";
-import { CoachBatchesTableInterface } from "./CoachBatchTable";
+import AddIcon from "@mui/icons-material/Add";
+import EditIcon from "@mui/icons-material/Edit";
+import IosShareIcon from "@mui/icons-material/IosShare";
+import DoNotDisturbAltIcon from "@mui/icons-material/DoNotDisturbAlt";
+
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+
+import {
+    CoachBatchesTableInterface,
+    CoachEditBatchDefaultValueInterface,
+} from "./CoachBatchTable";
+import CoachEditBatch from "../CoachEditBatch";
+import Urls from "../../../../../../utils/Urls";
+import { SelectorInterface } from "../../../../../..";
+import UserRoles from "../../../../../../utils/UserRoles";
+import {
+    useGetUserCsvDataMutation,
+    useDeactivateBatchMutation,
+    useGetBatchesForAdminQuery,
+} from "../../../../../../Redux/Api/api";
+import { openSnackbarFunction } from "../../../../../../global";
+import { transferStyle } from "../../PlayerProfile/PlayerSessionTable/style";
+import { setShowAdminModal } from "../../../../../../Redux/Slices/ModalSlice";
+import { coachBatchesCsvHeaders } from "../../../../../../utils/CsvFileHeaders";
+
+import Loader from "../../../../../../Components/Loader";
+import AdminModal from "../../../../../../Components/Admin/AdminModal";
+import SideDrawer from "../../../../../../Components/Admin/SideDrawer";
+import AdminTooltip from "../../../../../../Components/Admin/AdminTooltip";
+import AdminAutocomplete from "../../../../../../Components/Admin/AdminAutocomplete";
+
+const emptyDefaultValues = {
+    batchId: "",
+    batchName: "",
+    gender: "",
+    minAge: "",
+    maxAge: "",
+    sportId: "",
+    batchStrength: "",
+    venue: "",
+    monthlyFee: "",
+    quaterlyFee: "",
+    halfYearlyFee: "",
+    timeSlots: "",
+};
 
 function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
+    const dispatch = useDispatch();
+    const selector = useSelector((store: SelectorInterface) => store);
+    const userAccessToken = selector.authSlice.userAccessToken;
+    const allSports = selector.getUserDetailsSlice.allSports;
+    const coachId = selector.adminSlice.userProfileDetails?._id;
+
+    const csvButtonRef = useRef<any>(null);
+    const [showMoreOptions, setShowMoreOptions] = useState<string>("");
+    const [loading, setLoading] = useState<boolean>(false);
+    const [open, setOpen] = useState<boolean>(false);
+    const [batchId, setBatchId] = useState<string>("");
+    const [batchName, setBatchName] = useState<string>("");
+    const [batchIdForDeactivate, setBatchIdForDeactivate] =
+        useState<string>("");
+    const [dateValue, setDateValue] = useState<Dayjs | null>(null);
+    const [shouldCreateNewBatch, setShouldCreateNewBatch] =
+        useState<boolean>(false);
+    const [coachBatchesCsvData, setCoachBatchesCsvData] = useState<Data[]>([]);
+    const transferDate = dayjs(dateValue).format("YYYY-MM-DD");
+
+    const [deactivateBatch] = useDeactivateBatchMutation();
+
+    const [getUserCsvData, { isLoading: isCsvDataLoading }] =
+        useGetUserCsvDataMutation();
+
+    const { currentData, isLoading, isFetching, isError } =
+        useGetBatchesForAdminQuery(
+            {
+                url: `${UserRoles.ADMIN}/${Urls.BATCHES}/${batchId}`,
+                headers: {
+                    Authorization: `Bearer ${userAccessToken}`,
+                },
+            },
+            { skip: !batchId }
+        );
+
+    const batchDetails = currentData?.data;
+
+    useEffect(() => {
+        if (!open) {
+            setBatchId("");
+        }
+    }, [open]);
+
+    useEffect(() => {
+        if (coachBatchesCsvData.length) {
+            csvButtonRef.current.link.click();
+        }
+    }, [coachBatchesCsvData]);
+
+    const sport = allSports.find(
+        (item: any) => item._id === batchDetails?.sport._id
+    );
+
+    const defaultValues: CoachEditBatchDefaultValueInterface = {
+        batchId: batchDetails?._id,
+        batchName: batchDetails?.batchName,
+        gender: batchDetails?.gender,
+        minAge: Number(batchDetails?.minAge),
+        maxAge: Number(batchDetails?.maxAge),
+        sportName: sport?.name,
+        batchStrength: Number(batchDetails?.batchStrength),
+        venue: batchDetails?.venue?.title,
+        monthlyFee: Number(batchDetails?.monthlyFee),
+        quaterlyFee: Number(batchDetails?.quaterlyFee),
+        halfYearlyFee: Number(batchDetails?.halfYearlyFee),
+        timeSlots: batchDetails?.timeSlots || [],
+    };
+
+    const handleDeactivateBatch = async () => {
+        setLoading(true);
+        const reqObject = {
+            url: `${Urls.ADMIN_URL}/${Urls.BATCHES}/deactivate`,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+            body: {
+                fromBatch: batchId,
+                toBatch: batchIdForDeactivate,
+                transferDate,
+            },
+        };
+
+        try {
+            const response = await deactivateBatch(reqObject).unwrap();
+            if (response?.success) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Batch deactivated successfully",
+                    "success"
+                );
+            }
+            setLoading(false);
+            dispatch(setShowAdminModal(false));
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(
+                dispatch,
+                String(error?.data?.message),
+                "error"
+            );
+            setLoading(false);
+            dispatch(setShowAdminModal(false));
+        }
+    };
+
+    const handleExportCsv = async () => {
+        const reqObject = {
+            url: `${Urls.ADMIN_URL}/${Urls.ADMIN_CSV_REPORT}?reportType=getCoachBatches&coachId=${coachId}`,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+        };
+
+        try {
+            const response: any = await getUserCsvData(reqObject).unwrap();
+            if (response?.success) {
+                const newData = response?.data.map(
+                    ({ timeSlots, venue, ...rest }: any) => {
+                        const ts: string[] = [];
+
+                        for (const key in timeSlots) {
+                            const element = timeSlots[key];
+                            ts.push(`${key.toUpperCase()}: ${element}`);
+                        }
+
+                        return {
+                            ...rest,
+                            timeSlots: ts,
+                            venue: venue?.location?.formattedAddress,
+                        };
+                    }
+                );
+                setCoachBatchesCsvData(newData);
+                openSnackbarFunction(
+                    dispatch,
+                    "CSV downloaded successfully",
+                    "success"
+                );
+            }
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, error?.data.message, "error");
+        }
+    };
+
     return (
-        <TableContainer
-            sx={{
-                width: "calc(100% + 3rem)",
-                margin: "1rem 0 0 -1.5rem",
-            }}
-        >
-            <Typography
-                variant="h5"
+        <>
+            <TableContainer
                 sx={{
-                    marginLeft: "1.5rem",
-                    fontWeight: "var(--font500)",
-                    textDecoration: "underline",
-                    fontSize: "1.2rem",
-                    marginBottom: "1rem",
+                    width: "calc(100% + 3rem)",
+                    margin: "1rem 0 0 -1.5rem",
                 }}
             >
-                Batches
-            </Typography>
-
-            {batches?.length ? (
-                <Table
-                    sx={{
-                        minWidth: 650,
-                        tableLayout: "fixed",
-                        "& >*": { textTransform: "capitalize" },
-                        "& td, & th": { padding: "1rem 1.5rem" },
-                    }}
-                    aria-label="player-session-table"
+                <Stack
+                    direction="row"
+                    alignItems="center"
+                    marginBottom="1rem"
+                    padding="1rem 1.5rem"
+                    gap="0.5rem"
+                    justifyContent="space-between"
                 >
-                    <TableHead>
-                        <TableRow>
-                            <TableCell>Batch Name</TableCell>
-                            <TableCell align="center">Batch Strength</TableCell>
-                            <TableCell align="center">
-                                Current Strength
-                            </TableCell>
-                            <TableCell align="center">Gender</TableCell>
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {batches?.map((item) => (
-                            <TableRow
-                                key={item?._id}
-                                sx={{
-                                    "&:last-child td, &:last-child th": {
-                                        border: 0,
-                                    },
-                                }}
-                            >
-                                <TableCell component="th" scope="row">
-                                    {item?.batchName}
+                    <Typography
+                        variant="h5"
+                        sx={{
+                            fontWeight: "var(--font500)",
+                            textDecoration: "underline",
+                            fontSize: "1.3rem",
+                            marginBottom: "1rem",
+                            width: "max-content",
+                        }}
+                    >
+                        Batches
+                    </Typography>
+
+                    <Stack direction="row" alignItems="center" gap="1rem">
+                        {batches?.length ? (
+                            <>
+                                <CSVLink
+                                    data={coachBatchesCsvData}
+                                    headers={coachBatchesCsvHeaders}
+                                    filename="sportZ-coach-batches.csv"
+                                    ref={csvButtonRef}
+                                />
+                                <AdminTooltip title="Export batches as csv">
+                                    <IconButton
+                                        disabled={isCsvDataLoading}
+                                        onClick={handleExportCsv}
+                                    >
+                                        <IosShareIcon />
+                                    </IconButton>
+                                </AdminTooltip>
+                            </>
+                        ) : null}
+                        <Button
+                            color="inherit"
+                            variant="outlined"
+                            startIcon={<AddIcon />}
+                            sx={{
+                                textTransform: "capitalize",
+                                borderRadius: "12px",
+                                gap: "5px",
+
+                                "& > span": { marginRight: 0 },
+                            }}
+                            onClick={() => {
+                                setOpen(true);
+                                setShouldCreateNewBatch(true);
+                            }}
+                        >
+                            Create Batch
+                        </Button>
+                    </Stack>
+                </Stack>
+
+                {batches?.length ? (
+                    <Table
+                        sx={{
+                            minWidth: 650,
+                            tableLayout: "fixed",
+                            "& >*": { textTransform: "capitalize" },
+                            "& td, & th": { padding: "1rem 1.5rem" },
+                        }}
+                        aria-label="coach-batches-table"
+                    >
+                        <TableHead>
+                            <TableRow>
+                                <TableCell>Batch Name</TableCell>
+                                <TableCell align="center">
+                                    Batch Strength
                                 </TableCell>
                                 <TableCell align="center">
-                                    {item?.batchStrength}
+                                    Current Strength
                                 </TableCell>
-                                <TableCell align="center">
-                                    {item?.currentStrength || "0"}
-                                </TableCell>
-                                <TableCell align="center">
-                                    {item?.gender}
-                                </TableCell>
+                                <TableCell align="center">Gender</TableCell>
+                                <TableCell align="center">Venue</TableCell>
+                                <TableCell sx={{ width: "12%" }}></TableCell>
                             </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            ) : (
-                <p style={{ paddingLeft: "1.5rem" }}>
-                    No batch created till now
-                </p>
-            )}
-        </TableContainer>
+                        </TableHead>
+                        <TableBody>
+                            {batches?.map((item) => {
+                                return (
+                                    <TableRow
+                                        key={item?._id}
+                                        sx={{
+                                            "& tr, td": { padding: 0 },
+                                            "&:last-child td, &:last-child th":
+                                                {
+                                                    border: 0,
+                                                },
+                                            "&:hover": {
+                                                background:
+                                                    "rgba(0, 0, 0, 0.04)",
+                                            },
+                                        }}
+                                        onMouseEnter={() =>
+                                            setShowMoreOptions(item?._id)
+                                        }
+                                        onMouseLeave={() =>
+                                            setShowMoreOptions("")
+                                        }
+                                    >
+                                        <TableCell component="th" scope="row">
+                                            {item?.batchName}
+                                        </TableCell>
+                                        <TableCell align="center">
+                                            {item?.batchStrength || "0"}
+                                        </TableCell>
+                                        <TableCell align="center">
+                                            {item?.currentStrength || "0"}
+                                        </TableCell>
+                                        <TableCell align="center">
+                                            {item?.gender}
+                                        </TableCell>
+                                        <TableCell align="center">
+                                            {item?.venue?.title || ""}
+                                        </TableCell>
+                                        <TableCell align="center">
+                                            <Box
+                                                sx={{
+                                                    visibility:
+                                                        showMoreOptions ===
+                                                        item?._id
+                                                            ? "visible"
+                                                            : "hidden",
+                                                }}
+                                            >
+                                                <AdminTooltip title="Edit">
+                                                    <IconButton
+                                                        sx={{
+                                                            marginRight: "3px",
+                                                        }}
+                                                        onClick={() => {
+                                                            setOpen(true);
+                                                            setShouldCreateNewBatch(
+                                                                false
+                                                            );
+                                                            setBatchId(
+                                                                item._id
+                                                            );
+                                                        }}
+                                                    >
+                                                        <EditIcon />
+                                                    </IconButton>
+                                                </AdminTooltip>
+                                                <AdminTooltip title="De-activate">
+                                                    <IconButton
+                                                        onClick={() => {
+                                                            dispatch(
+                                                                setShowAdminModal(
+                                                                    true
+                                                                )
+                                                            );
+                                                            setBatchId(
+                                                                item._id
+                                                            );
+                                                            setBatchName(
+                                                                item.batchName
+                                                            );
+                                                        }}
+                                                    >
+                                                        <DoNotDisturbAltIcon />
+                                                    </IconButton>
+                                                </AdminTooltip>
+                                            </Box>
+                                        </TableCell>
+                                    </TableRow>
+                                );
+                            })}
+                        </TableBody>
+                    </Table>
+                ) : (
+                    <p style={{ paddingLeft: "1.5rem" }}>
+                        No batch created till now
+                    </p>
+                )}
+            </TableContainer>
+
+            <SideDrawer open={open} setOpen={setOpen} width={600}>
+                <Stack
+                    component="div"
+                    sx={{ padding: "0 2rem 2rem", width: "100%" }}
+                    spacing={1}
+                >
+                    <Typography
+                        variant="h4"
+                        sx={{
+                            fontSize: "1.5rem",
+                            fontWeight: "var(--font500)",
+                            marginBottom: "2rem",
+                        }}
+                    >
+                        {shouldCreateNewBatch ? "Create Batch" : "Edit Batch"}
+                    </Typography>
+
+                    {isError ? (
+                        <Typography
+                            sx={{ fontSize: "1.2rem", margin: "1.5rem" }}
+                        >
+                            Something went wrong !
+                        </Typography>
+                    ) : isLoading || isFetching ? (
+                        <Loader />
+                    ) : (
+                        batchDetails && (
+                            <CoachEditBatch
+                                setOpen={setOpen}
+                                defaultValues={defaultValues}
+                                makeFieldDisabled={true}
+                            />
+                        )
+                    )}
+
+                    {shouldCreateNewBatch && (
+                        <CoachEditBatch
+                            setOpen={setOpen}
+                            defaultValues={emptyDefaultValues}
+                            shouldCreateNewBatch={shouldCreateNewBatch}
+                            makeFieldDisabled={false}
+                        />
+                    )}
+                </Stack>
+            </SideDrawer>
+
+            <AdminModal>
+                <Box
+                    component="form"
+                    sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        flexDirection: "column",
+                        gap: "2rem",
+                    }}
+                >
+                    <Typography
+                        variant="h5"
+                        textAlign="left"
+                        sx={{
+                            width: "100%",
+                            fontWeight: "var(--font500)",
+                            textDecoration: "underline",
+                        }}
+                    >
+                        Deactivate Batch
+                    </Typography>
+
+                    <Box sx={{ ...transferStyle, marginBottom: "-1rem" }}>
+                        <Typography sx={{ width: "40%" }}>
+                            Transfer From
+                        </Typography>
+                        <Typography sx={{ width: "40%" }}>
+                            {batchName}
+                        </Typography>
+                    </Box>
+
+                    <Box sx={{ ...transferStyle, marginBottom: "-1rem" }}>
+                        <Typography sx={{ width: "40%" }}>
+                            Transfer to
+                        </Typography>
+                        <AdminAutocomplete
+                            setBatchId={setBatchIdForDeactivate}
+                            transferToBatchList={
+                                selector.adminSlice?.userProfileDetails?.batches
+                            }
+                        />
+                    </Box>
+
+                    <Box
+                        sx={{
+                            ...transferStyle,
+                            "& *": { borderRadius: "12px !important" },
+                        }}
+                    >
+                        <Typography sx={{ width: "30%" }}>
+                            Deactivate Date
+                        </Typography>
+                        <LocalizationProvider dateAdapter={AdapterDayjs}>
+                            <DemoContainer components={["DatePicker"]}>
+                                <DatePicker
+                                    sx={{
+                                        "& input": {
+                                            padding: "9px 0 9px 10px",
+                                        },
+                                    }}
+                                    value={dateValue}
+                                    onChange={(value) => setDateValue(value)}
+                                />
+                            </DemoContainer>
+                        </LocalizationProvider>
+                    </Box>
+
+                    <Stack
+                        direction="row"
+                        width="100%"
+                        gap="1rem"
+                        sx={{ justifyContent: "flex-end" }}
+                    >
+                        <Button
+                            variant="outlined"
+                            color="inherit"
+                            sx={{ borderRadius: "10px" }}
+                            onClick={() => dispatch(setShowAdminModal(false))}
+                        >
+                            Cancel
+                        </Button>
+                        <Button
+                            variant="contained"
+                            disableElevation
+                            disabled={
+                                !batchIdForDeactivate ||
+                                !dateValue ||
+                                isLoading ||
+                                loading
+                            }
+                            sx={{ borderRadius: "10px", width: "100px" }}
+                            onClick={handleDeactivateBatch}
+                        >
+                            {isLoading || loading ? "Loading..." : "Deactivate"}
+                        </Button>
+                    </Stack>
+                </Box>
+            </AdminModal>
+        </>
     );
 }
 

@@ -61,6 +61,7 @@ html {
     --admin-font: "Roboto", sans-serif;
     --admin-mui-primary: #1976d2;
     --admin-mui-input-border: #e5e7eb;
+    --admin-mui-text-color: rgba(0, 0, 0, 0.6);
 
     --fontPoppins: "Poppins", sans-serif;
     --font100: 100;
@@ -78,6 +79,7 @@ html {
     --card-width: 450px;
     --padding-top-right-left: 100px 60px;
     --all-hero-height: 16rem;
+    --all-hero-height-mobile: 15rem;
     --landing-page-banner: 20.5rem;
 
     --mobile-media: 768px;
@@ -129,9 +131,10 @@ div.view-details-button-container {
     width: calc(100% + 3rem);
     position: relative;
 }
+
 @media (max-width: 465px) {
     div.view-details-button-container {
-        /* height: 1.5rem; */
+        height: 3rem;
         margin: 0 0 0 -2rem;
     }
 }
@@ -153,8 +156,12 @@ div.view-details-button-container button {
     opacity: 0;
     transform: translateY(100%);
 }
+
 @media (max-width: 465px) {
     div.view-details-button-container button {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
         height: 60%;
     }
 }

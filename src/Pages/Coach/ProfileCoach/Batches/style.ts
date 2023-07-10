@@ -23,8 +23,8 @@ export const StyledBatchSection = styled.section<any>`
             span {
                 color: var(--color-primary);
             }
-            @media(max-width:456px){
-                font-size:clamp(1rem, 6vw, 3.5rem);
+            @media (max-width: 456px) {
+                font-size: clamp(1rem, 6vw, 3.5rem);
                 margin-top: 25%;
             }
         }
@@ -36,9 +36,10 @@ export const StyledBatchSection = styled.section<any>`
         border-top: 2px solid white;
         z-index: 1;
         position: relative;
-        @media (max-width:465px){
-            padding: 60px 10px;
-            overflow-x:auto;
+
+        @media (max-width: 465px) {
+            padding: 2rem;
+            overflow-x: auto;
         }
     }
 `;

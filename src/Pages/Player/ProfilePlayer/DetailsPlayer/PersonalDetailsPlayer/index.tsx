@@ -107,8 +107,8 @@ function PersonalDetailsPlayer() {
         };
 
         try {
-            const response: any = await updatePlayerProfile(reqObject);
-            if (response?.data?.success) {
+            const response: any = await updatePlayerProfile(reqObject).unwrap();
+            if (response?.success) {
                 openSnackbarFunction(
                     dispatch,
                     "Personal details updated",
@@ -119,7 +119,7 @@ function PersonalDetailsPlayer() {
             setLoading(false);
         } catch (error: any) {
             console.log(error);
-            openSnackbarFunction(dispatch, error as string, "error");
+            openSnackbarFunction(dispatch, String(error?.message), "error");
             setLoading(false);
         }
     };

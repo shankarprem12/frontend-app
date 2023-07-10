@@ -275,6 +275,8 @@ function PlayerEditForm({
                 label="gender"
                 registerWith="gender"
                 control={control}
+                isRequired={true}
+                error={errors?.gender?.message}
             >
                 <FormControlLabel
                     value="female"

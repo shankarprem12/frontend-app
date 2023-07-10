@@ -1,6 +1,8 @@
 import styled from "styled-components";
 
 export const BatchDetailsArticle = styled.article`
+    width: 100%;
+
     header {
         display: flex;
         align-items: center;
@@ -13,7 +15,7 @@ export const BatchDetailsArticle = styled.article`
         img {
             background: var(--color-congrats);
             border-radius: 12px;
-            width:clamp(3rem, 2.5vw, 4rem);
+            width: clamp(3rem, 2.5vw, 4rem);
             padding: 10px;
         }
 
@@ -28,13 +30,15 @@ export const BatchDetailsArticle = styled.article`
             }
         }
         @media (max-width: 465px) {
+            padding: 1.2rem;
+
             > div {
                 h3 {
-                    font-size:clamp(16px, 5.5vw, 1.2rem);
-                    font-weight: 600;
+                    font-size: clamp(16px, 5.5vw, 1.2rem);
+                    font-weight: var(--font600);
                 }
                 h4 {
-                    font-size:clamp(12px, 2.5vw, 1rem);
+                    font-size: clamp(12px, 2.5vw, 1rem);
                 }
             }
         }
@@ -66,13 +70,14 @@ export const BatchDetailsArticle = styled.article`
             }
         }
         @media (max-width: 465px) {
-            padding: 30px 40px;
+            padding: 1rem 1.2rem;
+
             > div {
                 p:first-child {
-                    font-size:clamp(12px, 2.5vw, 1rem);
+                    font-size: clamp(13px, 2.5vw, 1rem);
                 }
                 p:nth-child(2) {
-                    font-size:clamp(12px, 2.5vw, 1rem);
+                    font-size: clamp(13px, 2.5vw, 1rem);
                 }
             }
         }
@@ -87,7 +92,7 @@ export const BatchDetailsArticle = styled.article`
         h5 {
             margin-bottom: 2.5rem;
             font-weight: var(--font700);
-            font-size: clamp(12px,2.5vw,1rem);
+            font-size: clamp(12px, 2.5vw, 1rem);
         }
 
         > div {

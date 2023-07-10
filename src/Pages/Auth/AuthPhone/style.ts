@@ -94,6 +94,8 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
 
                 a {
                     color: var(--color-primary);
+                    font-weight: var(--font400);
+                    font-size: 10px;
 
                     :hover {
                         text-decoration: underline;
@@ -102,6 +104,7 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
             }
         }
     }
+
     @media (max-width: 465px) {
         h1 {
             font-size: clamp(18px, 2.5vw, 1.6rem);
@@ -117,15 +120,11 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
             footer {
                 gap: 1rem;
                 button {
-                    /* width: 232px; */
                     width: 90%;
                     padding: 0.75rem;
                 }
                 p:nth-child(2) {
-                    font-size: 10px;
-                }
-                p:last-child {
-                    font-size: 6px;
+                    font-weight: var(--font500);
                 }
             }
         }

@@ -9,19 +9,18 @@ export const ProfileIconsContainer = styled.div<any>`
     height: 50px;
 
     img {
-        width: 1rem;
         cursor: pointer;
         filter: ${({ top }) => (top ? "initial" : "invert(100%)")};
     }
 
     img#userDp {
         width: 3rem;
+        height: 3rem;
         border-radius: 100%;
         transition: 200ms ease;
         margin-right: -8px;
         filter: none;
         border: 1px solid transparent;
-        height: 3rem;
         object-fit: cover;
 
         :hover {
@@ -102,5 +101,9 @@ export const ProfileIconsContainer = styled.div<any>`
         @media (max-width: 465px) {
             right: -17px;
         }
+    }
+
+    @media (max-width: 465px) {
+        gap: 1.5rem;
     }
 `;

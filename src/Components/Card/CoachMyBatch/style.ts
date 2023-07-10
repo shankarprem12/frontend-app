@@ -36,7 +36,7 @@ export const MyBatchesArticle = styled.article`
                 -webkit-box-orient: vertical;
                 -webkit-line-clamp: 2;
                 overflow: hidden;
-                @media(max-width:465px){
+                @media (max-width: 465px) {
                     font-size: 1rem;
                 }
             }
@@ -45,7 +45,7 @@ export const MyBatchesArticle = styled.article`
         > p:last-child {
             width: 25%;
             height: 2rem;
-            font-size: 16px;
+            font-size: 1rem;
             text-transform: capitalize;
             background: transparent;
             color: white;
@@ -54,6 +54,13 @@ export const MyBatchesArticle = styled.article`
             display: flex;
             align-items: center;
             justify-content: center;
+
+            @media (max-width: 465px) {
+                width: max-content;
+                padding: 0 4px;
+                height: 1.7rem;
+                font-size: 0.8rem;
+            }
         }
     }
 
@@ -93,7 +100,10 @@ export const MyBatchesArticle = styled.article`
             }
         }
     }
-    @media(max-width:465px){
+
+    @media (max-width: 465px) {
         height: 20rem;
+        box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
+        padding: 1rem 1rem 0px;
     }
 `;

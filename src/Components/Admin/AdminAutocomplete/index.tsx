@@ -9,7 +9,8 @@ import { useGetTransferableBatchesQuery } from "../../../Redux/Api/api";
 
 function AdminAutocomplete({
     coachId,
-    setBatchName,
+    setBatchId,
+    transferToBatchList,
 }: AdminAutocompleteInterface) {
     const selector = useSelector((store: SelectorInterface) => store);
 
@@ -23,8 +24,10 @@ function AdminAutocomplete({
         },
     };
 
-    const { data } = useGetTransferableBatchesQuery(reqObject);
-    const options = data?.data || [];
+    const { data } = useGetTransferableBatchesQuery(reqObject, {
+        skip: !coachId,
+    });
+    const options = data?.data || transferToBatchList || [];
 
     return (
         <Autocomplete
@@ -36,8 +39,8 @@ function AdminAutocomplete({
             sx={{ width: 300, "& *": { textTransform: "capitalize" } }}
             onChange={(event, batch: any) => {
                 if (batch) {
-                    setBatchName(batch._id);
-                } else setBatchName("");
+                    setBatchId(batch._id);
+                } else setBatchId("");
             }}
             renderInput={(params) => (
                 <TextField

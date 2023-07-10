@@ -23,8 +23,14 @@ function PlayerMyBatch({
                     {batchName}
                 </h3>
                 <SportsChip alt={sportName} title={sportName} />
-                <Typography style={{ display: !showMoreDetails ? "block" : "none" }}>{userBatchName}</Typography>
-               
+                <Typography
+                    style={{
+                        display: !showMoreDetails ? "block" : "none",
+                    }}
+                >
+                    {userBatchName}
+                </Typography>
+
                 <LocationChip
                     image={playerMyBatchLocationIcon}
                     alt="location"
@@ -35,6 +41,7 @@ function PlayerMyBatch({
                     {gender}
                 </p>
             </header>
+
             <footer>
                 <div
                     style={{

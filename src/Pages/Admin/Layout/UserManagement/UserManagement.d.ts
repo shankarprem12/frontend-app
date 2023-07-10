@@ -5,6 +5,13 @@ export interface HeadCell {
     align: "left" | "center" | "right" | "inherit" | "justify" | undefined;
 }
 
+export interface CsvHeaders {
+    label: string;
+    key: string;
+    isPlayer: boolean;
+    isCoach: boolean;
+}
+
 export interface EnhancedTableProps {
     // rowCount: number;
     // numSelected: number;
@@ -13,5 +20,6 @@ export interface EnhancedTableProps {
 
 export interface EnhancedTableToolbarProps {
     userRole: string;
+    showExportCsvButton: boolean;
     // numSelected: number;
 }

@@ -8,6 +8,7 @@ export const api = createApi({
         "getBatch",
         "getPlayerSession",
         "getUserDataModule",
+        "getAllUsersAdminPanel",
         "getUserDetailsInAdminPanel",
     ],
 
@@ -186,6 +187,7 @@ export const api = createApi({
                 headers: data.headers,
                 method: "GET",
             }),
+            providesTags: ["getAllUsersAdminPanel"],
         }),
 
         getSingleUserDetails: builder.query<any, any>({
@@ -224,6 +226,52 @@ export const api = createApi({
             }),
             invalidatesTags: ["getUserDetailsInAdminPanel"],
         }),
+
+        getBatchesForAdmin: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
+
+        updateBatchFromAdmin: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDetailsInAdminPanel"],
+        }),
+
+        blacklistUser: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getAllUsersAdminPanel"],
+        }),
+
+        deactivateBatch: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+                body: data.body,
+            }),
+            invalidatesTags: ["getUserDetailsInAdminPanel"],
+        }),
+
+        getUserCsvData: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+                headers: data.headers,
+            }),
+        }),
     }),
 });
 
@@ -252,4 +300,9 @@ export const {
     useUpdateUserFromAdminMutation,
     useGetTransferableBatchesQuery,
     useTransferPlayerMutation,
+    useGetBatchesForAdminQuery,
+    useUpdateBatchFromAdminMutation,
+    useBlacklistUserMutation,
+    useDeactivateBatchMutation,
+    useGetUserCsvDataMutation,
 } = api;

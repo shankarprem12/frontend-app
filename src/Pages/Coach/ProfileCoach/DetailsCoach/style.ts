@@ -21,6 +21,13 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
         background-repeat: no-repeat;
         background-size: cover;
 
+        @media (max-width: 465px) {
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: flex-start;
+            height: var(--all-hero-height-mobile);
+        }
+
         > div:first-child {
             position: relative;
 
@@ -30,14 +37,16 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
             }
 
             > img {
-                height: 9rem;
                 width: 10rem;
+                height: 9rem;
                 float: right;
                 object-fit: cover;
+                background: #c9c9c9;
                 border-top-right-radius: 24px;
                 border-top-left-radius: 24px;
                 background: var(--color-search-input);
             }
+
             label {
                 width: 1.5rem;
                 position: absolute;
@@ -51,6 +60,14 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
 
                 img {
                     width: 100%;
+                }
+            }
+
+            @media (max-width: 465px) {
+                width: 30%;
+                > img {
+                    width: 100%;
+                    height: 7rem;
                 }
             }
         }
@@ -68,10 +85,17 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
                 display: flex;
                 gap: 10px;
                 align-items: center;
+                justify-content: flex-start;
+                width: max-content;
 
                 img {
                     width: 1.5rem;
                     margin-bottom: -5px;
+                }
+            }
+            @media (max-width: 465px) {
+                h1 {
+                    font-size: 1.1rem;
                 }
             }
 
@@ -79,6 +103,14 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
                 font-size: 1rem;
                 font-weight: var(--font500);
                 margin-bottom: 0.5rem;
+            }
+
+            @media (max-width: 465px) {
+                padding-right: 0;
+                p {
+                    font-size: 0.9rem;
+                    font-weight: var(--font400);
+                }
             }
         }
 
@@ -95,31 +127,24 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
                 align-items: center;
                 justify-content: center;
                 border-radius: 100%;
-@media(max-width:465px){
-    width: 1.5rem;    
-    bottom: 45px;
-}
+
                 img {
                     width: 100%;
                 }
-            }
-        }
-        @media (max-width: 465px) {
-            padding: 2rem 1rem 0rem;
-            > div:first-child {
-                > img {
-                    height: 4rem;
-                    width: 6rem;
-                    border-top-right-radius: 12px;
-                    border-top-left-radius: 12px;
-                }
-            }
-            > div:nth-child(2) {
-                h1 {
-                    font-size:clamp(10px , 3.5vw, 1.5rem);
-                }
-                p {
-                    font-size:clamp(8px , 2.5vw, 1rem);
+
+                @media (max-width: 465px) {
+                    width: 1.5rem;
+                    right: -5px;
+                    bottom: 2rem;
+
+                    img {
+                        width: 100%;
+                    }
+
+                    .MuiCircularProgress-indeterminate {
+                        width: 1.5rem !important;
+                        height: 1.5rem !important;
+                    }
                 }
             }
         }
@@ -130,7 +155,7 @@ export const ProfileProgressDiv = styled.div<ProfileProgressDivInterface>`
     display: flex;
     gap: 1.5rem;
     width: 70%;
-    @media (max-width:465px){
+    @media (max-width: 465px) {
         width: 100%;
     }
 
@@ -169,16 +194,14 @@ export const ProfileProgressDiv = styled.div<ProfileProgressDivInterface>`
         }
     }
 
-    @media (max-width:465px){
+    @media (max-width: 465px) {
         gap: 2.5rem;
         div.profile-progress-value {
-        width: 40%;
-        display: flex;
-    align-items: end;
+            width: 40%;
+            display: flex;
+            align-items: end;
         }
     }
-
-
 
     > button {
         width: max-content;
@@ -191,6 +214,7 @@ export const CompleteProfileDiv = styled.div`
     justify-content: space-evenly;
     text-transform: capitalize;
     width: 85%;
+    margin-top: 0.5rem;
 
     a {
         color: var(--color-dull);
@@ -205,7 +229,11 @@ export const CompleteProfileDiv = styled.div`
             margin-bottom: 2px;
         }
     }
-    @media(max-width:465px){
-        width: 100%;
+
+    @media (max-width: 465px) {
+        gap: 0.5rem;
+        a {
+            font-size: 0.9rem;
+        }
     }
 `;

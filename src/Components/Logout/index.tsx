@@ -1,10 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-
-import Box from "@mui/material/Box";
-import Modal from "@mui/material/Modal";
-import Typography from "@mui/material/Typography";
+import { Box, Modal, Button, Typography } from "@mui/material";
 
 import Loader from "../Loader";
 import Urls from "../../utils/Urls";
@@ -43,6 +40,10 @@ export default function LogoutModal() {
                 Authorization: `Bearer ${userAccessToken}`,
             },
         };
+
+        setTimeout(() => {
+            setLoading(false);
+        }, 2000);
         try {
             const response: any = await userLogOut(reqObject).unwrap();
             if (!response.success && response.status != 200) return;
@@ -64,7 +65,7 @@ export default function LogoutModal() {
             }
         } catch (error: any) {
             console.log(error);
-            if (error.data.message === "INVALID_ACCESS_TOKEN") {
+            if (error?.message === "INVALID_ACCESS_TOKEN") {
                 setWillLogout(true);
             } else {
                 openSnackbarFunction(dispatch, String(error), "error");
@@ -106,27 +107,49 @@ export default function LogoutModal() {
                     >
                         Are you sure you want to logout?
                     </Typography>
-                    <LogoutButton
-                        onClick={() => {
-                            setWillLogout(true);
-                            handleLogout();
-                        }}
-                        disabled={loading || isRefreshRefetching}
-                    >
-                        {loading || isRefreshRefetching ? (
-                            <Loader color="inherit" minHeight="20px" />
-                        ) : (
-                            <Typography
-                                sx={{
-                                    fontFamily: isUserAdmin
-                                        ? "var(--admin-font) !important"
-                                        : "var(--font-poppins)",
-                                }}
-                            >
-                                Continue
-                            </Typography>
-                        )}
-                    </LogoutButton>
+
+                    {isUserAdmin ? (
+                        <Button
+                            disabled={loading || isRefreshRefetching}
+                            onClick={() => {
+                                setWillLogout(true);
+                                handleLogout();
+                            }}
+                            variant="contained"
+                            disableElevation
+                            sx={{
+                                borderRadius: "10px",
+                                textTransform: "capitalize",
+                                width: "120px",
+                                height: "40px",
+
+                                ".MuiCircularProgress-indeterminate": {
+                                    width: "1.4rem !important",
+                                    height: "1.4rem !important",
+                                },
+                            }}
+                        >
+                            {loading || isRefreshRefetching ? (
+                                <Loader color="inherit" minHeight="20px" />
+                            ) : (
+                                "Continue"
+                            )}
+                        </Button>
+                    ) : (
+                        <LogoutButton
+                            onClick={() => {
+                                setWillLogout(true);
+                                handleLogout();
+                            }}
+                            disabled={loading || isRefreshRefetching}
+                        >
+                            {loading || isRefreshRefetching ? (
+                                <Loader color="inherit" minHeight="20px" />
+                            ) : (
+                                "Continue"
+                            )}
+                        </LogoutButton>
+                    )}
                 </Box>
             </Modal>
         </div>

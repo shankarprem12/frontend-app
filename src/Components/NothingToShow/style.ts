@@ -21,4 +21,10 @@ export const NothingToShowDiv = styled.div`
         font-weight: var(--font500);
         font-size: 1rem;
     }
+
+    @media (max-width: 456px) {
+        h3 {
+            font-size: 1.3rem;
+        }
+    }
 `;
