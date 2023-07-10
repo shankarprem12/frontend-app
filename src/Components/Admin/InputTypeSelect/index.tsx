@@ -18,7 +18,6 @@ function InputTypeSelect({
         <Box
             sx={{
                 minWidth: 120,
-                // width: "100%",
                 "& .css-ih3dyp-MuiInputBase-root-MuiOutlinedInput-root": {
                     borderRadius: "12px",
                 },
@@ -37,7 +36,8 @@ function InputTypeSelect({
                 })}
                 sx={{
                     borderRadius: "12px !important",
-                    fontStyle: valueName === "None" ? "italic" : "",
+                    // fontStyle: valueName === "None" ? "italic" : "",
+                    textTransform: "capitalize",
                 }}
             >
                 {array.map((option) => {
@@ -48,8 +48,8 @@ function InputTypeSelect({
                                 value={option}
                                 sx={{
                                     fontFamily: "var(--admin-font) !important",
-                                    fontStyle:
-                                        option === "None" ? "italic" : "",
+                                    // fontStyle: option === "None" ? "italic" : "",
+                                    textTransform: "capitalize",
                                 }}
                             >
                                 {option}

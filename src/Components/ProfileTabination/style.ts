@@ -22,8 +22,7 @@ export const ProfileTabinationDiv = styled.div`
         }
 
         @media (max-width: 465px) {
-            font-weight: 600;
-            font-size:clamp(12px, 3.5vw, 1rem);
+            font-weight: var(--font500);
         }
     }
 `;

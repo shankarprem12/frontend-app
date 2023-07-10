@@ -8,7 +8,7 @@ export interface CoachEditBatchDefaultValueInterface {
     gender: string;
     minAge: number;
     maxAge: number;
-    sportId: string;
+    sportName: string;
     batchStrength: number;
     venue: string;
     monthlyFee: number;

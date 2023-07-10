@@ -264,6 +264,14 @@ export const api = createApi({
             }),
             invalidatesTags: ["getUserDetailsInAdminPanel"],
         }),
+
+        getUserCsvData: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+                headers: data.headers,
+            }),
+        }),
     }),
 });
 
@@ -296,4 +304,5 @@ export const {
     useUpdateBatchFromAdminMutation,
     useBlacklistUserMutation,
     useDeactivateBatchMutation,
+    useGetUserCsvDataMutation,
 } = api;

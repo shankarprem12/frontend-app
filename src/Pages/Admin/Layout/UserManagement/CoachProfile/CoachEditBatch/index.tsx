@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { Box, Button, Stack, Typography } from "@mui/material";
 
-import dayjs, { Dayjs } from "dayjs";
+import dayjs from "dayjs";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
@@ -37,6 +37,7 @@ const gendersArray = ["male", "female", "both"];
 function CoachEditBatch({
     setOpen,
     defaultValues,
+    makeFieldDisabled,
     shouldCreateNewBatch,
 }: CoachEditBatchPropsInterface) {
     const dispatch = useDispatch();
@@ -45,7 +46,6 @@ function CoachEditBatch({
     const trainingLocations = selector.adminSlice.trainingLocationsArray;
     const userAccessToken = selector.authSlice.userAccessToken;
     const userId = selector.adminSlice.userProfileDetails._id;
-    // const allSports = selector.getUserDetailsSlice.allSports;
 
     const initialBatchDayAndTime: any = {
         monday: defaultValues?.timeSlots?.monday || [],
@@ -57,68 +57,12 @@ function CoachEditBatch({
         sunday: defaultValues?.timeSlots?.sunday || [],
     };
 
-    // console.log("defaultValues", defaultValues);
-
-    // const [arr, setArr] = useState(initialBatchDayAndTime);
-
-    // const convertApiTimeToMuiTypeTime = () => {
-    //     const a: any = [];
-    //     let k: any = "";
-    //     for (const key in initialBatchDayAndTime) {
-    //         const element = initialBatchDayAndTime[key];
-    //         if (element.length) {
-    //             k = key;
-    //             for (const item of element) {
-    //                 const timeParts = item.split(" - ");
-    //                 const startTime = new Date().setHours(
-    //                     // @ts-ignore
-    //                     ...timeParts[0].split(":")
-    //                 );
-    //                 const endTime = new Date().setHours(
-    //                     // @ts-ignore
-    //                     ...timeParts[1].split(":")
-    //                 );
-
-    //                 const formattedStartTime = new Date(
-    //                     startTime
-    //                 ).toLocaleTimeString([], {
-    //                     hour: "2-digit",
-    //                     minute: "2-digit",
-    //                 });
-    //                 const formattedEndTime = new Date(
-    //                     endTime
-    //                 ).toLocaleTimeString([], {
-    //                     hour: "2-digit",
-    //                     minute: "2-digit",
-    //                 });
-    //                 a.push(formattedStartTime, formattedEndTime);
-    //             }
-    //         }
-    //     }
-    //     setArr((prev: any) => ({
-    //         ...prev,
-    //         [k]: a,
-    //     }));
-    // };
-
     const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
     const [batchDayAndTime, setBatchDayAndTime] = useState(
         initialBatchDayAndTime
     );
     const [loading, setLoading] = useState<boolean>(false);
     const [updateBatchFromAdmin] = useUpdateBatchFromAdminMutation();
-
-    // useEffect(() => {
-    //     setBatchDayAndTime(arr);
-    // }, [arr]);
-
-    // useEffect(() => {
-    //     setBatchDayAndTime(arr);
-    // }, [arr]);
-    // useEffect(() => {
-    //     convertApiTimeToMuiTypeTime();
-    // }, []);
-    // console.log("batchDayAndTime", batchDayAndTime);
 
     const {
         reset,
@@ -129,9 +73,9 @@ function CoachEditBatch({
     } = useForm<any>({ defaultValues });
 
     const handleBatchEdit = async (data: any) => {
-        // @ts-ignore
         delete data["batchId"];
-        setLoading(true);
+        delete data["timeSlots"];
+        delete data["sportName"];
 
         const venue = trainingLocations.find(
             (item: any) => item.title === data.venue
@@ -144,19 +88,17 @@ function CoachEditBatch({
             url: `${Urls.ADMIN_URL}/${Urls.BATCHES}/${defaultValues?.batchId}/update`,
             headers: {
                 Authorization: `Bearer ${userAccessToken}`,
+                "Content-Type": "application/json",
             },
             body: JSON.stringify({
                 ...data,
                 sportId,
                 venue,
-                timeSlots: {
-                    ...defaultValues?.timeSlots,
-                    friday: ["02:00 - 02:10"],
-                }, // TO BE REMOVED IN FUTURE (STATIC FOR NOW)
             }),
         };
 
         try {
+            setLoading(true);
             const response: any = await updateBatchFromAdmin(
                 reqObject
             ).unwrap();
@@ -176,7 +118,6 @@ function CoachEditBatch({
     };
 
     const handleBatchCreate = async (data: any) => {
-        // @ts-ignore
         delete data["batchId"];
 
         const venue = trainingLocations.find(
@@ -211,7 +152,6 @@ function CoachEditBatch({
             }
         }
 
-        setLoading(true);
         const timeSlotObj: any = {};
         for (const day in batchDayAndTime) {
             const element = batchDayAndTime[day];
@@ -240,6 +180,7 @@ function CoachEditBatch({
         };
 
         try {
+            setLoading(true);
             const response: any = await updateBatchFromAdmin(
                 reqObject
             ).unwrap();
@@ -332,7 +273,7 @@ function CoachEditBatch({
             >
                 <InputTypeSelect
                     array={preferredSports}
-                    value={defaultValues?.sportId}
+                    value={defaultValues?.sportName}
                     isRequired={true}
                     error={errors?.sportId?.message}
                     label="Select Sport"
@@ -365,16 +306,35 @@ function CoachEditBatch({
                 <Typography sx={{ textDecoration: "underline" }}>
                     Select time slots
                 </Typography>
-                {days.map((item) => (
-                    <BatchDays
-                        key={item}
-                        day={item}
-                        batchDayAndTime={batchDayAndTime}
-                        setBatchDayAndTime={setBatchDayAndTime}
-                        isFormSubmitted={isFormSubmitted}
-                        setIsFormSubmitted={setIsFormSubmitted}
-                    />
-                ))}
+                {days.map((item) => {
+                    if (makeFieldDisabled) {
+                        if (batchDayAndTime[item].length) {
+                            return (
+                                <BatchDays
+                                    key={item}
+                                    day={item}
+                                    batchDayAndTime={batchDayAndTime}
+                                    setBatchDayAndTime={setBatchDayAndTime}
+                                    isFormSubmitted={isFormSubmitted}
+                                    setIsFormSubmitted={setIsFormSubmitted}
+                                    makeFieldDisabled={makeFieldDisabled}
+                                />
+                            );
+                        }
+                    } else {
+                        return (
+                            <BatchDays
+                                key={item}
+                                day={item}
+                                batchDayAndTime={batchDayAndTime}
+                                setBatchDayAndTime={setBatchDayAndTime}
+                                isFormSubmitted={isFormSubmitted}
+                                setIsFormSubmitted={setIsFormSubmitted}
+                                makeFieldDisabled={makeFieldDisabled}
+                            />
+                        );
+                    }
+                })}
             </Box>
 
             <Stack>
@@ -431,7 +391,7 @@ function CoachEditBatch({
                         width: "130px",
                     }}
                 >
-                    {loading ? "Saving..." : "Save details"}
+                    {loading ? "Submitting..." : "Submit"}
                 </Button>
             </Box>
         </Stack>
@@ -446,6 +406,7 @@ const BatchDays = ({
     isFormSubmitted,
     setBatchDayAndTime,
     setIsFormSubmitted,
+    makeFieldDisabled,
 }: any) => {
     const [integer, setInteger] = useState<number>(0);
     const [timeSlotsArray, setTimeSlotsArray] = useState<string[]>([]);
@@ -468,6 +429,10 @@ const BatchDays = ({
             };
         });
     };
+
+    useEffect(() => {
+        setTimeSlotsArray(batchDayAndTime[day]);
+    }, []);
 
     useEffect(() => {
         if (isFormSubmitted) {
@@ -503,7 +468,7 @@ const BatchDays = ({
                     gap: "0.5rem",
                 }}
             >
-                {timeSlotsArray.map((item: string, index: number) => {
+                {timeSlotsArray?.map((item: string, index: number) => {
                     return (
                         <Box
                             key={index}
@@ -532,46 +497,53 @@ const BatchDays = ({
                                 timeSlotsArray={timeSlotsArray}
                                 batchDayAndTime={batchDayAndTime}
                                 setBatchDayAndTime={setBatchDayAndTime}
+                                makeFieldDisabled={makeFieldDisabled}
                             />
-                            <AdminTooltip title="Remove">
-                                <Button
-                                    variant="outlined"
-                                    size="small"
-                                    color="inherit"
-                                    disableRipple
-                                    onClick={() => handleDeleteTimeSlot(item)}
-                                    sx={{
-                                        borderRadius: "50%",
-                                        width: "25px",
-                                        height: "25px",
-                                        minWidth: "0",
-                                    }}
-                                >
-                                    -
-                                </Button>
-                            </AdminTooltip>
+                            {!makeFieldDisabled && (
+                                <AdminTooltip title="Remove">
+                                    <Button
+                                        variant="outlined"
+                                        size="small"
+                                        color="inherit"
+                                        disableRipple
+                                        onClick={() =>
+                                            handleDeleteTimeSlot(item)
+                                        }
+                                        sx={{
+                                            borderRadius: "50%",
+                                            width: "25px",
+                                            height: "25px",
+                                            minWidth: "0",
+                                        }}
+                                    >
+                                        -
+                                    </Button>
+                                </AdminTooltip>
+                            )}
                         </Box>
                     );
                 })}
             </Box>
 
-            <AdminTooltip title="Add">
-                <Button
-                    variant="outlined"
-                    size="small"
-                    color="inherit"
-                    disableRipple
-                    onClick={handleAddTimeSlot}
-                    sx={{
-                        borderRadius: "50%",
-                        width: "25px",
-                        height: "25px",
-                        minWidth: "0",
-                    }}
-                >
-                    +
-                </Button>
-            </AdminTooltip>
+            {!makeFieldDisabled && (
+                <AdminTooltip title="Add">
+                    <Button
+                        variant="outlined"
+                        size="small"
+                        color="inherit"
+                        disableRipple
+                        onClick={handleAddTimeSlot}
+                        sx={{
+                            borderRadius: "50%",
+                            width: "25px",
+                            height: "25px",
+                            minWidth: "0",
+                        }}
+                    >
+                        +
+                    </Button>
+                </AdminTooltip>
+            )}
         </Box>
     );
 };
@@ -581,15 +553,24 @@ const BatchTime = ({
     day,
     timeSlotsArray,
     batchDayAndTime,
+    makeFieldDisabled,
     setBatchDayAndTime,
 }: any) => {
-    const [startTime, setStartTime] = useState<Dayjs | null>(null);
-    const [endTime, setEndTime] = useState<Dayjs | null>(null);
+    const [startTime, setStartTime] = useState<any>(null);
+    const [endTime, setEndTime] = useState<any>(null);
 
     const convertTimeFormatWhileSubmit = (time: any) => {
         const newTime = dayjs(time).locale("en-in").format("h:mm A");
         return newTime;
     };
+
+    useEffect(() => {
+        if (makeFieldDisabled) {
+            const time = id.split("-");
+            setStartTime(`2022-04-17T${time[0]?.trim()}`);
+            setEndTime(`2022-04-17T${time[1]?.trim()}`);
+        }
+    }, []);
 
     useEffect(() => {
         const index = timeSlotsArray.findIndex((item: string) => item === id);
@@ -620,11 +601,13 @@ const BatchTime = ({
                     sx={timePickerStyle}
                     value={startTime}
                     onChange={(value: any) => setStartTime(value)}
+                    disabled={makeFieldDisabled}
                 />
                 <TimePicker
                     sx={timePickerStyle}
                     value={endTime}
                     onChange={(value: any) => setEndTime(value)}
+                    disabled={makeFieldDisabled}
                 />
             </DemoContainer>
         </LocalizationProvider>
@@ -635,4 +618,3 @@ const timePickerStyle = {
     "& > div": { borderRadius: "10px" },
     "& input": { padding: "4px 8px" },
 };
-// const parsedTime = dayjs(value).locale("en-in").format("h:mm A");

@@ -11,7 +11,7 @@ function LocationChip({
     return (
         <LocationChipPara color={color} padding={padding}>
             <img src={image} alt={alt} />
-            {location}
+            <span>{location}</span>
         </LocationChipPara>
     );
 }

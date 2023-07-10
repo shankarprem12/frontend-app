@@ -8,9 +8,10 @@ export const MyStudentsDiv = styled.div<any>`
     margin: auto;
     position: relative;
     padding-top: 2rem;
-@media(max-width:465px){
-    width: 100%;;
-}
+    
+    @media (max-width: 465px) {
+        width: 100%;
+    }
     > button#reset-sort {
         padding: 5px 10px;
         display: flex;

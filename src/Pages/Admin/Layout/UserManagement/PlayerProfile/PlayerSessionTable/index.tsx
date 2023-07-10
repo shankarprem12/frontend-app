@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import dayjs, { Dayjs } from "dayjs";
+import { CSVLink } from "react-csv";
+import { Data } from "react-csv/components/CommonPropTypes";
 import {
     Box,
     Chip,
@@ -15,6 +17,7 @@ import {
     Typography,
     TableContainer,
 } from "@mui/material";
+import IosShareIcon from "@mui/icons-material/IosShare";
 import ExitToAppIcon from "@mui/icons-material/ExitToApp";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -26,8 +29,12 @@ import Urls from "../../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../../..";
 import { openSnackbarFunction } from "../../../../../../global";
 import { PlayerSessionTableInterface } from "./PlayerSessionTable";
-import { useTransferPlayerMutation } from "../../../../../../Redux/Api/api";
+import {
+    useGetUserCsvDataMutation,
+    useTransferPlayerMutation,
+} from "../../../../../../Redux/Api/api";
 import { setShowAdminModal } from "../../../../../../Redux/Slices/ModalSlice";
+import { playerSessionCsvHeaders } from "../../../../../../utils/CsvFileHeaders";
 
 import AdminModal from "../../../../../../Components/Admin/AdminModal";
 import AdminTooltip from "../../../../../../Components/Admin/AdminTooltip";
@@ -37,15 +44,22 @@ function PlayerSessionTable({ sessions }: PlayerSessionTableInterface) {
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
     const [transferPlayer, { isLoading }] = useTransferPlayerMutation();
+    const [getUserCsvData, { isLoading: isCsvDataLoading }] =
+        useGetUserCsvDataMutation();
 
+    const csvButtonRef = useRef<any>(null);
     const [coachId, setCoachId] = useState<string>("");
     const [batchId, setBatchId] = useState<string>("");
     const [sessionId, setSessionhId] = useState<string>("");
+    const [playerSessionCsvData, setPlayerSessionCsvData] = useState<Data[]>(
+        []
+    );
     const [dateValue, setDateValue] = useState<Dayjs | null>(null);
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");
 
     const userAccessToken = selector.authSlice.userAccessToken;
     const showAdminModal = selector.modalSlice.showAdminModal;
+    const playerId = selector.adminSlice.userProfileDetails._id;
     const transferDate = dayjs(dateValue).format("YYYY-MM-DD");
 
     useEffect(() => {
@@ -96,6 +110,66 @@ function PlayerSessionTable({ sessions }: PlayerSessionTableInterface) {
         }
     };
 
+    useEffect(() => {
+        if (playerSessionCsvData.length) {
+            csvButtonRef.current.link.click();
+        }
+    }, [playerSessionCsvData]);
+
+    const handleExportCsv = async () => {
+        const reqObject = {
+            url: `${Urls.ADMIN_URL}/${Urls.ADMIN_CSV_REPORT}?reportType=getPlayerSessions&playerId=${playerId}`,
+            headers: {
+                Authorization: `Bearer ${userAccessToken}`,
+            },
+        };
+
+        try {
+            const response: any = await getUserCsvData(reqObject).unwrap();
+            if (response?.success) {
+                const newData = response?.data.map(
+                    ({ joiningDate, ...rest }: any) => {
+                        return {
+                            ...rest,
+                            joiningDate:
+                                dayjs(joiningDate).format("DD/MM/YYYY"),
+                            validTill: dayjs(rest?.validTill).format(
+                                "DD/MM/YYYY"
+                            ),
+                            sessionPayments: rest?.sessionPayments?.map(
+                                (p: any) =>
+                                    `PLAN_TYPE: ${
+                                        p?.planType
+                                    }, \nSTART_DATE: ${dayjs(
+                                        p?.startDate
+                                    ).format(
+                                        "DD/MM/YYYY"
+                                    )}, \nEND_DATE: ${dayjs(p?.endDate).format(
+                                        "DD/MM/YYYY"
+                                    )}, \nCREATED_DATE: ${dayjs(
+                                        p?.createdAt
+                                    ).format("DD/MM/YYYY")}, \nAMOUNT: ₹ ${
+                                        p?.amount
+                                    } \nUPDATED_AT: ${dayjs(
+                                        p?.updatedAt
+                                    ).format("DD/MM/YYYY")}`
+                            ),
+                        };
+                    }
+                );
+                setPlayerSessionCsvData(newData);
+                openSnackbarFunction(
+                    dispatch,
+                    "CSV downloaded successfully",
+                    "success"
+                );
+            }
+        } catch (error: any) {
+            console.log(error);
+            openSnackbarFunction(dispatch, error?.data.message, "error");
+        }
+    };
+
     return (
         <>
             <TableContainer
@@ -104,18 +178,44 @@ function PlayerSessionTable({ sessions }: PlayerSessionTableInterface) {
                     margin: "1rem 0 0 -1.5rem",
                 }}
             >
-                <Typography
-                    variant="h5"
-                    sx={{
-                        marginLeft: "1.5rem",
-                        fontWeight: "var(--font500)",
-                        textDecoration: "underline",
-                        fontSize: "1.2rem",
-                        marginBottom: "1rem",
-                    }}
+                <Stack
+                    padding="0 1.5rem"
+                    direction="row"
+                    alignItems="center"
+                    marginBottom="1rem"
+                    justifyContent="space-between"
                 >
-                    Joined Sessions
-                </Typography>
+                    <Typography
+                        variant="h5"
+                        sx={{
+                            fontWeight: "var(--font500)",
+                            textDecoration: "underline",
+                            fontSize: "1.3rem",
+                            width: "max-content",
+                        }}
+                    >
+                        Joined Sessions
+                    </Typography>
+
+                    {sessions?.length ? (
+                        <>
+                            <CSVLink
+                                data={playerSessionCsvData}
+                                headers={playerSessionCsvHeaders}
+                                filename="sportZ-player-sessions.csv"
+                                ref={csvButtonRef}
+                            />
+                            <AdminTooltip title="Export sessions as csv">
+                                <IconButton
+                                    disabled={isCsvDataLoading}
+                                    onClick={handleExportCsv}
+                                >
+                                    <IosShareIcon />
+                                </IconButton>
+                            </AdminTooltip>
+                        </>
+                    ) : null}
+                </Stack>
 
                 {sessions?.length ? (
                     <Table
@@ -279,6 +379,7 @@ function PlayerSessionTable({ sessions }: PlayerSessionTableInterface) {
                         <Button
                             variant="outlined"
                             color="inherit"
+                            disableRipple
                             sx={{ borderRadius: "10px" }}
                             onClick={handleCloseModal}
                         >

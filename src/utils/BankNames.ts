@@ -1,5 +1,5 @@
 export const bankNames = [
-    "None",
+    "",
     "HDFC Bank Ltd",
     "ICICI Bank Ltd.",
     "State Bank of India",
