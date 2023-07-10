@@ -35,8 +35,6 @@ function DetailsCoach() {
     const selector = useSelector((store: SelectorInterface) => store);
 
     const [updateProfilePic, { isLoading }] = useUpdateProfilePicMutation();
-    const [userDpBlobUrl, setUserDpBlobUrl] = useState<string>("");
-    const [userBannerBlobUrl, setUserBannerBlobUrl] = useState<string>("");
     const [type, setType] = useState<string>("");
 
     const data = selector.getUserDetailsSlice.userData;
@@ -53,15 +51,6 @@ function DetailsCoach() {
         : data?.trainingLocations.length && data?.academicCertificateUrls.length
         ? 60
         : 40;
-
-    useEffect(() => {
-        if (data?.profileImageUrl) {
-            setUserDpBlobUrl(data?.profileImageUrl);
-        }
-        if (data?.bannerImageUrl) {
-            setUserBannerBlobUrl(data?.bannerImageUrl);
-        }
-    }, []);
 
     const handleChangeProfileImages = async (
         e: any,
@@ -99,30 +88,26 @@ function DetailsCoach() {
         try {
             setType(type);
             const response: any = await updateProfilePic(reqObject).unwrap();
-            if (response?.data?.success) {
-                type === PROFILE
-                    ? setUserDpBlobUrl(URL.createObjectURL(image))
-                    : setUserBannerBlobUrl(URL.createObjectURL(image));
+            if (response?.success) {
                 openSnackbarFunction(dispatch, msg, "success");
             }
         } catch (error: any) {
             console.log(error);
-            openSnackbarFunction(
-                dispatch,
-                String(error?.data?.message),
-                "error"
-            );
+            openSnackbarFunction(dispatch, String(error?.message), "error");
         }
     };
 
     return (
         <ProfileCoachDiv
             addPadding={pathIsProfile}
-            bannerUrl={userBannerBlobUrl}
+            bannerUrl={data?.bannerImageUrl}
         >
             <header>
                 <div>
-                    <img src={userDpBlobUrl || coachProfilePic} alt="coach" />
+                    <img
+                        src={data?.profileImageUrl || coachProfilePic}
+                        alt="coach"
+                    />
                     {isEditingPage && (
                         <label
                             htmlFor="update-dp"

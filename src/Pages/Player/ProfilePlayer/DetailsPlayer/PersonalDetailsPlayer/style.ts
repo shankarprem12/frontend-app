@@ -90,11 +90,17 @@ export const PersonalDetailSection = styled.section`
             width: 1.4rem !important;
             height: 1.4rem !important;
         }
+
         @media (max-width: 465px) {
             width: 70%;
             margin: 0 auto;
+
+            > button:last-child {
+                width: 100px;
+            }
         }
     }
+
     @media (max-width: 465px) {
         width: 100%;
         margin: 0 auto;

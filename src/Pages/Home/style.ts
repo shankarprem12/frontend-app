@@ -52,24 +52,6 @@ export const HomeSection = styled.section<any>`
                 :hover img {
                     transform: translateX(10px);
                 }
-                @media (max-width: 465px) {
-                    font-size: clamp(10px, 2.5vw, 1rem);
-                    padding: 1rem 0.5rem;
-                    gap: 0.2rem;
-                    img {
-                        width: 0.8rem;
-                    }
-                }
-            }
-
-            @media (max-width: 465px) {
-                width: 100%;
-                > img {
-                    display: none;
-                }
-            }
-            @media (max-width: 1040px) {
-                width: 100%;
             }
         }
     }
@@ -80,18 +62,10 @@ export const HomeSection = styled.section<any>`
         position: relative;
         z-index: 5;
 
-        @media (max-width: 465px) {
-            padding: 30px 30px;
-        }
         > div {
             display: grid;
             row-gap: 2rem;
             grid-template-columns: repeat(6, 1fr);
-
-            @media (max-width: 465px) {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 2rem;
-            }
 
             article {
                 margin: auto;
@@ -128,11 +102,6 @@ export const HomeSection = styled.section<any>`
                         text-transform: capitalize;
                         transition: 200ms ease all;
                     }
-                    @media (max-width: 465px) {
-                        span {
-                            font-size: clamp(8px, 3.5vw, 1rem);
-                        }
-                    }
 
                     img {
                         margin-left: 7px;
@@ -157,6 +126,55 @@ export const HomeSection = styled.section<any>`
                         transform: scale(1.03);
                         box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
                         border: 1.5px solid transparent;
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 465px) {
+        > header {
+            height: 12.7rem;
+            z-index: 10;
+
+            div#banner-image-div {
+                background: url(${hero}) center top no-repeat;
+                transition: 200ms ease background-position;
+                background-size: cover;
+                height: 100%;
+            }
+        }
+
+        div#discover-links-container {
+            top: 12.68rem;
+
+            div {
+                width: 100%;
+                a {
+                    font-size: clamp(10px, 2.5vw, 1rem);
+                    padding: 1rem 0.5rem;
+                    gap: 0.2rem;
+                    img {
+                        width: 0.8rem;
+                    }
+                }
+                > img {
+                    display: none;
+                }
+            }
+        }
+
+        section {
+            padding: 1.5rem;
+            > div {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+
+                article {
+                    footer {
+                        span {
+                            font-size: clamp(8px, 3.5vw, 1rem);
+                        }
                     }
                 }
             }

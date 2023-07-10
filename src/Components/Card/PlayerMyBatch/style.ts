@@ -12,6 +12,14 @@ export const PlayerBatchArticle = styled.article<any>`
     :hover {
         transform: scale(1.01);
         box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
+
+        div.view-details-button-container {
+            button {
+                visibility: visible;
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     }
 
     header {
@@ -31,26 +39,35 @@ export const PlayerBatchArticle = styled.article<any>`
                 color: white;
                 border: 1.5px solid white;
             }
+
             &:nth-child(3) {
                 color: white;
                 background: transparent;
                 font-size: 1rem;
                 margin-bottom: -0.5rem;
+
+                @media (max-width: 465px) {
+                    margin-bottom: 0;
+                }
             }
+
             &:nth-child(4) {
                 color: white;
                 background: transparent;
                 font-size: 14px;
             }
+
             &:last-child {
                 color: white;
                 text-transform: capitalize;
             }
+
             img[alt="location"] {
                 filter: invert(100%);
                 width: 1.1rem;
             }
         }
+
         @media (max-width: 465px) {
             gap: 0.5rem;
         }
@@ -64,11 +81,7 @@ export const PlayerBatchArticle = styled.article<any>`
             margin-bottom: 10px;
         }
 
-        > div {
-            display: flex;
-            justify-content: flex-start;
-            width: 100%;
-            gap: 1rem;
+        > div:nth-child(1) {
             margin-bottom: 1rem;
 
             span {
@@ -76,33 +89,25 @@ export const PlayerBatchArticle = styled.article<any>`
                 height: 2.5rem;
                 border: 1.5px solid white;
                 color: white;
-                border-radius: 100%;
+                border-radius: 50%;
                 font-size: 14px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 text-transform: capitalize;
-            }
-        }
-    }
 
-    div.view-details-button-container {
-        margin: 0 0 0 -1.5rem;
-        width: calc(100% + 3rem);
-    }
-
-    &:hover {
-        div.view-details-button-container {
-            button {
-                visibility: visible;
-                opacity: 1;
-                transform: translateY(0);
+                @media (max-width: 465px) {
+                    width: 2rem;
+                    height: 2rem;
+                }
             }
         }
     }
 
     @media (max-width: 465px) {
-        padding: 15px;
+        padding: 1rem 1rem 0;
+        box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
+
         header {
             h3 {
                 font-size: clamp(14px, 3.5vw, 1rem);
@@ -113,17 +118,12 @@ export const PlayerBatchArticle = styled.article<any>`
                 }
                 &:nth-child(3) {
                     font-size: clamp(10px, 3vw, 1rem);
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
                 }
                 &:last-child {
                     font-size: clamp(10px, 3vw, 1rem);
-                }
-            }
-        }
-        footer {
-            > div {
-                > span {
-                    width: 1.5rem;
-                    height: 1.5rem;
                 }
             }
         }

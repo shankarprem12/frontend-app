@@ -40,4 +40,9 @@ export const boxCustomStyle = {
     borderRadius: "12px",
     outline: "none",
     height: 100,
+    '@media (max-width: 465px)' : {
+        width: '80%',
+
+      }
+    
 };

@@ -45,17 +45,17 @@ export const SportsSection = styled.section`
         }
 
         @media (max-width: 465px) {
-            padding: 30px 50px;
+            padding: 80px 1.5rem 30px;
             p {
-                font-size:clamp(10px, 3vw, 1rem);
-                margin-bottom: 2rem;
+                font-size: 1rem;
+                margin-bottom: 1rem;
             }
             h1 {
-                font-size:clamp(18px, 5vw, 2rem);
-                padding-bottom: 1rem;
+                font-size: 1.8rem;
+                margin-bottom: 0.5rem;
             }
             h2 {
-                font-size:clamp(12px, 3.8vw, 1rem);
+                font-size: 1rem;
             }
         }
     }
@@ -75,6 +75,7 @@ export const SportsSection = styled.section`
             top: 45%;
             left: 50%;
             transform: translate(-50%, -50%);
+            width: 90%;
         }
 
         @media (max-width: 456px) {
@@ -85,13 +86,7 @@ export const SportsSection = styled.section`
         }
     }
 
-    div.nothing-to-show {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, 50%);
-    }
-    @media (max-width: 465px){
+    @media (max-width: 465px) {
         padding: 0px;
     }
 `;

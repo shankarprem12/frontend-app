@@ -15,22 +15,8 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
             }}
         >
             <Box>
-                <KeyTypography>Full Name</KeyTypography>
-                <ValueTypography>
-                    <span style={{ textTransform: "capitalize" }}>
-                        {userDetails?.fullName}
-                    </span>
-                </ValueTypography>
-            </Box>
-
-            <Box>
                 <KeyTypography>Date of birth</KeyTypography>
                 <ValueTypography>{formattedDate}</ValueTypography>
-            </Box>
-
-            <Box>
-                <KeyTypography>Gender</KeyTypography>
-                <ValueTypography>{userDetails?.gender}</ValueTypography>
             </Box>
 
             <Box>
@@ -95,6 +81,9 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
                     sx={{ textTransform: "capitalize" }}
                 />
             </Box>
+
+            <span></span>
+            <span></span>
 
             <Box>
                 <KeyTypography nowrap>Vaccination Certificate</KeyTypography>

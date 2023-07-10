@@ -24,8 +24,9 @@ enum Urls {
 
     ADMIN_URL = "admin",
     ADMIN_USERS = "users",
-    ADMIN_TRANSFERABLES = "transferrables",
     ADMIN_PLAYERS = "players",
+    ADMIN_CSV_REPORT = "report",
+    ADMIN_TRANSFERABLES = "transferrables",
 }
 
 export default Urls;
