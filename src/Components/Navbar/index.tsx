@@ -100,7 +100,7 @@ function Navbar() {
     };
 
     return (
-        <NavbarMainHeader top={!top}>
+        <NavbarMainHeader top={!top} userAccessToken={userAccessToken}>
             <ClickAwayListener onClickAway={handleClickAway}>
                 <Container>
                     <nav>
@@ -175,7 +175,7 @@ function Navbar() {
                         !authenticationPage &&
                         !termsOfServicePage &&
                         !privacyPolicyPage ? (
-                            <div className="flex md:inline-flex items-center gap-1 lg:gap-6 text-white last-child-div">
+                            <div className="flex md:inline-flex items-center gap-2 lg:gap-6 last-child-div">
                                 <div>
                                     {!userAccessToken || homePage ? (
                                         <Link
@@ -185,20 +185,22 @@ function Navbar() {
                                             About us
                                         </Link>
                                     ) : null}
-                                    <div className="block md:hidden">
-                                        {!mobileSearch && (
-                                            <SearchIcon
-                                                sx={{
-                                                    color: top
-                                                        ? "white"
-                                                        : "black",
-                                                }}
-                                                onClick={() =>
-                                                    setMobileSearch(true)
-                                                }
-                                            />
-                                        )}
-                                    </div>
+                                    {!isCoach && (
+                                        <div className="block md:hidden">
+                                            {!mobileSearch && (
+                                                <SearchIcon
+                                                    sx={{
+                                                        color: top
+                                                            ? "white"
+                                                            : "black",
+                                                    }}
+                                                    onClick={() =>
+                                                        setMobileSearch(true)
+                                                    }
+                                                />
+                                            )}
+                                        </div>
+                                    )}
                                 </div>
                                 {userAccessToken ? (
                                     <ProfileButton top={top} />

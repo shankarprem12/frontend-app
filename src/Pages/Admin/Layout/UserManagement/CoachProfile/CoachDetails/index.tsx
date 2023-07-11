@@ -63,7 +63,7 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
             <Box>
                 <KeyTypography>UPI ID</KeyTypography>
                 <ValueTypography isEmail>
-                    {userDetails?.upiId || "* not updated"}
+                    {userDetails?.upiId || "* Not updated"}
                 </ValueTypography>
             </Box>
 

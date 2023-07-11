@@ -32,6 +32,7 @@ export const SignUpOtpDiv = styled.div`
         display: flex;
         justify-content: space-between;
         gap: 10px;
+        width: 100%;
 
         input:focus {
             border: 0;
@@ -68,7 +69,4 @@ export const SignUpOtpDiv = styled.div`
         background-color: var(--color-third);
         cursor: not-allowed;
     }
-    /* input[type="text"] {
-        border-radius: 12px !important;
-    } */
 `;

@@ -35,6 +35,7 @@ const days = [
 const gendersArray = ["male", "female", "both"];
 
 function CoachEditBatch({
+    open,
     setOpen,
     defaultValues,
     makeFieldDisabled,
@@ -72,6 +73,10 @@ function CoachEditBatch({
         formState: { errors },
     } = useForm<any>({ defaultValues });
 
+    useEffect(() => {
+        if (!open) reset();
+    }, [open]);
+
     const handleBatchEdit = async (data: any) => {
         delete data["batchId"];
         delete data["timeSlots"];
@@ -92,8 +97,14 @@ function CoachEditBatch({
             },
             body: JSON.stringify({
                 ...data,
-                sportId,
                 venue,
+                sportId,
+                minAge: Number(data.minAge),
+                maxAge: Number(data.maxAge),
+                monthlyFee: Number(data.monthlyFee),
+                quaterlyFee: Number(data.quaterlyFee),
+                halfYearlyFee: Number(data.halfYearlyFee),
+                batchStrength: Number(data.batchStrength),
             }),
         };
 
@@ -108,6 +119,7 @@ function CoachEditBatch({
                     "Batch updated successfully",
                     "success"
                 );
+                setOpen(false);
             }
             setLoading(false);
         } catch (error: any) {
@@ -167,9 +179,9 @@ function CoachEditBatch({
             },
             body: {
                 ...data,
-                timeSlots: { ...timeSlotObj },
                 venue,
                 sportId,
+                timeSlots: { ...timeSlotObj },
                 minAge: Number(data.minAge),
                 maxAge: Number(data.maxAge),
                 monthlyFee: Number(data.monthlyFee),
@@ -187,10 +199,9 @@ function CoachEditBatch({
             if (response?.success) {
                 openSnackbarFunction(
                     dispatch,
-                    "Batch updated successfully",
+                    "Batch created successfully",
                     "success"
                 );
-                reset();
                 setOpen(false);
             }
             setLoading(false);
@@ -313,6 +324,7 @@ function CoachEditBatch({
                                 <BatchDays
                                     key={item}
                                     day={item}
+                                    open={open}
                                     batchDayAndTime={batchDayAndTime}
                                     setBatchDayAndTime={setBatchDayAndTime}
                                     isFormSubmitted={isFormSubmitted}
@@ -326,6 +338,7 @@ function CoachEditBatch({
                             <BatchDays
                                 key={item}
                                 day={item}
+                                open={open}
                                 batchDayAndTime={batchDayAndTime}
                                 setBatchDayAndTime={setBatchDayAndTime}
                                 isFormSubmitted={isFormSubmitted}
@@ -402,11 +415,12 @@ export default CoachEditBatch;
 
 const BatchDays = ({
     day,
+    open,
     batchDayAndTime,
     isFormSubmitted,
-    setBatchDayAndTime,
-    setIsFormSubmitted,
     makeFieldDisabled,
+    setIsFormSubmitted,
+    setBatchDayAndTime,
 }: any) => {
     const [integer, setInteger] = useState<number>(0);
     const [timeSlotsArray, setTimeSlotsArray] = useState<string[]>([]);
@@ -560,7 +574,7 @@ const BatchTime = ({
     const [endTime, setEndTime] = useState<any>(null);
 
     const convertTimeFormatWhileSubmit = (time: any) => {
-        const newTime = dayjs(time).locale("en-in").format("h:mm A");
+        const newTime = dayjs(time).locale("en-in").format("hh:mm A");
         return newTime;
     };
 

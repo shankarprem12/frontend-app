@@ -11,7 +11,7 @@ import { SelectorInterface } from "../..";
 import { openSnackbarFunction } from "../../global";
 import { useSearchUserOrSportMutation } from "../../Redux/Api/api";
 
-function SearchBar({ top,mobileSearch }: any) {
+function SearchBar({ top, mobileSearch }: any) {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
@@ -139,8 +139,9 @@ function SearchBar({ top,mobileSearch }: any) {
                                       </span>
 
                                       <div>
-                                          {searchSportsArray.slice(0, 4).map(
-                                              (sport: any) => {
+                                          {searchSportsArray
+                                              .slice(0, 4)
+                                              .map((sport: any) => {
                                                   return (
                                                       <li
                                                           onClick={() =>
@@ -153,8 +154,7 @@ function SearchBar({ top,mobileSearch }: any) {
                                                           {sport.name}
                                                       </li>
                                                   );
-                                              }
-                                          )}
+                                              })}
                                       </div>
                                   </>
                               ) : null}
@@ -163,18 +163,20 @@ function SearchBar({ top,mobileSearch }: any) {
                                       Coaches
                                   </span>
                               ) : null}
-                              {searchCoachesArray.slice(0, 4).map((coach: any) => {
-                                  return (
-                                      <li
-                                          onClick={() =>
-                                              handleCoachesNavigate(coach)
-                                          }
-                                          key={coach._id}
-                                      >
-                                          {coach.fullName}
-                                      </li>
-                                  );
-                              })}
+                              {searchCoachesArray
+                                  .slice(0, 4)
+                                  .map((coach: any) => {
+                                      return (
+                                          <li
+                                              onClick={() =>
+                                                  handleCoachesNavigate(coach)
+                                              }
+                                              key={coach._id}
+                                          >
+                                              {coach.fullName}
+                                          </li>
+                                      );
+                                  })}
                           </ul>
                       </ClickAwayListener>
                   )
