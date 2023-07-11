@@ -10,4 +10,5 @@ export interface InputTypeSelectInterface {
         | Merge<FieldError, FieldErrorsImpl<any>>
         | undefined;
     register: UseFormRegister<TFieldValues>;
+    open?: boolean;
 }
