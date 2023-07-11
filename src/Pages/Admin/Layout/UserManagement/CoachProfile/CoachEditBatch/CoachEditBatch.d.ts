@@ -1,8 +1,9 @@
 export interface CoachEditBatchPropsInterface {
-    setOpen: (value: any) => void;
-    defaultValues: CoachEditBatchDefaultValueInterface;
+    open: boolean;
     makeFieldDisabled: boolean;
     shouldCreateNewBatch?: boolean;
+    setOpen: (value: any) => void;
+    defaultValues: CoachEditBatchDefaultValueInterface;
 }
 
 export interface BatchDaysPropsInterface {

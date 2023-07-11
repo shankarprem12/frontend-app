@@ -432,19 +432,21 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                     ) : (
                         batchDetails && (
                             <CoachEditBatch
+                                open={open}
                                 setOpen={setOpen}
-                                defaultValues={defaultValues}
                                 makeFieldDisabled={true}
+                                defaultValues={defaultValues}
                             />
                         )
                     )}
 
                     {shouldCreateNewBatch && (
                         <CoachEditBatch
+                            open={open}
                             setOpen={setOpen}
+                            makeFieldDisabled={false}
                             defaultValues={emptyDefaultValues}
                             shouldCreateNewBatch={shouldCreateNewBatch}
-                            makeFieldDisabled={false}
                         />
                     )}
                 </Stack>
