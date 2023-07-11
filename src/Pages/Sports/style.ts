@@ -4,6 +4,9 @@ export const SportsSection = styled.section`
     padding: 80px 0 0;
     position: relative;
 
+    > div.nothing-to-show {
+        margin-top: 12rem;
+    }
     > header {
         padding: 30px 60px;
 
