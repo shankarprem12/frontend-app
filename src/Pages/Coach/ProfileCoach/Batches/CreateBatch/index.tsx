@@ -410,8 +410,7 @@ function CreateBatch() {
                         type="submit"
                         name="continue"
                         padding="8px 3rem"
-                        // disabled={loading || !isDirty || !isValid}
-                        disabled={loading || !isDirty}
+                        disabled={loading || !isDirty || !isValid}
                         isLoading={loading}
                         applyWidth={false}
                         fontSize="14px"
