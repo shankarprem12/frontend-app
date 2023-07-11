@@ -70,7 +70,7 @@ export const BatchDetailsArticle = styled.article`
             }
         }
         @media (max-width: 465px) {
-            padding: 1rem 1.2rem;
+            padding: 1rem 1.2rem 0;
 
             > div {
                 p:first-child {
@@ -90,9 +90,13 @@ export const BatchDetailsArticle = styled.article`
         padding: 0rem 2rem 2rem;
 
         h5 {
-            margin-bottom: 2.5rem;
+            margin-bottom: 1.5rem;
             font-weight: var(--font700);
-            font-size: clamp(12px, 2.5vw, 1rem);
+            font-size: clamp(13px, 2.5vw, 1rem);
+
+            @media (max-width: 465px) {
+                padding-left: 0 !important;
+            }
         }
 
         > div {
@@ -132,8 +136,9 @@ export const BatchDetailsArticle = styled.article`
                 }
             }
         }
+
         @media (max-width: 465px) {
-            padding: 30px 40px;
+            padding: 0 1.2rem 1rem;
             > div {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);

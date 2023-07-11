@@ -3,15 +3,12 @@ import sort_arrow_dark from "../../../../../Assets/sort_arrow_dark.svg";
 import sort_arrow_light from "../../../../../Assets/sort_arrow_light.svg";
 
 export const MyStudentsDiv = styled.div<any>`
-    min-width: 1000px;
+    /* min-width: 1000px;
     max-width: 1200px;
+    position: relative; */
     margin: auto;
-    position: relative;
     padding-top: 2rem;
-    
-    @media (max-width: 465px) {
-        width: 100%;
-    }
+
     > button#reset-sort {
         padding: 5px 10px;
         display: flex;
@@ -21,8 +18,8 @@ export const MyStudentsDiv = styled.div<any>`
         border-radius: 12px;
         background: var(--color-button-hover);
         position: absolute;
-        top: 0;
-        right: 0;
+        top: 4rem;
+        right: 10%;
         transform: translateY(-100%);
 
         img {
@@ -34,6 +31,11 @@ export const MyStudentsDiv = styled.div<any>`
         &:active {
             background-color: rgb(222 222 222);
         }
+    }
+
+    @media (max-width: 465px) {
+        overflow-x: scroll;
+        padding-top: 4rem;
     }
 
     table {
@@ -153,6 +155,10 @@ export const MyStudentsDiv = styled.div<any>`
                         }
                     }
                 }
+
+                /* @media (max-width: 465px) {
+                    border: 1px solid red;
+                } */
             }
         }
 

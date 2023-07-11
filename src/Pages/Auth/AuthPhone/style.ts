@@ -6,10 +6,6 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     margin: 110px 0 50px;
     padding: 30px 40px;
     transition: 200ms ease all;
-    @media (max-width: 465px) {
-        margin: 100px 0 50px;
-        padding: 30px 50px;
-    }
 
     h1 {
         font-size: 1.6rem;
@@ -89,8 +85,8 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
             p:last-child {
                 font-size: 9.5px;
                 font-weight: var(--font300);
-                width: calc(100% + 80px);
-                margin-left: -40px;
+                width: calc(100% + 2rem);
+                margin-left: -1rem;
 
                 a {
                     color: var(--color-primary);
@@ -106,12 +102,12 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
     }
 
     @media (max-width: 465px) {
+        padding: 1.5rem 2rem;
         h1 {
             font-size: clamp(18px, 2.5vw, 1.6rem);
         }
         form {
-            padding-top: 1rem;
-
+            /* padding-top: 1rem; */
             header {
                 h2 {
                     font-size: clamp(14px, 2.5vw, 1.5rem);

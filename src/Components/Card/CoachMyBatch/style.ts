@@ -47,8 +47,8 @@ export const MyBatchesArticle = styled.article`
             height: 2rem;
             font-size: 1rem;
             text-transform: capitalize;
-            background: transparent;
-            color: white;
+            background: white;
+            color: var(--color-primary);
             border: 1px solid white;
             border-radius: 10px;
             display: flex;

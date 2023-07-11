@@ -23,9 +23,14 @@ export const StyledBatchSection = styled.section<any>`
             span {
                 color: var(--color-primary);
             }
+
             @media (max-width: 456px) {
-                font-size: clamp(1rem, 6vw, 3.5rem);
-                margin-top: 25%;
+                font-size: 2.5rem;
+                margin-top: 0;
+
+                span {
+                    display: block;
+                }
             }
         }
     }

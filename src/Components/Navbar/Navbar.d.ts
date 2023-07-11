@@ -1,5 +1,6 @@
 export interface NavbarHeaderInterface {
     top: boolean;
+    userAccessToken: string;
 }
 
 export interface SideNavListInterface {

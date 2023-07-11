@@ -32,6 +32,12 @@ export const PlayerBatchArticle = styled.article<any>`
         h3 {
             color: white;
             text-transform: capitalize;
+
+            @media (max-width: 465px) {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
         }
 
         p {
@@ -99,6 +105,14 @@ export const PlayerBatchArticle = styled.article<any>`
                 @media (max-width: 465px) {
                     width: 2rem;
                     height: 2rem;
+                }
+            }
+        }
+
+        @media (max-width: 465px) {
+            div.view-details-button-container {
+                button {
+                    height: 65%;
                 }
             }
         }

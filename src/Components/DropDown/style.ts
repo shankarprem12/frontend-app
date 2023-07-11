@@ -30,6 +30,10 @@ export const DropDownStyledDiv = styled.div<any>`
                 border: var(--color-input-border);
                 outline: var(--color-input-border);
             }
+
+            @media (max-width: 465px) {
+                cursor: none;
+            }
         }
     }
 

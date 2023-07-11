@@ -16,8 +16,10 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
     z-index: 100;
 
     @media (max-width: 465px) {
-        padding: 0;
         border-bottom: 0.5px solid rgba(255, 255, 255, 0.5);
+        padding: 0.5rem 0px;
+        padding-right: ${({ userAccessToken }) =>
+            userAccessToken ? "5px" : "0"};
     }
 
     nav {
@@ -30,6 +32,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
             width: 60%;
             display: flex;
             align-items: center;
+            gap: 2rem;
 
             img[alt="logo"] {
                 width: 3.5rem;
@@ -41,8 +44,8 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 display: flex;
                 align-items: center;
                 justify-content: space-evenly;
-                width: 100%;
-                padding-left: 2rem;
+                width: 90%;
+
                 @media (max-width: 465px) {
                     flex-direction: row-reverse;
                     padding: 0;
@@ -50,10 +53,12 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
 
                 div.navSearchBar {
                     width: 70%;
+
                     @media (max-width: 465px) {
-                        width: 100%;
+                        width: 95%;
                     }
                 }
+
                 div.navLocation {
                     width: 30%;
                     display: flex;
@@ -69,7 +74,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                     gap: 5px;
                     @media (max-width: 465px) {
                         width: 100%;
-                        padding: 0;
+                        padding: 0 3px;
                         height: 38px;
                     }
 
@@ -104,9 +109,12 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                     }
                 }
             }
+
             @media (max-width: 465px) {
                 justify-content: start;
                 gap: 0.5rem;
+                width: 65%;
+
                 img[alt="logo"] {
                     width: 2.5rem;
                     cursor: pointer;
@@ -114,72 +122,98 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 }
             }
         }
-    }
 
-    > div.last-child-div {
-        width: 40%;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 0.5rem;
+        a {
+            transition: 400ms ease;
+            transition-property: color;
+            color: ${({ top }) => (top ? "black" : "white")};
+            font-size: 16px;
+            font-weight: var(--font300);
+            border-bottom: 1px solid transparent;
+            position: relative;
+            margin-right: 2rem;
 
-        > div:first-child {
+            &::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 1.5px;
+                background: ${({ top }) => (top ? "black" : "white")};
+                visibility: hidden;
+                opacity: 0;
+                transition: 200ms ease;
+            }
+
+            :hover::after {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        /* > div.last-child-div {
+            width: 40%;
             display: flex;
             align-items: center;
             justify-content: flex-end;
+            gap: 0.5rem;
 
-            > a {
-                transition: 400ms ease;
-                transition-property: color;
-                color: ${({ top }) => (top ? "black" : "white")};
-                font-size: 16px;
-                font-weight: var(--font300);
-                border-bottom: 1px solid transparent;
-                position: relative;
-                margin-right: 2rem;
+            > div:first-child {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
 
-                &::after {
-                    content: "";
-                    position: absolute;
-                    bottom: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 1.5px;
-                    background: ${({ top }) => (top ? "black" : "white")};
-                    visibility: hidden;
-                    opacity: 0;
-                    transition: 200ms ease;
+                > a {
+                    transition: 400ms ease;
+                    transition-property: color;
+                    color: ${({ top }) => (top ? "black" : "white")};
+                    font-size: 16px;
+                    font-weight: var(--font300);
+                    border-bottom: 1px solid transparent;
+                    position: relative;
+                    margin-right: 2rem;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        bottom: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 1.5px;
+                        background: ${({ top }) => (top ? "black" : "white")};
+                        visibility: hidden;
+                        opacity: 0;
+                        transition: 200ms ease;
+                    }
+
+                    :hover::after {
+                        opacity: 1;
+                        visibility: visible;
+                    }
                 }
 
-                :hover::after {
-                    opacity: 1;
-                    visibility: visible;
+                > div > img[alt="search_icon"] {
+                    filter: ${({ top }) => (top ? "invert(100%)" : "initial")};
+                }
+                @media (max-width: 465px) {
+                    justify-content: flex-end;
                 }
             }
-            > div > img[alt="search_icon"] {
-                filter: ${({ top }) => (top ? "invert(100%)" : "initial")};
+
+            > button {
+                margin: 0;
             }
             @media (max-width: 465px) {
-                justify-content: flex-end;
-            }
-        }
+                gap: 1rem;
 
-        > button {
-            margin: 0;
-        }
-        @media (max-width: 465px) {
-            gap: 1rem;
-
-            div:last-child {
-                p {
-                    font-size: 10px;
+                div:last-child {
+                    p {
+                        font-size: 10px;
+                    }
                 }
             }
-        }
-    }
-
-    @media (max-width: 465px) {
-        padding: 0.5rem 0px 0.5rem 0px;
+        } */
     }
 
     p#effective-date-para {

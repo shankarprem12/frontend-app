@@ -252,7 +252,7 @@ function CreateBatch() {
                 <h2>Create Batches with unique time slots.</h2>
             </header>
 
-            <hr className="hidden md:block" />
+            <hr />
 
             <form
                 onSubmit={handleSubmit((data: CreateBatchInterface) =>
@@ -395,7 +395,7 @@ function CreateBatch() {
                 </div>
                 {/******* FEES ENDS *******/}
 
-                <hr className="hidden md:block" />
+                <hr />
 
                 <footer>
                     <button
