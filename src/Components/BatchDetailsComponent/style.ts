@@ -47,7 +47,9 @@ export const BatchDetailsArticle = styled.article`
     > div {
         padding: 1rem 3rem;
         width: 500px;
-
+        @media (max-width:465px){
+            width: 330px;  
+        }
         div {
             display: flex;
             align-items: center;

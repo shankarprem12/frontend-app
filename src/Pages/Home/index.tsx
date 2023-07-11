@@ -51,6 +51,36 @@ function Home() {
         return () => window.removeEventListener("scroll", scrollHandler);
     }, [top]);
 
+    const getImageSources = (name: string) => {
+        if (name === "Athletics") {
+            return athletics;
+        } else if (name === "Badminton") {
+            return badminton;
+        } else if (name === "Basket Ball") {
+            return basketball;
+        } else if (name === "Boxing") {
+            return boxing;
+        } else if (name === "Chess") {
+            return chess;
+        } else if (name === "Cricket") {
+            return cricket;
+        } else if (name === "Football") {
+            return football;
+        } else if (name === "Hockey") {
+            return hockey;
+        } else if (name === "Skating") {
+            return skating;
+        } else if (name === "Swimming") {
+            return swimming;
+        } else if (name === "Taekwondo") {
+            return taekwondo;
+        } else if (name === "Wrestling") {
+            return wrestling;
+        } else {
+            return "";
+        }
+    };
+
     return (
         <HomeSection value={top >= 86}>
             <header>
@@ -91,33 +121,7 @@ function Home() {
                             >
                                 <header>
                                     <img
-                                        src={
-                                            name === "Athletics"
-                                                ? athletics
-                                                : name === "Badminton"
-                                                ? badminton
-                                                : name === "Basket Ball"
-                                                ? basketball
-                                                : name === "Boxing"
-                                                ? boxing
-                                                : name === "Chess"
-                                                ? chess
-                                                : name === "Cricket"
-                                                ? cricket
-                                                : name === "Football"
-                                                ? football
-                                                : name === "Hockey"
-                                                ? hockey
-                                                : name === "Skating"
-                                                ? skating
-                                                : name === "Swimming"
-                                                ? swimming
-                                                : name === "Taekwondo"
-                                                ? taekwondo
-                                                : name === "Wrestling"
-                                                ? wrestling
-                                                : ""
-                                        }
+                                        src={getImageSources(name)}
                                         alt={name}
                                     />
                                 </header>

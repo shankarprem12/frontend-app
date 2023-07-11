@@ -64,14 +64,14 @@ function InputWithTypeFile({
 
         if (!allFiles.length) return;
 
-        for(let file of allFiles) {
-            if(file.size > maxSize) {
+        for (let file of allFiles) {
+            if (file.size > maxSize) {
                 openSnackbarFunction(
                     dispatch,
                     "Maximum file size is 1MB",
                     "error"
                 );
-                e.target.value=null;
+                e.target.value = null;
                 return;
             }
         }
@@ -92,8 +92,8 @@ function InputWithTypeFile({
             return;
         }
         const arr = [];
-        for(let element of allFiles){
-        // for (let i = 0; i < allFiles.length; i++) {
+        for (let element of allFiles) {
+            // for (let i = 0; i < allFiles.length; i++) {
             // const element = allFiles[i];
             if (element.type === typePdf) {
                 arr.push(typePdf);
@@ -138,7 +138,7 @@ function InputWithTypeFile({
                         ? imageUrlArray.map((item: string, index: number) => {
                               const src = item === typePdf ? pdf : item;
                               return (
-                                  <span key={index}>
+                                  <span key={item}>
                                       <img src={src} alt="document-preview" />
                                   </span>
                               );
@@ -177,11 +177,15 @@ function InputWithTypeFile({
                 multiple
                 accept={`${ACCEPT_IMAGE_TYPE}, application/pdf`}
                 {...register(registerWith, {
-                    required: !urls.length
-                        ? errorMsg
-                        : !imageUrlArray.length
-                        ? errorMsg
-                        : false,
+                    required:
+                        !urls.length || !imageUrlArray.length
+                            ? errorMsg
+                            : false,
+                    // required: !urls.length
+                    //     ? errorMsg
+                    //     : !imageUrlArray.length
+                    //     ? errorMsg
+                    //     : false,
                     onChange: (e: any) => handleFileChange(e),
                 })}
             />
