@@ -66,9 +66,7 @@ function MyStudents() {
                 <Loader minHeight="40vh" />
             ) : data?.data.message === "No joined players" ? (
                 <NothingToShow>
-                    <h3>
-                        No player has enrolled <span>the batch</span>
-                    </h3>
+                    <h3>No player has enrolled any batch</h3>
                     <h4>Nothing to show</h4>
                 </NothingToShow>
             ) : (

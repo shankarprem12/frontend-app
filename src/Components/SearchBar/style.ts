@@ -2,7 +2,7 @@ import styled from "styled-components";
 import searchIcon from "../../Assets/searchIcon.svg";
 
 export const StyledSearchBar = styled.div<any>`
-    width: 50%;
+    width: 90%;
     position: relative;
     display: flex;
     align-items: center;
@@ -41,6 +41,15 @@ export const StyledSearchBar = styled.div<any>`
             ::-webkit-search-cancel-button {
                 margin-right: 10px;
             }
+
+            @media (max-width: 768px) {
+                /* width: clamp(1rem, 45vw, 8.5rem); */
+                height: 40px;
+                padding: 5px 0 5px 1.7rem;
+                background: url(${searchIcon}) 5px center no-repeat white;
+                font-size: 0.8rem;
+                background-size: 1rem;
+            }
         }
 
         .MuiCircularProgress-indeterminate {
@@ -49,6 +58,10 @@ export const StyledSearchBar = styled.div<any>`
             position: absolute !important;
             right: 45px !important;
             z-index: 1 !important;
+
+            @media (max-width: 465px) {
+                right: 2rem !important;
+            }
         }
     }
 
@@ -78,6 +91,9 @@ export const StyledSearchBar = styled.div<any>`
             cursor: pointer;
             padding: 3px 10px;
             text-transform: capitalize;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
 
             &:hover {
                 background: var(--color-third);
@@ -89,6 +105,7 @@ export const StyledSearchBar = styled.div<any>`
     }
 
     @media (max-width: 768px) {
-        display: none;
+        width: 100%;
+        display: ${({ mobileSearch }) => (mobileSearch ? "block" : "none")};
     }
 `;

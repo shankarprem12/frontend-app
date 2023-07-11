@@ -265,6 +265,7 @@ div.view-details-button-container button {
     box-shadow: none;
     background: var(--color-third);
 }
+
 .pac-custom-style div {
     width: 100%;
     padding: 10px 2rem;
@@ -277,4 +278,20 @@ div.view-details-button-container button {
 
 .pac-custom-style div:hover {
     background-color: var(--color-input-border);
+}
+
+@media (max-width: 465px) {
+    .pac-custom-style {
+        width: 300px !important;
+        margin-left: -1rem;
+    }
+
+    .pac-custom-style div {
+        width: 100%;
+        padding: 0.5rem 1rem;
+    }
+
+    .pac-custom-style div span {
+        font-size: 1rem !important;
+    }
 }

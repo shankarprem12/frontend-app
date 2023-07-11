@@ -23,6 +23,14 @@ export const LocationDivCustom = styled.div`
             border: 2px solid #aaa;
         }
     }
+
+    @media (max-width: 465px) {
+        height: 60%;
+
+        > div:last-child {
+            padding: 0 1rem;
+        }
+    }
 `;
 
 export const boxCustomStyle = {
@@ -40,4 +48,10 @@ export const boxCustomStyle = {
     borderRadius: "12px",
     outline: "none",
     height: 100,
+
+    "@media (max-width: 465px)": {
+        width: 300,
+        height: 90,
+        backgroundColor: "white",
+    },
 };
