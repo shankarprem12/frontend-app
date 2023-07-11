@@ -185,7 +185,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
     }
 
     @media (max-width: 465px) {
-        padding: 0.5rem 8px 0.5rem 0px;
+        padding: 0.5rem 0px 0.5rem 0px;
     }
 
     p#effective-date-para {
