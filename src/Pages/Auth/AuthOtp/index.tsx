@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import OtpInput from "react-otp-input";
+import OTPInput from "react-otp-input";
 
 import Urls from "../../../utils/Urls";
 import { SignUpOtpDiv } from "./style";
@@ -181,7 +181,6 @@ function SignUpOtp({ setIsNumberEntered }: any) {
             navigate(Paths.WELCOME);
         }
     };
-
     return (
         <>
             {recaptchaResendContainerId.map((id) => (
@@ -192,11 +191,13 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                     <h2>OTP Verification</h2>
                     <p>Enter the OTP you received to</p>
                     <p>{userMobileNo.split("-")[0]}-XXXXX</p>
-                    <OtpInput
+
+                    <OTPInput
                         value={otp}
-                        numInputs={6}
                         onChange={handleOnChange}
+                        numInputs={6}
                         inputType="number"
+                        shouldAutoFocus={true}
                         inputStyle={{
                             border: otpError
                                 ? "1px solid red"
@@ -211,7 +212,6 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                         containerStyle={
                             otpError ? "" : "otp-input-class-container"
                         }
-                        shouldAutoFocus={true}
                         renderInput={(props) => (
                             <input
                                 {...props}

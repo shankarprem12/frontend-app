@@ -244,6 +244,7 @@ function CoachEditBatch({
                 alignItems="center"
             >
                 <InputTypeSelect
+                    open={open}
                     array={gendersArray}
                     value={defaultValues?.gender}
                     isRequired={true}
@@ -283,6 +284,7 @@ function CoachEditBatch({
                 alignItems="center"
             >
                 <InputTypeSelect
+                    open={open}
                     array={preferredSports}
                     value={defaultValues?.sportName}
                     isRequired={true}
@@ -302,6 +304,7 @@ function CoachEditBatch({
                     helperText={errors?.batchStrength?.message}
                 />
                 <InputTypeSelect
+                    open={open}
                     array={trainingLocations}
                     value={defaultValues?.venue}
                     isRequired={true}
@@ -453,6 +456,10 @@ const BatchDays = ({
             setIsFormSubmitted(false);
         }
     }, [isFormSubmitted]);
+
+    useEffect(() => {
+        if (!open) setTimeSlotsArray([]);
+    }, [open]);
 
     return (
         <Box
