@@ -35,9 +35,3 @@ export interface BatchTimeInterface {
     setBatchDayAndTime: (value: any) => void;
     handleDeleteTimeSlot: (value: string) => void;
 }
-
-export interface BatchTimeDivStyledInterface {
-    am: string;
-    pm: string;
-    error?: string;
-}
