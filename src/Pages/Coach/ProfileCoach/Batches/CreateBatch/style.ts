@@ -1,6 +1,35 @@
 import styled from "styled-components";
 import rupeeSymbol from "../../../../../Assets/rupeeSymbol.svg";
-import { BatchTimeDivStyledInterface } from "./CreateBatch";
+
+export const batchVenueStyle = {
+    borderColor: "var(--color-primary)",
+    color: "var(--color-primary)",
+    backgroundColor: "rgb(240, 251, 255)",
+};
+
+export const timePickerStyle = {
+    margin: "0 !important",
+    width: "103px !important",
+    minWidth: "0 !important",
+
+    "& > div": {
+        borderRadius: "8px !important",
+    },
+    "& input": {
+        padding: "4px 4px 4px 8px !important",
+        width: "4rem !important",
+        fontSize: "0.9em !important",
+
+        "& + div": {
+            margin: "0",
+        },
+    },
+    "& button": {
+        padding: "0",
+
+        "& *": { width: "20px" },
+    },
+};
 
 export const CreateBatchStyledSection = styled.section`
     padding: var(--padding-top-right-left) 60px;
@@ -73,8 +102,10 @@ export const CreateBatchStyledSection = styled.section`
 
             @media (max-width: 465px) {
                 justify-content: space-between;
-
-                div {
+                label {
+                    width: 40%;
+                }
+                > div {
                     width: 55%;
                 }
             }
@@ -88,20 +119,26 @@ export const CreateBatchStyledSection = styled.section`
             > div {
                 display: flex;
                 align-items: center;
-
                 select {
                     width: 120px;
                 }
             }
+
             @media (max-width: 465px) {
                 flex-direction: column;
                 gap: 30px;
                 align-items: initial;
+
                 > div {
                     justify-content: space-between;
-
-                    select {
-                        width: 190px;
+                    label {
+                        width: 40%;
+                    }
+                    > div {
+                        width: 55%;
+                        select {
+                            width: 100%;
+                        }
                     }
                 }
             }
@@ -116,10 +153,15 @@ export const CreateBatchStyledSection = styled.section`
                     flex-direction: column;
                     width: 120px;
                 }
+
                 @media (max-width: 465px) {
                     justify-content: space-between;
-                    div {
-                        width: 190px;
+
+                    label {
+                        width: 40%;
+                    }
+                    > div {
+                        width: 55%;
                     }
                 }
             }
@@ -246,6 +288,10 @@ export const CreateBatchStyledSection = styled.section`
             }
         }
     }
+
+    @media (max-width: 465px) {
+        padding: 100px 2rem 3rem;
+    }
 `;
 
 export const BatchDayDivStyled = styled.div`
@@ -279,7 +325,7 @@ export const BatchDayDivStyled = styled.div`
     }
 `;
 
-export const BatchTimeDiv = styled.div<BatchTimeDivStyledInterface>`
+export const BatchTimeSlotsContainer = styled.div`
     display: flex;
     align-items: center;
 
@@ -289,82 +335,15 @@ export const BatchTimeDiv = styled.div<BatchTimeDivStyledInterface>`
     }
 
     span.right-arrow {
-        border: 1px solid
-            ${({ error }) => (error ? "red" : "var(--color-input-border)")};
-        display: inline-block;
         padding: 0 5px;
+        margin: 0;
+        border-top: 1px solid var(--color-input-border);
+        border-bottom: 1px solid var(--color-input-border);
+        display: flex;
+        align-items: center;
     }
 
-    span#start-time {
-        position: relative;
-
-        &::after {
-            position: absolute;
-            background-color: white;
-            color: black;
-            height: 20px;
-            width: 20px;
-            right: 2px;
-            bottom: 5px;
-            font-size: 12px;
-            pointer-events: all;
-            content: "${({ am }) => am}";
-        }
-    }
-    span#end-time {
-        position: relative;
-
-        &::after {
-            position: absolute;
-            background-color: white;
-            color: black;
-            height: 20px;
-            width: 20px;
-            right: 2px;
-            bottom: 5px;
-            font-size: 12px;
-            pointer-events: all;
-            content: "${({ pm }) => pm}";
-        }
-    }
-
-    input[type="time"] {
-        color: black;
-        margin-bottom: 0 !important;
-        width: 75px;
-        padding: 3px;
-
-        &::-webkit-calendar-picker-indicator {
-            background: none;
-            display: none;
-        }
-    }
-
-    @-moz-document url-prefix() {
-        input[type="time"] {
-            width: 85px;
-        }
-        span#start-time {
-            &::after {
-                width: 27px;
-                height: 95%;
-                bottom: 1px;
-                display: flex;
-                text-align: center;
-                align-items: center;
-                justify-content: center;
-            }
-        }
-        span#end-time {
-            &::after {
-                width: 27px;
-                height: 95%;
-                bottom: 1px;
-                display: flex;
-                text-align: center;
-                align-items: center;
-                justify-content: center;
-            }
-        }
+    input {
+        all: unset !important;
     }
 `;

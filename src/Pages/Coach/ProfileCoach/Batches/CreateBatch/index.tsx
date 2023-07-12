@@ -3,6 +3,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 
+import dayjs, { Dayjs } from "dayjs";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { LocalizationProvider, TimePicker } from "@mui/x-date-pickers";
+
 import {
     BatchDayInterface,
     BatchTimeInterface,
@@ -10,9 +15,9 @@ import {
     BatchDayAndTimeInterface,
 } from "./CreateBatch";
 import Urls from "../../../../../utils/Urls";
+import Days from "../../../../../utils/Days";
 import Paths from "../../../../../utils/Paths";
 import { SelectorInterface } from "../../../../..";
-import { StyledInputDiv } from "../../../../../Style/style";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
 import { useCreateBatchMutation } from "../../../../../Redux/Api/api";
 import deleteBatchDays from "../../../../../Assets/deleteBatchDays.svg";
@@ -24,9 +29,11 @@ import {
     BATCH_CREATE_MESSAGE,
 } from "../../../../../global";
 import {
-    BatchTimeDiv,
     BatchDayDivStyled,
+    BatchTimeSlotsContainer,
     CreateBatchStyledSection,
+    batchVenueStyle,
+    timePickerStyle,
 } from "./style";
 import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
@@ -56,24 +63,18 @@ const initialBatchDayAndTime: BatchDayAndTimeInterface = {
 };
 
 const days = [
-    "monday",
-    "tuesday",
-    "wednesday",
-    "thursday",
-    "friday",
-    "saturday",
-    "sunday",
+    Days.MONDAY,
+    Days.TUESDAY,
+    Days.WEDNESDAY,
+    Days.THURSDAY,
+    Days.FRIDAY,
+    Days.SATURDAY,
+    Days.SUNDAY,
 ];
-
-const batchVenueStyle = {
-    borderColor: "var(--color-primary)",
-    color: "var(--color-primary)",
-    backgroundColor: "rgb(240, 251, 255)",
-};
 
 function CreateBatch() {
     useEffect(() => {
-        scrollToTop();
+        // scrollToTop();
     }, []);
 
     const [createBatch] = useCreateBatchMutation();
@@ -93,50 +94,11 @@ function CreateBatch() {
     const noTrainingLocation = "* No Training locations selected !";
 
     const {
-        watch,
         reset,
         register,
         handleSubmit,
         formState: { errors, isDirty, isValid },
     } = useForm<CreateBatchInterface>({ defaultValues });
-
-    // ASK USER FOR CONFIRMATION BEFORE PAGE RELOAD IF ANY FIELD IS FILLED
-    useEffect(() => {
-        if (checkIsFieldsDirty()) {
-            window.addEventListener("beforeunload", handleBeforeUnload);
-        }
-        return () => {
-            window.removeEventListener("beforeunload", handleBeforeUnload);
-        };
-    });
-
-    const handleBeforeUnload = (e: any) => {
-        e.preventDefault();
-        e.returnValue = "Changes you made may not be saved.";
-        return e.returnValue;
-    };
-
-    // CHECK IF ANY OF THE FIELD IN THE FORM IS DIRTY OR NOT
-    // IF "YES", IT RETURN THE VALUE
-    const checkIsFieldsDirty = () => {
-        const watchAllFieldsObject = watch();
-        const arr = [];
-        for (const key in watchAllFieldsObject) {
-            const element: any =
-                watchAllFieldsObject[key as keyof CreateBatchInterface];
-            if (typeof element === "object" && element.constructor === Object) {
-                for (const key in element) {
-                    arr.push(element[key]);
-                }
-                continue;
-            }
-            arr.push(element);
-        }
-        const value = arr.find(
-            (item) => typeof item === "string" && item.length
-        );
-        return value;
-    };
 
     // SUBMIT CREATE-BATCH FORM
     const onSubmit = async (data: CreateBatchInterface) => {
@@ -158,12 +120,11 @@ function CreateBatch() {
                 batchDayAndTime[
                     timeSlotArray[i] as keyof BatchDayAndTimeInterface
                 ];
-            const timeSlotIsEmpty = arr.includes(
-                "00:00 AM - 00:00 PM" ||
-                    "00:00 AM - 00:00 AM" ||
-                    "00:00 PM - 00:00 PM"
-            );
-            if (timeSlotIsEmpty) {
+            const timeSlotIsEmpty = arr
+                .map((item: string) => item.includes("Invalid Date"))
+                .filter((item: boolean) => item);
+
+            if (timeSlotIsEmpty.length) {
                 openSnackbarFunction(
                     dispatch,
                     "Time slot can't be empty !",
@@ -171,19 +132,7 @@ function CreateBatch() {
                 );
                 return;
             }
-            for (let j = 0; j < arr.length; j++) {
-                const timeIsEmpty = arr[j].split(" ").includes("00:00");
-                if (timeIsEmpty) {
-                    openSnackbarFunction(
-                        dispatch,
-                        `Batch timing can't be "00:00"`,
-                        "error"
-                    );
-                    return;
-                }
-            }
         }
-        setLoading(true);
         const timeSlotObj: any = {};
         for (const day in batchDayAndTime) {
             const element =
@@ -220,8 +169,9 @@ function CreateBatch() {
         };
 
         try {
-            const response: any = await createBatch(reqObject);
-            if (response?.data?.success) {
+            setLoading(true);
+            const response: any = await createBatch(reqObject).unwrap();
+            if (response?.success) {
                 dispatch(
                     setShowCongratulations({
                         show: true,
@@ -231,16 +181,12 @@ function CreateBatch() {
                 reset();
                 setBatchVenue("");
                 setIsFormSubmitted(true);
-            } else if (!response?.data?.success) {
-                openSnackbarFunction(
-                    dispatch,
-                    response?.error?.data.message,
-                    "error"
-                );
             }
             setLoading(false);
-        } catch (error) {
+        } catch (error: any) {
             console.log(error);
+            openSnackbarFunction(dispatch, error?.data.message, "error");
+            setLoading(false);
         }
     };
 
@@ -478,35 +424,29 @@ const BatchDay = ({
     };
 
     return (
-        <StyledInputDiv error="">
-            <BatchDayDivStyled
-                id={day}
-                style={{
-                    alignItems: timeSlotsArray.length ? "flex-start" : "center",
-                }}
-            >
-                <div className="days">{day}</div>
+        <BatchDayDivStyled
+            id={day}
+            style={{
+                alignItems: timeSlotsArray.length ? "flex-start" : "center",
+            }}
+        >
+            <div className="days">{day}</div>
 
-                <div className="time-slots-container">
-                    {timeSlotsArray.map((item: string) => (
-                        <BatchTime
-                            key={item}
-                            day={day}
-                            id={item}
-                            timeSlotsArray={timeSlotsArray}
-                            batchDayAndTime={batchDayAndTime}
-                            setBatchDayAndTime={setBatchDayAndTime}
-                            handleDeleteTimeSlot={handleDeleteTimeSlot}
-                        />
-                    ))}
-                    <img
-                        src={addBatchDays}
-                        alt="add"
-                        onClick={handleAddTimeSlot}
+            <div className="time-slots-container">
+                {timeSlotsArray.map((item: string) => (
+                    <BatchTime
+                        key={item}
+                        day={day}
+                        id={item}
+                        timeSlotsArray={timeSlotsArray}
+                        batchDayAndTime={batchDayAndTime}
+                        setBatchDayAndTime={setBatchDayAndTime}
+                        handleDeleteTimeSlot={handleDeleteTimeSlot}
                     />
-                </div>
-            </BatchDayDivStyled>
-        </StyledInputDiv>
+                ))}
+                <img src={addBatchDays} alt="add" onClick={handleAddTimeSlot} />
+            </div>
+        </BatchDayDivStyled>
     );
 };
 
@@ -519,56 +459,65 @@ const BatchTime = ({
     setBatchDayAndTime,
     handleDeleteTimeSlot,
 }: BatchTimeInterface) => {
-    const [am, setAm] = useState<string>("AM");
-    const [pm, setPm] = useState<string>("PM");
-    const [batchStartTime, setBatchStartTime] = useState<string>("00:00");
-    const [batchEndTime, setBatchEndTime] = useState<string>("00:00");
+    const [batchStartTime, setBatchStartTime] = useState<Dayjs | null>(
+        dayjs("2022-04-17T00:00")
+    );
+    const [batchEndTime, setBatchEndTime] = useState<Dayjs | null>(
+        dayjs("2022-04-17T00:00")
+    );
+
+    const convertTimeFormatWhileSubmit = (time: any) => {
+        const newTime = dayjs(time).locale("en-in").format("hh:mm A");
+        return newTime;
+    };
 
     // WILL UPDATE TIME CORRESPONDING TO DAY WHENEVER USER TOUCHES THE TIME SLOT COMPONENT
     useEffect(() => {
         const index = timeSlotsArray.findIndex((item: string) => item === id);
         const array = [...batchDayAndTime[day]];
-        array[index] = `${batchStartTime} ${am} - ${batchEndTime} ${pm}`;
+        array[index] = `${convertTimeFormatWhileSubmit(
+            batchStartTime
+        )} - ${convertTimeFormatWhileSubmit(batchEndTime)}`;
         setBatchDayAndTime((prev: BatchDayAndTimeInterface) => {
             return {
                 ...prev,
                 [day]: array,
             };
         });
-    }, [am, pm, batchStartTime, batchEndTime]);
+    }, [batchStartTime, batchEndTime]);
 
     return (
-        <BatchTimeDiv am={am} pm={pm} id={id} error="">
-            <span
-                id="start-time"
-                onClick={() => (am === "AM" ? setAm("PM") : setAm("AM"))}
-            >
-                <input
-                    type="time"
-                    value={batchStartTime}
-                    onChange={(e) => setBatchStartTime(e.target.value)}
-                    min="00:00"
-                    max="12:00"
-                />
-            </span>
-            <span className="right-arrow">&rarr;</span>
-            <span
-                id="end-time"
-                onClick={() => (pm === "PM" ? setPm("AM") : setPm("PM"))}
-            >
-                <input
-                    type="time"
-                    value={batchEndTime}
-                    onChange={(e) => setBatchEndTime(e.target.value)}
-                    min="00:00"
-                    max="12:00"
-                />
-            </span>
+        <BatchTimeSlotsContainer>
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <DemoContainer
+                    components={["TimePicker", "TimePicker"]}
+                    sx={{
+                        padding: 0,
+                        overflow: "hidden",
+                        display: "flex",
+                        alignItems: "center",
+                        flexDirection: "row !important",
+                    }}
+                >
+                    <TimePicker
+                        value={batchStartTime}
+                        onChange={(value: any) => setBatchStartTime(value)}
+                        sx={timePickerStyle}
+                    />
+                    <span className="right-arrow">&rarr;</span>
+                    <TimePicker
+                        value={batchEndTime}
+                        onChange={(value: any) => setBatchEndTime(value)}
+                        sx={timePickerStyle}
+                    />
+                </DemoContainer>
+            </LocalizationProvider>
+
             <img
                 src={deleteBatchDays}
                 alt="delete"
                 onClick={() => handleDeleteTimeSlot(id)}
             />
-        </BatchTimeDiv>
+        </BatchTimeSlotsContainer>
     );
 };

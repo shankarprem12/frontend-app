@@ -415,7 +415,6 @@ export default CoachEditBatch;
 
 const BatchDays = ({
     day,
-    open,
     batchDayAndTime,
     isFormSubmitted,
     makeFieldDisabled,

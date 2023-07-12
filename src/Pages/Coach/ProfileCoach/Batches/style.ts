@@ -36,13 +36,14 @@ export const StyledBatchSection = styled.section<any>`
     }
 
     section {
-        min-height: 40vh;
+        min-height: 90vh;
         padding: 60px 100px;
         border-top: 2px solid white;
         z-index: 1;
         position: relative;
 
         @media (max-width: 465px) {
+            min-height: 70vh;
             padding: 2rem;
             overflow-x: auto;
         }
