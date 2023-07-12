@@ -263,7 +263,6 @@ EnhancedTableToolbarProps) {
                     flex: "1 1 100%",
                     fontSize: "1.8rem",
                     fontWeight: "var(--font700)",
-                    fontFamily: "var(--fontPoppins) !important",
                     textTransform: "capitalize",
                 }}
                 id="tableTitle"

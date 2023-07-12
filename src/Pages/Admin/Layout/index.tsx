@@ -44,7 +44,6 @@ import { SelectorInterface } from "../../..";
 import Loader from "../../../Components/Loader";
 import UserRoles from "../../../utils/UserRoles";
 import mainLogo from "../../../Assets/mainLogo.webp";
-import avatarAdmin from "../../../Assets/avatarAdmin.webp";
 import { setShowModal } from "../../../Redux/Slices/ModalSlice";
 import AdminTooltip from "../../../Components/Admin/AdminTooltip";
 
@@ -224,8 +223,8 @@ function Layout(props: any) {
                     </Button>
                 </Toolbar>
                 <Avatar
-                    alt="Remy Sharp"
-                    src={avatarAdmin}
+                    alt="A"
+                    src="null"
                     sx={{ marginRight: "24px", cursor: "pointer" }}
                     onClick={handleAvatarClick}
                 />

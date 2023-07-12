@@ -176,7 +176,7 @@ export const CreateBatchStyledSection = styled.section`
             }
 
             @media (max-width: 465px) {
-                gap: 1.5rem;
+                gap: 1rem;
             }
         }
 

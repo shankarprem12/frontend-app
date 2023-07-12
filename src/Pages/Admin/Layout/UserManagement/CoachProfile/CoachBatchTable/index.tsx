@@ -71,6 +71,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
     const userAccessToken = selector.authSlice.userAccessToken;
     const allSports = selector.getUserDetailsSlice.allSports;
     const coachId = selector.adminSlice.userProfileDetails?._id;
+    // console.log(selector.adminSlice?.userProfileDetails?.batches);
 
     const csvButtonRef = useRef<any>(null);
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");
@@ -103,6 +104,10 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
         );
 
     const batchDetails = currentData?.data;
+    const transferToBatchList =
+        selector.adminSlice?.userProfileDetails?.batches.filter(
+            (item: any) => item._id !== batchId
+        );
 
     useEffect(() => {
         if (!open) {
@@ -478,7 +483,9 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                         <Typography sx={{ width: "40%" }}>
                             Transfer From
                         </Typography>
-                        <Typography sx={{ width: "40%" }}>
+                        <Typography
+                            sx={{ width: "40%", textTransform: "capitalize" }}
+                        >
                             {batchName}
                         </Typography>
                     </Box>
@@ -489,9 +496,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                         </Typography>
                         <AdminAutocomplete
                             setBatchId={setBatchIdForDeactivate}
-                            transferToBatchList={
-                                selector.adminSlice?.userProfileDetails?.batches
-                            }
+                            transferToBatchList={transferToBatchList}
                         />
                     </Box>
 

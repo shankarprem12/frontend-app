@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import { ClickAwayListener } from "@mui/base";
 
 import { SelectorInterface } from "../..";
 import { DropDownStyledDiv } from "./style";
@@ -63,93 +62,81 @@ function DropDown({
         return () => setlocationName("");
     }, [trainingLocationsArray]);
 
-    return (
-        <>
-            <DropDownStyledDiv errors={errors} ref={ref}>
-                <label>{label}</label>
-                {label === "Sports Expertise" ||
-                label === "Preferred Sports" ? (
-                    <ChipsContainer />
-                ) : (
-                    <TrainingLocationChipsContainer />
-                )}
-                <div
-                    className="select-type-input"
-                    onClick={() => setShow((prev) => !prev)}
-                >
-                    <input
-                        autoComplete="off"
-                        readOnly
-                        onKeyDown={() => {
-                            return;
-                        }}
-                        value={
-                            label === "Sports Expertise" ||
-                            label === "Preferred Sports"
-                                ? sportsName
-                                : locationName
-                        }
-                        {...register(registerWith, {
-                            required: errorMsg,
-                        })}
-                    />
-                    <img src={selectArrowDown} alt="drop-arrow" />
-                </div>
+    useEffect(() => {
+        document.addEventListener("mousedown", handleClickOutside);
+        return () =>
+            document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
 
-                {show && (
-                    <ClickAwayListener onClickAway={() => setShow(false)}>
-                        <div className="dropdown-list">
-                            {label === "Sports Expertise" ||
-                            label === "Preferred Sports" ? (
-                                <div>
-                                    {dropdownOptions?.length ? (
-                                        dropdownOptions?.map(
-                                            (
-                                                item: SelectOptionChipsInterface
-                                            ) => (
-                                                <p
-                                                    key={item._id}
-                                                    id={item._id}
-                                                    onClick={(e) => {
-                                                        onClickFunc(e);
-                                                        setShow(false);
-                                                    }}
-                                                >
-                                                    {item.name}
-                                                </p>
-                                            )
-                                        )
-                                    ) : (
-                                        <p>Loading...</p>
-                                    )}
-                                </div>
-                            ) : (
-                                <div>
-                                    {dropdownOptions?.length ? (
-                                        dropdownOptions?.map((item) => {
-                                            return (
-                                                <p
-                                                    key={item._id}
-                                                    id={item._id}
-                                                    onClick={(e) => {
-                                                        onClickFunc(e);
-                                                        setShow(false);
-                                                    }}
-                                                >
-                                                    {item.title}
-                                                </p>
-                                            );
-                                        })
-                                    ) : (
-                                        <p>Loading...</p>
-                                    )}
-                                </div>
-                            )}
-                        </div>
-                    </ClickAwayListener>
-                )}
-            </DropDownStyledDiv>
-        </>
+    const handleClickOutside = (event: any) => {
+        if (
+            ref.current &&
+            // @ts-ignore
+            !ref.current.contains(event.target) &&
+            event.target.getAttribute("data-dropdown-item") !== "true"
+        ) {
+            setShow(false);
+        }
+    };
+
+    return (
+        <DropDownStyledDiv errors={errors}>
+            <label>{label}</label>
+            {label === "Sports Expertise" || label === "Preferred Sports" ? (
+                <ChipsContainer />
+            ) : (
+                <TrainingLocationChipsContainer />
+            )}
+            <div
+                ref={ref}
+                className="select-type-input"
+                onClick={() => setShow((prev) => !prev)}
+            >
+                <input
+                    autoComplete="off"
+                    readOnly
+                    onKeyDown={() => {
+                        return;
+                    }}
+                    value={
+                        label === "Sports Expertise" ||
+                        label === "Preferred Sports"
+                            ? sportsName
+                            : locationName
+                    }
+                    {...register(registerWith, {
+                        required: errorMsg,
+                    })}
+                />
+                <img src={selectArrowDown} alt="drop-arrow" />
+            </div>
+
+            {show && (
+                <div className="dropdown-list">
+                    <div>
+                        {dropdownOptions?.length ? (
+                            dropdownOptions?.map(
+                                (item: SelectOptionChipsInterface) => (
+                                    <p
+                                        key={item._id}
+                                        id={item._id}
+                                        onClick={(e) => {
+                                            onClickFunc(e);
+                                            setShow(false);
+                                        }}
+                                        data-dropdown-item="true"
+                                    >
+                                        {item?.name || item?.title}
+                                    </p>
+                                )
+                            )
+                        ) : (
+                            <p>Loading...</p>
+                        )}
+                    </div>
+                </div>
+            )}
+        </DropDownStyledDiv>
     );
 }
 
