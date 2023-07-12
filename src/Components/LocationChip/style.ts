@@ -10,9 +10,9 @@ export const LocationChipPara = styled.p<LocationChipParaStyledInterface>`
     gap: 5px;
     padding: ${({ padding }) => padding};
     border-radius: 12px;
+    width: max-content;
 
     span {
-        width: max-content;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -20,5 +20,9 @@ export const LocationChipPara = styled.p<LocationChipParaStyledInterface>`
 
     img {
         width: 1rem;
+    }
+
+    @media (max-width: 465px) {
+        width: auto;
     }
 `;

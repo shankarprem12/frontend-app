@@ -101,9 +101,12 @@ function MyStudents() {
                                             position="left"
                                         >
                                             <button
-                                                onClick={() =>
-                                                    handlePlayerNameSort("asc")
-                                                }
+                                                onClick={() => {
+                                                    handlePlayerNameSort("asc");
+                                                    setShowSortPlayerName(
+                                                        false
+                                                    );
+                                                }}
                                             >
                                                 <img
                                                     src={up_arrow_sort}
@@ -112,9 +115,14 @@ function MyStudents() {
                                                 Sort By Name - Ascending
                                             </button>
                                             <button
-                                                onClick={() =>
-                                                    handlePlayerNameSort("desc")
-                                                }
+                                                onClick={() => {
+                                                    handlePlayerNameSort(
+                                                        "desc"
+                                                    );
+                                                    setShowSortPlayerName(
+                                                        false
+                                                    );
+                                                }}
                                             >
                                                 <img
                                                     src={up_arrow_sort}
@@ -125,7 +133,9 @@ function MyStudents() {
                                         </SortingComponent>
                                     )}
                                 </th>
+
                                 <th id="th-batch-name">Batch Name</th>
+
                                 <th className="sort_button_th">
                                     <button
                                         className="sort_plan_type"
@@ -142,35 +152,39 @@ function MyStudents() {
                                             position="left"
                                         >
                                             <button
-                                                onClick={() =>
+                                                onClick={() => {
                                                     handlePlanTypeSort(
                                                         "monthly"
-                                                    )
-                                                }
+                                                    );
+                                                    setShowSortPlanType(false);
+                                                }}
                                             >
                                                 Monthly
                                             </button>
                                             <button
-                                                onClick={() =>
+                                                onClick={() => {
                                                     handlePlanTypeSort(
                                                         "quaterly"
-                                                    )
-                                                }
+                                                    );
+                                                    setShowSortPlanType(false);
+                                                }}
                                             >
                                                 Quarterly
                                             </button>
                                             <button
-                                                onClick={() =>
+                                                onClick={() => {
                                                     handlePlanTypeSort(
                                                         "halfYearly"
-                                                    )
-                                                }
+                                                    );
+                                                    setShowSortPlanType(false);
+                                                }}
                                             >
                                                 Half Yearly
                                             </button>
                                         </SortingComponent>
                                     )}
                                 </th>
+
                                 <th className="sort_button_th">
                                     <button
                                         className="sort_status"
@@ -187,25 +201,30 @@ function MyStudents() {
                                             position="right"
                                         >
                                             <button
-                                                onClick={() =>
-                                                    handleStatusSort("active")
-                                                }
+                                                onClick={() => {
+                                                    handleStatusSort("active");
+                                                    setShowSortStatus(false);
+                                                }}
                                             >
                                                 <span id="active_span"></span>
                                                 Active
                                             </button>
                                             <button
-                                                onClick={() =>
-                                                    handleStatusSort("inactive")
-                                                }
+                                                onClick={() => {
+                                                    handleStatusSort(
+                                                        "inactive"
+                                                    );
+                                                    setShowSortStatus(false);
+                                                }}
                                             >
                                                 <span id="inactive_span"></span>
                                                 In-Active
                                             </button>
                                             <button
-                                                onClick={() =>
-                                                    handleStatusSort("both")
-                                                }
+                                                onClick={() => {
+                                                    handleStatusSort("both");
+                                                    setShowSortStatus(false);
+                                                }}
                                             >
                                                 <span id="both_span"></span>
                                                 Both
@@ -213,11 +232,13 @@ function MyStudents() {
                                         </SortingComponent>
                                     )}
                                 </th>
+
                                 <th>Joining Date</th>
                                 <th>Renew Date</th>
                                 <th>Fees</th>
                             </tr>
                         </thead>
+
                         {isFetching ? (
                             <Loader minHeight="40vh" width="80vw" />
                         ) : !data?.data.length ? (
