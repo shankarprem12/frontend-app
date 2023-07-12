@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Box, MenuItem, TextField } from "@mui/material";
 import { InputTypeSelectInterface } from "./InputTypeSelect";
 
 function InputTypeSelect({
     label,
     array,
+    open,
     value,
     error,
     register,
@@ -13,6 +14,10 @@ function InputTypeSelect({
 }: InputTypeSelectInterface) {
     const [valueName, setValueName] = useState<string>(value || "");
     const isValueString = typeof array[0] === "string";
+
+    useEffect(() => {
+        if (!open) setValueName("");
+    }, [open]);
 
     return (
         <Box
