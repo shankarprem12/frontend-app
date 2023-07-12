@@ -41,9 +41,6 @@ export const StyledSearchBar = styled.div<any>`
             ::-webkit-search-cancel-button {
                 margin-right: 10px;
             }
-            ::-moz-search-cancel-button {
-                margin-right: 10px;
-            }
 
             @media (max-width: 768px) {
                 /* width: clamp(1rem, 45vw, 8.5rem); */

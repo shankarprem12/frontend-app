@@ -29,11 +29,11 @@ import {
     BATCH_CREATE_MESSAGE,
 } from "../../../../../global";
 import {
+    batchVenueStyle,
+    timePickerStyle,
     BatchDayDivStyled,
     BatchTimeSlotsContainer,
     CreateBatchStyledSection,
-    batchVenueStyle,
-    timePickerStyle,
 } from "./style";
 import BackButton from "../../../../../Components/BackButton";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
@@ -74,7 +74,7 @@ const days = [
 
 function CreateBatch() {
     useEffect(() => {
-        // scrollToTop();
+        scrollToTop();
     }, []);
 
     const [createBatch] = useCreateBatchMutation();

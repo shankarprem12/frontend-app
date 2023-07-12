@@ -13,25 +13,7 @@ export const api = createApi({
     ],
 
     endpoints: (builder) => ({
-        // USED FOR USERS AND ADMIN
-        userSignUpAndLogin: builder.mutation<any, any>({
-            query: (data: any) => ({
-                url: `${apiRoot}${data.url}`,
-                method: "POST",
-                body: data.body,
-                headers: data.headers,
-            }),
-        }),
-
-        // USED FOR USERS AND ADMIN
-        userLogOut: builder.mutation<any, any>({
-            query: (data: any) => ({
-                url: `${apiRoot}${data.url}`,
-                method: "POST",
-                headers: data.headers,
-            }),
-        }),
-
+        // ********** ALL QUERIES **********
         getAllSports: builder.query<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -68,6 +50,69 @@ export const api = createApi({
             }),
         }),
 
+        getUserDetails: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+                headers: data.headers,
+            }),
+            providesTags: ["getUserDataModule"],
+        }),
+
+        getSubscribedPlayers: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
+
+        getPlayerSessions: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+            providesTags: ["getPlayerSession"],
+        }),
+
+        getBatchesForAdmin: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
+
+        // USED FOR ADMIN
+        getAllUsers: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+            providesTags: ["getAllUsersAdminPanel"],
+        }),
+
+        getSingleUserDetails: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+            providesTags: ["getUserDetailsInAdminPanel"],
+        }),
+
+        getTransferableBatches: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
+
+        // ********** ALL MUTATIONS **********
+
         registerPlayer: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -77,13 +122,23 @@ export const api = createApi({
             }),
         }),
 
-        getUserDetails: builder.query<any, any>({
+        // USED FOR USERS AND ADMIN
+        userSignUpAndLogin: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
-                method: "GET",
+                method: "POST",
+                body: data.body,
                 headers: data.headers,
             }),
-            providesTags: ["getUserDataModule"],
+        }),
+
+        // USED FOR USERS AND ADMIN
+        userLogOut: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "POST",
+                headers: data.headers,
+            }),
         }),
 
         updateCoachProfile: builder.mutation<any, any>({
@@ -143,15 +198,6 @@ export const api = createApi({
             }),
         }),
 
-        getPlayerSessions: builder.query<any, any>({
-            query: (data: any) => ({
-                url: `${apiRoot}${data.url}`,
-                headers: data.headers,
-                method: "GET",
-            }),
-            providesTags: ["getPlayerSession"],
-        }),
-
         createOrderForRazorpay: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -160,14 +206,6 @@ export const api = createApi({
                 body: data.body,
             }),
             invalidatesTags: ["getUserDataModule"],
-        }),
-
-        getSubscribedPlayers: builder.query<any, any>({
-            query: (data: any) => ({
-                url: `${apiRoot}${data.url}`,
-                headers: data.headers,
-                method: "GET",
-            }),
         }),
 
         sendOrderResponse: builder.mutation<any, any>({
@@ -180,25 +218,6 @@ export const api = createApi({
             invalidatesTags: ["getUserDataModule"],
         }),
 
-        // USED FOR ADMIN
-        getAllUsers: builder.query<any, any>({
-            query: (data: any) => ({
-                url: `${apiRoot}${data.url}`,
-                headers: data.headers,
-                method: "GET",
-            }),
-            providesTags: ["getAllUsersAdminPanel"],
-        }),
-
-        getSingleUserDetails: builder.query<any, any>({
-            query: (data: any) => ({
-                url: `${apiRoot}${data.url}`,
-                headers: data.headers,
-                method: "GET",
-            }),
-            providesTags: ["getUserDetailsInAdminPanel"],
-        }),
-
         updateUserFromAdmin: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -209,14 +228,6 @@ export const api = createApi({
             invalidatesTags: ["getUserDetailsInAdminPanel"],
         }),
 
-        getTransferableBatches: builder.query<any, any>({
-            query: (data: any) => ({
-                url: `${apiRoot}${data.url}`,
-                headers: data.headers,
-                method: "GET",
-            }),
-        }),
-
         transferPlayer: builder.mutation<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -225,14 +236,6 @@ export const api = createApi({
                 body: data.body,
             }),
             invalidatesTags: ["getUserDetailsInAdminPanel"],
-        }),
-
-        getBatchesForAdmin: builder.query<any, any>({
-            query: (data: any) => ({
-                url: `${apiRoot}${data.url}`,
-                headers: data.headers,
-                method: "GET",
-            }),
         }),
 
         updateBatchFromAdmin: builder.mutation<any, any>({
@@ -276,33 +279,34 @@ export const api = createApi({
 });
 
 export const {
-    useUserLogOutMutation,
-    useUserSignUpAndLoginMutation,
+    useGetAllUsersQuery,
     useGetAllSportsQuery,
-    useRegisterPlayerMutation,
-    useGetUserDetailsQuery,
-    useUpdateCoachProfileMutation,
-    useUpdateCoachKycMutation,
-    useUpdatePlayerProfileMutation,
-    useCreateBatchMutation,
     useGetAcademiesQuery,
-    useGetBatchesByCoachIdQuery,
+    useGetUserDetailsQuery,
+    useGetCoachByCoachIdQuery,
     useGetCoachBySportIdQuery,
+    useGetPlayerSessionsQuery,
+    useGetBatchesForAdminQuery,
+    useGetBatchesByCoachIdQuery,
+    useGetSubscribedPlayersQuery,
+    useGetSingleUserDetailsQuery,
+    useGetTransferableBatchesQuery,
+
+    useUserLogOutMutation,
+    useCreateBatchMutation,
+    useBlacklistUserMutation,
+    useGetUserCsvDataMutation,
+    useRegisterPlayerMutation,
+    useUpdateCoachKycMutation,
+    useTransferPlayerMutation,
+    useDeactivateBatchMutation,
     useUpdateProfilePicMutation,
     useSearchUserOrSportMutation,
-    useGetPlayerSessionsQuery,
-    useCreateOrderForRazorpayMutation,
-    useGetSubscribedPlayersQuery,
-    useGetCoachByCoachIdQuery,
     useSendOrderResponseMutation,
-    useGetAllUsersQuery,
-    useGetSingleUserDetailsQuery,
+    useUserSignUpAndLoginMutation,
+    useUpdateCoachProfileMutation,
+    useUpdatePlayerProfileMutation,
     useUpdateUserFromAdminMutation,
-    useGetTransferableBatchesQuery,
-    useTransferPlayerMutation,
-    useGetBatchesForAdminQuery,
     useUpdateBatchFromAdminMutation,
-    useBlacklistUserMutation,
-    useDeactivateBatchMutation,
-    useGetUserCsvDataMutation,
+    useCreateOrderForRazorpayMutation,
 } = api;
