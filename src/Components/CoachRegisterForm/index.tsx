@@ -158,7 +158,7 @@ function CoachRegisterForm({
                 openSnackbarFunction(
                     dispatch,
                     "Location already selected !",
-                    "error"
+                    "info"
                 );
                 return;
             }

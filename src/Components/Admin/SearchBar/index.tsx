@@ -2,13 +2,10 @@ import { ChangeEvent, useState } from "react";
 import SearchIcon from "@mui/icons-material/Search";
 import { IconButton, InputBase, Paper } from "@mui/material";
 
-import UserRoles from "../../../utils/UserRoles";
 import { borderRadius } from "../../../Pages/Admin/Layout";
 
 function SearchBar({ userRole }: any) {
     const [searchValue, setSearchValue] = useState<string>("");
-
-    const user = userRole === "Players" ? UserRoles.PLAYER : UserRoles.COACH;
 
     const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
         setSearchValue(e.target.value);
@@ -32,9 +29,13 @@ function SearchBar({ userRole }: any) {
             }}
         >
             <InputBase
-                sx={{ ml: 1, flex: 1 }}
-                placeholder={`Search for ${user}`}
-                inputProps={{ "aria-label": `Search for ${user}` }}
+                sx={{
+                    ml: 1,
+                    flex: 1,
+                    "& input": { textTransform: "capitalize" },
+                }}
+                placeholder={`Search for ${userRole}`}
+                inputProps={{ "aria-label": `Search for ${userRole}` }}
                 onChange={handleSearch}
             />
             <IconButton

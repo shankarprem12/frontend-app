@@ -75,11 +75,11 @@ function AdminLoginPage() {
                         <Typography
                             variant="h1"
                             sx={{
-                                fontSize: "2.5rem",
+                                fontSize: "2rem",
                                 fontWeight: "var(--font500)",
                             }}
                         >
-                            Login
+                            Admin Login
                         </Typography>
                     </Stack>
                     <StyledForm

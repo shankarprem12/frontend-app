@@ -169,33 +169,26 @@ function BatchDetails({ batchObject }: any) {
         };
         try {
             setIsLoading(true);
-            const response: any = await createOrderForRazorpay(reqObject);
+            const response: any = await createOrderForRazorpay(
+                reqObject
+            ).unwrap();
 
-            if (response?.data?.success) {
-                await displayRazorpay(response.data.data.razorpayOrderId);
-                setIsLoading(false);
-            } else if (!response?.data?.success) {
-                if ([400, 403].includes(response?.error.status)) {
-                    openSnackbarFunction(
-                        dispatch,
-                        response?.error?.data.message,
-                        "info"
-                    );
-                } else if (
-                    response?.error.data.message === "access token missing"
-                ) {
-                    openSnackbarFunction(
-                        dispatch,
-                        "Please login or sign-up in order to continue",
-                        "info"
-                    );
-                }
+            if (response?.success) {
+                await displayRazorpay(response?.data?.razorpayOrderId);
                 setIsLoading(false);
             }
         } catch (error: any) {
             console.log(error);
+            if (error?.data?.status === 401) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Please login or sign-up in order to continue",
+                    "info"
+                );
+            } else {
+                openSnackbarFunction(dispatch, error?.data?.message, "error");
+            }
             setIsLoading(false);
-            openSnackbarFunction(dispatch, error?.message, "error");
         }
     };
 

@@ -17,6 +17,8 @@ function AdminAutocomplete({
     const userAccessToken = selector.authSlice.userAccessToken;
     const playerId = selector.adminSlice.userProfileDetails._id;
 
+    /* useGetTransferableBatchesQuery() IS CALLED WHEN TRANSFERING PLAYER FROM ONE BATCH TO ANOTHER
+     *NOT* WHILE DEACTIVATING BATCH FROM COACH PROFILE */
     const reqObject = {
         url: `${Urls.ADMIN_URL}/${Urls.BATCHES}/${Urls.ADMIN_TRANSFERABLES}?coachId=${coachId}&playerId=${playerId}`,
         headers: {
@@ -27,6 +29,9 @@ function AdminAutocomplete({
     const { data } = useGetTransferableBatchesQuery(reqObject, {
         skip: !coachId,
     });
+
+    /* WHEN TRANSFERING PLAYER, options = data?.data
+       WHEN DEACTIVATING BATCH, options = transferToBatchList */
     const options = data?.data || transferToBatchList || [];
 
     return (
