@@ -4,6 +4,7 @@ import { Box, Tabs, Tab } from "@mui/material";
 
 import { TabsContainerDiv } from "./style";
 import { borderRadius } from "../../../Pages/Admin/Layout";
+import SearchBar from "../SearchBar";
 
 export const userTabsStyle = {
     borderRadius,
@@ -56,6 +57,7 @@ export default function BasicTabs({ userRole }: any) {
                     />
                     <Tab label="Coaches" sx={userTabsStyle} id="coach-tab" />
                 </Tabs>
+                <SearchBar userRole={userRole} />
             </Box>
         </TabsContainerDiv>
     );
