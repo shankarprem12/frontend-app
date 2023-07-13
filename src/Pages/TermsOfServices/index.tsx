@@ -43,7 +43,7 @@ function TermsOfServices() {
                         styleElement === "terms-of-service" ? "active-link" : ""
                     }
                 >
-                    <a href="#terms-of-service"> Terms of Service</a>
+                    <a> Terms of Service</a>
                 </h1>
                 <ul>
                     <li>
@@ -55,10 +55,7 @@ function TermsOfServices() {
                                     : ""
                             }
                         >
-                            <a href="#registration">
-                                {" "}
-                                1. Registration and Accounts
-                            </a>
+                            <a> 1. Registration and Accounts</a>
                         </h3>
                     </li>
                     <li>
@@ -68,7 +65,7 @@ function TermsOfServices() {
                                 styleElement === "payments" ? "active-link" : ""
                             }
                         >
-                            <a href="#payments"> 2. Payments and Fees</a>
+                            <a> 2. Payments and Fees</a>
                         </h3>
                     </li>
                     <li>
@@ -80,7 +77,7 @@ function TermsOfServices() {
                                     : ""
                             }
                         >
-                            <a href="#cancellation"> 3. Cancellation</a>
+                            <a> 3. Cancellation</a>
                         </h3>
                     </li>
                     <li>
@@ -90,7 +87,7 @@ function TermsOfServices() {
                                 styleElement === "content" ? "active-link" : ""
                             }
                         >
-                            <a href="#content"> 4. Content and Conduct</a>
+                            <a> 4. Content and Conduct</a>
                         </h3>
                     </li>
                     <li>
@@ -100,7 +97,7 @@ function TermsOfServices() {
                                 styleElement === "dispute" ? "active-link" : ""
                             }
                         >
-                            <a href="#dispute"> 5. Dispute Resolution</a>
+                            <a> 5. Dispute Resolution</a>
                         </h3>
                     </li>
                 </ul>

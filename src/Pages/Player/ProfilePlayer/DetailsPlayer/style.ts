@@ -18,7 +18,8 @@ export const ProfilePlayerDiv = styled.div<any>`
         background-size: cover;
 
         @media (max-width: 465px) {
-            padding: 0 1.5rem;
+            /* padding: 0 1.5rem; */
+            padding: 0px 1rem 0px 1.5rem;
             display: flex;
             justify-content: flex-start;
         }
@@ -89,11 +90,6 @@ export const ProfilePlayerDiv = styled.div<any>`
                     margin-bottom: -5px;
                 }
             }
-            @media (max-width: 465px) {
-                h1 {
-                    font-size: 1.1rem;
-                }
-            }
 
             > p {
                 font-size: 1rem;
@@ -101,7 +97,11 @@ export const ProfilePlayerDiv = styled.div<any>`
                 margin-bottom: 0.5rem;
             }
             @media (max-width: 465px) {
+                width: 70%;
                 padding-right: 0;
+                h1 {
+                    font-size: 1.1rem;
+                }
                 p {
                     font-size: 0.9rem;
                     font-weight: var(--font400);
@@ -128,9 +128,12 @@ export const ProfilePlayerDiv = styled.div<any>`
                 }
 
                 @media (max-width: 465px) {
-                    width: 2rem;
+                    /* width: 2rem;
                     right: -5px;
-                    bottom: 0px;
+                    bottom: 0px; */
+                    width: 1.5rem;
+                    right: -5px;
+                    bottom: 2rem;
 
                     img {
                         width: 100%;
@@ -150,6 +153,7 @@ export const ProfileProgressDiv = styled.div<any>`
     display: flex;
     gap: 1.5rem;
     width: 70%;
+    margin-top: 0.5rem;
 
     div.profile-progress-value {
         position: relative;
@@ -182,18 +186,53 @@ export const ProfileProgressDiv = styled.div<any>`
             ::-moz-progress-bar {
                 background-color: white;
                 border-radius: 10px;
+                transition: 500ms ease;
+                background-color: ${({ isProfileComplete }) =>
+                    isProfileComplete
+                        ? "var(--color-payment-paid)"
+                        : "var(--color-progress-bar)"};
             }
         }
-        @media (max-width: 465px) {
+        /* @media (max-width: 465px) {
             width: 60%;
-        }
+        } */
     }
     button[type="button"] {
         width: max-content;
         margin: initial;
     }
-    @media (max-width: 465px) {
+    /* @media (max-width: 465px) {
         display: flex;
+    } */
+    @media (max-width: 465px) {
+        gap: 0;
+        width: 100%;
+        justify-content: space-between;
+
+        div.profile-progress-value {
+            width: 40%;
+            display: flex;
+            align-items: end;
+
+            p {
+                font-size: 0.7rem !important;
+                bottom: 50%;
+            }
+        }
+
+        > button {
+            padding: 5px;
+            font-size: 9.5px;
+            white-space: nowrap;
+            width: 50%;
+            margin: 0;
+            gap: 5px;
+            justify-content: space-around;
+
+            img {
+                width: 0.8rem;
+            }
+        }
     }
 `;
 
@@ -202,11 +241,12 @@ export const CompleteProfileDiv = styled.div`
     justify-content: space-evenly;
     text-transform: capitalize;
     width: 80%;
-    margin-top: 1.5rem;
+    margin-top: 0.5rem;
 
     a {
-        color: black;
+        color: var(--color-dull);
         border-bottom: 1.5px solid transparent;
+        font-weight: var(--font400);
         padding: 0 15px 5px;
 
         &.active {
@@ -215,8 +255,10 @@ export const CompleteProfileDiv = styled.div`
             border-bottom: 1.5px solid white;
             margin-bottom: 2px;
         }
-
-        @media (max-width: 465px) {
+    }
+    @media (max-width: 465px) {
+        gap: 0.5rem;
+        a {
             font-size: 0.9rem;
         }
     }

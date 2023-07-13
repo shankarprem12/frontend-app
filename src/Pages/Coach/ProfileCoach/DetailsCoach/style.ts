@@ -220,7 +220,6 @@ export const ProfileProgressDiv = styled.div<ProfileProgressDivInterface>`
         > button {
             padding: 5px;
             font-size: 9.5px;
-            font-weight: var(--font500);
             white-space: nowrap;
             width: 50%;
             margin: 0;
