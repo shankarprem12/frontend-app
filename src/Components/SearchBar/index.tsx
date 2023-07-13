@@ -1,6 +1,7 @@
 import { ChangeEvent, useState } from "react";
 import { useNavigate } from "react-router";
 import { ClickAwayListener } from "@mui/base";
+import CloseIcon from "@mui/icons-material/Close";
 import { useDispatch, useSelector } from "react-redux";
 
 import Loader from "../Loader";
@@ -103,29 +104,41 @@ function SearchBar({ top, mobileSearch }: any) {
     return (
         <StyledSearchBar mobileSearch={mobileSearch} top={top}>
             <div>
-                <input
-                    type="search"
-                    placeholder="search for sports"
-                    autoComplete="off"
-                    id="search-input-id"
-                    value={searchValue}
-                    style={{
-                        borderBottom:
-                            searchSportsArray.length && show
-                                ? "1px solid white"
-                                : `1px solid ${top ? "white" : "#979797"}`,
-                        borderBottomLeftRadius:
-                            searchSportsArray.length && show ? 0 : "8px",
-                        borderBottomRightRadius:
-                            searchSportsArray.length && show ? 0 : "8px",
-                    }}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                        handleSearch(e.target.value);
-                    }}
-                    onKeyDown={(e: any) => handleKeyDown(e.key)}
-                    onClick={() => setShow(true)}
-                />
-                {loading ? <Loader minHeight="15px" /> : null}
+                <form>
+                    <input
+                        type="search"
+                        placeholder="search for sports"
+                        autoComplete="off"
+                        id="search-input-id"
+                        value={searchValue}
+                        style={{
+                            borderBottom:
+                                searchSportsArray.length && show
+                                    ? "1px solid white"
+                                    : `1px solid ${top ? "white" : "#979797"}`,
+                            borderBottomLeftRadius:
+                                searchSportsArray.length && show ? 0 : "8px",
+                            borderBottomRightRadius:
+                                searchSportsArray.length && show ? 0 : "8px",
+                        }}
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                            handleSearch(e.target.value);
+                        }}
+                        onKeyDown={(e: any) => handleKeyDown(e.key)}
+                        onClick={() => setShow(true)}
+                    />
+                    {searchValue && (
+                        <button
+                            className="close-icon"
+                            onClick={() => setSearchValue("")}
+                            type="reset"
+                        >
+                            <CloseIcon sx={{ fontSize: "1.3rem" }} />
+                        </button>
+                    )}
+
+                    {loading ? <Loader minHeight="15px" /> : null}
+                </form>
             </div>
 
             {searchSportsArray.length || searchCoachesArray.length
