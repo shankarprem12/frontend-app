@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { Box, Button, Container, SvgIcon, Typography } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 
+import Paths from "../../utils/Paths";
 import { borderRadius } from "../Admin/Layout";
 import pageNotFound from "../../Assets/pageNotFound.webp";
 import { setIsUserOn404Page } from "../../Redux/Slices/GetUserDetails";
@@ -80,11 +81,11 @@ function PageNotFound() {
                         variant="contained"
                         onClick={(e) => {
                             e.preventDefault();
-                            navigate(-1);
+                            navigate(`${Paths.ADMIN}`);
                         }}
                         type="button"
                     >
-                        Go back to dashboard
+                        Go back to Dashboard
                     </Button>
                 </Box>
             </Container>

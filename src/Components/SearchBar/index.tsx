@@ -105,7 +105,7 @@ function SearchBar({ top, mobileSearch }: any) {
             <div>
                 <input
                     type="search"
-                    placeholder="search for sports"
+                    placeholder="Search for sports & coaches"
                     autoComplete="off"
                     id="search-input-id"
                     value={searchValue}
