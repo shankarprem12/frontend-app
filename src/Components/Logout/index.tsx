@@ -57,7 +57,7 @@ export default function LogoutModal() {
             localStorage.removeItem("userAuthDetails");
             dispatch(logoutAction(""));
             dispatch(setShowModal(false));
-            dispatch(emptyUserData(""));
+            dispatch(emptyUserData({}));
             if (isUserAdmin) {
                 navigate(Paths.ADMIN);
             } else {
