@@ -29,13 +29,13 @@ export const PreviewImageDiv = styled.div`
     align-items: center;
     justify-content: flex-start;
     gap: 1rem;
-    margin-bottom: 14px;
+    margin-bottom: 0.5rem;
     position: relative;
 
     > div:first-child {
         display: flex;
         flex-direction: row !important;
-        align-items: center;
+        align-items: flex-start;
         justify-content: flex-start;
         gap: 1rem;
         width: 80%;
@@ -51,6 +51,14 @@ export const PreviewImageDiv = styled.div`
             box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.08);
             width: 35%;
             height: 5rem;
+
+            a {
+                width: 100%;
+                > div {
+                    width: 60%;
+                    margin: 0 auto;
+                }
+            }
 
             img[alt="document-preview"] {
                 width: 100%;

@@ -1,9 +1,12 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import DeleteTwoToneIcon from "@mui/icons-material/DeleteTwoTone";
+import { Box, FormHelperText } from "@mui/material";
+import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/esm/Page/TextLayer.css";
+import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 
 import TooltipCustom from "../Tooltip";
-import pdf from "../../Assets/pdf.webp";
 import { SelectorInterface } from "../..";
 import UserRoles from "../../utils/UserRoles";
 import { StyledInputDiv } from "../../Style/style";
@@ -27,8 +30,27 @@ function InputWithTypeFile({
 
     const [imageUrlArray, setImageUrlArray] = useState<string[]>([]);
     const [showButton, setShowButton] = useState<string>("");
+    // const [numPages, setNumPages] = useState(null);
+    const [pageNumber, setPageNumber] = useState(1);
 
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
+    pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
+
+    /* TO PREVENT RIGHT CLICK ON SCREEN */
+    // document.addEventListener("contextmenu", (event) => {
+    //     event.preventDefault();
+    // });
+
+    // const changePage = (offset: number) => {
+    //     setPageNumber((prevPageNumber) => prevPageNumber + offset);
+    // };
+    // const previousPage = () => changePage(-1);
+    // const nextPage = () => changePage(1);
+
+    const onDocumentLoadSuccess = ({ numPages }: any) => {
+        // setNumPages(numPages);
+        setPageNumber(1);
+    };
 
     useEffect(() => {
         if (!imageUrlArray.length) trigger(registerWith);
@@ -36,26 +58,25 @@ function InputWithTypeFile({
 
     useEffect(() => {
         if (urls.length) {
-            const arr = arrangeItemsInArray();
-            setImageUrlArray(arr);
+            setImageUrlArray(urls);
             setTimeout(() => {
                 clearErrors(registerWith);
             }, 5);
         }
     }, []);
 
-    const arrangeItemsInArray = () => {
-        const arr: string[] = [];
-        urls.forEach((item) => {
-            const fileType = item.split(".").slice(-1)[0];
-            if (fileType === "pdf") {
-                arr.push(typePdf);
-            } else {
-                arr.push(item);
-            }
-        });
-        return arr;
-    };
+    // const arrangeItemsInArray = () => {
+    //     const arr: string[] = [];
+    //     urls.forEach((item) => {
+    //         const fileType = item.split(".").slice(-1)[0];
+    //         if (fileType === "pdf") {
+    //             arr.push(typePdf);
+    //         } else {
+    //             arr.push(item);
+    //         }
+    //     });
+    //     return arr;
+    // };
 
     const handleFileChange = (e: any) => {
         e.preventDefault();
@@ -87,19 +108,18 @@ function InputWithTypeFile({
                 setImageUrlArray([]);
                 return;
             }
-            const initialArray = arrangeItemsInArray();
-            setImageUrlArray(initialArray);
+            setImageUrlArray(urls);
             return;
         }
+
         const arr = [];
         for (let element of allFiles) {
-            // for (let i = 0; i < allFiles.length; i++) {
-            // const element = allFiles[i];
             if (element.type === typePdf) {
-                arr.push(typePdf);
-                continue;
+                arr.push(element);
+            } else {
+                arr.push(URL.createObjectURL(element));
             }
-            arr.push(URL.createObjectURL(element));
+            URL.revokeObjectURL(element);
         }
         setImageUrlArray(arr);
     };
@@ -129,22 +149,83 @@ function InputWithTypeFile({
                     <span className="optional">OPTIONAL</span>
                 ) : null}
             </InputFileLabel>
+
             <PreviewImageDiv
                 onMouseEnter={() => setShowButton(id)}
                 onMouseLeave={() => setShowButton("")}
             >
                 <div>
                     {imageUrlArray.length
-                        ? imageUrlArray.map((item: string, index: number) => {
-                              const src = item === typePdf ? pdf : item;
-                              return (
+                        ? imageUrlArray.map((item: any) =>
+                              typeof item !== "object" ? (
+                                  item.split(".").slice(-1)[0] === "pdf" ? (
+                                      <Box
+                                          sx={{
+                                              width: "35%",
+                                              "&:hover": {
+                                                  color: "var(--color-primary)",
+                                                  textDecoration: "underline",
+                                              },
+                                          }}
+                                          key={item}
+                                      >
+                                          <span style={{ width: "100%" }}>
+                                              <a href={item}>
+                                                  <Document
+                                                      file={item}
+                                                      onLoadSuccess={
+                                                          onDocumentLoadSuccess
+                                                      }
+                                                  >
+                                                      <Page
+                                                          pageNumber={
+                                                              pageNumber
+                                                          }
+                                                      />
+                                                  </Document>
+                                              </a>
+                                          </span>
+                                          <FormHelperText
+                                              sx={{
+                                                  fontSize: "0.6rem",
+                                                  whiteSpace: "nowrap",
+                                                  color: "var(--color-primary)",
+                                                  textAlign: "center",
+
+                                                  "@media (max-width: 465px)": {
+                                                      whiteSpace: "normal",
+                                                  },
+
+                                                  "&:before": {
+                                                      content: "'*'",
+                                                  },
+                                              }}
+                                          >
+                                              Click image to download
+                                          </FormHelperText>
+                                      </Box>
+                                  ) : (
+                                      <span key={item}>
+                                          <img
+                                              src={item}
+                                              alt="document-preview"
+                                          />
+                                      </span>
+                                  )
+                              ) : (
                                   <span key={item}>
-                                      <img src={src} alt="document-preview" />
+                                      <Document
+                                          file={item}
+                                          onLoadSuccess={onDocumentLoadSuccess}
+                                      >
+                                          <Page pageNumber={pageNumber} />
+                                      </Document>
                                   </span>
-                              );
-                          })
+                              )
+                          )
                         : null}
                 </div>
+
                 {imageUrlArray.length ? (
                     <TooltipCustom
                         title="Delete Document"
@@ -171,6 +252,7 @@ function InputWithTypeFile({
                     />
                 ) : null}
             </PreviewImageDiv>
+
             <FileInput
                 id={id}
                 type="file"
@@ -181,14 +263,10 @@ function InputWithTypeFile({
                         !urls.length || !imageUrlArray.length
                             ? errorMsg
                             : false,
-                    // required: !urls.length
-                    //     ? errorMsg
-                    //     : !imageUrlArray.length
-                    //     ? errorMsg
-                    //     : false,
                     onChange: (e: any) => handleFileChange(e),
                 })}
             />
+
             {id === "idProof" ? null : (
                 <p className="invalid_form_error">{errors}</p>
             )}

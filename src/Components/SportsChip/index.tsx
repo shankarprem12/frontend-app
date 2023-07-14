@@ -16,7 +16,6 @@ function SportsChip({ alt, title, borderColor }: SportsChipPropInterface) {
     const imageData: any = {
         badminton: badminton_icon,
         athletics: athletics_icon,
-        basketball: basketball_icon,
         cricket: cricket_icon,
         football: football_icon,
         skating: skating_icon,
@@ -28,7 +27,7 @@ function SportsChip({ alt, title, borderColor }: SportsChipPropInterface) {
         hockey: hockey_icon,
     };
 
-    const image = imageData[title];
+    const image = title === "basket ball" ? basketball_icon : imageData[title];
 
     return (
         <SportsChipPara borderColor={borderColor}>
