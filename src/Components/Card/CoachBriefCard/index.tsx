@@ -22,7 +22,7 @@ const CoachBriefCard = ({
         <CoachCardArticle>
             <header>
                 <div>
-                <img src={profileImage || small_default_dp} alt="coach" />
+                    <img src={profileImage || small_default_dp} alt="coach" />
                 </div>
                 <h3>{fullName}</h3>
                 <p>

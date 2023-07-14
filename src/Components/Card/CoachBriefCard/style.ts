@@ -9,7 +9,6 @@ export const CoachCardArticle = styled.article`
     border-radius: 12px;
     transition: 200ms ease;
     box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-   
 
     header {
         display: flex;
@@ -34,7 +33,6 @@ export const CoachCardArticle = styled.article`
             overflow: hidden;
             text-overflow: ellipsis;
             max-width: 250px;
-            
         }
 
         p {
@@ -55,7 +53,6 @@ export const CoachCardArticle = styled.article`
             display: flex;
             align-items: center;
             gap: 10px;
-            
         }
     }
 
@@ -71,14 +68,14 @@ export const CoachCardArticle = styled.article`
     }
     @media (max-width: 465px) {
         padding: clamp(1.2rem, 2vw, 1.5rem);
-        
+
         header {
             h3 {
                 font-size: clamp(12px, 3.5vw, 1.2rem);
                 white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            width:115px
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 115px;
             }
             p {
                 font-size: clamp(10px, 3vw, 1rem);
@@ -86,8 +83,8 @@ export const CoachCardArticle = styled.article`
             h4 {
                 font-size: clamp(10px, 2.5vw, 1rem);
                 white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+                overflow: hidden;
+                text-overflow: ellipsis;
                 img {
                     width: 1rem;
                 }
