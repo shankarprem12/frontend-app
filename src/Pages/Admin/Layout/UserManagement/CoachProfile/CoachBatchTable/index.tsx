@@ -100,7 +100,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                     Authorization: `Bearer ${userAccessToken}`,
                 },
             },
-            { skip: !batchId }
+            { skip: !batchId, refetchOnMountOrArgChange: true }
         );
 
     const batchDetails = currentData?.data;
