@@ -1,10 +1,42 @@
-import pdf from "../../../Assets/pdf.webp";
+import { useState } from "react";
+import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/esm/Page/TextLayer.css";
+import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import GetAppOutlinedIcon from "@mui/icons-material/GetAppOutlined";
+
+import { AnchorTag } from "./style";
+import AdminTooltip from "../AdminTooltip";
 import { docsImageStyle } from "../../../Style/style";
 
 function UserDocsImgContainer({ item }: { item: string }) {
+    pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
+    const [pageNumber, setPageNumber] = useState<number>(1);
+
     const arr = item?.split(".");
-    const src = arr[arr.length - 1] === "pdf" ? pdf : item;
-    return <img style={docsImageStyle} src={src} />;
+    const isItemPdf = arr.slice(-1)[0] === "pdf";
+
+    const onDocumentLoadSuccess = () => {
+        setPageNumber(1);
+    };
+    return isItemPdf ? (
+        <AnchorTag href={item}>
+            <Document file={item} onLoadSuccess={onDocumentLoadSuccess}>
+                <Page pageNumber={pageNumber} />
+            </Document>
+            <AdminTooltip title="Download">
+                <GetAppOutlinedIcon
+                    sx={{
+                        position: "absolute",
+                        top: "50%",
+                        left: "50%",
+                        transform: "translate(-50%, -50%)",
+                    }}
+                />
+            </AdminTooltip>
+        </AnchorTag>
+    ) : (
+        <img style={docsImageStyle} src={item} />
+    );
 }
 
 export default UserDocsImgContainer;

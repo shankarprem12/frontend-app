@@ -1,10 +1,11 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import DeleteTwoToneIcon from "@mui/icons-material/DeleteTwoTone";
-import { Box, FormHelperText } from "@mui/material";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+
+import { Box, FormHelperText } from "@mui/material";
+import DeleteTwoToneIcon from "@mui/icons-material/DeleteTwoTone";
 
 import TooltipCustom from "../Tooltip";
 import { SelectorInterface } from "../..";
@@ -30,25 +31,12 @@ function InputWithTypeFile({
 
     const [imageUrlArray, setImageUrlArray] = useState<string[]>([]);
     const [showButton, setShowButton] = useState<string>("");
-    // const [numPages, setNumPages] = useState(null);
-    const [pageNumber, setPageNumber] = useState(1);
+    const [pageNumber, setPageNumber] = useState<number>(1);
 
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
     pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
 
-    /* TO PREVENT RIGHT CLICK ON SCREEN */
-    // document.addEventListener("contextmenu", (event) => {
-    //     event.preventDefault();
-    // });
-
-    // const changePage = (offset: number) => {
-    //     setPageNumber((prevPageNumber) => prevPageNumber + offset);
-    // };
-    // const previousPage = () => changePage(-1);
-    // const nextPage = () => changePage(1);
-
-    const onDocumentLoadSuccess = ({ numPages }: any) => {
-        // setNumPages(numPages);
+    const onDocumentLoadSuccess = () => {
         setPageNumber(1);
     };
 
@@ -64,19 +52,6 @@ function InputWithTypeFile({
             }, 5);
         }
     }, []);
-
-    // const arrangeItemsInArray = () => {
-    //     const arr: string[] = [];
-    //     urls.forEach((item) => {
-    //         const fileType = item.split(".").slice(-1)[0];
-    //         if (fileType === "pdf") {
-    //             arr.push(typePdf);
-    //         } else {
-    //             arr.push(item);
-    //         }
-    //     });
-    //     return arr;
-    // };
 
     const handleFileChange = (e: any) => {
         e.preventDefault();

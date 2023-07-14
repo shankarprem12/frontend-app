@@ -19,8 +19,13 @@ export const ShowImagesDiv = styled.div`
             border-radius: 12px;
         }
     }
+
     > svg {
         margin-left: 1rem;
+    }
+
+    .react-pdf__Page__canvas {
+        border-radius: 8px;
     }
 `;
 

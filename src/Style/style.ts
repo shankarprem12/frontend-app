@@ -85,4 +85,5 @@ export const docsImageStyle: any = {
     objectFit: "cover",
     borderRadius: "8px",
     marginTop: "0.5rem",
+    border: "1px solid #c7c7c8",
 };
