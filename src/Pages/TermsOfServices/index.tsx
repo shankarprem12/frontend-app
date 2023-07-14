@@ -43,7 +43,7 @@ function TermsOfServices() {
                         styleElement === "terms-of-service" ? "active-link" : ""
                     }
                 >
-                    <a> Terms of Service</a>
+                    Terms of Service
                 </h1>
                 <ul>
                     <li>
@@ -55,7 +55,7 @@ function TermsOfServices() {
                                     : ""
                             }
                         >
-                            <a> 1. Registration and Accounts</a>
+                            1. Registration and Accounts
                         </h3>
                     </li>
                     <li>
@@ -65,7 +65,7 @@ function TermsOfServices() {
                                 styleElement === "payments" ? "active-link" : ""
                             }
                         >
-                            <a> 2. Payments and Fees</a>
+                            2. Payments and Fees
                         </h3>
                     </li>
                     <li>
@@ -77,7 +77,7 @@ function TermsOfServices() {
                                     : ""
                             }
                         >
-                            <a> 3. Cancellation</a>
+                            3. Cancellation
                         </h3>
                     </li>
                     <li>
@@ -87,7 +87,7 @@ function TermsOfServices() {
                                 styleElement === "content" ? "active-link" : ""
                             }
                         >
-                            <a> 4. Content and Conduct</a>
+                            4. Content and Conduct
                         </h3>
                     </li>
                     <li>
@@ -97,7 +97,7 @@ function TermsOfServices() {
                                 styleElement === "dispute" ? "active-link" : ""
                             }
                         >
-                            <a> 5. Dispute Resolution</a>
+                            5. Dispute Resolution
                         </h3>
                     </li>
                 </ul>
