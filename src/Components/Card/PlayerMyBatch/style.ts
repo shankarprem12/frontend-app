@@ -101,8 +101,11 @@ export const PlayerBatchArticle = styled.article<any>`
                 align-items: center;
                 justify-content: center;
                 text-transform: capitalize;
+            }
+            @media (max-width: 465px) {
+                height: 2rem;
 
-                @media (max-width: 465px) {
+                span {
                     width: 2rem;
                     height: 2rem;
                 }

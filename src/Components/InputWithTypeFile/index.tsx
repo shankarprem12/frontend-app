@@ -14,6 +14,7 @@ import { StyledInputDiv } from "../../Style/style";
 import { InputFileInterface } from "./InputWithTypeFile";
 import { FileInput, InputFileLabel, PreviewImageDiv } from "./style";
 import { ACCEPT_IMAGE_TYPE, openSnackbarFunction, typePdf } from "../../global";
+import { safariBrowserRegex } from "../../utils/Regex";
 
 function InputWithTypeFile({
     id,
@@ -34,6 +35,7 @@ function InputWithTypeFile({
     const [pageNumber, setPageNumber] = useState<number>(1);
 
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
+    const isBrowserSafari = safariBrowserRegex.test(navigator.userAgent);
     pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
 
     const onDocumentLoadSuccess = () => {
@@ -231,6 +233,7 @@ function InputWithTypeFile({
             <FileInput
                 id={id}
                 type="file"
+                style={{ height: isBrowserSafari ? "40px" : "42px" }}
                 multiple
                 accept={`${ACCEPT_IMAGE_TYPE}, application/pdf`}
                 {...register(registerWith, {

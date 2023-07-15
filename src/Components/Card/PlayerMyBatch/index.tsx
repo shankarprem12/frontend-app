@@ -16,6 +16,8 @@ function PlayerMyBatch({
     userBatchName,
     showMoreDetails,
 }: PlayerMyBatchPropInterface) {
+    const shouldDecreaseSize = screen.width < 465 && days.length >= 5;
+
     return (
         <PlayerBatchArticle showMoreDetails>
             <header>
@@ -46,11 +48,23 @@ function PlayerMyBatch({
                 <div
                     style={{
                         display: "flex",
-                        gap: days?.length <= 5 ? "0.5rem" : "3px",
+                        gap:
+                            days.length <= 4 && screen.width > 465
+                                ? "1rem"
+                                : "3px",
+                        flexWrap: days.length <= 4 ? "nowrap" : "wrap",
                     }}
                 >
                     {days?.map((item: string) => (
-                        <span key={item}>{item[0]}</span>
+                        <span
+                            style={{
+                                height: shouldDecreaseSize ? "1.2rem" : "",
+                                width: shouldDecreaseSize ? "1.2rem" : "",
+                            }}
+                            key={item}
+                        >
+                            {item[0]}
+                        </span>
                     ))}
                 </div>
                 <div className="view-details-button-container">

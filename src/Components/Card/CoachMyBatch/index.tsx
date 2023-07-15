@@ -12,6 +12,7 @@ function CoachMyBatch({ batch }: any) {
     const dispatch = useDispatch();
     const gender = batch?.gender;
     const days = Object.keys(batch?.timeSlots);
+    const shouldDecreaseSize = screen.width < 465 && days.length >= 5;
 
     return (
         <MyBatchesArticle id={batch?._id}>
@@ -31,12 +32,24 @@ function CoachMyBatch({ batch }: any) {
                 <div
                     style={{
                         display: "flex",
-                        gap: days.length <= 5 ? "1rem" : "3px",
+                        gap:
+                            days.length <= 4 && screen.width > 465
+                                ? "1rem"
+                                : "3px",
+                        flexWrap: days.length <= 4 ? "nowrap" : "wrap",
                     }}
                     className="days-div"
                 >
                     {days.map((day: string) => (
-                        <span key={day}>{day[0].toUpperCase()}</span>
+                        <span
+                            style={{
+                                height: shouldDecreaseSize ? "1.2rem" : "",
+                                width: shouldDecreaseSize ? "1.2rem" : "",
+                            }}
+                            key={day}
+                        >
+                            {day[0].toUpperCase()}
+                        </span>
                     ))}
                 </div>
                 <LocationChip

@@ -36,22 +36,16 @@ export const StyledInputDiv = styled.div<SignUpStyledInterface>`
 
     input,
     textarea {
-        /* outline: ${({ error }) =>
+        outline: none;
+        border: ${({ error }) =>
             error
                 ? "1px solid red !important"
                 : "1px solid var(--color-input-border) !important"};
-        -moz-outline-radius: 12px; */
-
-        outline: none;
-        box-shadow: ${({ error }) =>
-            error
-                ? "0 0 0 1px red !important"
-                : "0 0 0 1px var(--color-input-border) !important"};
 
         :focus {
             border: ${({ error }) =>
                 error
-                    ? "1px solid transparent !important"
+                    ? "1px solid red !important"
                     : "1px solid var(--color-primary) !important"};
         }
     }

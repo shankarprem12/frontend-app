@@ -193,17 +193,13 @@ export const ProfileProgressDiv = styled.div<any>`
                         : "var(--color-progress-bar)"};
             }
         }
-        /* @media (max-width: 465px) {
-            width: 60%;
-        } */
     }
+
     button[type="button"] {
         width: max-content;
         margin: initial;
     }
-    /* @media (max-width: 465px) {
-        display: flex;
-    } */
+
     @media (max-width: 465px) {
         gap: 0;
         width: 100%;
@@ -220,17 +216,17 @@ export const ProfileProgressDiv = styled.div<any>`
             }
         }
 
-        > button {
-            padding: 5px;
-            font-size: 9.5px;
+        > button[type="button"] {
+            padding: 5px 4px;
+            font-size: 7.5px;
+            font-weight: var(--font500);
             white-space: nowrap;
-            width: 50%;
             margin: 0;
-            gap: 5px;
+            gap: 4px;
             justify-content: space-around;
 
             img {
-                width: 0.8rem;
+                width: 11px;
             }
         }
     }
