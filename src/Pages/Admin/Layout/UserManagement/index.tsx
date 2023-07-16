@@ -29,6 +29,7 @@ import {
     Typography,
     IconButton,
     TableContainer,
+    TextField,
 } from "@mui/material";
 
 import {
@@ -632,7 +633,6 @@ export default function EnhancedTable() {
                                                                                 true
                                                                             )
                                                                         );
-
                                                                         userId =
                                                                             row?._id;
                                                                     }}
@@ -723,6 +723,26 @@ export default function EnhancedTable() {
                     <Typography variant="h6">
                         Are you sure you want to BLACKLIST this user ?
                     </Typography>
+
+                    <TextField
+                        multiline
+                        rows={3}
+                        fullWidth={true}
+                        type="text"
+                        label="Reason to blacklist"
+                        variant="outlined"
+                        helperText="* Optional field"
+                        InputProps={{
+                            style: {
+                                borderRadius,
+                                height: "90px",
+                            },
+                        }}
+                        sx={{
+                            margin: "1rem 0",
+                        }}
+                    />
+
                     <Stack
                         width="100%"
                         direction="row"

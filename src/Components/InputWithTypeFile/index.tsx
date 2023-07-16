@@ -12,9 +12,14 @@ import TooltipCustom from "../Tooltip";
 import { SelectorInterface } from "../..";
 import UserRoles from "../../utils/UserRoles";
 import { StyledInputDiv } from "../../Style/style";
-import { safariBrowserRegex } from "../../utils/Regex";
+// import { safariBrowserRegex } from "../../utils/Regex";
 import { InputFileInterface } from "./InputWithTypeFile";
-import { FileInput, InputFileLabel, PreviewImageDiv } from "./style";
+import {
+    FileInput,
+    InputFileLabel,
+    PreviewImageDiv,
+    InputFileContainerSpan,
+} from "./style";
 import { ACCEPT_IMAGE_TYPE, openSnackbarFunction, typePdf } from "../../global";
 
 function InputWithTypeFile({
@@ -33,12 +38,13 @@ function InputWithTypeFile({
 
     const [imageUrlArray, setImageUrlArray] = useState<string[]>([]);
     const [showButton, setShowButton] = useState<string>("");
+    const [beforeContent, setBeforeContent] = useState<string>("");
     const [pageNumber, setPageNumber] = useState<number>(1);
     const [showDocDownloadButton, setShowDocDownloadButton] =
         useState<boolean>(false);
 
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
-    const isBrowserSafari = safariBrowserRegex.test(navigator.userAgent);
+    // const isBrowserSafari = safariBrowserRegex.test(navigator.userAgent);
     pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
 
     const onDocumentLoadSuccess = () => {
@@ -47,7 +53,14 @@ function InputWithTypeFile({
     };
 
     useEffect(() => {
-        if (!imageUrlArray.length) trigger(registerWith);
+        if (!imageUrlArray.length) {
+            trigger(registerWith);
+            setBeforeContent("0 files available");
+        } else if (imageUrlArray.length === 1) {
+            setBeforeContent("1 file available");
+        } else {
+            setBeforeContent(`${imageUrlArray.length} files available`);
+        }
     }, [imageUrlArray]);
 
     useEffect(() => {
@@ -222,20 +235,21 @@ function InputWithTypeFile({
                 ) : null}
             </PreviewImageDiv>
 
-            <FileInput
-                id={id}
-                type="file"
-                style={{ height: isBrowserSafari ? "40px" : "42px" }}
-                multiple
-                accept={`${ACCEPT_IMAGE_TYPE}, application/pdf`}
-                {...register(registerWith, {
-                    required:
-                        !urls.length || !imageUrlArray.length
-                            ? errorMsg
-                            : false,
-                    onChange: (e: any) => handleFileChange(e),
-                })}
-            />
+            <InputFileContainerSpan content={beforeContent}>
+                <FileInput
+                    id={id}
+                    type="file"
+                    multiple
+                    accept={`${ACCEPT_IMAGE_TYPE}, application/pdf`}
+                    {...register(registerWith, {
+                        required:
+                            !urls.length || !imageUrlArray.length
+                                ? errorMsg
+                                : false,
+                        onChange: (e: any) => handleFileChange(e),
+                    })}
+                />
+            </InputFileContainerSpan>
 
             {id === "idProof" ? null : (
                 <p className="invalid_form_error">{errors}</p>

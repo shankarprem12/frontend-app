@@ -94,7 +94,6 @@ function InputTypeTextAndEmail({
                     } else {
                         return (
                             <TextField
-                                // fullWidth={fullWidth === "false" ? false : true}
                                 fullWidth={true}
                                 type={type === password ? inputType : type}
                                 label={label}
