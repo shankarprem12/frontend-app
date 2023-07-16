@@ -34,7 +34,6 @@ export const PreviewImageDiv = styled.div`
     justify-content: flex-start;
     gap: 1rem;
     margin-bottom: 0.5rem;
-    position: relative;
 
     > div:first-child {
         display: flex;
@@ -44,11 +43,10 @@ export const PreviewImageDiv = styled.div`
         gap: 1rem;
         width: 80%;
 
-        span {
+        span.docs-span {
             border: 1px solid var(--color-input-border);
             padding: 7px;
             border-radius: 10px;
-            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -58,9 +56,18 @@ export const PreviewImageDiv = styled.div`
 
             a {
                 width: 100%;
+                position: relative;
+
                 > div {
                     width: 60%;
                     margin: 0 auto;
+                }
+
+                > span {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
                 }
             }
 

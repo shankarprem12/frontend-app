@@ -4,17 +4,18 @@ import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 
-import { Box, FormHelperText } from "@mui/material";
+import { Box } from "@mui/material";
 import DeleteTwoToneIcon from "@mui/icons-material/DeleteTwoTone";
+import DownloadForOfflineIcon from "@mui/icons-material/DownloadForOffline";
 
 import TooltipCustom from "../Tooltip";
 import { SelectorInterface } from "../..";
 import UserRoles from "../../utils/UserRoles";
 import { StyledInputDiv } from "../../Style/style";
+import { safariBrowserRegex } from "../../utils/Regex";
 import { InputFileInterface } from "./InputWithTypeFile";
 import { FileInput, InputFileLabel, PreviewImageDiv } from "./style";
 import { ACCEPT_IMAGE_TYPE, openSnackbarFunction, typePdf } from "../../global";
-import { safariBrowserRegex } from "../../utils/Regex";
 
 function InputWithTypeFile({
     id,
@@ -33,6 +34,8 @@ function InputWithTypeFile({
     const [imageUrlArray, setImageUrlArray] = useState<string[]>([]);
     const [showButton, setShowButton] = useState<string>("");
     const [pageNumber, setPageNumber] = useState<number>(1);
+    const [showDocDownloadButton, setShowDocDownloadButton] =
+        useState<boolean>(false);
 
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
     const isBrowserSafari = safariBrowserRegex.test(navigator.userAgent);
@@ -40,6 +43,7 @@ function InputWithTypeFile({
 
     const onDocumentLoadSuccess = () => {
         setPageNumber(1);
+        setShowDocDownloadButton(true);
     };
 
     useEffect(() => {
@@ -146,7 +150,10 @@ function InputWithTypeFile({
                                           }}
                                           key={item}
                                       >
-                                          <span style={{ width: "100%" }}>
+                                          <span
+                                              className="docs-span"
+                                              style={{ width: "100%" }}
+                                          >
                                               <a href={item}>
                                                   <Document
                                                       file={item}
@@ -160,29 +167,20 @@ function InputWithTypeFile({
                                                           }
                                                       />
                                                   </Document>
+
+                                                  {showDocDownloadButton && (
+                                                      <TooltipCustom
+                                                          title="Download"
+                                                          placement="bottom"
+                                                      >
+                                                          <DownloadForOfflineIcon color="action" />
+                                                      </TooltipCustom>
+                                                  )}
                                               </a>
                                           </span>
-                                          <FormHelperText
-                                              sx={{
-                                                  fontSize: "0.6rem",
-                                                  whiteSpace: "nowrap",
-                                                  color: "var(--color-primary)",
-                                                  textAlign: "center",
-
-                                                  "@media (max-width: 465px)": {
-                                                      whiteSpace: "normal",
-                                                  },
-
-                                                  "&:before": {
-                                                      content: "'*'",
-                                                  },
-                                              }}
-                                          >
-                                              Click image to download
-                                          </FormHelperText>
                                       </Box>
                                   ) : (
-                                      <span key={item}>
+                                      <span className="docs-span" key={item}>
                                           <img
                                               src={item}
                                               alt="document-preview"
@@ -190,7 +188,7 @@ function InputWithTypeFile({
                                       </span>
                                   )
                               ) : (
-                                  <span key={item}>
+                                  <span className="docs-span" key={item}>
                                       <Document
                                           file={item}
                                           onLoadSuccess={onDocumentLoadSuccess}
@@ -204,29 +202,23 @@ function InputWithTypeFile({
                 </div>
 
                 {imageUrlArray.length ? (
-                    <TooltipCustom
-                        title="Delete Document"
-                        placement="top"
-                        children={
-                            <DeleteTwoToneIcon
-                                sx={{
-                                    color: "var(--color-primary)",
-                                    cursor: "pointer",
-                                    transition: "200ms ease all",
-                                    opacity: showButton === id ? 1 : 0,
-                                    visibility:
-                                        showButton === id
-                                            ? "visible"
-                                            : "hidden",
-                                    ":hover": {
-                                        color: "red",
-                                    },
-                                }}
-                                fontSize="medium"
-                                onClick={handleDelete}
-                            />
-                        }
-                    />
+                    <TooltipCustom title="Delete Document" placement="top">
+                        <DeleteTwoToneIcon
+                            sx={{
+                                color: "var(--color-primary)",
+                                cursor: "pointer",
+                                transition: "200ms ease all",
+                                opacity: showButton === id ? 1 : 0,
+                                visibility:
+                                    showButton === id ? "visible" : "hidden",
+                                ":hover": {
+                                    color: "red",
+                                },
+                            }}
+                            fontSize="medium"
+                            onClick={handleDelete}
+                        />
+                    </TooltipCustom>
                 ) : null}
             </PreviewImageDiv>
 

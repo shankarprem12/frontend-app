@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
-import GetAppOutlinedIcon from "@mui/icons-material/GetAppOutlined";
+import DownloadForOfflineIcon from "@mui/icons-material/DownloadForOffline";
 
 import { AnchorTag } from "./style";
 import AdminTooltip from "../AdminTooltip";
@@ -18,13 +18,15 @@ function UserDocsImgContainer({ item }: { item: string }) {
     const onDocumentLoadSuccess = () => {
         setPageNumber(1);
     };
+
     return isItemPdf ? (
         <AnchorTag href={item}>
             <Document file={item} onLoadSuccess={onDocumentLoadSuccess}>
                 <Page pageNumber={pageNumber} />
             </Document>
             <AdminTooltip title="Download">
-                <GetAppOutlinedIcon
+                <DownloadForOfflineIcon
+                    color="action"
                     sx={{
                         position: "absolute",
                         top: "50%",

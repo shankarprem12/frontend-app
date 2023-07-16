@@ -1,6 +1,6 @@
 export interface TooltipPropInterface {
     title: string;
-    children: any;
+    children: JSX.Element;
     placement:
         | "bottom-end"
         | "bottom-start"

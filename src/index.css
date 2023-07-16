@@ -58,10 +58,10 @@ html {
     --admin-breadcrumbs: rgba(0, 0, 0, 0.06);
     --admin-sidenav-bg: #212529;
     --admin-mui-error: #d32f2f;
-    --admin-font: "Roboto", sans-serif;
     --admin-mui-primary: #1976d2;
     --admin-mui-input-border: #e5e7eb;
     --admin-mui-text-color: rgba(0, 0, 0, 0.6);
+    --admin-font: "Roboto", sans-serif;
 
     --fontPoppins: "Poppins", sans-serif;
     --font100: 100;

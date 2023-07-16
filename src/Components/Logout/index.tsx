@@ -122,6 +122,7 @@ export default function LogoutModal() {
                                 textTransform: "capitalize",
                                 width: "120px",
                                 height: "40px",
+                                fontFamily: "var(--admin-font) !important",
 
                                 ".MuiCircularProgress-indeterminate": {
                                     width: "1.4rem !important",
