@@ -24,7 +24,7 @@ import { CountDownPropsInterface } from "./AuthOtp";
 import resendOtpArrow from "../../../Assets/resendOtpArrow.svg";
 import {
     useUserSignUpAndLoginMutation,
-    // useCheckIsUserRegisteredMutation,
+    useCheckIsUserRegisteredMutation,
 } from "../../../Redux/Api/api";
 
 const recaptchaResendContainerId = [
@@ -40,7 +40,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
     const [userSignUpAndLogin] = useUserSignUpAndLoginMutation();
-    // const [checkIsUserRegisteredInBackend] = useCheckIsUserRegisteredMutation();
+    const [checkIsUserRegisteredInBackend] = useCheckIsUserRegisteredMutation();
 
     const [otp, setOtp] = useState<string>("");
     const [index, setIndex] = useState<number>(0);
@@ -66,25 +66,32 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                 if (firebaseToken) {
                     // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
                     if (!isUserLoggingIn) {
-                        // const request: any = checkIsUserRegisteredInBackend({
-                        //     url: "users/isRegistered",
-                        //     headers: {
-                        //         Authorization: `Bearer ${firebaseToken}`,
-                        //     },
-                        // }).unwrap();
-                        // const response = await request.data;
-                        // console.log("response", response);
-
-                        dispatch(storeUserFirebaseToken(firebaseToken));
+                        const response: any =
+                            await checkIsUserRegisteredInBackend({
+                                url: "users/isRegistered",
+                                headers: {
+                                    Authorization: `Bearer ${firebaseToken}`,
+                                },
+                            }).unwrap();
+                        if (response?.data?.isRegistered) {
+                            navigate(Paths.WELCOME, { replace: true });
+                            openSnackbarFunction(
+                                dispatch,
+                                "This number is already registered, Please try Logging in",
+                                "error"
+                            );
+                        } else {
+                            dispatch(storeUserFirebaseToken(firebaseToken));
+                            navigate(Paths.REGISTRATION, { replace: true });
+                            openSnackbarFunction(
+                                dispatch,
+                                "OTP verified successfully",
+                                "success"
+                            );
+                        }
                         setIsSubmitting(false);
                         setOtpError(false);
                         setIsNumberEntered(false);
-                        navigate(Paths.REGISTRATION, { replace: true });
-                        openSnackbarFunction(
-                            dispatch,
-                            "OTP verified successfully",
-                            "success"
-                        );
                     } else {
                         // WHILE LOGGING-IN, 'isUserRegistered' IS TRUE
                         const reqObject = {
