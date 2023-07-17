@@ -167,11 +167,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
             dispatch(setShowAdminModal(false));
         } catch (error: any) {
             console.log(error);
-            openSnackbarFunction(
-                dispatch,
-                String(error?.data?.message),
-                "error"
-            );
+            openSnackbarFunction(dispatch, String(error?.message), "error");
             setLoading(false);
             dispatch(setShowAdminModal(false));
         }

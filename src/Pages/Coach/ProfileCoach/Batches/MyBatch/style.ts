@@ -37,9 +37,9 @@ export const MyBatchDiv = styled.div`
         }
 
         @media (max-width: 465px) {
-            height: 20rem;
+            height: 16.5rem;
             span {
-                margin-top: -1rem;
+                margin-top: -1.2rem;
                 font-size: clamp(12px, 4vw, 1.2rem);
             }
             img {

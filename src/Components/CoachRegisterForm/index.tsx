@@ -207,7 +207,11 @@ function CoachRegisterForm({
             setIsLoading(false);
         } catch (error: any) {
             console.log(error);
-            openSnackbarFunction(dispatch, error?.message, "error");
+            if ([403].includes(error?.status)) {
+                openSnackbarFunction(dispatch, error?.data?.message, "error");
+            } else {
+                openSnackbarFunction(dispatch, error?.message, "error");
+            }
             setIsLoading(false);
         }
     };

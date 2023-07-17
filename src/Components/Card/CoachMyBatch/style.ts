@@ -22,7 +22,7 @@ export const MyBatchesArticle = styled.article`
         display: flex;
         justify-content: space-between;
         z-index: 1;
-        margin-bottom: 3rem;
+        /* margin-bottom: 3rem; */
 
         > div {
             width: 70%;
@@ -30,14 +30,15 @@ export const MyBatchesArticle = styled.article`
             h3 {
                 font-size: 1.5rem;
                 font-weight: var(--font600);
-                margin-bottom: 5px;
+                margin-bottom: 1rem;
                 text-transform: capitalize;
                 display: -webkit-box;
                 -webkit-box-orient: vertical;
                 -webkit-line-clamp: 2;
                 overflow: hidden;
+
                 @media (max-width: 465px) {
-                    font-size: 1rem;
+                    font-size: 0.9rem;
                 }
             }
         }
@@ -59,7 +60,7 @@ export const MyBatchesArticle = styled.article`
                 width: max-content;
                 padding: 0 4px;
                 height: 1.7rem;
-                font-size: 0.8rem;
+                font-size: 0.7rem;
             }
         }
     }
@@ -80,13 +81,18 @@ export const MyBatchesArticle = styled.article`
 
             span {
                 border: 1.5px solid white;
-                border-radius: 100%;
+                border-radius: 50%;
                 font-size: 14px;
                 width: 2.5rem;
                 height: 2.5rem;
                 display: flex;
                 align-items: center;
                 justify-content: center;
+
+                @media (max-width: 465px) {
+                    width: 2rem;
+                    height: 2rem;
+                }
             }
         }
     }
@@ -102,8 +108,8 @@ export const MyBatchesArticle = styled.article`
     }
 
     @media (max-width: 465px) {
-        height: 20rem;
+        height: 17rem;
         box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.2);
-        padding: 1rem 1rem 0px;
+        padding: 0.7rem 0.7rem 0px;
     }
 `;

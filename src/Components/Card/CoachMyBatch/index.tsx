@@ -4,9 +4,9 @@ import SportsChip from "../../SportsChip";
 import { MyBatchesArticle } from "./style";
 import LocationChip from "../../LocationChip";
 import ButtonCustom from "../../ButtonCustom";
-import { setBatchDetailsModal } from "../../../Redux/Slices/ModalSlice";
-
+import { shouldDecreaseSize } from "../../../global";
 import batchLocation from "../../../Assets/batchLocation.svg";
+import { setBatchDetailsModal } from "../../../Redux/Slices/ModalSlice";
 
 function CoachMyBatch({ batch }: any) {
     const dispatch = useDispatch();
@@ -31,12 +31,26 @@ function CoachMyBatch({ batch }: any) {
                 <div
                     style={{
                         display: "flex",
-                        gap: days.length <= 5 ? "1rem" : "3px",
+                        gap:
+                            days.length <= 4 && screen.width > 465
+                                ? "1rem"
+                                : "3px",
+                        flexWrap: days.length <= 4 ? "nowrap" : "wrap",
                     }}
                     className="days-div"
                 >
                     {days.map((day: string) => (
-                        <span key={day}>{day[0].toUpperCase()}</span>
+                        <span
+                            style={{
+                                height: shouldDecreaseSize(days)
+                                    ? "1.2rem"
+                                    : "",
+                                width: shouldDecreaseSize(days) ? "1.2rem" : "",
+                            }}
+                            key={day}
+                        >
+                            {day[0].toUpperCase()}
+                        </span>
                     ))}
                 </div>
                 <LocationChip
