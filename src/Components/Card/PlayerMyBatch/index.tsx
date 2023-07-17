@@ -3,6 +3,7 @@ import { PlayerBatchArticle } from "./style";
 import SportsChip from "../../SportsChip";
 import LocationChip from "../../LocationChip";
 import ButtonCustom from "../../ButtonCustom";
+import { shouldDecreaseSize } from "../../../global";
 import { PlayerMyBatchPropInterface } from "./PlayerMyBatch";
 import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon.svg";
 
@@ -46,11 +47,25 @@ function PlayerMyBatch({
                 <div
                     style={{
                         display: "flex",
-                        gap: days?.length <= 5 ? "0.5rem" : "3px",
+                        gap:
+                            days.length <= 4 && screen.width > 465
+                                ? "1rem"
+                                : "3px",
+                        flexWrap: days.length <= 4 ? "nowrap" : "wrap",
                     }}
                 >
                     {days?.map((item: string) => (
-                        <span key={item}>{item[0]}</span>
+                        <span
+                            style={{
+                                height: shouldDecreaseSize(days)
+                                    ? "1.2rem"
+                                    : "",
+                                width: shouldDecreaseSize(days) ? "1.2rem" : "",
+                            }}
+                            key={item}
+                        >
+                            {item[0]}
+                        </span>
                     ))}
                 </div>
                 <div className="view-details-button-container">

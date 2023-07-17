@@ -45,17 +45,18 @@ function DetailsCoach() {
         urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}` ||
         urlLocation.pathname === `${Paths.PROFILE}/${Paths.KYC_DETAILS}`;
 
-    const getProgressValue =(value:any)=>{
-        if(value.getUserDetailsSlice.userData.isProfileComplete){
+    const getProgressValue = (value: any) => {
+        if (value.getUserDetailsSlice.userData.isProfileComplete) {
             return 100;
+        } else if (
+            data?.trainingLocations.length &&
+            data?.academicCertificateUrls.length
+        ) {
+            return 60;
+        } else {
+            return 40;
         }
-        else if(data?.trainingLocations.length && data?.academicCertificateUrls.length){
-            return 60
-        }
-        else {
-           return 40;
-        }
-    }
+    };
 
     const progressValue = getProgressValue(selector);
     // const progressValue = selector.getUserDetailsSlice.userData
@@ -106,7 +107,11 @@ function DetailsCoach() {
             }
         } catch (error: any) {
             console.log(error);
-            openSnackbarFunction(dispatch, String(error?.message), "error");
+            if ([403].includes(error?.status)) {
+                openSnackbarFunction(dispatch, error?.data?.message, "error");
+            } else {
+                openSnackbarFunction(dispatch, String(error?.message), "error");
+            }
         }
     };
 

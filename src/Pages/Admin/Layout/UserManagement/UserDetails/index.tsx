@@ -65,11 +65,14 @@ function UserDetails() {
             Authorization: `Bearer ${selector.authSlice.userAccessToken}`,
         },
     };
-    const { data, isLoading } = useGetSingleUserDetailsQuery(reqObj);
+    const { isLoading, currentData } = useGetSingleUserDetailsQuery(reqObj, {
+        refetchOnMountOrArgChange: true,
+    });
+
     const [updateProfilePic, { isLoading: isProfilePicUpdating }] =
         useUpdateProfilePicMutation();
 
-    const userDetails = data?.data;
+    const userDetails = currentData?.data;
     const isUserTypePlayer = userRole === UserRoles.PLAYER;
 
     useEffect(() => {

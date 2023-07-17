@@ -87,7 +87,7 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
 
             <Box>
                 <KeyTypography nowrap>Vaccination Certificate</KeyTypography>
-                <ValueTypography>
+                <ValueTypographyWithDocs>
                     {userDetails?.vaccineCertificateUrls?.length
                         ? userDetails?.vaccineCertificateUrls.map(
                               (item: string, index: number) => (
@@ -98,12 +98,12 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
                               )
                           )
                         : "* not updated yet"}
-                </ValueTypography>
+                </ValueTypographyWithDocs>
             </Box>
 
             <Box>
                 <KeyTypography>Academic Certificate</KeyTypography>
-                <ValueTypography>
+                <ValueTypographyWithDocs>
                     {userDetails?.academicCertificateUrls?.length
                         ? userDetails?.academicCertificateUrls.map(
                               (item: string, index: number) => (
@@ -114,12 +114,12 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
                               )
                           )
                         : "* not updated yet"}
-                </ValueTypography>
+                </ValueTypographyWithDocs>
             </Box>
 
             <Box>
                 <KeyTypography>ID Proof</KeyTypography>
-                <ValueTypography>
+                <ValueTypographyWithDocs>
                     {userDetails?.idProofUrls?.length
                         ? userDetails?.idProofUrls.map(
                               (item: string, index: number) => (
@@ -130,12 +130,12 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
                               )
                           )
                         : "* not updated yet"}
-                </ValueTypography>
+                </ValueTypographyWithDocs>
             </Box>
 
             <Box>
                 <KeyTypography>Pan Card</KeyTypography>
-                <ValueTypography>
+                <ValueTypographyWithDocs>
                     {userDetails?.panCardUrls?.length
                         ? userDetails?.panCardUrls.map(
                               (item: string, index: number) => (
@@ -146,7 +146,7 @@ function CoachDetails({ userDetails }: CoachDetailsInterface) {
                               )
                           )
                         : "* not updated yet"}
-                </ValueTypography>
+                </ValueTypographyWithDocs>
             </Box>
         </Box>
     );
@@ -178,4 +178,16 @@ export const ValueTypography = ({ children, col, isEmail }: any) => (
     >
         {children}
     </Typography>
+);
+
+export const ValueTypographyWithDocs = ({ children }: any) => (
+    <Box
+        sx={{
+            display: "flex",
+            flexDirection: "row",
+            gap: "1rem",
+        }}
+    >
+        {children}
+    </Box>
 );

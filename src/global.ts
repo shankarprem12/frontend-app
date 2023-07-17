@@ -20,7 +20,7 @@ import { emptyUserData } from "./Redux/Slices/GetUserDetails";
 
 export const SPACE_BAR = " ";
 export const typePdf = "application/pdf";
-export const BATCH_ENROL_MESSAGE = "You have been enroled for this Batch.";
+export const BATCH_ENROL_MESSAGE = "You have been enrolled for this Batch.";
 export const BATCH_CREATE_MESSAGE = "Your batch has been created successfully.";
 
 // .env.development VARIABLES
@@ -35,6 +35,13 @@ export const DEFAULT_FORMATTED_ADDRESS = import.meta.env.VITE_FORMATTED_ADDRESS;
 
 // FUNCTION TO SCROOL TO TOP
 export const scrollToTop = () => window.scrollTo(0, 0);
+
+// THIS FUNCTION WILL HELP TO CHECK BATCH DAYS LENGTH AND CHANGE IN UI OF CARDS
+export const shouldDecreaseSize = (days: any[]) => {
+    if (screen.width < 465 && days.length >= 4) {
+        return true;
+    } else return false;
+};
 
 // GLOBAL VARIABLES
 export const MY_SESSION = "my session";

@@ -218,16 +218,16 @@ export const ProfileProgressDiv = styled.div<ProfileProgressDivInterface>`
         }
 
         > button {
-            padding: 5px;
-            font-size: 9.5px;
+            padding: 5px 4px;
+            font-size: 7.5px;
+            font-weight: var(--font500);
             white-space: nowrap;
-            width: 50%;
             margin: 0;
-            gap: 5px;
+            gap: 4px;
             justify-content: space-around;
 
             img {
-                width: 1rem;
+                width: 11px;
             }
         }
     }

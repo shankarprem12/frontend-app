@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
+import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/esm/Page/TextLayer.css";
+import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import { Box, FormHelperText } from "@mui/material";
 import IosShareIcon from "@mui/icons-material/IosShare";
 import DeleteTwoToneIcon from "@mui/icons-material/DeleteTwoTone";
@@ -9,7 +12,6 @@ import {
     ACCEPT_IMAGE_TYPE,
     openSnackbarFunction,
 } from "../../../global";
-import pdf from "../../../Assets/pdf.webp";
 import AdminTooltip from "../AdminTooltip";
 import { FileUploadLabel, ShowImagesDiv } from "./style";
 import { AdminInputTypeFileInterface } from "./InputTypeFile";
@@ -24,26 +26,19 @@ function InputTypeFile({
 }: AdminInputTypeFileInterface) {
     const dispatch = useDispatch();
     const [imageUrlArray, setImageUrlArray] = useState<string[]>([]);
+    const [pageNumber, setPageNumber] = useState<number>(1);
+
+    pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
+
+    const onDocumentLoadSuccess = () => {
+        setPageNumber(1);
+    };
 
     useEffect(() => {
         if (urls.length) {
-            const arr = arrangeItemsInArray();
-            setImageUrlArray(arr);
+            setImageUrlArray(urls);
         }
     }, []);
-
-    const arrangeItemsInArray = () => {
-        const arr: string[] = [];
-        urls.forEach((item: any) => {
-            const fileType = item.split(".").slice(-1)[0];
-            if (fileType === "pdf") {
-                arr.push(typePdf);
-            } else {
-                arr.push(item);
-            }
-        });
-        return arr;
-    };
 
     const handleDelete = () => {
         setImageUrlArray([]);
@@ -58,8 +53,7 @@ function InputTypeFile({
 
         if (!allFiles.length) return;
 
-        for (let i = 0; i < allFiles.length; i++) {
-            const file = allFiles[i];
+        for (let file of allFiles) {
             if (file.size > maxSize) {
                 openSnackbarFunction(
                     dispatch,
@@ -70,6 +64,7 @@ function InputTypeFile({
                 return;
             }
         }
+
         if (allFiles.length > 2) {
             openSnackbarFunction(
                 dispatch,
@@ -81,18 +76,17 @@ function InputTypeFile({
                 setImageUrlArray([]);
                 return;
             }
-            const initialArray = arrangeItemsInArray();
-            setImageUrlArray(initialArray);
+            setImageUrlArray(urls);
             return;
         }
         const arr = [];
-        for (let i = 0; i < allFiles.length; i++) {
-            const element = allFiles[i];
+        for (let element of allFiles) {
             if (element.type === typePdf) {
-                arr.push(typePdf);
-                continue;
+                arr.push(element);
+            } else {
+                arr.push(URL.createObjectURL(element));
             }
-            arr.push(URL.createObjectURL(element));
+            URL.revokeObjectURL(element);
         }
         setImageUrlArray(arr);
     };
@@ -102,15 +96,29 @@ function InputTypeFile({
             {imageUrlArray.length ? (
                 <ShowImagesDiv>
                     <div>
-                        {imageUrlArray?.map((item: string, index: number) => {
-                            const src = item === typePdf ? pdf : item;
-                            return (
-                                <span key={index}>
-                                    <img src={src} alt="document-preview" />
-                                </span>
-                            );
-                        })}
+                        {imageUrlArray?.map((item: any) =>
+                            typeof item !== "object" ? (
+                                item.split(".").slice(-1)[0] === "pdf" ? (
+                                    <Document
+                                        file={item}
+                                        onLoadSuccess={onDocumentLoadSuccess}
+                                    >
+                                        <Page pageNumber={pageNumber} />
+                                    </Document>
+                                ) : (
+                                    <img src={item} alt="document-preview" />
+                                )
+                            ) : (
+                                <Document
+                                    file={item}
+                                    onLoadSuccess={onDocumentLoadSuccess}
+                                >
+                                    <Page pageNumber={pageNumber} />
+                                </Document>
+                            )
+                        )}
                     </div>
+
                     {imageUrlArray.length ? (
                         <AdminTooltip title="Delete">
                             <DeleteTwoToneIcon

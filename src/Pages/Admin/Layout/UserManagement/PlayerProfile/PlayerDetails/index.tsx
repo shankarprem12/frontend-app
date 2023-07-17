@@ -5,6 +5,7 @@ import UserDocsImgContainer from "../../../../../../Components/Admin/UserDocsImg
 import {
     KeyTypography,
     ValueTypography,
+    ValueTypographyWithDocs,
 } from "../../CoachProfile/CoachDetails";
 
 function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
@@ -89,7 +90,7 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
             {userDetails?.idProofType && (
                 <Box>
                     <KeyTypography>ID Proof</KeyTypography>
-                    <ValueTypography>
+                    <ValueTypographyWithDocs>
                         {userDetails?.idProofUrls?.length
                             ? userDetails?.idProofUrls.map(
                                   (item: string, index: number) => (
@@ -100,21 +101,21 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
                                   )
                               )
                             : "* not updated yet"}
-                    </ValueTypography>
+                    </ValueTypographyWithDocs>
                 </Box>
             )}
 
             {userDetails?.vaccinationStatus?.toLowerCase() === "yes" ? null : (
                 <Box>
                     <KeyTypography nowrap>Vaccination Status</KeyTypography>
-                    <ValueTypography>
+                    <ValueTypographyWithDocs>
                         {userDetails?.vaccinationStatus?.toLowerCase() === "dnd"
                             ? "don't want to disclose"
                             : userDetails?.vaccinationStatus?.toLowerCase() ===
                               "no"
                             ? "Not vaccinated"
                             : "* not updated yet"}
-                    </ValueTypography>
+                    </ValueTypographyWithDocs>
                 </Box>
             )}
 
@@ -123,7 +124,7 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
                     <KeyTypography nowrap>
                         Vaccination Certificate
                     </KeyTypography>
-                    <ValueTypography>
+                    <ValueTypographyWithDocs>
                         {userDetails?.vaccineCertificateUrls?.length
                             ? userDetails?.vaccineCertificateUrls.map(
                                   (item: string, index: number) => (
@@ -134,7 +135,7 @@ function PlayerDetails({ userDetails }: PlayerDetailsInterface) {
                                   )
                               )
                             : "* not updated yet"}
-                    </ValueTypography>
+                    </ValueTypographyWithDocs>
                 </Box>
             )}
         </Box>

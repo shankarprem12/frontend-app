@@ -27,7 +27,7 @@ export const customStyle = {
     borderRadius: "12px",
     outline: "none",
 
-    "@media (max-width: 780px)": { width: 400 },
+    "@media (max-width: 780px)": { width: "90vw" },
 };
 
 export const typographyH1 = {
@@ -43,6 +43,8 @@ export const typographyH2 = {
     fontWeight: "var(--font500)",
     marginBottom: "2rem",
     fontFamily: "var(--fontPoppins)",
+
+    "@media (max-width: 780px)": { fontSize: "0.9rem", marginBottom: "1.5rem" },
 };
 
 export const boxSpan = {

@@ -16,4 +16,8 @@ export const SportsChipPara = styled.p<SportsChipParaInterface>`
     img {
         width: 1.2rem;
     }
+
+    @media (max-width: 465px) {
+        font-size: 0.7rem;
+    }
 `;

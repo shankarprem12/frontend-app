@@ -16,6 +16,7 @@ export const LocationChipPara = styled.p<LocationChipParaStyledInterface>`
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        font-size: 1rem;
     }
 
     img {
@@ -24,5 +25,9 @@ export const LocationChipPara = styled.p<LocationChipParaStyledInterface>`
 
     @media (max-width: 465px) {
         width: auto;
+
+        span {
+            font-size: 0.8rem;
+        }
     }
 `;

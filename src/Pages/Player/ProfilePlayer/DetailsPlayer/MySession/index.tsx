@@ -20,7 +20,9 @@ function MySession() {
             Authorization: `Bearer ${selector.authSlice.userAccessToken}`,
         },
     };
-    const { data, isLoading } = useGetPlayerSessionsQuery(reqObj);
+    const { data, isLoading } = useGetPlayerSessionsQuery(reqObj, {
+        refetchOnMountOrArgChange: true,
+    });
 
     return (
         <MySessionSection>

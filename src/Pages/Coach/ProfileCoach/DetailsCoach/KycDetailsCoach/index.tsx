@@ -121,9 +121,13 @@ function KycDetailsCoach() {
             }
             setLoading(false);
         } catch (error: any) {
-            setLoading(false);
             console.log(error);
-            openSnackbarFunction(dispatch, String(error?.message), "error");
+            if ([403].includes(error?.status)) {
+                openSnackbarFunction(dispatch, error?.data?.message, "error");
+            } else {
+                openSnackbarFunction(dispatch, String(error?.message), "error");
+            }
+            setLoading(false);
         }
     };
 
@@ -179,7 +183,8 @@ function KycDetailsCoach() {
                     />
                     {errors.idProofType || errors.idProofs ? (
                         <p className="invalid_form_error">
-                            {errors.idProofType?.message || errors.idProofs?.message }
+                            {errors.idProofType?.message ||
+                                errors.idProofs?.message}
                         </p>
                     ) : null}
                     {/* {errors.idProofType ? (
