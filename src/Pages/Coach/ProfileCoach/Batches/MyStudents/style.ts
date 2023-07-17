@@ -37,42 +37,22 @@ export const MyStudentsDiv = styled.div<any>`
         overflow-x: scroll;
         padding-top: 4rem;
     }
-
     table {
-        border-collapse: collapse;
-        width: 100%;
-        margin: auto;
-
-        span#nothing-to-show {
-            margin-left: 12px;
+        @media (max-width: 465px) {
+            min-height: 13rem;
         }
-
-        tr {
-            display: grid;
-            grid-template-columns: 1.1fr 1.5fr 1fr 1fr 1fr 1fr 1fr;
-            align-items: center;
+        #nothing-to-show {
+            margin-left: 1rem;
+            font-weight: var(--font500);
+            font-size: 1.1rem;
         }
-
-        td {
-            max-width: 150px;
-            white-space: nowrap;
-        }
-
         thead {
             color: var(--color-dark-dull);
-
             th {
-                font-weight: var(--font400);
-                font-size: 1.1rem;
-                padding-bottom: 1.5rem;
-                white-space: nowrap;
-                cursor: default;
-
                 &#th-batch-name {
                     text-align: left;
                     padding-left: 3rem;
                 }
-
                 &.sort_button_th {
                     position: relative;
 
@@ -107,7 +87,6 @@ export const MyStudentsDiv = styled.div<any>`
                                 transform: translateY(-50%);
                             }
                         }
-
                         &.sort_plan_type {
                             background-color: ${({ showSortPlanType }) =>
                                 showSortPlanType
@@ -130,7 +109,6 @@ export const MyStudentsDiv = styled.div<any>`
                                 transform: translateY(-50%);
                             }
                         }
-
                         &.sort_status {
                             background-color: ${({ showSortStatus }) =>
                                 showSortStatus
@@ -155,27 +133,14 @@ export const MyStudentsDiv = styled.div<any>`
                         }
                     }
                 }
-
-                /* @media (max-width: 465px) {
-                    border: 1px solid red;
-                } */
             }
         }
-
         tbody {
-            color: black;
-            font-size: 14px;
-            font-weight: var(--font300);
-            letter-spacing: 0.1px;
-            cursor: default;
-
             tr {
-                border-bottom: 1px solid var(--color-batch-text);
-                text-align: center;
-                text-transform: capitalize;
-
                 td {
-                    padding: 20px 0;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
 
                     &:nth-child(1) {
                         > span {
@@ -190,19 +155,18 @@ export const MyStudentsDiv = styled.div<any>`
                                 white-space: nowrap;
                                 overflow: hidden;
                                 text-overflow: ellipsis;
+                                /* width:100px; */
                             }
-
                             span#is-new-member {
                                 height: 7px;
                                 width: 7px;
                                 border-radius: 50%;
                                 background-color: var(--color-payment-paid);
-                                position: absolute;
+                                /* position: absolute; */
                                 top: 50%;
                                 right: -10px;
                                 transform: translateY(-50%);
                             }
-
                             img {
                                 width: 2.2rem;
                                 height: 2.2rem;
@@ -212,42 +176,25 @@ export const MyStudentsDiv = styled.div<any>`
                             }
                         }
                     }
-
-                    &:nth-child(2) {
-                        text-align: left;
-                        padding-left: 3rem;
-
-                        > span {
-                            display: inline-block;
-                            text-overflow: ellipsis;
-                            width: 150px;
-                            white-space: nowrap;
-                            overflow: hidden;
-                        }
-                    }
-
                     &.payment-status {
                         span {
                             padding: 1px 12px;
                             border-radius: 20px;
                             color: white;
+                            text-transform: capitalize;
                         }
                     }
                 }
-
-                :hover {
-                    background: var(--color-button-hover);
-                }
             }
         }
-    }
 
-    @keyframes rotate {
-        0% {
-            transform: rotate(0deg);
-        }
-        100% {
-            transform: rotate(360deg);
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
         }
     }
 `;

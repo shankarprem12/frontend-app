@@ -47,8 +47,8 @@ export const BatchDetailsArticle = styled.article`
     > div {
         padding: 1rem 3rem;
         width: 500px;
-        @media (max-width:465px){
-            width: 330px;  
+        @media (max-width: 465px) {
+            width: 330px;
         }
         div {
             display: flex;
@@ -149,6 +149,14 @@ export const BatchDetailsArticle = styled.article`
                     width: 100%;
                 }
             }
+        }
+    }
+
+    div#player-my-sessions-footer {
+        margin-top: -1rem;
+
+        @media (max-width: 465px) {
+            margin-top: 0;
         }
     }
 `;

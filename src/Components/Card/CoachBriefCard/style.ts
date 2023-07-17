@@ -32,7 +32,7 @@ export const CoachCardArticle = styled.article`
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            max-width: 250px;
+            max-width: 15.625rem;
         }
 
         p {
@@ -75,7 +75,7 @@ export const CoachCardArticle = styled.article`
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
-                width: 115px;
+                width: 7.188rem;
             }
             p {
                 font-size: clamp(10px, 3vw, 1rem);
