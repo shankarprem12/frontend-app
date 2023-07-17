@@ -42,6 +42,7 @@ function SearchBar({ top, mobileSearch }: any) {
             }
             setTimeout(() => {
                 setSearchSportsArray([]);
+                setSearchCoachesArray([]);
             }, 100);
         }
     };
@@ -51,6 +52,7 @@ function SearchBar({ top, mobileSearch }: any) {
         if (params.trim() === "" || !params.length) {
             setShow(false);
             setSearchSportsArray([]);
+            setSearchCoachesArray([]);
             return;
         }
         setShow(true);
@@ -101,6 +103,12 @@ function SearchBar({ top, mobileSearch }: any) {
         setSearchCoachesArray([]);
     };
 
+    const handleClickCloseIcon = () => {
+        setSearchValue("");
+        setSearchSportsArray([]);
+        setSearchCoachesArray([]);
+    };
+
     return (
         <StyledSearchBar mobileSearch={mobileSearch} top={top}>
             <div>
@@ -127,10 +135,11 @@ function SearchBar({ top, mobileSearch }: any) {
                         onKeyDown={(e: any) => handleKeyDown(e.key)}
                         onClick={() => setShow(true)}
                     />
+
                     {searchValue && (
                         <button
                             className="close-icon"
-                            onClick={() => setSearchValue("")}
+                            onClick={handleClickCloseIcon}
                             type="reset"
                         >
                             <CloseIcon sx={{ fontSize: "1.3rem" }} />

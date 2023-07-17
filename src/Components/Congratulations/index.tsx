@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 
 import { Modal, Box, Typography } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 
 import {
     boxDiv,
@@ -53,6 +54,15 @@ function Congratulations() {
             aria-describedby="modal-modal-description"
         >
             <Box sx={customStyle}>
+                <CloseIcon
+                    sx={{
+                        position: "absolute",
+                        top: "12px",
+                        right: "12px",
+                        cursor: "pointer",
+                    }}
+                    onClick={handleClose}
+                />
                 <CongratsArticle>
                     <Box sx={boxDiv}>
                         <Box component="span" sx={boxSpan}>

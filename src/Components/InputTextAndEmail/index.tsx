@@ -9,6 +9,7 @@ import {
     experienceRegex,
     min4LettersRegex,
     min8Max40LetterRegex,
+    UpiIdRegex,
 } from "../../utils/Regex";
 
 const injuryLabel = "What are your Past Injury / Injuries?";
@@ -73,11 +74,11 @@ function InputTextAndEmail({
                                     : isRequired && label === "Account Number"
                                     ? (value: string) =>
                                           accountNoRegex.test(value) ||
-                                          "* Account Number must have 5 digits"
+                                          "* Account Number must have 9 to 18 digits"
                                     : isRequired && label === "IFSC Code"
                                     ? (value: string) =>
                                           ifscRegex.test(value) ||
-                                          "* IFSC Code must have 11 digits"
+                                          "* Please enter valid IFSC code with 11 digits"
                                     : type === "email"
                                     ? (value: string) =>
                                           emailRegex.test(value) ||
@@ -92,8 +93,16 @@ function InputTextAndEmail({
                                     ? (value: string) =>
                                           min4LettersRegex.test(value) ||
                                           "* This field must have at least 4 letters"
+                                    : label === "UPI ID"
+                                    ? (value: string) =>
+                                          UpiIdRegex.test(value) ||
+                                          "* Please enter valid UPI ID"
                                     : null,
                         })}
+                        style={{
+                            textTransform:
+                                label === "IFSC Code" ? "uppercase" : "",
+                        }}
                     />
                 )}
 
