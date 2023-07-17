@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { Box, Modal } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 
 import { SelectorInterface } from "../..";
 import UserRoles from "../../utils/UserRoles";
@@ -17,16 +18,26 @@ function BatchModal() {
     const renewDate =
         batchModal?.batch?.renewDate?.split("T")[0].split("-") || "";
 
+    const handleClose = () =>
+        dispatch(setBatchDetailsModal({ show: false, batch: {} }));
+
     return (
         <Modal
             open={batchModal.show}
-            onClose={() =>
-                dispatch(setBatchDetailsModal({ show: false, batch: {} }))
-            }
+            onClose={handleClose}
             aria-labelledby="modal-modal-title"
             aria-describedby="modal-modal-description"
         >
             <Box sx={batchComponentStyle}>
+                <CloseIcon
+                    sx={{
+                        position: "absolute",
+                        top: "12px",
+                        right: "12px",
+                        cursor: "pointer",
+                    }}
+                    onClick={handleClose}
+                />
                 <BatchDetailsComponent batch={batchModal?.batch}>
                     {selector.authSlice.userType === UserRoles.COACH ? (
                         <footer>
@@ -63,8 +74,10 @@ function BatchModal() {
                             </div>
                         </footer>
                     ) : (
-                        // <div style={{ paddingTop: "0", marginTop: "-1rem" }}>
-                        <div style={{ paddingTop: "0" }}>
+                        <div
+                            id="player-my-sessions-footer"
+                            style={{ paddingTop: "0" }}
+                        >
                             <div>
                                 <p>Coach Name</p>
                                 <p>{batchModal?.batch?.ownerName?.fullName}</p>

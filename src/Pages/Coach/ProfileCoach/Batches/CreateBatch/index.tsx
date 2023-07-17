@@ -100,6 +100,8 @@ function CreateBatch() {
         formState: { errors, isDirty, isValid },
     } = useForm<CreateBatchInterface>({ defaultValues });
 
+    console.log(errors);
+
     // SUBMIT CREATE-BATCH FORM
     const onSubmit = async (data: CreateBatchInterface) => {
         const timeSlotArray = loopThroughObject(batchDayAndTime);
