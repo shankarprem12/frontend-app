@@ -13,6 +13,12 @@ export const StyledSearchBar = styled.div<any>`
         display: flex;
         width: 100%;
 
+        form {
+            width: 100%;
+            position: relative;
+            display: flex;
+        }
+
         input[type="search"] {
             z-index: 1;
             width: 100%;
@@ -39,7 +45,7 @@ export const StyledSearchBar = styled.div<any>`
                 font-weight: var(--font300);
             }
             ::-webkit-search-cancel-button {
-                margin-right: 10px;
+                display: none;
             }
 
             @media (max-width: 768px) {
@@ -49,6 +55,18 @@ export const StyledSearchBar = styled.div<any>`
                 background: url(${searchIcon}) 5px center no-repeat white;
                 font-size: 0.8rem;
                 background-size: 1rem;
+            }
+        }
+        .close-icon {
+            border: 1px solid transparent;
+            margin-top: 9px;
+            margin-left: 90%;
+            cursor: pointer;
+            z-index: 1;
+            position: absolute !important;
+            @media (max-width: 465px) {
+                margin-left: 80%;
+                margin-top: 5px;
             }
         }
 

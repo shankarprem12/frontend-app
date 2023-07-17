@@ -72,6 +72,7 @@ export const SportsSection = styled.section`
         column-gap: 1.5rem;
         row-gap: 2rem;
         min-height: 75vh;
+        grid-template-rows: repeat(2,1fr);
 
         div.nothing-to-show {
             position: absolute;
