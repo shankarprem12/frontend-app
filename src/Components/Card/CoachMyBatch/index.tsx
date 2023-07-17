@@ -4,15 +4,14 @@ import SportsChip from "../../SportsChip";
 import { MyBatchesArticle } from "./style";
 import LocationChip from "../../LocationChip";
 import ButtonCustom from "../../ButtonCustom";
-import { setBatchDetailsModal } from "../../../Redux/Slices/ModalSlice";
-
+import { shouldDecreaseSize } from "../../../global";
 import batchLocation from "../../../Assets/batchLocation.svg";
+import { setBatchDetailsModal } from "../../../Redux/Slices/ModalSlice";
 
 function CoachMyBatch({ batch }: any) {
     const dispatch = useDispatch();
     const gender = batch?.gender;
     const days = Object.keys(batch?.timeSlots);
-    const shouldDecreaseSize = screen.width < 465 && days.length >= 5;
 
     return (
         <MyBatchesArticle id={batch?._id}>
@@ -43,8 +42,10 @@ function CoachMyBatch({ batch }: any) {
                     {days.map((day: string) => (
                         <span
                             style={{
-                                height: shouldDecreaseSize ? "1.2rem" : "",
-                                width: shouldDecreaseSize ? "1.2rem" : "",
+                                height: shouldDecreaseSize(days)
+                                    ? "1.2rem"
+                                    : "",
+                                width: shouldDecreaseSize(days) ? "1.2rem" : "",
                             }}
                             key={day}
                         >

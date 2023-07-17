@@ -36,6 +36,13 @@ export const DEFAULT_FORMATTED_ADDRESS = import.meta.env.VITE_FORMATTED_ADDRESS;
 // FUNCTION TO SCROOL TO TOP
 export const scrollToTop = () => window.scrollTo(0, 0);
 
+// THIS FUNCTION WILL HELP TO CHECK BATCH DAYS LENGTH AND CHANGE IN UI OF CARDS
+export const shouldDecreaseSize = (days: any[]) => {
+    if (screen.width < 465 && days.length >= 4) {
+        return true;
+    } else return false;
+};
+
 // GLOBAL VARIABLES
 export const MY_SESSION = "my session";
 export const PROFILE = "profile";

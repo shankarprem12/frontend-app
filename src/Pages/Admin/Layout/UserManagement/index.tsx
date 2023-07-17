@@ -6,7 +6,6 @@ import dayjs from "dayjs";
 import { Data } from "react-csv/components/CommonPropTypes";
 
 import { CSVLink } from "react-csv";
-import { makeStyles } from "@material-ui/core";
 import InfoIcon from "@mui/icons-material/Info";
 import CloseIcon from "@mui/icons-material/Close";
 import IosShareIcon from "@mui/icons-material/IosShare";
@@ -25,11 +24,11 @@ import {
     TableRow,
     TableCell,
     TableHead,
+    TextField,
     TableBody,
     Typography,
     IconButton,
     TableContainer,
-    TextField,
 } from "@mui/material";
 
 import {
@@ -52,6 +51,7 @@ import { borderRadius } from "../index";
 import Urls from "../../../../utils/Urls";
 import { SelectorInterface } from "../../../..";
 import UserRoles from "../../../../utils/UserRoles";
+import { useStyles } from "../../../../Style/Theme";
 import { usersCsvHeaders } from "../../../../utils/CsvFileHeaders";
 import { openSnackbarFunction, scrollToTop } from "../../../../global";
 import { setShowAdminModal } from "../../../../Redux/Slices/ModalSlice";
@@ -96,12 +96,6 @@ const headCells: readonly HeadCell[] = [
 
 const recordsPerPage = 10;
 let userId = "";
-
-const useStyles = makeStyles({
-    cell: {
-        padding: "10px 16px",
-    },
-});
 
 function EnhancedTableHead(props: EnhancedTableProps) {
     // const { onSelectAllClick, numSelected, rowCount } = props;
@@ -732,10 +726,16 @@ export default function EnhancedTable() {
                         label="Reason to blacklist"
                         variant="outlined"
                         helperText="* Optional field"
+                        FormHelperTextProps={{
+                            classes: {
+                                root: classes.helperText,
+                            },
+                        }}
                         InputProps={{
                             style: {
                                 borderRadius,
                                 height: "90px",
+                                margin: "0 !important",
                             },
                         }}
                         sx={{

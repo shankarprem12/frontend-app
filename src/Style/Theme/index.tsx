@@ -24,4 +24,7 @@ export const useStyles: any = makeStyles({
         fontSize: "10px",
         margin: "3px 0 0 0",
     },
+    cell: {
+        padding: "10px 16px",
+    },
 });

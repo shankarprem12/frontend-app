@@ -3,6 +3,7 @@ import { PlayerBatchArticle } from "./style";
 import SportsChip from "../../SportsChip";
 import LocationChip from "../../LocationChip";
 import ButtonCustom from "../../ButtonCustom";
+import { shouldDecreaseSize } from "../../../global";
 import { PlayerMyBatchPropInterface } from "./PlayerMyBatch";
 import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon.svg";
 
@@ -16,8 +17,6 @@ function PlayerMyBatch({
     userBatchName,
     showMoreDetails,
 }: PlayerMyBatchPropInterface) {
-    const shouldDecreaseSize = screen.width < 465 && days.length >= 5;
-
     return (
         <PlayerBatchArticle showMoreDetails>
             <header>
@@ -58,8 +57,10 @@ function PlayerMyBatch({
                     {days?.map((item: string) => (
                         <span
                             style={{
-                                height: shouldDecreaseSize ? "1.2rem" : "",
-                                width: shouldDecreaseSize ? "1.2rem" : "",
+                                height: shouldDecreaseSize(days)
+                                    ? "1.2rem"
+                                    : "",
+                                width: shouldDecreaseSize(days) ? "1.2rem" : "",
                             }}
                             key={item}
                         >
