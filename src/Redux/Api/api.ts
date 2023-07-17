@@ -122,6 +122,14 @@ export const api = createApi({
             }),
         }),
 
+        checkIsUserRegistered: builder.mutation<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                method: "GET",
+                headers: data.headers,
+            }),
+        }),
+
         // USED FOR USERS AND ADMIN
         userSignUpAndLogin: builder.mutation<any, any>({
             query: (data: any) => ({
@@ -308,5 +316,6 @@ export const {
     useUpdatePlayerProfileMutation,
     useUpdateUserFromAdminMutation,
     useUpdateBatchFromAdminMutation,
+    useCheckIsUserRegisteredMutation,
     useCreateOrderForRazorpayMutation,
 } = api;
