@@ -15,7 +15,6 @@ import {
     BatchDayAndTimeInterface,
 } from "./CreateBatch";
 import Urls from "../../../../../utils/Urls";
-import Days from "../../../../../utils/Days";
 import Paths from "../../../../../utils/Paths";
 import { SelectorInterface } from "../../../../..";
 import addBatchDays from "../../../../../Assets/addBatchDays.svg";
@@ -23,6 +22,7 @@ import { useCreateBatchMutation } from "../../../../../Redux/Api/api";
 import deleteBatchDays from "../../../../../Assets/deleteBatchDays.svg";
 import { setShowCongratulations } from "../../../../../Redux/Slices/ModalSlice";
 import {
+    days,
     scrollToTop,
     loopThroughObject,
     openSnackbarFunction,
@@ -62,16 +62,6 @@ const initialBatchDayAndTime: BatchDayAndTimeInterface = {
     sunday: [],
 };
 
-const days = [
-    Days.MONDAY,
-    Days.TUESDAY,
-    Days.WEDNESDAY,
-    Days.THURSDAY,
-    Days.FRIDAY,
-    Days.SATURDAY,
-    Days.SUNDAY,
-];
-
 function CreateBatch() {
     useEffect(() => {
         scrollToTop();
@@ -99,8 +89,6 @@ function CreateBatch() {
         handleSubmit,
         formState: { errors, isDirty, isValid },
     } = useForm<CreateBatchInterface>({ defaultValues });
-
-    console.log(errors);
 
     // SUBMIT CREATE-BATCH FORM
     const onSubmit = async (data: CreateBatchInterface) => {
