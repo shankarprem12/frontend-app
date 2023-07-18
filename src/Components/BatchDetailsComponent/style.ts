@@ -29,6 +29,7 @@ export const BatchDetailsArticle = styled.article`
                 font-size: 1rem;
             }
         }
+
         @media (max-width: 465px) {
             padding: 1.2rem;
 
@@ -47,10 +48,8 @@ export const BatchDetailsArticle = styled.article`
     > div {
         padding: 1rem 3rem;
         width: 500px;
-        @media (max-width: 465px) {
-            width: 330px;
-        }
-        div {
+
+        > div {
             display: flex;
             align-items: center;
             justify-content: flex-start;
@@ -69,12 +68,15 @@ export const BatchDetailsArticle = styled.article`
                 text-transform: capitalize;
             }
         }
+
         @media (max-width: 465px) {
             padding: 1rem 1.2rem 0;
+            width: 330px;
 
             > div {
                 p:first-child {
                     font-size: clamp(13px, 2.5vw, 1rem);
+                    min-width: 120px;
                 }
                 p:nth-child(2) {
                     font-size: clamp(13px, 2.5vw, 1rem);
@@ -158,5 +160,31 @@ export const BatchDetailsArticle = styled.article`
         @media (max-width: 465px) {
             margin-top: 0;
         }
+    }
+`;
+
+export const TimesPara = styled.p<{ isDayEmpty: boolean }>`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+    min-width: initial !important;
+    border-radius: 50%;
+    text-transform: uppercase;
+    cursor: default;
+    transition: 100ms ease;
+    font-weight: var(--font400) !important;
+
+    background: ${({ isDayEmpty }) =>
+        isDayEmpty ? "white" : "var(--color-primary)"};
+    color: ${({ isDayEmpty }) => (isDayEmpty ? "black" : "white")};
+    border: 1px solid ${({ isDayEmpty }) => (isDayEmpty ? "black" : "white")};
+
+    &:hover {
+        box-shadow: ${({ isDayEmpty }) =>
+            isDayEmpty ? "" : "0 0 1px 1px black"};
+        transform: ${({ isDayEmpty }) =>
+            isDayEmpty ? "scale(1)" : "scale(1.05)"};
     }
 `;

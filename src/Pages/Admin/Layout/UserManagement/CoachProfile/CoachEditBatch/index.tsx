@@ -9,10 +9,10 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 
-import Days from "../../../../../../utils/Days";
 import Urls from "../../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../../..";
 import {
+    days,
     loopThroughObject,
     openSnackbarFunction,
 } from "../../../../../../global";
@@ -21,16 +21,6 @@ import AdminTooltip from "../../../../../../Components/Admin/AdminTooltip";
 import InputTypeSelect from "../../../../../../Components/Admin/InputTypeSelect";
 import { useUpdateBatchFromAdminMutation } from "../../../../../../Redux/Api/api";
 import InputTypeTextAndEmail from "../../../../../../Components/Admin/InputTypeTextAndEmail";
-
-const days = [
-    Days.MONDAY,
-    Days.TUESDAY,
-    Days.WEDNESDAY,
-    Days.THURSDAY,
-    Days.FRIDAY,
-    Days.SATURDAY,
-    Days.SUNDAY,
-];
 
 const gendersArray = ["male", "female", "both"];
 

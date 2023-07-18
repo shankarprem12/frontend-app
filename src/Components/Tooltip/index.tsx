@@ -1,6 +1,7 @@
 import { Tooltip } from "@mui/material";
 import { useState } from "react";
 import { TooltipPropInterface } from "./Tooltip";
+import { tooltipCustomStyles } from "../../Style/style";
 
 function TooltipCustom({ title, children, placement }: TooltipPropInterface) {
     const [openTooltip, setOpenTooltip] = useState<boolean>(false);
@@ -14,17 +15,7 @@ function TooltipCustom({ title, children, placement }: TooltipPropInterface) {
             onClose={() => setOpenTooltip(false)}
             componentsProps={{
                 tooltip: {
-                    sx: {
-                        bgcolor: "common.white",
-                        color: "black",
-                        border: "1px solid var(--color-input-border)",
-                        "& .MuiTooltip-arrow": {
-                            color: "common.white",
-                            "&:before": {
-                                border: "1px solid var(--color-input-border)",
-                            },
-                        },
-                    },
+                    sx: tooltipCustomStyles,
                 },
             }}
         >

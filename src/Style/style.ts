@@ -81,3 +81,15 @@ export const docsImageStyle: any = {
     marginTop: "0.5rem",
     border: "1px solid #c7c7c8",
 };
+
+export const tooltipCustomStyles = {
+    bgcolor: "common.white",
+    color: "black",
+    border: "1px solid black",
+    "& .MuiTooltip-arrow": {
+        color: "common.white",
+        "&:before": {
+            border: "1px solid black",
+        },
+    },
+};
