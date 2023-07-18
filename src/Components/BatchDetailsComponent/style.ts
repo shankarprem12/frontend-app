@@ -163,7 +163,7 @@ export const BatchDetailsArticle = styled.article`
     }
 `;
 
-export const TimesPara = styled.p<any>`
+export const TimesPara = styled.p<{ isDayEmpty: boolean }>`
     display: flex;
     align-items: center;
     justify-content: center;

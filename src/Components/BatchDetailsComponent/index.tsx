@@ -1,9 +1,7 @@
-import { useState } from "react";
-import { Box, Tooltip, ClickAwayListener, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 
-import { tooltipCustomStyles } from "../../Style/style";
+import TimeSlotsToolTip from "../TimeSlotsToolTip";
 import { BatchDetailsArticle, TimesPara } from "./style";
-
 import athletics_icon from "../../Assets/SportsIcons/athletics_icon.svg";
 import badminton_icon from "../../Assets/SportsIcons/badminton_icon.svg";
 import basketball_icon from "../../Assets/SportsIcons/basketball_icon.svg";
@@ -99,10 +97,7 @@ function BatchDetailsComponent({ batch, children }: any) {
                                     key={item}
                                     title={batchTimeSlots[item]}
                                 >
-                                    <TimesPara
-                                        isDayEmpty={isDayEmpty}
-                                        isTimeSlotEmpty
-                                    >
+                                    <TimesPara isDayEmpty={isDayEmpty}>
                                         {item.charAt(0)}
                                     </TimesPara>
                                 </TimeSlotsToolTip>
@@ -127,76 +122,3 @@ function BatchDetailsComponent({ batch, children }: any) {
 }
 
 export default BatchDetailsComponent;
-
-function TimeSlotsToolTip({
-    title,
-    children,
-}: {
-    title: string[];
-    children: JSX.Element;
-}) {
-    const isMobileScreen = screen.width < 465;
-    const [open, setOpen] = useState(false);
-
-    const handleTooltipClose = () => setOpen(false);
-    const handleTooltipOpen = () => setOpen(true);
-
-    const handleButtonClick = () => {
-        if (!isMobileScreen) return;
-
-        if (open) {
-            setOpen(false);
-        } else {
-            setOpen(true);
-        }
-    };
-
-    return title.length ? (
-        <ClickAwayListener onClickAway={handleTooltipClose}>
-            <div>
-                <Tooltip
-                    arrow
-                    open={open}
-                    title={
-                        <table>
-                            <tbody>
-                                {title.map((item: string, index: number) => (
-                                    <tr key={index}>
-                                        {item.split(",").map((item, i) => (
-                                            <td key={i}>
-                                                <Typography
-                                                    sx={{
-                                                        fontSize: "1rem",
-                                                        fontWeight:
-                                                            "var(--font400)",
-                                                    }}
-                                                >
-                                                    {item}
-                                                </Typography>
-                                            </td>
-                                        ))}
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    }
-                    componentsProps={{
-                        tooltip: {
-                            sx: tooltipCustomStyles,
-                        },
-                    }}
-                >
-                    <span
-                        onMouseEnter={handleTooltipOpen}
-                        onMouseLeave={handleTooltipClose}
-                        onClick={handleButtonClick}
-                    >
-                        {children}
-                    </span>
-                </Tooltip>
-            </div>
-        </ClickAwayListener>
-    ) : (
-        <span>{children}</span>
-    );
-}
