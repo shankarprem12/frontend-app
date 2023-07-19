@@ -4,6 +4,10 @@ export const PrivacyPolicySection = styled.section`
     padding-top: 80px;
     display: grid;
     grid-template-columns: 1fr 3fr;
+    @media (max-width: 465px) {
+        display: block;
+        padding-top: 80px;
+    }
 
     li,
     p {
@@ -14,25 +18,8 @@ export const PrivacyPolicySection = styled.section`
 
     > div {
         &#side-navbar {
-            background-color: var(--color-terms-side-bg);
-            height: calc(100vh - 80px);
-            padding: 60px 60px 0;
-
-            h1 {
-                margin-bottom: 2rem;
-            }
-            h1,
-            h3 {
-                color: var(--color-terms-side-link);
-                font-weight: var(--font500);
-                font-size: 1rem;
-                cursor: pointer;
-            }
-
-            ul {
-                display: flex;
-                flex-direction: column;
-                gap: 1.5rem;
+            @media (max-width: 465px) {
+                display: none;
             }
         }
 
@@ -41,6 +28,9 @@ export const PrivacyPolicySection = styled.section`
             display: flex;
             align-items: center;
             justify-content: center;
+            @media (max-width: 465px) {
+                padding-right: 10px;
+            }
 
             a {
                 background-color: var(--color-terms-side-bg);
@@ -61,6 +51,9 @@ export const PrivacyPolicySection = styled.section`
                 padding: 0 60px 60px;
                 overflow-y: scroll;
                 scroll-behavior: smooth;
+                @media (max-width: 465px) {
+                    padding: 0 30px 60px;
+                }
 
                 ::-webkit-scrollbar {
                     width: 8px;

@@ -21,13 +21,14 @@ import ProfileButton from "../ProfileButton";
 import { SideNavListInterface } from "./Navbar";
 
 import Paths from "../../utils/Paths";
-import SideDrawer from "../Admin/SideDrawer";
 import UserRoles from "../../utils/UserRoles";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
 import sidebarProfile from "../../Assets/profile-space.png";
 import location_circle from "../../Assets/location_circle.svg";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
+import SidebarComponent from "../SidebarComponent";
+import { closeSidebar, openSidebar } from "../../Redux/Slices/SideDrawerSlice";
 
 const listItemsArr: readonly SideNavListInterface[] = [
     {
@@ -110,7 +111,9 @@ function Navbar() {
                             !authenticationPage
                                 ? screen.width < 465 && (
                                       <MenuIcon
-                                          onClick={() => setSidebar(true)}
+                                          onClick={() =>
+                                              dispatch(openSidebar(true))
+                                          }
                                           sx={{
                                               color: top ? "white" : "black",
                                           }}
@@ -222,30 +225,28 @@ function Navbar() {
                                     <>
                                         <span id="effective-date">
                                             Effective Date:
-                                        </span>{" "}
-                                        December 15, 2020
+                                        </span>
+                                        <span id="effective-time">
+                                            December 15, 2020
+                                        </span>
                                     </>
                                 ) : privacyPolicyPage ? (
                                     <>
                                         <span id="effective-date">
                                             Effective Date:
-                                        </span>{" "}
-                                        July 7, 2021
+                                        </span>
+                                        <span id="effective-time">
+                                            July 7, 2021
+                                        </span>
                                     </>
                                 ) : null}
                             </p>
                         )}
                     </nav>
-
-                    <SideDrawer
-                        open={sidebar}
-                        direction="left"
-                        setOpen={setSidebar}
-                        width={300}
-                    >
+                    <SidebarComponent setOpen={setSidebar} width={250}>
                         <CloseIcon
                             sx={{ margin: "0.75rem" }}
-                            onClick={() => setSidebar(false)}
+                            onClick={() => dispatch(closeSidebar(false))}
                         />
                         <Box
                             sx={{
@@ -297,7 +298,7 @@ function Navbar() {
                                 </Link>
                             ))}
                         </Stack>
-                    </SideDrawer>
+                    </SidebarComponent>
                 </Container>
             </ClickAwayListener>
         </NavbarMainHeader>
