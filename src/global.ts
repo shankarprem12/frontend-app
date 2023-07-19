@@ -12,6 +12,7 @@ import {
     storeUserAccessToken,
 } from "./Redux/Slices/AuthSlice";
 import Urls from "./utils/Urls";
+import Days from "./utils/Days";
 import { auth } from "./Lib/firebase";
 import { RootState } from "./Redux/Store/Store";
 import { AuthInterface } from "./Redux/Slices/Slices";
@@ -33,6 +34,16 @@ export const DEFAULT_LATITUDE = import.meta.env.VITE_LATITUDE;
 export const DEFAULT_LONGITUDE = import.meta.env.VITE_LONGITUDE;
 export const DEFAULT_FORMATTED_ADDRESS = import.meta.env.VITE_FORMATTED_ADDRESS;
 
+export const days = [
+    Days.MONDAY,
+    Days.TUESDAY,
+    Days.WEDNESDAY,
+    Days.THURSDAY,
+    Days.FRIDAY,
+    Days.SATURDAY,
+    Days.SUNDAY,
+];
+
 // FUNCTION TO SCROOL TO TOP
 export const scrollToTop = () => window.scrollTo(0, 0);
 
@@ -41,6 +52,12 @@ export const shouldDecreaseSize = (days: any[]) => {
     if (screen.width < 465 && days.length >= 4) {
         return true;
     } else return false;
+};
+
+// CHECKS THE LENGTH OF AN OBJECT
+export const checkObjectLength = (obj: any) => {
+    if (Object.keys(obj).length) return true;
+    else return false;
 };
 
 // GLOBAL VARIABLES
@@ -198,6 +215,7 @@ export const checkFutureDate = (dob: string) => {
     return today - a < 0;
 };
 
+// CONVERT OBJECTS TO FORM DATA
 export const convertObjectToFormData = (obj: any) => {
     const formData = new FormData();
     for (const key in obj) {

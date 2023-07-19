@@ -96,18 +96,14 @@ function ProfileButton({ top }: any) {
                 </button>
             </div>
 
-            <TooltipCustom
-                title="Menu"
-                placement="bottom"
-                children={
-                    <img
-                        onClick={() => setShow((prev) => !prev)}
-                        src={ProfileButtonDownArrow}
-                        alt="arrow"
-                        id="show-more-details"
-                    />
-                }
-            />
+            <TooltipCustom title="Menu" placement="bottom">
+                <img
+                    onClick={() => setShow((prev) => !prev)}
+                    src={ProfileButtonDownArrow}
+                    alt="arrow"
+                    id="show-more-details"
+                />
+            </TooltipCustom>
         </ProfileIconsContainer>
     );
 }
