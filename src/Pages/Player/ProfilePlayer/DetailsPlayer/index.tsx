@@ -107,7 +107,7 @@ function DetailsPlayer() {
             }
         } catch (error: any) {
             console.log(error);
-            if ([403].includes(error?.status)) {
+            if ([403, 400].includes(error?.status)) {
                 openSnackbarFunction(dispatch, error?.data?.message, "error");
             } else {
                 openSnackbarFunction(dispatch, String(error?.message), "error");
