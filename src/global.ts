@@ -54,6 +54,12 @@ export const shouldDecreaseSize = (days: any[]) => {
     } else return false;
 };
 
+// CHECKS THE LENGTH OF AN OBJECT
+export const checkObjectLength = (obj: any) => {
+    if (Object.keys(obj).length) return true;
+    else return false;
+};
+
 // GLOBAL VARIABLES
 export const MY_SESSION = "my session";
 export const PROFILE = "profile";
@@ -209,6 +215,7 @@ export const checkFutureDate = (dob: string) => {
     return today - a < 0;
 };
 
+// CONVERT OBJECTS TO FORM DATA
 export const convertObjectToFormData = (obj: any) => {
     const formData = new FormData();
     for (const key in obj) {

@@ -6,8 +6,11 @@ import {
 } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
-import { Autocomplete, useJsApiLoader } from "@react-google-maps/api";
+import { v4 as uuidv4 } from "uuid";
 
+import { Box } from "@mui/material";
+import AddCircleIcon from "@mui/icons-material/AddCircle";
+import { Autocomplete, useJsApiLoader } from "@react-google-maps/api";
 import {
     storeDeleteSelectItem,
     storeSelectOptionValue,
@@ -16,13 +19,15 @@ import {
 } from "../../Redux/Slices/SelectOption";
 import Urls from "../../utils/Urls";
 import { CoachRegForm } from "./style";
+import TooltipCustom from "../Tooltip";
 import { SelectorInterface } from "../..";
 import UserRoles from "../../utils/UserRoles";
 import { StyledInputDiv } from "../../Style/style";
 import {
-    GOOGLE_LOCATION_API_KEY,
-    convertObjectToFormData,
+    checkObjectLength,
     openSnackbarFunction,
+    convertObjectToFormData,
+    GOOGLE_LOCATION_API_KEY,
 } from "../../global";
 import { useUpdateCoachProfileMutation } from "../../Redux/Api/api";
 import { SelectOptionArrayInterface } from "../../Redux/Slices/Slices";
@@ -52,6 +57,7 @@ function CoachRegisterForm({
     const [locationObj, setLocationObj] = useState<object>({});
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [autoComplete, setAutoComplete] = useState<any>(null);
+    const [inputFieldValue, setInputFieldValue] = useState<string>("");
 
     const chipsArray = selector.selectOptionSlice.array;
     const data = selector.getUserDetailsSlice.allSports;
@@ -75,7 +81,8 @@ function CoachRegisterForm({
     } = useForm({ defaultValues, mode });
 
     const [customFieldError] = useDateValidate(watch("dob"));
-    const isErrorExist = Object.keys(errors)?.length >= 1;
+    const otherAcademies = watch("otherAcademies");
+    const isErrorExist = checkObjectLength(errors);
 
     useLayoutEffect(() => {
         dispatch(storeDeleteSelectItem(defaultValues.sportsExperties));
@@ -87,7 +94,8 @@ function CoachRegisterForm({
         setValue("sportsExperties", chipsArray?.slice(-1)[0]?.name);
         setValue(
             "trainingLocations",
-            trainingLocationsArray?.slice(-1)[0]?.title
+            trainingLocationsArray?.slice(-1)[0]?.title ||
+                trainingLocationsArray?.slice(-1)[0]?.formattedAddress
         );
 
         if (userAccessToken) {
@@ -99,6 +107,10 @@ function CoachRegisterForm({
             }
         }
     }, [chipsArray, trainingLocationsArray]);
+
+    useEffect(() => {
+        if (userAccessToken && !inputFieldValue.length) setLocationObj({});
+    }, [inputFieldValue]);
 
     const { isLoaded } = useJsApiLoader({
         googleMapsApiKey: GOOGLE_LOCATION_API_KEY,
@@ -120,6 +132,22 @@ function CoachRegisterForm({
             };
             setLocationObj(locationObj);
         }
+    };
+
+    const handleAddOtherAcademy = () => {
+        if (!otherAcademies.length || !checkObjectLength(locationObj)) return;
+
+        dispatch(
+            storeTrainingLocations({
+                ...locationObj,
+                _id: uuidv4(),
+                remove: true,
+                title: otherAcademies,
+            })
+        );
+        setInputFieldValue("");
+        setLocationObj({});
+        setValue("otherAcademies", "");
     };
 
     const handleSportsSelect = (e: BaseSyntheticEvent<HTMLSelectElement>) => {
@@ -172,13 +200,19 @@ function CoachRegisterForm({
     const handlePersonalDetailsSubmit = async (data: any) => {
         setIsLoading(true);
         delete data.location;
-        const trainingLocations = trainingLocationsArray.map(
-            (item: any) => item._id
+        const trainingLocations = trainingLocationsArray
+            .filter((item: any) => !item.remove)
+            .map((item: any) => item._id);
+        const otherAcademies = trainingLocationsArray.filter(
+            (item: any) => item.formattedAddress
         );
         const rawData = {
             ...data,
+            otherAcademies: JSON.stringify(otherAcademies),
             sportsExperties: JSON.stringify([...data.sportsExperties]),
-            trainingLocations: JSON.stringify([...trainingLocations]),
+            trainingLocations: JSON.stringify(
+                trainingLocations.filter((item: string) => item != null)
+            ),
         };
         if (
             userData.academicCertificateUrls?.length &&
@@ -401,11 +435,82 @@ function CoachRegisterForm({
                             {errors?.trainingLocations?.message as string}
                         </p>
                     )}
+
+                    <Box
+                        sx={{
+                            position: "relative",
+                            "& label": { display: "none" },
+                        }}
+                    >
+                        <InputTextAndEmail
+                            isRequired={false}
+                            register={register}
+                            errors=""
+                            label=""
+                            id="otherAcademies"
+                            errorMsg=""
+                            placeholder="Add other academy"
+                            type="text"
+                        />
+
+                        <Box
+                            sx={{
+                                position: "absolute",
+                                color:
+                                    inputFieldValue.length &&
+                                    checkObjectLength(locationObj)
+                                        ? "var(--color-primary)"
+                                        : "gray",
+                                cursor:
+                                    inputFieldValue.length &&
+                                    checkObjectLength(locationObj)
+                                        ? "pointer"
+                                        : "not-allowed",
+                                top: "49%",
+                                right: "0.4rem",
+                                transform: "translate(0, -50%)",
+                            }}
+                        >
+                            <TooltipCustom
+                                title={
+                                    inputFieldValue.length &&
+                                    checkObjectLength(locationObj)
+                                        ? "Add training location"
+                                        : ""
+                                }
+                                placement="top"
+                            >
+                                <AddCircleIcon
+                                    onClick={handleAddOtherAcademy}
+                                />
+                            </TooltipCustom>
+                        </Box>
+                    </Box>
+
+                    {otherAcademies?.length ? (
+                        <StyledInputDiv error="">
+                            {isLoaded ? (
+                                <Autocomplete
+                                    onPlaceChanged={handlePlaceChanged}
+                                    onLoad={onLoad}
+                                >
+                                    <input
+                                        type="text"
+                                        placeholder="Choose Location"
+                                        style={{ marginTop: "-1rem" }}
+                                        onChange={(e) =>
+                                            setInputFieldValue(e.target.value)
+                                        }
+                                    />
+                                </Autocomplete>
+                            ) : (
+                                "Loading..."
+                            )}
+                        </StyledInputDiv>
+                    ) : null}
                 </>
             ) : (
-                <StyledInputDiv
-                    error={(errors.location?.message as string) || ""}
-                >
+                <StyledInputDiv error={String(errors.location?.message) || ""}>
                     <div className="location-div">
                         <label>Location</label>
                         {isLoaded ? (
@@ -441,7 +546,10 @@ function CoachRegisterForm({
                     padding="8px"
                     disabled={
                         userAccessToken
-                            ? isLoading || isErrorExist || !chipsArray?.length
+                            ? isLoading ||
+                              isErrorExist ||
+                              !chipsArray?.length ||
+                              otherAcademies?.length
                             : false
                     }
                     applyWidth={false}

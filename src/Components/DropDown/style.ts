@@ -25,6 +25,7 @@ export const DropDownStyledDiv = styled.div<any>`
             height: 36px;
             padding-left: 0.5rem;
             caret-color: transparent;
+            text-transform: capitalize;
 
             :focus {
                 border: var(--color-input-border);

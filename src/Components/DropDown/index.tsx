@@ -35,7 +35,7 @@ function DropDown({
     useEffect(() => {
         if (chipsArray && chipsArray?.length) {
             const lastElement = chipsArray.slice(-1)[0];
-            setSportsName(lastElement ? lastElement?.name : "");
+            setSportsName(lastElement?.name || "");
             setTimeout(() => {
                 clearErrors("sportsExperties");
             }, 10);
@@ -48,8 +48,10 @@ function DropDown({
 
     useEffect(() => {
         if (trainingLocationsArray && trainingLocationsArray?.length) {
-            const lastElement = trainingLocationsArray.slice(-1)[0].title;
-            setlocationName(lastElement ? lastElement : "");
+            const lastElement =
+                trainingLocationsArray.slice(-1)[0].title ||
+                trainingLocationsArray.slice(-1)[0].formattedAddress;
+            setlocationName(lastElement || "");
             setTimeout(() => {
                 clearErrors("trainingLocations");
             }, 10);

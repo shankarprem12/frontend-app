@@ -1,8 +1,8 @@
 import { useDispatch, useSelector } from "react-redux";
 
-import { ChipsStyledDiv } from "../ChipsContainer/style";
 import { SelectorInterface } from "../..";
 import chipsCross from "../../Assets/chipsCross.svg";
+import { ChipsStyledDiv } from "../ChipsContainer/style";
 import { storeDeleteTrainingLocations } from "../../Redux/Slices/SelectOption";
 
 const TrainingLocationChipsContainer = () => {
@@ -25,7 +25,10 @@ const TrainingLocationChipsContainer = () => {
             {trainingLocationsArray && trainingLocationsArray.length
                 ? trainingLocationsArray.map((item: any) => {
                       return (
-                          <span key={item._id}>
+                          <span
+                              key={item._id}
+                              style={{ textTransform: "capitalize" }}
+                          >
                               {item?.title}
                               <img
                                   onClick={() => handleChipsDelete(item._id)}
