@@ -90,8 +90,6 @@ function CoachRegisterForm({
         if (userAccessToken) trigger();
     }, []);
 
-    console.log("trainingLocationsArray", trainingLocationsArray);
-
     useEffect(() => {
         setValue("sportsExperties", chipsArray?.slice(-1)[0]?.name);
         setValue(
