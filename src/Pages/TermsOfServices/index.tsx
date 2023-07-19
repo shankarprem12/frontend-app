@@ -24,6 +24,7 @@ function TermsOfServices() {
 
     useEffect(() => {
         document.getElementById("terms-container")?.scroll({ top: 0 });
+        dispatch(closeSidebar(false));
     }, [styleElement]);
 
     const GetTermsOfServiceData = (): JSX.Element | null => {
@@ -60,16 +61,13 @@ function TermsOfServices() {
                 <Stack
                     sx={{
                         cursor: "pointer",
-                        marginTop: "20px",
+                        marginTop: "-20px",
                         marginBottom: "20px",
                     }}
                 >
                     <Typography
                         variant="h5"
-                        onClick={() => {
-                            setStyleElement("terms-of-service");
-                            dispatch(closeSidebar(false));
-                        }}
+                        onClick={() => setStyleElement("terms-of-service")}
                         className={
                             styleElement === "terms-of-service"
                                 ? "active-link"
@@ -87,10 +85,7 @@ function TermsOfServices() {
                     >
                         <Typography
                             variant="subtitle1"
-                            onClick={() => {
-                                setStyleElement("registration");
-                                dispatch(closeSidebar(false));
-                            }}
+                            onClick={() => setStyleElement("registration")}
                             className={
                                 styleElement === "registration"
                                     ? "active-link"
@@ -107,10 +102,7 @@ function TermsOfServices() {
                     >
                         <Typography
                             variant="subtitle1"
-                            onClick={() => {
-                                setStyleElement("payments");
-                                dispatch(closeSidebar(false));
-                            }}
+                            onClick={() => setStyleElement("payments")}
                             className={
                                 styleElement === "payments" ? "active-link" : ""
                             }
@@ -125,10 +117,7 @@ function TermsOfServices() {
                     >
                         <Typography
                             variant="subtitle1"
-                            onClick={() => {
-                                setStyleElement("cancellation");
-                                dispatch(closeSidebar(false));
-                            }}
+                            onClick={() => setStyleElement("cancellation")}
                             className={
                                 styleElement === "cancellation"
                                     ? "active-link"
@@ -145,10 +134,7 @@ function TermsOfServices() {
                     >
                         <Typography
                             variant="subtitle1"
-                            onClick={() => {
-                                setStyleElement("content");
-                                dispatch(closeSidebar(false));
-                            }}
+                            onClick={() => setStyleElement("content")}
                             className={
                                 styleElement === "content" ? "active-link" : ""
                             }
@@ -163,10 +149,7 @@ function TermsOfServices() {
                     >
                         <Typography
                             variant="subtitle1"
-                            onClick={() => {
-                                setStyleElement("dispute");
-                                dispatch(closeSidebar(false));
-                            }}
+                            onClick={() => setStyleElement("dispute")}
                             className={
                                 styleElement === "dispute" ? "active-link" : ""
                             }
