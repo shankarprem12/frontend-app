@@ -56,3 +56,6 @@ export interface ModalSliceInterface {
     };
     showAdminModal: boolean;
 }
+export interface SideDrawerInterface {
+    showDrawer: boolean;
+}

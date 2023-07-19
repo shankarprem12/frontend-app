@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
+import { Box, Stack } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 
 import Paths from "../../utils/Paths";
 import { TermsOfServicesSection } from "./style";
@@ -9,8 +11,14 @@ import Payments from "./Payments";
 import Cancellation from "./Cancellation";
 import Content from "./Content";
 import Dispute from "./Dispute";
+import SidebarComponent from "../../Components/SidebarComponent";
+import { Typography } from "@material-ui/core";
+import { useDispatch } from "react-redux";
+import { closeSidebar } from "../../Redux/Slices/SideDrawerSlice";
 
 function TermsOfServices() {
+    const [sidebar, setSidebar] = useState(false);
+    const dispatch = useDispatch();
     const [styleElement, setStyleElement] =
         useState<string>("terms-of-service");
 
@@ -19,36 +27,70 @@ function TermsOfServices() {
     }, [styleElement]);
 
     const GetTermsOfServiceData = (): JSX.Element | null => {
-        if (styleElement === "terms-of-service") {
-            return <TermsOfService />;
-        } else if (styleElement === "registration") {
-            return <Registration />;
-        } else if (styleElement === "payments") {
-            return <Payments />;
-        } else if (styleElement === "cancellation") {
-            return <Cancellation />;
-        } else if (styleElement === "content") {
-            return <Content />;
-        } else if (styleElement === "dispute") {
-            return <Dispute />;
-        } else return null;
+        switch (styleElement) {
+            case "terms-of-service":
+                return <TermsOfService />;
+            case "registration":
+                return <Registration />;
+            case "payments":
+                return <Payments />;
+            case "cancellation":
+                return <Cancellation />;
+            case "content":
+                return <Content />;
+            case "dispute":
+                return <Dispute />;
+            default:
+                return null;
+        }
     };
 
-    return (
-        <TermsOfServicesSection>
-            <div id="side-navbar">
-                <h1
-                    onClick={() => setStyleElement("terms-of-service")}
-                    className={
-                        styleElement === "terms-of-service" ? "active-link" : ""
-                    }
+    const SideHeading = (): JSX.Element => {
+        return (
+            <Stack
+                spacing={2}
+                sx={{
+                    padding: "2rem",
+                    backgroundColor: "var(--color-terms-side-bg)",
+                    color: "#737375",
+                }}
+                fontWeight="var(--font500)"
+                height="calc(100vh - 80px)"
+            >
+                <Stack
+                    sx={{
+                        cursor: "pointer",
+                        marginTop: "20px",
+                        marginBottom: "20px",
+                    }}
                 >
-                    Terms of Service
-                </h1>
-                <ul>
-                    <li>
-                        <h3
-                            onClick={() => setStyleElement("registration")}
+                    <Typography
+                        variant="h5"
+                        onClick={() => {
+                            setStyleElement("terms-of-service");
+                            dispatch(closeSidebar(false));
+                        }}
+                        className={
+                            styleElement === "terms-of-service"
+                                ? "active-link"
+                                : ""
+                        }
+                    >
+                        Terms of Service
+                    </Typography>
+                </Stack>
+                <Stack spacing={2}>
+                    <Stack
+                        sx={{
+                            cursor: "pointer",
+                        }}
+                    >
+                        <Typography
+                            variant="subtitle1"
+                            onClick={() => {
+                                setStyleElement("registration");
+                                dispatch(closeSidebar(false));
+                            }}
                             className={
                                 styleElement === "registration"
                                     ? "active-link"
@@ -56,21 +98,37 @@ function TermsOfServices() {
                             }
                         >
                             1. Registration and Accounts
-                        </h3>
-                    </li>
-                    <li>
-                        <h3
-                            onClick={() => setStyleElement("payments")}
+                        </Typography>
+                    </Stack>
+                    <Stack
+                        sx={{
+                            cursor: "pointer",
+                        }}
+                    >
+                        <Typography
+                            variant="subtitle1"
+                            onClick={() => {
+                                setStyleElement("payments");
+                                dispatch(closeSidebar(false));
+                            }}
                             className={
                                 styleElement === "payments" ? "active-link" : ""
                             }
                         >
                             2. Payments and Fees
-                        </h3>
-                    </li>
-                    <li>
-                        <h3
-                            onClick={() => setStyleElement("cancellation")}
+                        </Typography>
+                    </Stack>
+                    <Stack
+                        sx={{
+                            cursor: "pointer",
+                        }}
+                    >
+                        <Typography
+                            variant="subtitle1"
+                            onClick={() => {
+                                setStyleElement("cancellation");
+                                dispatch(closeSidebar(false));
+                            }}
                             className={
                                 styleElement === "cancellation"
                                     ? "active-link"
@@ -78,30 +136,70 @@ function TermsOfServices() {
                             }
                         >
                             3. Cancellation
-                        </h3>
-                    </li>
-                    <li>
-                        <h3
-                            onClick={() => setStyleElement("content")}
+                        </Typography>
+                    </Stack>
+                    <Stack
+                        sx={{
+                            cursor: "pointer",
+                        }}
+                    >
+                        <Typography
+                            variant="subtitle1"
+                            onClick={() => {
+                                setStyleElement("content");
+                                dispatch(closeSidebar(false));
+                            }}
                             className={
                                 styleElement === "content" ? "active-link" : ""
                             }
                         >
                             4. Content and Conduct
-                        </h3>
-                    </li>
-                    <li>
-                        <h3
-                            onClick={() => setStyleElement("dispute")}
+                        </Typography>
+                    </Stack>
+                    <Stack
+                        sx={{
+                            cursor: "pointer",
+                        }}
+                    >
+                        <Typography
+                            variant="subtitle1"
+                            onClick={() => {
+                                setStyleElement("dispute");
+                                dispatch(closeSidebar(false));
+                            }}
                             className={
                                 styleElement === "dispute" ? "active-link" : ""
                             }
                         >
                             5. Dispute Resolution
-                        </h3>
-                    </li>
-                </ul>
+                        </Typography>
+                    </Stack>
+                </Stack>
+            </Stack>
+        );
+    };
+
+    return (
+        <TermsOfServicesSection>
+            <SidebarComponent setOpen={setSidebar} width={250}>
+                <Box
+                    sx={{
+                        backgroundColor: "var(--color-terms-side-bg)",
+                        borderBottom: "2px solid #EBEBEB",
+                    }}
+                >
+                    <CloseIcon
+                        sx={{ margin: "0.75rem" }}
+                        onClick={() => dispatch(closeSidebar(false))}
+                    />
+                </Box>
+                <SideHeading />
+            </SidebarComponent>
+
+            <div id="side-navbar">
+                <SideHeading />
             </div>
+
             <div id="content-container">
                 <div id="terms-container">
                     <GetTermsOfServiceData />
