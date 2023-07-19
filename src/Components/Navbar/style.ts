@@ -113,7 +113,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
             @media (max-width: 465px) {
                 justify-content: start;
                 gap: 0.5rem;
-                width: 40%;
+                width: 60%;
 
                 img[alt="logo"] {
                     width: 2.5rem;

@@ -1,20 +1,18 @@
 import { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
-import { Box, Stack } from "@mui/material";
+import { useDispatch } from "react-redux";
 import CloseIcon from "@mui/icons-material/Close";
+import { Box, Stack,Typography } from "@mui/material";
 
-import Paths from "../../utils/Paths";
-import { TermsOfServicesSection } from "./style";
-import TermsOfService from "./TermsOfService";
-import Registration from "./Registration";
+import { closeSidebar } from "../../Redux/Slices/SideDrawerSlice";
+
+import Dispute from "./Dispute";
+import Content from "./Content";
 import Payments from "./Payments";
 import Cancellation from "./Cancellation";
-import Content from "./Content";
-import Dispute from "./Dispute";
+import Registration from "./Registration";
+import TermsOfService from "./TermsOfService";
+import { TermsOfServicesSection } from "./style";
 import SidebarComponent from "../../Components/SidebarComponent";
-import { Typography } from "@material-ui/core";
-import { useDispatch } from "react-redux";
-import { closeSidebar } from "../../Redux/Slices/SideDrawerSlice";
 
 function TermsOfServices() {
     const [sidebar, setSidebar] = useState(false);
