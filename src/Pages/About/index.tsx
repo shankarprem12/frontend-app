@@ -1,9 +1,9 @@
 import { AboutSection } from "./style";
-import AboutBackground from "../../Assets/About US/AboutBackground.webp";
-import AboutSecondContent1 from "../../Assets/About US/AboutSecondContent1.webp";
-import AboutSecondContent2 from "../../Assets/About US/AboutSecondContent2.webp";
-import AboutSecondContent3 from "../../Assets/About US/AboutSecondContent3.webp";
-import AboutBackgroundAbove from "../../Assets/About US/AboutBackground Above.webp";
+import aboutBackground from "../../Assets/About US/AboutBackground.webp";
+import aboutSecondContent1 from "../../Assets/About US/AboutSecondContent1.webp";
+import aboutSecondContent2 from "../../Assets/About US/AboutSecondContent2.webp";
+import aboutSecondContent3 from "../../Assets/About US/AboutSecondContent3.webp";
+import aboutBackgroundAbove from "../../Assets/About US/AboutBackground Above.webp";
 
 function About() {
     return (
@@ -40,10 +40,10 @@ function About() {
                     </p>
 
                     <div id="center-image">
-                        <img src={AboutBackground} />
+                        <img src={aboutBackground} />
                     </div>
                     <div id="above-image">
-                        <img src={AboutBackgroundAbove} />
+                        <img src={aboutBackgroundAbove} />
                     </div>
                 </div>
             </section>
@@ -66,13 +66,13 @@ function About() {
                     </p>
 
                     <div>
-                        <img src={AboutSecondContent1} />
+                        <img src={aboutSecondContent1} />
                     </div>
                 </div>
 
                 <div>
                     <div>
-                        <img src={AboutSecondContent2} />
+                        <img src={aboutSecondContent2} />
                     </div>
                     <p>
                         <span>For coach (Service provider)</span>
@@ -100,7 +100,7 @@ function About() {
                     </p>
 
                     <div>
-                        <img src={AboutSecondContent3} />
+                        <img src={aboutSecondContent3} />
                     </div>
                 </div>
             </section>

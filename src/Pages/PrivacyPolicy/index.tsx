@@ -108,7 +108,7 @@ function PrivacyPolicy() {
                             2. How SportZentric Uses Information
                         </Typography>
                     </Stack>
-                    <Stack>
+                    <Stack sx={{ cursor: "pointer" }}>
                         <Typography
                             variant="subtitle1"
                             onClick={() =>
