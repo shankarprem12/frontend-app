@@ -1,10 +1,6 @@
 import { KeyboardEvent, MouseEvent } from "react";
-import { useDispatch } from "react-redux";
 import CloseIcon from "@mui/icons-material/Close";
 import { Box, IconButton, SwipeableDrawer } from "@mui/material";
-
-import { closeSidebar } from "../../../Redux/Slices/SideDrawerSlice";
-
 import { SliderDrawerInterface } from "./SideDrawer";
 
 function SideDrawer({
@@ -14,7 +10,6 @@ function SideDrawer({
     children,
     direction = "right",
 }: SliderDrawerInterface) {
-    const dispatch = useDispatch();
     const toggleDrawer =
         (open: boolean) => (event: KeyboardEvent | MouseEvent) => {
             if (
@@ -32,10 +27,7 @@ function SideDrawer({
         <SwipeableDrawer
             anchor={direction}
             open={open}
-            onClose={() => {
-                toggleDrawer(false);
-                dispatch(closeSidebar(false));
-            }}
+            onClose={toggleDrawer(false)}
             onOpen={toggleDrawer(true)}
             sx={{ zIndex: 1202 }}
         >
@@ -55,7 +47,7 @@ function SideDrawer({
                             marginBottom: "-2rem",
                             marginTop: "1rem",
                         }}
-                        onClick={() => toggleDrawer(false)}
+                        onClick={toggleDrawer(false)}
                     >
                         <CloseIcon />
                     </IconButton>

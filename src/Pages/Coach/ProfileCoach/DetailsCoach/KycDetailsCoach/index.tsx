@@ -12,8 +12,9 @@ import { bankNames } from "../../../../../utils/BankNames";
 import { useUpdateCoachKycMutation } from "../../../../../Redux/Api/api";
 
 import {
-    convertObjectToFormData,
+    checkObjectLength,
     openSnackbarFunction,
+    convertObjectToFormData,
 } from "../../../../../global";
 import InputRadio from "../../../../../Components/InputRadio";
 import ButtonCustom from "../../../../../Components/ButtonCustom";
@@ -42,13 +43,6 @@ function KycDetailsCoach() {
     const userData = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
     const idProofType = getIdProofType(userData.idProofType);
-    // userData.idProofType === "aadhaar"
-    //     ? "Aadhaar Card"
-    //     : userData.idProofType === "pan"
-    //     ? "Pan Card"
-    //     : userData.idProofType === "dl"
-    //     ? "DL"
-    //     : "";
 
     const defaultValues: KycCoachInterface = {
         accountNumber: userData.accountNumber,
@@ -70,7 +64,7 @@ function KycDetailsCoach() {
     } = useForm<KycCoachInterface>({ defaultValues, mode: "onChange" });
 
     const [updateCoachKyc] = useUpdateCoachKycMutation();
-    const isErrorExist = Object.keys(errors).length >= 1;
+    const isErrorExist = checkObjectLength(errors);
 
     const upiId = watch("upiId");
     const bankName = watch("bankName");
@@ -122,11 +116,11 @@ function KycDetailsCoach() {
             setLoading(false);
         } catch (error: any) {
             console.log(error);
-            if ([403].includes(error?.status)) {
-                openSnackbarFunction(dispatch, error?.data?.message, "error");
-            } else {
-                openSnackbarFunction(dispatch, String(error?.message), "error");
-            }
+            openSnackbarFunction(
+                dispatch,
+                String(error?.message || error?.data?.message),
+                "error"
+            );
             setLoading(false);
         }
     };
@@ -181,12 +175,12 @@ function KycDetailsCoach() {
                         registerWith="idProofs"
                         urls={userData.idProofUrls}
                     />
-                    {errors.idProofType || errors.idProofs ? (
+                    {(errors.idProofType || errors.idProofs) && (
                         <p className="invalid_form_error">
                             {errors.idProofType?.message ||
                                 errors.idProofs?.message}
                         </p>
-                    ) : null}
+                    )}
                     {/* {errors.idProofType ? (
                         <p className="invalid_form_error">
                             {errors.idProofType?.message}

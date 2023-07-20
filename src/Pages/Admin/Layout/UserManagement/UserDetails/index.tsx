@@ -21,17 +21,17 @@ import { borderRadius } from "../../";
 import { boxShadow } from "../../index";
 import Urls from "../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../..";
-import {
-    convertObjectToFormData,
-    openSnackbarFunction,
-    scrollToTop,
-} from "../../../../../global";
 import UserRoles from "../../../../../utils/UserRoles";
-import {
-    useGetSingleUserDetailsQuery,
-    useUpdateProfilePicMutation,
-} from "../../../../../Redux/Api/api";
 
+import {
+    scrollToTop,
+    openSnackbarFunction,
+    convertObjectToFormData,
+} from "../../../../../global";
+import {
+    useUpdateProfilePicMutation,
+    useGetSingleUserDetailsQuery,
+} from "../../../../../Redux/Api/api";
 import CoachDetails from "../CoachProfile/CoachDetails";
 import CoachEditForm from "../CoachProfile/CoachEditForm";
 import PlayerDetails from "../PlayerProfile/PlayerDetails";
@@ -39,9 +39,8 @@ import PlayerEditForm from "../PlayerProfile/PlayerEditForm";
 import PlayerSessionTable from "../PlayerProfile/PlayerSessionTable";
 
 import verify from "../../../../../Assets/verify.svg";
-import CoachBatchesTable from "../CoachProfile/CoachBatchTable";
-
 import Loader from "../../../../../Components/Loader";
+import CoachBatchesTable from "../CoachProfile/CoachBatchTable";
 import SideDrawer from "../../../../../Components/Admin/SideDrawer";
 import AdminTooltip from "../../../../../Components/Admin/AdminTooltip";
 

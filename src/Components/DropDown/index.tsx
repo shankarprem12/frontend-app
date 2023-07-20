@@ -48,9 +48,7 @@ function DropDown({
 
     useEffect(() => {
         if (trainingLocationsArray && trainingLocationsArray?.length) {
-            const lastElement =
-                trainingLocationsArray.slice(-1)[0].title ||
-                trainingLocationsArray.slice(-1)[0].formattedAddress;
+            const lastElement = trainingLocationsArray.slice(-1)[0].title;
             setlocationName(lastElement || "");
             setTimeout(() => {
                 clearErrors("trainingLocations");
