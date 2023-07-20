@@ -113,7 +113,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
             @media (max-width: 465px) {
                 justify-content: start;
                 gap: 0.5rem;
-                width: 65%;
+                width: 60%;
 
                 img[alt="logo"] {
                     width: 2.5rem;
@@ -157,6 +157,10 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
         color: var(--color-terms-side-link);
         font-weight: var(--font500);
         font-size: 1rem;
+        @media (max-width:465px){
+            width:60%;
+            font-size: 0.7rem;
+        }
 
         span#effective-date {
             color: #a8a8a8;

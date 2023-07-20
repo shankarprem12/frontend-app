@@ -18,16 +18,17 @@ import { SelectorInterface } from "../..";
 import { NavbarMainHeader } from "./style";
 import ButtonCustom from "../ButtonCustom";
 import ProfileButton from "../ProfileButton";
+import SideDrawer from "../Admin/SideDrawer";
 import { SideNavListInterface } from "./Navbar";
 
 import Paths from "../../utils/Paths";
-import SideDrawer from "../Admin/SideDrawer";
 import UserRoles from "../../utils/UserRoles";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
 import sidebarProfile from "../../Assets/profile-space.png";
 import location_circle from "../../Assets/location_circle.svg";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
+import { openCloseSidebar } from "../../Redux/Slices/SideDrawerSlice";
 
 const listItemsArr: readonly SideNavListInterface[] = [
     {
@@ -53,7 +54,6 @@ const listItemsArr: readonly SideNavListInterface[] = [
 ];
 
 function Navbar() {
-    const [sidebar, setSidebar] = useState(false);
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const urlLocation = useLocation();
@@ -62,8 +62,8 @@ function Navbar() {
     const [top, setTop] = useState<boolean>(true);
     const [mobileSearch, setMobileSearch] = useState<boolean>(false);
 
-    const isCoach = selector.authSlice.userType === UserRoles.COACH;
     const homePage = urlLocation.pathname === "/";
+    const isCoach = selector.authSlice.userType === UserRoles.COACH;
     const welcomePage = urlLocation.pathname === Paths.WELCOME;
     const termsPage = urlLocation.pathname === Paths.TERMS_OF_SERVICES;
     const registrationPage = urlLocation.pathname === Paths.REGISTRATION;
@@ -71,6 +71,7 @@ function Navbar() {
     const privacyPolicyPage = urlLocation.pathname === Paths.PRIVACY_POLICY;
     const termsOfServicePage = urlLocation.pathname === Paths.TERMS_OF_SERVICES;
 
+    const showDrawer = selector.sidebarSlice.showDrawer;
     const userAccessToken = selector.authSlice.userAccessToken;
     const userLocation =
         selector.getUserDetailsSlice.userLocation.formattedAddress;
@@ -99,6 +100,9 @@ function Navbar() {
         setMobileSearch(false);
     };
 
+    const closeDrawer = (booleanValue: boolean) =>
+        dispatch(openCloseSidebar(booleanValue));
+
     return (
         <NavbarMainHeader top={!top} userAccessToken={userAccessToken}>
             <ClickAwayListener onClickAway={handleClickAway}>
@@ -110,7 +114,9 @@ function Navbar() {
                             !authenticationPage
                                 ? screen.width < 465 && (
                                       <MenuIcon
-                                          onClick={() => setSidebar(true)}
+                                          onClick={() =>
+                                              dispatch(openCloseSidebar(true))
+                                          }
                                           sx={{
                                               color: top ? "white" : "black",
                                           }}
@@ -222,15 +228,19 @@ function Navbar() {
                                     <>
                                         <span id="effective-date">
                                             Effective Date:
-                                        </span>{" "}
-                                        December 15, 2020
+                                        </span>
+                                        <span id="effective-time">
+                                            December 15, 2020
+                                        </span>
                                     </>
                                 ) : privacyPolicyPage ? (
                                     <>
                                         <span id="effective-date">
                                             Effective Date:
-                                        </span>{" "}
-                                        July 7, 2021
+                                        </span>
+                                        <span id="effective-time">
+                                            July 7, 2021
+                                        </span>
                                     </>
                                 ) : null}
                             </p>
@@ -238,15 +248,16 @@ function Navbar() {
                     </nav>
 
                     <SideDrawer
-                        open={sidebar}
+                        setOpen={closeDrawer}
+                        open={showDrawer}
                         direction="left"
-                        setOpen={setSidebar}
-                        width={300}
+                        width={250}
                     >
                         <CloseIcon
                             sx={{ margin: "0.75rem" }}
-                            onClick={() => setSidebar(false)}
+                            onClick={() => dispatch(openCloseSidebar(false))}
                         />
+
                         <Box
                             sx={{
                                 margin: "1rem",
@@ -271,6 +282,7 @@ function Navbar() {
                                 </div>
                             </Stack>
                         </Box>
+
                         <Stack
                             padding="1rem 0"
                             sx={{

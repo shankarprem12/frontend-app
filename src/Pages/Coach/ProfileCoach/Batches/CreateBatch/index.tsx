@@ -210,6 +210,7 @@ function CreateBatch() {
                 {/******* GENDER AND AGE ***** div.batch_age_gender *******/}
                 <div className="batch_age_gender">
                     <InputSelectOption
+                        isRequired={true}
                         label="Gender"
                         register={register}
                         registerWith="gender"
@@ -218,6 +219,7 @@ function CreateBatch() {
                         errors={errors.gender?.message || ""}
                     />
                     <InputSelectOption
+                        isRequired={true}
                         label="Age Group"
                         register={register}
                         registerWith="ageGroup"
@@ -231,6 +233,7 @@ function CreateBatch() {
                 {/******* SPORTS ***** div.batch_sports *******/}
                 <div className="batch_sports">
                     <InputSelectOption
+                        isRequired={true}
                         label="select sports"
                         register={register}
                         registerWith="sportId"

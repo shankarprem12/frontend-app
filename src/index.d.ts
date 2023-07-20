@@ -3,6 +3,7 @@ export interface SelectorInterface {
     adminSlice: AdminSliceInterface;
     modalSlice: ModalSliceInterface;
     snackbarSlice: SnackbarInterface;
+    sidebarSlice: SideDrawerSliceInterface;
     selectOptionSlice: SelectOptionInterface;
     getUserDetailsSlice: GetUserDetailsInterface;
 }

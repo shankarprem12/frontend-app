@@ -88,12 +88,11 @@ function InputTextAndEmail({
                                     ? (value: string) =>
                                           dobRegex.test(value) ||
                                           "* Please enter in DD/MM/YYYY format"
-                                    : // : label === "Batch Name" ||
-                                    label === "venue"
+                                    : label === "venue"
                                     ? (value: string) =>
                                           min4LettersRegex.test(value) ||
                                           "* This field must have at least 4 letters"
-                                    : label === "UPI ID"
+                                    : isRequired && label === "UPI ID"
                                     ? (value: string) =>
                                           UpiIdRegex.test(value) ||
                                           "* Please enter valid UPI ID"

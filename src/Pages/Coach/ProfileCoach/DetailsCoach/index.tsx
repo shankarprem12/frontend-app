@@ -107,11 +107,11 @@ function DetailsCoach() {
             }
         } catch (error: any) {
             console.log(error);
-            if ([403, 400].includes(error?.status)) {
-                openSnackbarFunction(dispatch, error?.data?.message, "error");
-            } else {
-                openSnackbarFunction(dispatch, String(error?.message), "error");
-            }
+            openSnackbarFunction(
+                dispatch,
+                String(error?.message || error?.data?.message),
+                "error"
+            );
         }
     };
 

@@ -20,7 +20,6 @@ function SideDrawer({
             ) {
                 return;
             }
-
             setOpen(open);
         };
 

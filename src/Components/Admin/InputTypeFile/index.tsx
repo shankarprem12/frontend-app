@@ -100,16 +100,22 @@ function InputTypeFile({
                             typeof item !== "object" ? (
                                 item.split(".").slice(-1)[0] === "pdf" ? (
                                     <Document
+                                        key={item}
                                         file={item}
                                         onLoadSuccess={onDocumentLoadSuccess}
                                     >
                                         <Page pageNumber={pageNumber} />
                                     </Document>
                                 ) : (
-                                    <img src={item} alt="document-preview" />
+                                    <img
+                                        key={item}
+                                        src={item}
+                                        alt="document-preview"
+                                    />
                                 )
                             ) : (
                                 <Document
+                                    key={item?.lastModified}
                                     file={item}
                                     onLoadSuccess={onDocumentLoadSuccess}
                                 >
