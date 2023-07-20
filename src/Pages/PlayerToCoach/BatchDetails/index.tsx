@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
+import { differenceInDays } from "date-fns";
 
 import Urls from "../../../utils/Urls";
 import Paths from "../../../utils/Paths";
-import { BatchDetailsDiv } from "./style";
 import { SelectorInterface } from "../../..";
 import {
     MY_SESSION,
@@ -18,6 +18,7 @@ import {
     useSendOrderResponseMutation,
     useCreateOrderForRazorpayMutation,
 } from "../../../Redux/Api/api";
+import { BatchDetailsDiv, BatchProgressContainerSpan } from "./style";
 import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
 
 import ButtonCustom from "../../../Components/ButtonCustom";
@@ -56,13 +57,27 @@ function BatchDetails({ batchObject }: any) {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
-    const userAccessToken = selector.authSlice.userAccessToken;
+
+    const startDate = new Date(batchObject?.updatedAt);
     const userData = selector.getUserDetailsSlice.userData;
+    const userAccessToken = selector.authSlice.userAccessToken;
 
     const [feesPlan, setFeesPlan] = useState(monthlyFeesPlan);
     const [isLoading, setIsLoading] = useState<boolean>(false);
-    const [createOrderForRazorpay] = useCreateOrderForRazorpayMutation();
+    const [daysDifference, setDaysDifference] = useState<number>(0);
+
     const [sendOrderResponse] = useSendOrderResponseMutation();
+    const [createOrderForRazorpay] = useCreateOrderForRazorpayMutation();
+
+    useEffect(() => {
+        calculateDaysDifference();
+    }, []);
+
+    const calculateDaysDifference = () => {
+        const today = new Date();
+        const difference = differenceInDays(today, startDate);
+        setDaysDifference(difference);
+    };
 
     const returnRequestObject = (orderId: string, status: string) => {
         const reqObj = {
@@ -195,6 +210,21 @@ function BatchDetails({ batchObject }: any) {
     return (
         <BatchDetailsDiv>
             <BatchDetailsComponent batch={batchObject}>
+                <BatchProgressContainerSpan>
+                    <progress
+                        id="file"
+                        value={batchObject?.currentStrength}
+                        max="100"
+                    />
+                    <span>
+                        {batchObject?.currentStrength} of{" "}
+                        {batchObject?.batchStrength} filled
+                    </span>
+                    <span style={{ float: "right" }}>
+                        Updated {daysDifference} day ago
+                    </span>
+                </BatchProgressContainerSpan>
+
                 <footer>
                     <h5>Choose Your Plan</h5>
                     <div>
