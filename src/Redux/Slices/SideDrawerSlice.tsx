@@ -1,8 +1,7 @@
 import { createSlice, Slice } from "@reduxjs/toolkit";
+import { SideDrawerSliceInterface } from "./Slices";
 
-import { SideDrawerInterface } from "./Slices";
-
-const initialState: SideDrawerInterface = {
+const initialState: SideDrawerSliceInterface = {
     showDrawer: false,
 };
 
@@ -10,15 +9,11 @@ const sidebarSlice: Slice = createSlice({
     name: "sideDrawerSlice",
     initialState,
     reducers: {
-        openSidebar: (state, action) => {
-            state.showDrawer = action.payload;
-        },
-
-        closeSidebar: (state, action) => {
+        openCloseSidebar: (state, action) => {
             state.showDrawer = action.payload;
         },
     },
 });
 
-export const { openSidebar, closeSidebar } = sidebarSlice.actions;
+export const { openCloseSidebar } = sidebarSlice.actions;
 export default sidebarSlice.reducer;

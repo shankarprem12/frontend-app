@@ -151,69 +151,6 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 visibility: visible;
             }
         }
-
-        /* > div.last-child-div {
-            width: 40%;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 0.5rem;
-
-            > div:first-child {
-                display: flex;
-                align-items: center;
-                justify-content: flex-end;
-
-                > a {
-                    transition: 400ms ease;
-                    transition-property: color;
-                    color: ${({ top }) => (top ? "black" : "white")};
-                    font-size: 16px;
-                    font-weight: var(--font300);
-                    border-bottom: 1px solid transparent;
-                    position: relative;
-                    margin-right: 2rem;
-
-                    &::after {
-                        content: "";
-                        position: absolute;
-                        bottom: 0;
-                        left: 0;
-                        width: 100%;
-                        height: 1.5px;
-                        background: ${({ top }) => (top ? "black" : "white")};
-                        visibility: hidden;
-                        opacity: 0;
-                        transition: 200ms ease;
-                    }
-
-                    :hover::after {
-                        opacity: 1;
-                        visibility: visible;
-                    }
-                }
-
-                > div > img[alt="search_icon"] {
-                    filter: ${({ top }) => (top ? "invert(100%)" : "initial")};
-                }
-                @media (max-width: 465px) {
-                    justify-content: flex-end;
-                }
-            }
-
-            > button {
-                margin: 0;
-            }
-            @media (max-width: 465px) {
-                gap: 1rem;
-
-                div:last-child {
-                    p {
-                        font-size: 10px;
-                    }
-                }
-            }
-        } */
     }
 
     p#effective-date-para {

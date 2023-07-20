@@ -1,27 +1,33 @@
 import { useState, useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Box, Stack, Typography } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 
-import { closeSidebar } from "../../Redux/Slices/SideDrawerSlice";
-
-import { PrivacyPolicySection } from "./style";
-import PrivacyPolicyData from "./PrivacyPolicyData";
-import InformationData from "./InformationData";
-import SportzentricUsesData from "./SportzentricUsesData";
-import ManagingData from "./ManagingData";
 import RightsData from "./RightsData";
-import SidebarComponent from "../../Components/SidebarComponent";
+import { SelectorInterface } from "../..";
+import ManagingData from "./ManagingData";
+import { PrivacyPolicySection } from "./style";
+import InformationData from "./InformationData";
+import PrivacyPolicyData from "./PrivacyPolicyData";
+import SportzentricUsesData from "./SportzentricUsesData";
+import SideDrawer from "../../Components/Admin/SideDrawer";
 import HowInformationIsSharedData from "./HowInformationIsSharedData";
+import { openCloseSidebar } from "../../Redux/Slices/SideDrawerSlice";
 
 function PrivacyPolicy() {
-    const [sidebar, setSidebar] = useState(false);
     const dispatch = useDispatch();
+    const selector = useSelector((store: SelectorInterface) => store);
+
     const [styleElement, setStyleElement] = useState<string>("privacy-policy");
+    const showDrawer = selector.sidebarSlice.showDrawer;
+
     useEffect(() => {
         document.getElementById("privacy-container")?.scroll({ top: 0 });
-        dispatch(closeSidebar(false));
+        dispatch(openCloseSidebar(false));
     }, [styleElement]);
+
+    const closeDrawer = (booleanValue: boolean) =>
+        dispatch(openCloseSidebar(booleanValue));
 
     const GetPrivacyPolicyData = (): JSX.Element | null => {
         switch (styleElement) {
@@ -146,7 +152,12 @@ function PrivacyPolicy() {
 
     return (
         <PrivacyPolicySection>
-            <SidebarComponent setOpen={setSidebar} width={250}>
+            <SideDrawer
+                setOpen={closeDrawer}
+                open={showDrawer}
+                direction="left"
+                width={250}
+            >
                 <Box
                     sx={{
                         backgroundColor: "var(--color-terms-side-bg)",
@@ -155,14 +166,16 @@ function PrivacyPolicy() {
                 >
                     <CloseIcon
                         sx={{ margin: "0.75rem" }}
-                        onClick={() => dispatch(closeSidebar(false))}
+                        onClick={() => dispatch(openCloseSidebar(false))}
                     />
                 </Box>
                 <SideHeading />
-            </SidebarComponent>
+            </SideDrawer>
+
             <div id="side-navbar">
                 <SideHeading />
             </div>
+
             <div id="content-container">
                 <div id="privacy-container">
                     <GetPrivacyPolicyData />

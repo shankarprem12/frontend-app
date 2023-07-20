@@ -1,0 +1,39 @@
+import { Box, Paper, Typography } from "@mui/material";
+import { DataTilesPropsInterface } from "./DataTiles";
+
+function DataTiles({ title, icon, value }: DataTilesPropsInterface) {
+    return (
+        <Paper
+            sx={{
+                width: "100%",
+                height: 130,
+                padding: 2,
+                borderRadius: "12px",
+
+                ":hover svg": { color: "var(--admin-mui-primary)" },
+            }}
+        >
+            <Box
+                sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                }}
+            >
+                <Typography
+                    sx={{ fontSize: "1.25rem", fontWeight: "var(--font400)" }}
+                >
+                    {title}
+                </Typography>
+                {icon}
+            </Box>
+            <Typography
+                sx={{ fontSize: "1.25rem", fontWeight: "var(--font500)" }}
+            >
+                {value}
+            </Typography>
+        </Paper>
+    );
+}
+
+export default DataTiles;

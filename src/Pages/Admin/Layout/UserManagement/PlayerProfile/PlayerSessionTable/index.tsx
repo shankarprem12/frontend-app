@@ -194,7 +194,7 @@ function PlayerSessionTable({ sessions }: PlayerSessionTableInterface) {
                             width: "max-content",
                         }}
                     >
-                        Joined Sessions
+                        Enrolled sessions
                     </Typography>
 
                     {sessions?.length ? (

@@ -18,6 +18,7 @@ import { SelectorInterface } from "../..";
 import { NavbarMainHeader } from "./style";
 import ButtonCustom from "../ButtonCustom";
 import ProfileButton from "../ProfileButton";
+import SideDrawer from "../Admin/SideDrawer";
 import { SideNavListInterface } from "./Navbar";
 
 import Paths from "../../utils/Paths";
@@ -27,8 +28,7 @@ import mainLogo from "../../Assets/mainLogo.webp";
 import sidebarProfile from "../../Assets/profile-space.png";
 import location_circle from "../../Assets/location_circle.svg";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
-import SidebarComponent from "../SidebarComponent";
-import { closeSidebar, openSidebar } from "../../Redux/Slices/SideDrawerSlice";
+import { openCloseSidebar } from "../../Redux/Slices/SideDrawerSlice";
 
 const listItemsArr: readonly SideNavListInterface[] = [
     {
@@ -54,7 +54,6 @@ const listItemsArr: readonly SideNavListInterface[] = [
 ];
 
 function Navbar() {
-    const [sidebar, setSidebar] = useState(false);
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const urlLocation = useLocation();
@@ -63,8 +62,8 @@ function Navbar() {
     const [top, setTop] = useState<boolean>(true);
     const [mobileSearch, setMobileSearch] = useState<boolean>(false);
 
-    const isCoach = selector.authSlice.userType === UserRoles.COACH;
     const homePage = urlLocation.pathname === "/";
+    const isCoach = selector.authSlice.userType === UserRoles.COACH;
     const welcomePage = urlLocation.pathname === Paths.WELCOME;
     const termsPage = urlLocation.pathname === Paths.TERMS_OF_SERVICES;
     const registrationPage = urlLocation.pathname === Paths.REGISTRATION;
@@ -72,6 +71,7 @@ function Navbar() {
     const privacyPolicyPage = urlLocation.pathname === Paths.PRIVACY_POLICY;
     const termsOfServicePage = urlLocation.pathname === Paths.TERMS_OF_SERVICES;
 
+    const showDrawer = selector.sidebarSlice.showDrawer;
     const userAccessToken = selector.authSlice.userAccessToken;
     const userLocation =
         selector.getUserDetailsSlice.userLocation.formattedAddress;
@@ -100,6 +100,9 @@ function Navbar() {
         setMobileSearch(false);
     };
 
+    const closeDrawer = (booleanValue: boolean) =>
+        dispatch(openCloseSidebar(booleanValue));
+
     return (
         <NavbarMainHeader top={!top} userAccessToken={userAccessToken}>
             <ClickAwayListener onClickAway={handleClickAway}>
@@ -112,7 +115,7 @@ function Navbar() {
                                 ? screen.width < 465 && (
                                       <MenuIcon
                                           onClick={() =>
-                                              dispatch(openSidebar(true))
+                                              dispatch(openCloseSidebar(true))
                                           }
                                           sx={{
                                               color: top ? "white" : "black",
@@ -244,11 +247,18 @@ function Navbar() {
                             </p>
                         )}
                     </nav>
-                    <SidebarComponent setOpen={setSidebar} width={250}>
+
+                    <SideDrawer
+                        setOpen={closeDrawer}
+                        open={showDrawer}
+                        direction="left"
+                        width={250}
+                    >
                         <CloseIcon
                             sx={{ margin: "0.75rem" }}
-                            onClick={() => dispatch(closeSidebar(false))}
+                            onClick={() => dispatch(openCloseSidebar(false))}
                         />
+
                         <Box
                             sx={{
                                 margin: "1rem",
@@ -273,6 +283,7 @@ function Navbar() {
                                 </div>
                             </Stack>
                         </Box>
+
                         <Stack
                             padding="1rem 0"
                             sx={{
@@ -299,7 +310,7 @@ function Navbar() {
                                 </Link>
                             ))}
                         </Stack>
-                    </SidebarComponent>
+                    </SideDrawer>
                 </Container>
             </ClickAwayListener>
         </NavbarMainHeader>

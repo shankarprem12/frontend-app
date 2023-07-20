@@ -1,28 +1,30 @@
 import { useState, useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import CloseIcon from "@mui/icons-material/Close";
-import { Box, Stack,Typography } from "@mui/material";
-
-import { closeSidebar } from "../../Redux/Slices/SideDrawerSlice";
+import { Box, Stack, Typography } from "@mui/material";
 
 import Dispute from "./Dispute";
 import Content from "./Content";
 import Payments from "./Payments";
 import Cancellation from "./Cancellation";
 import Registration from "./Registration";
+import { SelectorInterface } from "../..";
 import TermsOfService from "./TermsOfService";
 import { TermsOfServicesSection } from "./style";
-import SidebarComponent from "../../Components/SidebarComponent";
+import SideDrawer from "../../Components/Admin/SideDrawer";
+import { openCloseSidebar } from "../../Redux/Slices/SideDrawerSlice";
 
 function TermsOfServices() {
-    const [sidebar, setSidebar] = useState(false);
     const dispatch = useDispatch();
+    const selector = useSelector((store: SelectorInterface) => store);
+    const showDrawer = selector.sidebarSlice.showDrawer;
+
     const [styleElement, setStyleElement] =
         useState<string>("terms-of-service");
 
     useEffect(() => {
         document.getElementById("terms-container")?.scroll({ top: 0 });
-        dispatch(closeSidebar(false));
+        dispatch(openCloseSidebar(false));
     }, [styleElement]);
 
     const GetTermsOfServiceData = (): JSX.Element | null => {
@@ -160,9 +162,17 @@ function TermsOfServices() {
         );
     };
 
+    const closeDrawer = (booleanValue: boolean) =>
+        dispatch(openCloseSidebar(booleanValue));
+
     return (
         <TermsOfServicesSection>
-            <SidebarComponent setOpen={setSidebar} width={250}>
+            <SideDrawer
+                open={showDrawer}
+                setOpen={closeDrawer}
+                direction="left"
+                width={250}
+            >
                 <Box
                     sx={{
                         backgroundColor: "var(--color-terms-side-bg)",
@@ -171,11 +181,11 @@ function TermsOfServices() {
                 >
                     <CloseIcon
                         sx={{ margin: "0.75rem" }}
-                        onClick={() => dispatch(closeSidebar(false))}
+                        onClick={() => dispatch(openCloseSidebar(false))}
                     />
                 </Box>
                 <SideHeading />
-            </SidebarComponent>
+            </SideDrawer>
 
             <div id="side-navbar">
                 <SideHeading />

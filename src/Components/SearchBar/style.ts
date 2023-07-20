@@ -17,6 +17,8 @@ export const StyledSearchBar = styled.div<any>`
             width: 100%;
             position: relative;
             display: flex;
+            overflow: hidden;
+            border-radius: 8px;
         }
 
         input[type="search"] {
@@ -24,11 +26,9 @@ export const StyledSearchBar = styled.div<any>`
             width: 100%;
             color: black;
             text-transform: capitalize;
-            padding: 10px 10px 10px 45px;
+            padding: 10px 2rem 10px 45px;
             outline: none;
             margin-bottom: 0;
-            border-top-left-radius: 8px;
-            border-top-right-radius: 8px;
             border: 1px solid ${({ top }) => (top ? "white" : "#979797")};
             background: url(${searchIcon}) 10px center no-repeat white;
 
@@ -47,27 +47,15 @@ export const StyledSearchBar = styled.div<any>`
             ::-webkit-search-cancel-button {
                 display: none;
             }
-
-            @media (max-width: 768px) {
-                /* width: clamp(1rem, 45vw, 8.5rem); */
-                height: 40px;
-                padding: 5px 0 5px 1.7rem;
-                background: url(${searchIcon}) 5px center no-repeat white;
-                font-size: 0.8rem;
-                background-size: 1rem;
-            }
         }
-        .close-icon {
-            border: 1px solid transparent;
-            margin-top: 9px;
-            margin-left: 90%;
+
+        button.close-icon {
+            top: 50%;
+            transform: translateY(-50%);
+            right: 0.5rem;
             cursor: pointer;
             z-index: 1;
             position: absolute !important;
-            @media (max-width: 465px) {
-                margin-left: 80%;
-                margin-top: 5px;
-            }
         }
 
         .MuiCircularProgress-indeterminate {
@@ -76,10 +64,6 @@ export const StyledSearchBar = styled.div<any>`
             position: absolute !important;
             right: 45px !important;
             z-index: 1 !important;
-
-            @media (max-width: 465px) {
-                right: 2rem !important;
-            }
         }
     }
 
@@ -125,5 +109,21 @@ export const StyledSearchBar = styled.div<any>`
     @media (max-width: 768px) {
         width: 100%;
         display: ${({ mobileSearch }) => (mobileSearch ? "block" : "none")};
+
+        > div:first-child {
+            input[type="search"] {
+                height: 40px;
+                padding: 5px 1.3rem 5px 1.7rem;
+                background: url(${searchIcon}) 5px center no-repeat white;
+                font-size: 0.8rem;
+                background-size: 1rem;
+            }
+            button.close-icon {
+                right: 0;
+            }
+            .MuiCircularProgress-indeterminate {
+                right: 2rem !important;
+            }
+        }
     }
 `;
