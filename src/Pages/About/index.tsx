@@ -1,7 +1,111 @@
 import { AboutSection } from "./style";
+import AboutBackground from "../../Assets/About US/AboutBackground.webp";
+import AboutSecondContent1 from "../../Assets/About US/AboutSecondContent1.webp";
+import AboutSecondContent2 from "../../Assets/About US/AboutSecondContent2.webp";
+import AboutSecondContent3 from "../../Assets/About US/AboutSecondContent3.webp";
+import AboutBackgroundAbove from "../../Assets/About US/AboutBackground Above.webp";
 
 function About() {
-    return <AboutSection>About Us</AboutSection>;
+    return (
+        <AboutSection>
+            <section id="first-half-content">
+                <h1>SportZentric</h1>
+
+                <p>
+                    At SZ we are providing a marketplace for all the sports
+                    enthusiast and people who want to take extra steps for
+                    sports development. We aim to motivate, encourage, inspire,
+                    promote sports by providing omni platform for all the
+                    sport’s needs. One stop shop for all your sports needs from
+                    scratch from finding the right person for your training, to
+                    court booking, to overall player development, to being on
+                    the field to create your mark. We will help you overcome
+                    your sports hurdle by providing 360-degree sports
+                    development with continues engagement and skill
+                    up-gradation.
+                </p>
+
+                <div>
+                    <p>
+                        SZ wants to improve sports performance at the elite
+                        level, fueling strong demand across the spectrum of
+                        sports. Demand will continue to grow for sports training
+                        and development. The rate of the grassroot participation
+                        is low, but the scale and potential is immense.
+                        <br />
+                        We want to integrate sports science in business model;
+                        nutritionist, physio, Health & injury, sports education,
+                        equipment knowledge which will leads to effort to
+                        maximize player performance.
+                    </p>
+
+                    <div id="center-image">
+                        <img src={AboutBackground} />
+                    </div>
+                    <div id="above-image">
+                        <img src={AboutBackgroundAbove} />
+                    </div>
+                </div>
+            </section>
+
+            <section id="second-half-content">
+                <div>
+                    <p>
+                        <span>For Player (User)</span>
+                        This is an interactive app for all your sports needs
+                        that allows you to find the right mentor/trainer/coach
+                        for you, track your progress, improve your specific
+                        skill set, career counselling with tailor made services
+                        for your specific demand. With our 360-degree sports
+                        development you can realise your potential to the
+                        fullest and dream more and achieve your dreams, increase
+                        your love for the sports. Help you and your buddies grow
+                        with the help of healthy competition by setting goals
+                        with co-buddies. Get yourself de-stressed with many
+                        available options for your sports need.
+                    </p>
+
+                    <div>
+                        <img src={AboutSecondContent1} />
+                    </div>
+                </div>
+
+                <div>
+                    <div>
+                        <img src={AboutSecondContent2} />
+                    </div>
+                    <p>
+                        <span>For coach (Service provider)</span>
+                        We want to help coach get visibility, get players, jobs,
+                        development, growth, opportunities. Personality and
+                        sports vocabulary development for coaches is
+                        Sportzentric responsibility. Get users for the coaches,
+                        earlier coaches were getting users from zone 1 but
+                        through the application they can cater the needs for a
+                        longer radius like zone 2,3 as well. Leader-board for
+                        reward and recognition. Platform for marketing and
+                        advertisement.
+                    </p>
+                </div>
+
+                <div>
+                    <p>
+                        <span>For Parent</span>
+                        We want to help you de-clutter your concerns regarding
+                        sports and providing 360 degree sports development.
+                        Giving you multiple features from choosing the court to
+                        coach to your kid’s location for safety purpose, payment
+                        security. To help your kid realise their potential and
+                        change the perception for sports.
+                    </p>
+
+                    <div>
+                        <img src={AboutSecondContent3} />
+                    </div>
+                </div>
+            </section>
+        </AboutSection>
+    );
 }
 
 export default About;
