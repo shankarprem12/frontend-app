@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { Container } from "@mui/material";
+import { Container, Typography } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 
 import Paths from "../../utils/Paths";
@@ -34,6 +34,7 @@ function Home() {
     const [top, setTop] = useState<number>(0);
     const userAccessToken = selector.authSlice.userAccessToken;
     const allSports = selector.getUserDetailsSlice.allSports;
+    const isError = selector.getUserDetailsSlice.isErrorFetchingSports;
 
     useEffect(() => {
         scrollToTop();
@@ -105,35 +106,47 @@ function Home() {
                 </div>
             </div>
 
-            <section id="all-sports-home">
-                <Container>
-                    {!allSports.length ? (
-                        <Loader minHeight="35vh" width="85vw" />
-                    ) : (
-                        allSports?.map(({ name, _id }: any) => (
-                            <article
-                                key={name}
-                                onClick={() =>
-                                    navigate(
-                                        `${Paths.SPORTS_COACHES}?sports=${_id}`
-                                    )
-                                }
-                            >
-                                <header>
-                                    <img
-                                        src={getImageSources(name)}
-                                        alt={name}
-                                    />
-                                </header>
-                                <footer>
-                                    <span>{name}</span>
-                                    <img src={sportsArrow} alt="arrow" />
-                                </footer>
-                            </article>
-                        ))
-                    )}
-                </Container>
-            </section>
+            {isError ? (
+                <Typography
+                    sx={{
+                        margin: "1.5rem",
+                        fontSize: "1.2rem",
+                        fontWeight: "var(--font500)",
+                    }}
+                >
+                    Something went wrong !
+                </Typography>
+            ) : (
+                <section id="all-sports-home">
+                    <Container>
+                        {!allSports.length ? (
+                            <Loader minHeight="35vh" width="85vw" />
+                        ) : (
+                            allSports?.map(({ name, _id }: any) => (
+                                <article
+                                    key={name}
+                                    onClick={() =>
+                                        navigate(
+                                            `${Paths.SPORTS_COACHES}?sports=${_id}`
+                                        )
+                                    }
+                                >
+                                    <header>
+                                        <img
+                                            src={getImageSources(name)}
+                                            alt={name}
+                                        />
+                                    </header>
+                                    <footer>
+                                        <span>{name}</span>
+                                        <img src={sportsArrow} alt="arrow" />
+                                    </footer>
+                                </article>
+                            ))
+                        )}
+                    </Container>
+                </section>
+            )}
         </HomeSection>
     );
 }

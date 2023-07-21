@@ -41,6 +41,7 @@ export interface GetUserDetailsInterface {
         long: number;
     };
     isUserOn404Page: boolean;
+    isErrorFetchingSports: boolean;
 }
 
 export interface ModalSliceInterface {
