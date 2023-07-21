@@ -238,6 +238,7 @@ function Navbar() {
                                         <span id="effective-date">
                                             Effective Date:
                                         </span>
+                                        
                                         <span id="effective-time">
                                             July 7, 2021
                                         </span>
