@@ -1,9 +1,9 @@
 import { AboutSection } from "./style";
-import aboutBackground from "../../Assets/About US/AboutBackground.webp";
-import aboutSecondContent1 from "../../Assets/About US/AboutSecondContent1.webp";
-import aboutSecondContent2 from "../../Assets/About US/AboutSecondContent2.webp";
-import aboutSecondContent3 from "../../Assets/About US/AboutSecondContent3.webp";
-import aboutBackgroundAbove from "../../Assets/About US/AboutBackground Above.webp";
+import aboutBackground from "../../Assets/AboutUs/aboutBackground.webp";
+import aboutSecondContent1 from "../../Assets/AboutUs/aboutSecondContent1.webp";
+import aboutSecondContent2 from "../../Assets/AboutUs/aboutSecondContent2.webp";
+import aboutSecondContent3 from "../../Assets/AboutUs/aboutSecondContent3.webp";
+import aboutBackgroundAbove from "../../Assets/AboutUs/aboutBackgroundAbove.webp";
 
 function About() {
     return (
@@ -32,6 +32,7 @@ function About() {
                         sports. Demand will continue to grow for sports training
                         and development. The rate of the grassroot participation
                         is low, but the scale and potential is immense.
+                        <br />
                         <br />
                         We want to integrate sports science in business model;
                         nutritionist, physio, Health & injury, sports education,
