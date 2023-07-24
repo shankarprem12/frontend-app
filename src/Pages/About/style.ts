@@ -1,10 +1,7 @@
 import styled from "styled-components";
 
 export const AboutSection = styled.section`
-    padding-top: 80px;
-    @media (max-width: 465px) {
-        padding-top: 0;
-    }
+    padding-top: 0;
 
     > section#first-half-content {
         background-color: var(--color-primary);
@@ -20,9 +17,9 @@ export const AboutSection = styled.section`
             color: white;
             font-size: 3rem;
             font-style: italic;
+            padding-top: 1rem;
             @media (max-width: 465px) {
                 font-size: 2.4rem;
-                padding-top: 1rem;
             }
         }
 
@@ -74,7 +71,6 @@ export const AboutSection = styled.section`
                 position: absolute;
                 bottom: -4rem;
                 right: -5rem;
-                /* height: 27rem; */
                 width: 24rem;
                 @media (max-width: 465px) {
                     width: 50%;
