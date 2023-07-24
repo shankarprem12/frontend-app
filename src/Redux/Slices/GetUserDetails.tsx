@@ -12,6 +12,7 @@ const initialState: GetUserDetailsInterface = {
         long: 0,
     },
     isUserOn404Page: false,
+    isErrorFetchingSports: false,
 };
 
 const getUserDetailsSlice: Slice = createSlice({
@@ -50,6 +51,12 @@ const getUserDetailsSlice: Slice = createSlice({
             api.endpoints.getAllSports.matchFulfilled,
             (state, { payload }) => {
                 state.allSports = [...payload.data];
+            }
+        );
+        builder.addMatcher(
+            api.endpoints.getAllSports.matchRejected,
+            (state) => {
+                state.isErrorFetchingSports = true;
             }
         );
     },

@@ -14,7 +14,7 @@ export const BatchDetailsDiv = styled.div`
                 padding: 30px 40px;
             }
             > div {
-                padding: 3rem 2rem 2rem 4rem;
+                padding: 3rem 2rem 0 4rem;
                 width: 100% !important;
                 @media (max-width: 465px) {
                     padding: 3rem 2rem 2rem 2rem;
@@ -160,5 +160,37 @@ export const BatchDetailsDiv = styled.div`
     @media (max-width: 465px) {
         padding: 0;
         grid-template-columns: 1fr;
+    }
+`;
+
+export const BatchProgressContainerSpan = styled.span`
+    display: inline-block;
+    width: 90%;
+    padding: 0 4rem;
+
+    span {
+        font-size: 0.9rem;
+    }
+
+    progress {
+        border-radius: 10px;
+        width: 100%;
+        height: 5px;
+
+        ::-webkit-progress-bar {
+            background-color: var(--color-congrats);
+            border-radius: 10px;
+        }
+        ::-webkit-progress-value {
+            transition: 500ms ease;
+            background-color: var(--color-primary);
+            border-radius: 10px;
+        }
+        ::-moz-progress-bar {
+            background-color: white;
+            border-radius: 10px;
+            transition: 500ms ease;
+            background-color: var(--color-primary);
+        }
     }
 `;

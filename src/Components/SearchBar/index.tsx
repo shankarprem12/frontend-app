@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { ClickAwayListener } from "@mui/base";
 import CloseIcon from "@mui/icons-material/Close";
@@ -20,26 +20,39 @@ function SearchBar({ top, mobileSearch }: any) {
 
     const [show, setShow] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
+    const [valueToShow, setValueToShow] = useState<string>("");
     const [searchValue, setSearchValue] = useState<string>("");
     const [searchSportsArray, setSearchSportsArray] = useState<any[]>([]);
     const [searchCoachesArray, setSearchCoachesArray] = useState<any[]>([]);
 
     const allSports = selector.getUserDetailsSlice.allSports;
 
-    const handleKeyDown = (key: string) => {
+    const handleKeyDown = (e: any) => {
         if (!searchValue.trim()) return;
 
-        if (key.toLowerCase() === "enter") {
+        if (e.key.toLowerCase() === "enter") {
+            e.preventDefault();
+
             const sport: string = allSports.find(
                 (item: any) =>
                     item.name.toLowerCase() === searchValue.toLowerCase()
             )?._id;
 
+            const coach = searchCoachesArray.find(
+                (item: any) =>
+                    item.fullName.toLowerCase() === searchValue.toLowerCase()
+            );
+
             if (sport) {
                 navigate(`${Paths.SPORTS_COACHES}?sports=${sport}`);
+            } else if (coach) {
+                navigate(
+                    `${Paths.SPORTS_COACHES}/${Paths.COACH_PROFILE}?coach-id=${coach._id}`
+                );
             } else {
                 navigate(`${Paths.SPORTS_COACHES}?sports=${searchValue}`);
             }
+
             setTimeout(() => {
                 setSearchSportsArray([]);
                 setSearchCoachesArray([]);
@@ -48,7 +61,6 @@ function SearchBar({ top, mobileSearch }: any) {
     };
 
     const handleSearch = async (params: string) => {
-        setSearchValue(params);
         if (params.trim() === "" || !params.length) {
             setShow(false);
             setSearchSportsArray([]);
@@ -75,6 +87,7 @@ function SearchBar({ top, mobileSearch }: any) {
             );
             setLoading(false);
             setSearchValue("");
+            setValueToShow("");
         }
     };
 
@@ -87,7 +100,7 @@ function SearchBar({ top, mobileSearch }: any) {
 
     const handleSportNavigate = (sport: any) => {
         navigate(`${Paths.SPORTS_COACHES}?sports=${sport._id}`);
-        setSearchValue(sport.name);
+        setValueToShow(sport.name);
         setShow(false);
         setSearchSportsArray([]);
         setSearchCoachesArray([]);
@@ -97,7 +110,7 @@ function SearchBar({ top, mobileSearch }: any) {
         navigate(
             `${Paths.SPORTS_COACHES}/${Paths.COACH_PROFILE}?coach-id=${coach._id}`
         );
-        setSearchValue(coach.fullName);
+        setValueToShow(coach.fullName);
         setShow(false);
         setSearchSportsArray([]);
         setSearchCoachesArray([]);
@@ -105,9 +118,20 @@ function SearchBar({ top, mobileSearch }: any) {
 
     const handleClickCloseIcon = () => {
         setSearchValue("");
+        setValueToShow("");
         setSearchSportsArray([]);
         setSearchCoachesArray([]);
     };
+
+    // DEBOUNCE FOR SEARCH VALUE
+    useEffect(() => {
+        setValueToShow(searchValue);
+        const deBounceFunc = setTimeout(() => {
+            handleSearch(searchValue);
+        }, 500);
+
+        return () => clearTimeout(deBounceFunc);
+    }, [searchValue]);
 
     return (
         <StyledSearchBar mobileSearch={mobileSearch} top={top}>
@@ -118,7 +142,7 @@ function SearchBar({ top, mobileSearch }: any) {
                         placeholder="search for sports & coaches"
                         autoComplete="off"
                         id="search-input-id"
-                        value={searchValue}
+                        value={valueToShow}
                         style={{
                             borderBottom:
                                 searchSportsArray.length && show
@@ -130,9 +154,11 @@ function SearchBar({ top, mobileSearch }: any) {
                                 searchSportsArray.length && show ? 0 : "8px",
                         }}
                         onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                            handleSearch(e.target.value);
+                            setSearchValue(e.target.value);
                         }}
-                        onKeyDown={(e: any) => handleKeyDown(e.key)}
+                        onKeyDown={(e: any) => {
+                            handleKeyDown(e);
+                        }}
                         onClick={() => setShow(true)}
                     />
 
@@ -180,11 +206,13 @@ function SearchBar({ top, mobileSearch }: any) {
                                       </div>
                                   </>
                               ) : null}
+
                               {searchCoachesArray.length ? (
                                   <span className="search-divide-heading">
                                       Coaches
                                   </span>
                               ) : null}
+
                               {searchCoachesArray
                                   .slice(0, 4)
                                   .map((coach: any) => {

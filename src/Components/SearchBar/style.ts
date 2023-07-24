@@ -17,8 +17,6 @@ export const StyledSearchBar = styled.div<any>`
             width: 100%;
             position: relative;
             display: flex;
-            overflow: hidden;
-            border-radius: 8px;
         }
 
         input[type="search"] {
@@ -29,6 +27,7 @@ export const StyledSearchBar = styled.div<any>`
             padding: 10px 2rem 10px 45px;
             outline: none;
             margin-bottom: 0;
+            border-radius: 8px;
             border: 1px solid ${({ top }) => (top ? "white" : "#979797")};
             background: url(${searchIcon}) 10px center no-repeat white;
 
@@ -119,7 +118,7 @@ export const StyledSearchBar = styled.div<any>`
                 background-size: 1rem;
             }
             button.close-icon {
-                right: 0;
+                right: 3px;
             }
             .MuiCircularProgress-indeterminate {
                 right: 2rem !important;
