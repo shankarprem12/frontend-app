@@ -20,7 +20,6 @@ export const AboutSection = styled.section`
             padding-top: 1rem;
             @media (max-width: 465px) {
                 font-size: 2.4rem;
-                /* padding-top: 1rem; */
             }
         }
 
@@ -72,7 +71,6 @@ export const AboutSection = styled.section`
                 position: absolute;
                 bottom: -4rem;
                 right: -5rem;
-                /* height: 27rem; */
                 width: 24rem;
                 @media (max-width: 465px) {
                     width: 50%;
