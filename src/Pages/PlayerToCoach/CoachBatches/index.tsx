@@ -37,7 +37,7 @@ function CoachBatches({ coachId }: any) {
                                     venue={batch?.venue.title}
                                     batchName={batch?.batchName}
                                     sportName={batch?.sport.name.toLowerCase()}
-                                    days={Object.keys(batch?.timeSlots)}
+                                    days={batch?.timeSlots}
                                     func={() => {
                                         setShowBatchDetails(true);
                                         setBatchObject(batch);

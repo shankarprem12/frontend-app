@@ -3,7 +3,7 @@ import { PlayerBatchArticle } from "./style";
 import SportsChip from "../../SportsChip";
 import LocationChip from "../../LocationChip";
 import ButtonCustom from "../../ButtonCustom";
-import { shouldDecreaseSize } from "../../../global";
+import { getDaysWithNonEmptyArray, shouldDecreaseSize } from "../../../global";
 import { PlayerMyBatchPropInterface } from "./PlayerMyBatch";
 import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon.svg";
 
@@ -17,6 +17,10 @@ function PlayerMyBatch({
     userBatchName,
     showMoreDetails,
 }: PlayerMyBatchPropInterface) {
+    const allDays = getDaysWithNonEmptyArray(days);
+
+    console.log("allDays", allDays);
+
     return (
         <PlayerBatchArticle showMoreDetails>
             <header>
@@ -48,19 +52,21 @@ function PlayerMyBatch({
                     style={{
                         display: "flex",
                         gap:
-                            days.length <= 4 && screen.width > 465
+                            allDays?.length <= 4 && screen.width > 465
                                 ? "1rem"
                                 : "3px",
-                        flexWrap: days.length <= 4 ? "nowrap" : "wrap",
+                        flexWrap: allDays?.length <= 4 ? "nowrap" : "wrap",
                     }}
                 >
-                    {days?.map((item: string) => (
+                    {allDays?.map((item: string) => (
                         <span
                             style={{
-                                height: shouldDecreaseSize(days)
+                                height: shouldDecreaseSize(allDays)
                                     ? "1.2rem"
                                     : "",
-                                width: shouldDecreaseSize(days) ? "1.2rem" : "",
+                                width: shouldDecreaseSize(allDays)
+                                    ? "1.2rem"
+                                    : "",
                             }}
                             key={item}
                         >

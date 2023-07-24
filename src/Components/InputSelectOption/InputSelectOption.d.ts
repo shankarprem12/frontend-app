@@ -1,9 +1,9 @@
 export interface SelectOptionInterface {
     label: string;
-    errors: string;
     errorMsg: string;
     isRequired?: boolean;
     registerWith: string;
+    errors: FieldError | undefined;
     array: SelectOptionChipsInterface[];
     register: UseFormRegister<TFieldValues>;
 }
