@@ -27,6 +27,9 @@ function TermsOfServices() {
         dispatch(openCloseSidebar(false));
     }, [styleElement]);
 
+    const closeDrawer = (booleanValue: boolean) =>
+        dispatch(openCloseSidebar(booleanValue));
+
     const GetTermsOfServiceData = (): JSX.Element | null => {
         switch (styleElement) {
             case "terms-of-service":
@@ -161,9 +164,6 @@ function TermsOfServices() {
             </Stack>
         );
     };
-
-    const closeDrawer = (booleanValue: boolean) =>
-        dispatch(openCloseSidebar(booleanValue));
 
     return (
         <TermsOfServicesSection>

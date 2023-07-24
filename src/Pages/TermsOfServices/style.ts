@@ -64,9 +64,9 @@ export const TermsOfServicesSection = styled.section`
                 border-radius: 12px;
             }
 
-            section#terms-of-service {
+            /* section#terms-of-service {
                 padding-top: 60px;
-            }
+            } */
 
             strong#notice {
                 display: block;

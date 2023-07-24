@@ -421,7 +421,11 @@ export default function EnhancedTable() {
         }
     };
 
-    return (
+    return isError ? (
+        <Typography sx={{ fontSize: "1.2rem", margin: "1.5rem" }}>
+            Something went wrong !
+        </Typography>
+    ) : (
         <>
             <BasicTabs userRole={roleFromParams} />
             <Box sx={{ width: "100%" }}>
@@ -456,12 +460,6 @@ export default function EnhancedTable() {
                             >
                                 <Loader minHeight="50vh" />
                             </Box>
-                        ) : isError ? (
-                            <Typography
-                                sx={{ fontSize: "1.2rem", margin: "1.5rem" }}
-                            >
-                                Something went wrong !
-                            </Typography>
                         ) : visibleRows.length ? (
                             <Table
                                 sx={{ minWidth: 750 }}
