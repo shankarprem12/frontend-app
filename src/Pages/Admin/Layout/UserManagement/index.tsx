@@ -427,7 +427,7 @@ export default function EnhancedTable() {
         </Typography>
     ) : (
         <>
-            <BasicTabs userRole={roleFromParams} />
+            <BasicTabs />
             <Box sx={{ width: "100%" }}>
                 <Paper
                     sx={{

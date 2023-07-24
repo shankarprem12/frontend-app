@@ -20,6 +20,7 @@ enum Paths {
 
     ADMIN = "/admin",
     DASHBOARD = "dashboard",
+    TRANSACTIONS = "all-transactions",
     USER_MANAGEMENT = "user-management",
 }
 

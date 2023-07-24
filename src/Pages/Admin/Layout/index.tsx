@@ -36,6 +36,7 @@ import BarChartIcon from "@mui/icons-material/BarChart";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
+import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 
 import { StyledDiv } from "./style";
 import { AppBarProps } from "./Layout";
@@ -55,6 +56,7 @@ export const boxShadow =
 const listItemLinks = [
     { title: "Dashboard", route: Paths.ADMIN },
     { title: "User Management", route: Paths.USER_MANAGEMENT },
+    { title: "Transactions", route: Paths.TRANSACTIONS },
 ];
 
 const styles = {
@@ -165,8 +167,13 @@ function Layout(props: any) {
         url.pathname === `${Paths.ADMIN}/${Paths.USER_MANAGEMENT}`;
 
     useEffect(() => {
-        if (isDashboardLinkActive) setActiveSidenavLink("Dashboard");
-        else setActiveSidenavLink("User Management");
+        if (isDashboardLinkActive) {
+            setActiveSidenavLink("Dashboard");
+        } else if (url.pathname === "/admin/user-management") {
+            setActiveSidenavLink("User Management");
+        } else if (url.pathname === "/admin/all-transactions") {
+            setActiveSidenavLink("Transactions");
+        }
     }, [url.pathname]);
 
     const handleAvatarClick = (event: any) => {
@@ -398,6 +405,11 @@ function Layout(props: any) {
                                                 ) : item.title ===
                                                   "User Management" ? (
                                                     <GroupIcon
+                                                        sx={{ color: "white" }}
+                                                    />
+                                                ) : item.title ===
+                                                  "Transactions" ? (
+                                                    <CurrencyRupeeIcon
                                                         sx={{ color: "white" }}
                                                     />
                                                 ) : null}

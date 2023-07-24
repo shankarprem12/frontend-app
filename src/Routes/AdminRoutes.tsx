@@ -11,6 +11,7 @@ const PageNotFound = lazy(() => import("../Pages/Error"));
 const Layout = lazy(() => import("../Pages/Admin/Layout"));
 const Dashboard = lazy(() => import("../Pages/Admin/Layout/Dashboard"));
 const AdminLoginPage = lazy(() => import("../Pages/Admin/AdminLoginPage"));
+const Transactions = lazy(() => import("../Pages/Admin/Layout/Transactions"));
 const UserDetails = lazy(
     () => import("../Pages/Admin/Layout/UserManagement/UserDetails")
 );
@@ -58,6 +59,10 @@ const AdminLoggedInRoutes = () => {
                 {
                     path: Paths.USER_MANAGEMENT,
                     element: <UserManagement />,
+                },
+                {
+                    path: Paths.TRANSACTIONS,
+                    element: <Transactions />,
                 },
                 {
                     path: `${Paths.USER_MANAGEMENT}/:id`,
