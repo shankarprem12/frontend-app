@@ -1,9 +1,9 @@
 import { AboutSection } from "./style";
-import aboutBackground from "../../Assets/About US/aboutBackground.webp";
-import aboutSecondContent1 from "../../Assets/About US/aboutSecondContent1.webp";
-import aboutSecondContent2 from "../../Assets/About US/aboutSecondContent2.webp";
-import aboutSecondContent3 from "../../Assets/About US/aboutSecondContent3.webp";
-import aboutBackgroundAbove from "../../Assets/About US/aboutBackground Above.webp";
+import aboutBackground from "../../Assets/AboutUs/aboutBackground.webp";
+import aboutSecondContent1 from "../../Assets/AboutUs/aboutSecondContent1.webp";
+import aboutSecondContent2 from "../../Assets/AboutUs/aboutSecondContent2.webp";
+import aboutSecondContent3 from "../../Assets/AboutUs/aboutSecondContent3.webp";
+import aboutBackgroundAbove from "../../Assets/AboutUs/aboutBackgroundAbove.webp";
 
 function About() {
     return (
