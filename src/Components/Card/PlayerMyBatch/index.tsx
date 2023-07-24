@@ -19,8 +19,6 @@ function PlayerMyBatch({
 }: PlayerMyBatchPropInterface) {
     const allDays = getDaysWithNonEmptyArray(days);
 
-    console.log("allDays", allDays);
-
     return (
         <PlayerBatchArticle showMoreDetails>
             <header>
