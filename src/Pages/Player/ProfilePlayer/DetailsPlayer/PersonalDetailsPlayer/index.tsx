@@ -235,21 +235,21 @@ function PersonalDetailsPlayer() {
                             label="Aadhaar Card"
                             id="playerAadharCard"
                             registerWith="idProofType"
-                            errorMsg="* Please select your ID"
+                            errorMsg="* Please choose/select your ID."
                         />
                         <InputRadio
                             register={register}
                             label="Pan Card"
                             id="playerPanCard"
                             registerWith="idProofType"
-                            errorMsg="* Please select your ID"
+                            errorMsg="* Please choose/select your ID."
                         />
                         <InputRadio
                             register={register}
                             label="DL"
                             id="playerDL"
                             registerWith="idProofType"
-                            errorMsg="* Please select your ID"
+                            errorMsg="* Please choose/select your ID."
                         />
                     </div>
                     <InputWithTypeFile
@@ -259,7 +259,7 @@ function PersonalDetailsPlayer() {
                             errors.idProofs?.message ||
                             ""
                         }
-                        errorMsg="* ID proof is required"
+                        errorMsg="* An ID proof is required"
                         register={register}
                         trigger={trigger}
                         clearErrors={clearErrors}
@@ -285,7 +285,7 @@ function PersonalDetailsPlayer() {
                     errors={errors.goals?.message || ""}
                     label="GOALS"
                     id="goals"
-                    errorMsg="* Please enter your goals"
+                    errorMsg="* Please input your goals"
                     placeholder="Tell us what do you want to achieve?"
                     type="text"
                 />
@@ -314,7 +314,7 @@ function PersonalDetailsPlayer() {
                             id="pastInjuriesYes"
                             value={VALUE_IS_YES}
                             {...register("injuries", {
-                                required: "* This field is required",
+                                required: "* This field must be filled in",
                             })}
                         />
                     </RadioButtonDiv>
@@ -330,7 +330,7 @@ function PersonalDetailsPlayer() {
                             id="pastInjuriesNo"
                             value="no"
                             {...register("injuries", {
-                                required: "* This field is required",
+                                required: "* This field must be filled in",
                             })}
                         />
                     </RadioButtonDiv>
@@ -346,7 +346,7 @@ function PersonalDetailsPlayer() {
                             id="pastInjuriesDon_t"
                             value="dnd"
                             {...register("injuries", {
-                                required: "* This field is required",
+                                required: "* This field must be filled in",
                             })}
                         />
                     </RadioButtonDiv>
@@ -364,7 +364,7 @@ function PersonalDetailsPlayer() {
                         errors={errors.injuriesDescription?.message || ""}
                         label="What are your Past Injury / Injuries?"
                         id="injuriesDescription"
-                        errorMsg="* Please enter description"
+                        errorMsg="* Please input a description"
                         type="text"
                         placeholder="Write in detail about your past injury"
                         className="injury-health-container"
@@ -394,7 +394,7 @@ function PersonalDetailsPlayer() {
                             id="pastHealthIssuesYes"
                             value={VALUE_IS_YES}
                             {...register("healthIssues", {
-                                required: "* This field is required",
+                                required: "* This field must be filled in",
                             })}
                         />
                     </RadioButtonDiv>
@@ -410,7 +410,7 @@ function PersonalDetailsPlayer() {
                             id="pastHealthIssuesNo"
                             value="no"
                             {...register("healthIssues", {
-                                required: "* This field is required",
+                                required: "* This field must be filled in",
                             })}
                         />
                     </RadioButtonDiv>
@@ -426,7 +426,7 @@ function PersonalDetailsPlayer() {
                             id="pastHealthIssuesDon_t"
                             value="dnd"
                             {...register("healthIssues", {
-                                required: "* This field is required",
+                                required: "* This field must be filled in",
                             })}
                         />
                     </RadioButtonDiv>
@@ -444,7 +444,7 @@ function PersonalDetailsPlayer() {
                         errors={errors.healthIssuesDescription?.message || ""}
                         label="Briefly describe your health issues"
                         id="healthIssuesDescription"
-                        errorMsg="* Please enter description"
+                        errorMsg="* Please input a description"
                         type="textarea"
                         placeholder="Descirbe your health issues"
                         className="injury-health-container"
@@ -478,7 +478,7 @@ function PersonalDetailsPlayer() {
                             id="vaccinationYes"
                             value={VALUE_IS_YES}
                             {...register("vaccinationStatus", {
-                                required: "* This field is required",
+                                required: "* This field must be filled in",
                             })}
                         />
                     </RadioButtonDiv>
@@ -494,7 +494,7 @@ function PersonalDetailsPlayer() {
                             id="vaccinationNo"
                             value="no"
                             {...register("vaccinationStatus", {
-                                required: "* This field is required",
+                                required: "* This field must be filled in",
                             })}
                         />
                     </RadioButtonDiv>
@@ -510,7 +510,7 @@ function PersonalDetailsPlayer() {
                             id="vaccinationDon_t"
                             value="dnd"
                             {...register("vaccinationStatus", {
-                                required: "* This field is required",
+                                required: "* This field must be filled in",
                             })}
                         />
                     </RadioButtonDiv>

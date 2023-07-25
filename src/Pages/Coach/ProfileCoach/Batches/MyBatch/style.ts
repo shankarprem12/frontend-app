@@ -6,7 +6,7 @@ export const MyBatchDiv = styled.div`
     gap: 2rem;
     align-items: center;
 
-    > a.create_batch_large {
+    > div.create_batch_large {
         all: unset;
         height: 25rem;
         font-size: 1.3rem;

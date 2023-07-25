@@ -17,7 +17,7 @@ export const BatchDetailsDiv = styled.div`
                 padding: 3rem 2rem 0 4rem;
                 width: 100% !important;
                 @media (max-width: 465px) {
-                    padding: 3rem 2rem 2rem 2rem;
+                    padding: 3rem 2rem 0 2rem;
                 }
             }
             footer {
@@ -167,6 +167,11 @@ export const BatchProgressContainerSpan = styled.span`
     display: inline-block;
     width: 90%;
     padding: 0 4rem;
+
+    @media (max-width: 465px) {
+        padding: 0 0 0 2rem;
+        margin-bottom: 2rem;
+    }
 
     span {
         font-size: 0.9rem;

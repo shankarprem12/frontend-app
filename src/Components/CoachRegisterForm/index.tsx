@@ -161,7 +161,7 @@ function CoachRegisterForm({
             if (itemExists) {
                 openSnackbarFunction(
                     dispatch,
-                    "Sport already selected !",
+                    "Sport has already been selected!",
                     "info"
                 );
                 return;
@@ -373,7 +373,7 @@ function CoachRegisterForm({
                 register={register}
                 registerWith="sportsExperties"
                 label="Sports Expertise"
-                errorMsg="* This field is required"
+                errorMsg="* This field must be filled in"
             />
             {errors?.sportsExperties && (
                 <p className="invalid_form_error">
@@ -403,7 +403,7 @@ function CoachRegisterForm({
                         id="academicCertificates"
                         label="Academic Certificate"
                         errors={errors?.academicCertificates?.message}
-                        errorMsg="* Academic Certificate is required"
+                        errorMsg="* Academic Certificate is mandatory"
                         register={register}
                         trigger={trigger}
                         clearErrors={clearErrors}
@@ -439,7 +439,7 @@ function CoachRegisterForm({
                         trigger={trigger}
                         registerWith="trainingLocations"
                         label="Training Location"
-                        errorMsg="* Training Location(s) is required"
+                        errorMsg="* Training Location(s) are required"
                     />
                     {errors?.trainingLocations && (
                         <p className="invalid_form_error">
@@ -533,7 +533,7 @@ function CoachRegisterForm({
                                     type="text"
                                     placeholder=""
                                     {...register("location", {
-                                        required: "* Location is required",
+                                        required: "* Location is a mandatory requirement",
                                     })}
                                 />
                             </Autocomplete>

@@ -280,7 +280,7 @@ EnhancedTableToolbarProps) {
                     <CSVLink
                         data={userCsvData}
                         headers={csvHeaderList as any}
-                        filename={`sportZ-all-${userType}.csv`}
+                        filename={`SportZentric-all-${userType}.csv`}
                         ref={csvButtonRef}
                     />
                     <Button

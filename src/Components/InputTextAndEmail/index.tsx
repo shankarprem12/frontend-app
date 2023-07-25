@@ -82,7 +82,7 @@ function InputTextAndEmail({
                                     : type === "email"
                                     ? (value: string) =>
                                           emailRegex.test(value) ||
-                                          "* Please enter Valid Email !!"
+                                          "* Please enter Valid Email"
                                     : placeholder === "DD/MM/YYYY" ||
                                       label === "DOB"
                                     ? (value: string) =>

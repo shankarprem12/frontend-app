@@ -99,7 +99,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
             if (itemExists) {
                 openSnackbarFunction(
                     dispatch,
-                    "Sport already selected !",
+                    "Sport has already been selected!",
                     "info"
                 );
                 return;
@@ -198,7 +198,7 @@ function RegisterPlayer({ userFormSubmit }: UserFormSubmitPropInterface) {
                             register={register}
                             label="Preferred Sports"
                             registerWith="preferredSports"
-                            errorMsg="* This field is required"
+                            errorMsg="* This field must be filled in"
                         />
                         {errors?.preferredSports && (
                             <p className="invalid_form_error">

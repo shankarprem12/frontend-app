@@ -19,18 +19,24 @@ function DataTiles({ title, icon, value, func }: DataTilesPropsInterface) {
                 sx={{
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "space-between",
+                    justifyContent: "flex-start",
+                    gap: "1rem",
+                    marginBottom: "1rem",
                 }}
             >
+                {icon}
                 <Typography
                     sx={{ fontSize: "1.25rem", fontWeight: "var(--font400)" }}
                 >
                     {title}
                 </Typography>
-                {icon}
             </Box>
             <Typography
-                sx={{ fontSize: "1.25rem", fontWeight: "var(--font500)" }}
+                sx={{
+                    fontSize: "1.25rem",
+                    fontWeight: "var(--font500)",
+                    marginLeft: "3rem",
+                }}
             >
                 {value}
             </Typography>

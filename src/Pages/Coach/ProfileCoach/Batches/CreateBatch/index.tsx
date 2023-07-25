@@ -65,6 +65,10 @@ const initialBatchDayAndTime: BatchDayAndTimeInterface = {
 function CreateBatch() {
     useEffect(() => {
         scrollToTop();
+
+        if (!userData?.isProfileComplete) {
+            navigate(`${Paths.PROFILE}/${Paths.BATCHES}`);
+        }
     }, []);
 
     const [createBatch] = useCreateBatchMutation();
@@ -105,19 +109,26 @@ function CreateBatch() {
             openSnackbarFunction(dispatch, "Please select a Venue", "info");
             return;
         }
+
         for (let i = 0; i < timeSlotArray.length; i++) {
             const arr =
                 batchDayAndTime[
                     timeSlotArray[i] as keyof BatchDayAndTimeInterface
                 ];
-            const timeSlotIsEmpty = arr
-                .map((item: string) => item.includes("Invalid Date"))
-                .filter((item: boolean) => item);
+            // const timeSlotIsEmpty = arr.map((item: string) => item.includes("12:00 AM")).filter((item: boolean) => item);
+            // if (timeSlotIsEmpty.length) {
+            //     openSnackbarFunction(
+            //         dispatch,
+            //         "Time slot can't be empty !",
+            //         "error"
+            //     );
+            //     return;
+            // }
 
-            if (timeSlotIsEmpty.length) {
+            if (arr.includes("12:00 AM - 12:00 AM")) {
                 openSnackbarFunction(
                     dispatch,
-                    "Time slot can't be empty !",
+                    "Please enter valid time slot",
                     "error"
                 );
                 return;
@@ -157,6 +168,8 @@ function CreateBatch() {
             },
             body: finalObject,
         };
+
+        console.log(reqObject.body);
 
         try {
             setLoading(true);
