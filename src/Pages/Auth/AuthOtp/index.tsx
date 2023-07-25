@@ -77,7 +77,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                             navigate(Paths.WELCOME, { replace: true });
                             openSnackbarFunction(
                                 dispatch,
-                                "This number is already registered, Please try Logging in",
+                                "This number has already been registered. Please try logging in.",
                                 "error"
                             );
                         } else {
@@ -85,7 +85,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                             navigate(Paths.REGISTRATION, { replace: true });
                             openSnackbarFunction(
                                 dispatch,
-                                "OTP verified successfully",
+                                "The OTP has been verified successfully",
                                 "success"
                             );
                         }
@@ -118,7 +118,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                                 dispatch(storeUserType(response.data.role));
                                 openSnackbarFunction(
                                     dispatch,
-                                    "Login successful",
+                                    "Login successful !",
                                     "success"
                                 );
                                 setIsNumberEntered(false);
@@ -157,7 +157,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                 if (error.code === "auth/invalid-verification-code") {
                     openSnackbarFunction(
                         dispatch,
-                        "Entered OTP is incorrect",
+                        "The OTP entered is incorrect",
                         "error"
                     );
                 } else if (error.code === "auth/invalid-app-credential") {
@@ -190,7 +190,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                 userMobileNo
             );
             if (response?.verificationId) {
-                openSnackbarFunction(dispatch, "OTP Resent", "info");
+                openSnackbarFunction(dispatch, "The OTP was resent", "info");
                 grecaptcha.reset();
                 setIsSubmitting(false);
             }

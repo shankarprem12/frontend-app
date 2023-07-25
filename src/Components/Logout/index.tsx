@@ -47,11 +47,7 @@ export default function LogoutModal() {
         try {
             const response: any = await userLogOut(reqObject).unwrap();
             if (!response.success && response.status != 200) return;
-            openSnackbarFunction(
-                dispatch,
-                "Logged out successfully",
-                "success"
-            );
+            openSnackbarFunction(dispatch, "Logout successful", "success");
             setLoading(false);
             setWillLogout(false);
             localStorage.removeItem("userAuthDetails");

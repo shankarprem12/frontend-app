@@ -252,7 +252,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                                 <CSVLink
                                     data={coachBatchesCsvData}
                                     headers={coachBatchesCsvHeaders}
-                                    filename="sportZ-coach-batches.csv"
+                                    filename="SportZentric-coach-batches.csv"
                                     ref={csvButtonRef}
                                 />
                                 <AdminTooltip title="Export batches as csv">

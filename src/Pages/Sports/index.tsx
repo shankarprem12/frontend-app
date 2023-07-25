@@ -92,10 +92,10 @@ function Sports() {
                         ) : (
                             <NothingToShow>
                                 <h3>
-                                    No coaches found for{" "}
+                                    We couldn't find any coaches available for{" "}
                                     <span>{sportsName}</span>
                                 </h3>
-                                <h4>Nothing to show</h4>
+                                <h4>No results to display</h4>
                             </NothingToShow>
                         )}
                     </section>

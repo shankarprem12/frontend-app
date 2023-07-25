@@ -59,8 +59,8 @@ function MySession() {
                         })
                     ) : (
                         <NothingToShow>
-                            <h3>No sessions found</h3>
-                            <h4>Nothing to show !</h4>
+                            <h3>No sessions were found</h3>
+                            <h4>There is nothing to show</h4>
                         </NothingToShow>
                     )}
                 </>

@@ -53,7 +53,7 @@ function InputWithTypeFile({
     useEffect(() => {
         if (!imageUrlArray.length) {
             trigger(registerWith);
-            setBeforeContent("0 files available");
+            setBeforeContent("There is no file available");
         } else if (imageUrlArray.length === 1) {
             setBeforeContent("1 file available");
         } else {

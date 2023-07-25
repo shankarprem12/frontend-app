@@ -70,7 +70,7 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                 dispatch(storeUserMobileNo(number));
                 openSnackbarFunction(
                     dispatch,
-                    "OTP sent to your device",
+                    "OTP has been sent to your device",
                     "info"
                 );
                 setErrorState(false);

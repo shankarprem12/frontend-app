@@ -202,7 +202,7 @@ function PlayerSessionTable({ sessions }: PlayerSessionTableInterface) {
                             <CSVLink
                                 data={playerSessionCsvData}
                                 headers={playerSessionCsvHeaders}
-                                filename="sportZ-player-sessions.csv"
+                                filename="SportZentric-player-sessions.csv"
                                 ref={csvButtonRef}
                             />
                             <AdminTooltip title="Export sessions as csv">

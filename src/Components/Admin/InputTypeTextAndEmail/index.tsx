@@ -74,7 +74,7 @@ function InputTypeTextAndEmail({
                                     },
                                 }}
                                 {...register(registerWith, {
-                                    required: `* This field is required`,
+                                    required: `* This field must be filled in`,
                                     validate: (value: string) =>
                                         min8Max40LetterRegex.test(value) ||
                                         "*  Minimum limit 8 letters and Maximum limit 40 letters",
