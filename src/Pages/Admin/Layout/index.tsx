@@ -138,7 +138,7 @@ const Drawer = styled(MuiDrawer, {
 
 function Layout(props: any) {
     const theme = useTheme();
-    const url = useLocation();
+    const { pathname } = useLocation();
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
@@ -151,7 +151,7 @@ function Layout(props: any) {
 
     const openMenu = Boolean(anchorEl);
     const userDetails = selector.adminSlice.userProfileDetails;
-    const arr = url.pathname.split("/").filter((item) => item);
+    const arr = pathname.split("/").filter((item) => item);
 
     useEffect(() => {
         const urlPathArray = arr.map((item, index) => {
@@ -159,22 +159,21 @@ function Layout(props: any) {
             else return item;
         });
         setBreadCrumbsArray(urlPathArray);
-    }, [userDetails, url.pathname]);
+    }, [userDetails, pathname]);
 
     const isDashboardLinkActive =
-        url.pathname === Paths.ADMIN || url.pathname === `${Paths.ADMIN}/`;
+        pathname === Paths.ADMIN || pathname === `${Paths.ADMIN}/`;
     const isPageUserManagemant =
-        url.pathname === `${Paths.ADMIN}/${Paths.USER_MANAGEMENT}`;
+        pathname === `${Paths.ADMIN}/${Paths.USER_MANAGEMENT}`;
+    const isPageTransactions =
+        pathname === `${Paths.ADMIN}/${Paths.TRANSACTIONS}`;
 
     useEffect(() => {
-        if (isDashboardLinkActive) {
-            setActiveSidenavLink("Dashboard");
-        } else if (url.pathname === "/admin/user-management") {
+        if (isDashboardLinkActive) setActiveSidenavLink("Dashboard");
+        else if (arr.includes(Paths.USER_MANAGEMENT))
             setActiveSidenavLink("User Management");
-        } else if (url.pathname === "/admin/all-transactions") {
-            setActiveSidenavLink("Transactions");
-        }
-    }, [url.pathname]);
+        else if (isPageTransactions) setActiveSidenavLink("Transactions");
+    }, [pathname]);
 
     const handleAvatarClick = (event: any) => {
         setAnchorEl(event.currentTarget);
