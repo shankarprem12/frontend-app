@@ -103,8 +103,6 @@ function CoachEditBatch({
             }),
         };
 
-        console.log(JSON.parse(reqObject.body));
-
         try {
             setLoading(true);
             const response: any = await updateBatchFromAdmin(
@@ -187,8 +185,6 @@ function CoachEditBatch({
                 batchStrength: Number(data.batchStrength),
             },
         };
-
-        console.log(reqObject.body);
 
         try {
             setLoading(true);

@@ -3,8 +3,8 @@ import { PlayerBatchArticle } from "./style";
 import SportsChip from "../../SportsChip";
 import LocationChip from "../../LocationChip";
 import ButtonCustom from "../../ButtonCustom";
-import { getDaysWithNonEmptyArray, shouldDecreaseSize } from "../../../global";
 import { PlayerMyBatchPropInterface } from "./PlayerMyBatch";
+import { getDaysWithNonEmptyArray, shouldDecreaseSize } from "../../../global";
 import playerMyBatchLocationIcon from "../../../Assets/playerMyBatchLocationIcon.svg";
 
 function PlayerMyBatch({
