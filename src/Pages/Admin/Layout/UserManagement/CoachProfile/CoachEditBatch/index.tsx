@@ -57,11 +57,16 @@ function CoachEditBatch({
     const [updateBatchFromAdmin] = useUpdateBatchFromAdminMutation();
 
     const {
+        reset,
         control,
         register,
         handleSubmit,
         formState: { errors },
     } = useForm<any>({ defaultValues });
+
+    useEffect(() => {
+        if (!open) reset();
+    }, [open]);
 
     const handleBatchEdit = async (data: any) => {
         delete data["batchId"];
@@ -74,6 +79,37 @@ function CoachEditBatch({
         const sportId = preferredSports.find(
             (item: any) => item.name === data.sportId
         )._id;
+
+        const timeSlotArray = loopThroughObject(batchDayAndTime);
+        if (!timeSlotArray.length) {
+            openSnackbarFunction(
+                dispatch,
+                "Please select TIME SLOT for training !",
+                "info"
+            );
+            return;
+        }
+
+        for (let i = 0; i < timeSlotArray.length; i++) {
+            const arr = batchDayAndTime[timeSlotArray[i]];
+            // const timeSlotIsEmpty = arr.map((item: string) => item.includes("Invalid Date")).filter((item: boolean) => item);
+            // if (timeSlotIsEmpty.length) {
+            //     openSnackbarFunction(
+            //         dispatch,
+            //         "Time slot can't be empty !",
+            //         "error"
+            //     );
+            //     return;
+            // }
+            if (arr.includes("12:00 AM - 12:00 AM")) {
+                openSnackbarFunction(
+                    dispatch,
+                    "Please enter valid time slot",
+                    "error"
+                );
+                return;
+            }
+        }
 
         const timeSlotObj: any = {};
         for (const day in batchDayAndTime) {
@@ -145,14 +181,19 @@ function CoachEditBatch({
         }
         for (let i = 0; i < timeSlotArray.length; i++) {
             const arr = batchDayAndTime[timeSlotArray[i]];
-            const timeSlotIsEmpty = arr
-                .map((item: string) => item.includes("Invalid Date"))
-                .filter((item: boolean) => item);
-
-            if (timeSlotIsEmpty.length) {
+            // const timeSlotIsEmpty = arr.map((item: string) => item.includes("Invalid Date")).filter((item: boolean) => item);
+            // if (timeSlotIsEmpty.length) {
+            //     openSnackbarFunction(
+            //         dispatch,
+            //         "Time slot can't be empty !",
+            //         "error"
+            //     );
+            //     return;
+            // }
+            if (arr.includes("12:00 AM - 12:00 AM")) {
                 openSnackbarFunction(
                     dispatch,
-                    "Time slot can't be empty !",
+                    "Please enter valid time slot",
                     "error"
                 );
                 return;
@@ -395,6 +436,7 @@ export default CoachEditBatch;
 
 const BatchDays = ({
     day,
+    open,
     batchDayAndTime,
     isFormSubmitted,
     setIsFormSubmitted,
@@ -425,6 +467,10 @@ const BatchDays = ({
     useLayoutEffect(() => {
         setTimeSlotsArray(batchDayAndTime[day]);
     }, []);
+
+    useLayoutEffect(() => {
+        if (!open) setTimeSlotsArray([]);
+    }, [open]);
 
     useLayoutEffect(() => {
         if (isFormSubmitted) {
