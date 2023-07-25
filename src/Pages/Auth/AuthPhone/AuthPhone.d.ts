@@ -1,5 +1,5 @@
 export interface SignUpStyledInterface {
-    error: string;
+    error: FieldError | undefined;
 }
 
 export interface SignUpPhoneInputInterface {

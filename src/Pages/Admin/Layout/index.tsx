@@ -36,6 +36,7 @@ import BarChartIcon from "@mui/icons-material/BarChart";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
+import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 
 import { StyledDiv } from "./style";
 import { AppBarProps } from "./Layout";
@@ -55,6 +56,7 @@ export const boxShadow =
 const listItemLinks = [
     { title: "Dashboard", route: Paths.ADMIN },
     { title: "User Management", route: Paths.USER_MANAGEMENT },
+    { title: "Transactions", route: Paths.TRANSACTIONS },
 ];
 
 const styles = {
@@ -136,7 +138,7 @@ const Drawer = styled(MuiDrawer, {
 
 function Layout(props: any) {
     const theme = useTheme();
-    const url = useLocation();
+    const { pathname } = useLocation();
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const selector = useSelector((store: SelectorInterface) => store);
@@ -149,7 +151,7 @@ function Layout(props: any) {
 
     const openMenu = Boolean(anchorEl);
     const userDetails = selector.adminSlice.userProfileDetails;
-    const arr = url.pathname.split("/").filter((item) => item);
+    const arr = pathname.split("/").filter((item) => item);
 
     useEffect(() => {
         const urlPathArray = arr.map((item, index) => {
@@ -157,17 +159,21 @@ function Layout(props: any) {
             else return item;
         });
         setBreadCrumbsArray(urlPathArray);
-    }, [userDetails, url.pathname]);
+    }, [userDetails, pathname]);
 
     const isDashboardLinkActive =
-        url.pathname === Paths.ADMIN || url.pathname === `${Paths.ADMIN}/`;
+        pathname === Paths.ADMIN || pathname === `${Paths.ADMIN}/`;
     const isPageUserManagemant =
-        url.pathname === `${Paths.ADMIN}/${Paths.USER_MANAGEMENT}`;
+        pathname === `${Paths.ADMIN}/${Paths.USER_MANAGEMENT}`;
+    const isPageTransactions =
+        pathname === `${Paths.ADMIN}/${Paths.TRANSACTIONS}`;
 
     useEffect(() => {
         if (isDashboardLinkActive) setActiveSidenavLink("Dashboard");
-        else setActiveSidenavLink("User Management");
-    }, [url.pathname]);
+        else if (arr.includes(Paths.USER_MANAGEMENT))
+            setActiveSidenavLink("User Management");
+        else if (isPageTransactions) setActiveSidenavLink("Transactions");
+    }, [pathname]);
 
     const handleAvatarClick = (event: any) => {
         setAnchorEl(event.currentTarget);
@@ -398,6 +404,11 @@ function Layout(props: any) {
                                                 ) : item.title ===
                                                   "User Management" ? (
                                                     <GroupIcon
+                                                        sx={{ color: "white" }}
+                                                    />
+                                                ) : item.title ===
+                                                  "Transactions" ? (
+                                                    <CurrencyRupeeIcon
                                                         sx={{ color: "white" }}
                                                     />
                                                 ) : null}

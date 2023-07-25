@@ -12,7 +12,6 @@ import TooltipCustom from "../Tooltip";
 import { SelectorInterface } from "../..";
 import UserRoles from "../../utils/UserRoles";
 import { StyledInputDiv } from "../../Style/style";
-// import { safariBrowserRegex } from "../../utils/Regex";
 import { InputFileInterface } from "./InputWithTypeFile";
 import {
     FileInput,
@@ -44,7 +43,6 @@ function InputWithTypeFile({
         useState<boolean>(false);
 
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
-    // const isBrowserSafari = safariBrowserRegex.test(navigator.userAgent);
     pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
 
     const onDocumentLoadSuccess = () => {

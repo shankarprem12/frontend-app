@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Box, Tabs, Tab } from "@mui/material";
 
+import SearchBar from "../SearchBar";
 import { TabsContainerDiv } from "./style";
 import { borderRadius } from "../../../Pages/Admin/Layout";
-import SearchBar from "../SearchBar";
 
 export const userTabsStyle = {
     borderRadius,
@@ -17,11 +17,11 @@ export const userTabsStyle = {
     },
 };
 
-export default function BasicTabs({ userRole }: any) {
-    const initialValue = userRole === "player" ? 0 : 1;
-
-    const [value, setValue] = useState<number>(initialValue);
+export default function BasicTabs() {
+    const [value, setValue] = useState<number>(0);
     const [searchParams, setSearchParams] = useSearchParams();
+
+    const userRole = searchParams.get("role");
 
     const handleChange = (event: any, newValue: number) => {
         const role = event.target.id.split("-")[0];
@@ -30,6 +30,12 @@ export default function BasicTabs({ userRole }: any) {
         searchParams.set("page", "1");
         setSearchParams(searchParams);
     };
+
+    useEffect(() => {
+        if (userRole === "player") setValue(0);
+        else if (userRole === "coach") setValue(1);
+        else setValue(0);
+    }, [searchParams]);
 
     return (
         <TabsContainerDiv>

@@ -4,14 +4,14 @@ import SportsChip from "../../SportsChip";
 import { MyBatchesArticle } from "./style";
 import LocationChip from "../../LocationChip";
 import ButtonCustom from "../../ButtonCustom";
-import { shouldDecreaseSize } from "../../../global";
 import batchLocation from "../../../Assets/batchLocation.svg";
 import { setBatchDetailsModal } from "../../../Redux/Slices/ModalSlice";
+import { getDaysWithNonEmptyArray, shouldDecreaseSize } from "../../../global";
 
 function CoachMyBatch({ batch }: any) {
     const dispatch = useDispatch();
     const gender = batch?.gender;
-    const days = Object.keys(batch?.timeSlots);
+    const days = getDaysWithNonEmptyArray(batch?.timeSlots);
 
     return (
         <MyBatchesArticle id={batch?._id}>

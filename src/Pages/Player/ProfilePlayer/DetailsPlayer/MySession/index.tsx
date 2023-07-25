@@ -45,7 +45,7 @@ function MySession() {
                                     userBatchName={obj?.batchName}
                                     venue={obj?.venue.title}
                                     gender={obj?.gender}
-                                    days={Object.keys(obj?.timeSlots)}
+                                    days={obj?.timeSlots}
                                     func={() =>
                                         dispatch(
                                             setBatchDetailsModal({

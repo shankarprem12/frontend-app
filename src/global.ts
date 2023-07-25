@@ -74,6 +74,13 @@ export const numberFormatter = (num: number) => {
     return num;
 };
 
+// RETURNS ARRAY OF DAYS WITHOUT EMPTY TIME SLOTS
+export function getDaysWithNonEmptyArray(obj: any) {
+    return Object.entries(obj)
+        .filter(([day, array]: any) => array.length > 0)
+        .map(([day, array]) => day);
+}
+
 // GLOBAL VARIABLES
 export const MY_SESSION = "my session";
 export const PROFILE = "profile";

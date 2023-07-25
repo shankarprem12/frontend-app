@@ -1,7 +1,7 @@
 import { Box, Paper, Typography } from "@mui/material";
 import { DataTilesPropsInterface } from "./DataTiles";
 
-function DataTiles({ title, icon, value }: DataTilesPropsInterface) {
+function DataTiles({ title, icon, value, func }: DataTilesPropsInterface) {
     return (
         <Paper
             sx={{
@@ -9,9 +9,11 @@ function DataTiles({ title, icon, value }: DataTilesPropsInterface) {
                 height: 130,
                 padding: 2,
                 borderRadius: "12px",
+                cursor: "pointer",
 
                 ":hover svg": { color: "var(--admin-mui-primary)" },
             }}
+            onClick={func}
         >
             <Box
                 sx={{

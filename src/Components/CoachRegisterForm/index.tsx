@@ -81,7 +81,7 @@ function CoachRegisterForm({
     } = useForm({ defaultValues, mode });
 
     const [customFieldError] = useDateValidate(watch("dob"));
-    const otherAcademies = watch("otherAcademies");
+    const newAcademies = watch("newAcademies");
     const isErrorExist = checkObjectLength(errors);
 
     useLayoutEffect(() => {
@@ -134,19 +134,19 @@ function CoachRegisterForm({
     };
 
     const handleAddOtherAcademy = () => {
-        if (!otherAcademies.length || !checkObjectLength(locationObj)) return;
+        if (!newAcademies.length || !checkObjectLength(locationObj)) return;
 
         dispatch(
             storeTrainingLocations({
                 ...locationObj,
                 _id: uuidv4(),
                 remove: true,
-                title: otherAcademies,
+                title: newAcademies,
             })
         );
         setInputFieldValue("");
         setLocationObj({});
-        setValue("otherAcademies", "");
+        setValue("newAcademies", "");
     };
 
     const handleSportsSelect = (e: BaseSyntheticEvent<HTMLSelectElement>) => {
@@ -202,12 +202,27 @@ function CoachRegisterForm({
         const trainingLocations = trainingLocationsArray
             .filter((item: any) => !item.remove)
             .map((item: any) => item._id);
-        const otherAcademies = trainingLocationsArray.filter(
+        const newAcademies = trainingLocationsArray.filter(
             (item: any) => item.formattedAddress
         );
+
+        const convertedLocationsArray: any = [];
+        newAcademies.forEach((element: any) => {
+            const { formattedAddress, latitude, longitude, title } = element;
+            const outputObject = {
+                title,
+                location: {
+                    latitude,
+                    longitude,
+                    formattedAddress,
+                },
+            };
+            convertedLocationsArray.push(outputObject);
+        });
+
         const rawData = {
             ...data,
-            otherAcademies: JSON.stringify(otherAcademies),
+            newAcademies: JSON.stringify(convertedLocationsArray),
             sportsExperties: JSON.stringify([...data.sportsExperties]),
             trainingLocations: JSON.stringify(
                 trainingLocations.filter((item: string) => item != null)
@@ -331,7 +346,7 @@ function CoachRegisterForm({
             </div>
             {errors.gender?.message ? (
                 <p className="invalid_form_error">
-                    {errors?.gender?.message as string}
+                    {String(errors?.gender?.message)}
                 </p>
             ) : null}
             {/****** GENDER ENDS ******/}
@@ -362,7 +377,7 @@ function CoachRegisterForm({
             />
             {errors?.sportsExperties && (
                 <p className="invalid_form_error">
-                    {errors?.sportsExperties?.message as string}
+                    {String(errors?.sportsExperties?.message)}
                 </p>
             )}
             {/****** SPORTS EXPERTISE ENDS ******/}
@@ -387,10 +402,7 @@ function CoachRegisterForm({
                     <InputWithTypeFile
                         id="academicCertificates"
                         label="Academic Certificate"
-                        errors={
-                            (errors?.academicCertificates?.message as string) ||
-                            ""
-                        }
+                        errors={errors?.academicCertificates?.message}
                         errorMsg="* Academic Certificate is required"
                         register={register}
                         trigger={trigger}
@@ -431,7 +443,7 @@ function CoachRegisterForm({
                     />
                     {errors?.trainingLocations && (
                         <p className="invalid_form_error">
-                            {errors?.trainingLocations?.message as string}
+                            {String(errors?.trainingLocations?.message)}
                         </p>
                     )}
 
@@ -446,7 +458,7 @@ function CoachRegisterForm({
                             register={register}
                             errors=""
                             label=""
-                            id="otherAcademies"
+                            id="newAcademies"
                             errorMsg=""
                             placeholder="Add other academy"
                             type="text"
@@ -486,7 +498,7 @@ function CoachRegisterForm({
                         </Box>
                     </Box>
 
-                    {otherAcademies?.length ? (
+                    {newAcademies?.length ? (
                         <StyledInputDiv error="">
                             {isLoaded ? (
                                 <Autocomplete
@@ -509,7 +521,7 @@ function CoachRegisterForm({
                     ) : null}
                 </>
             ) : (
-                <StyledInputDiv error={String(errors.location?.message) || ""}>
+                <StyledInputDiv error={errors?.location?.message || ""}>
                     <div className="location-div">
                         <label>Location</label>
                         {isLoaded ? (
@@ -529,9 +541,9 @@ function CoachRegisterForm({
                             "Loading..."
                         )}
                     </div>
-                    {errors && (
+                    {errors.location?.message && (
                         <p className="invalid_form_error">
-                            {errors.location?.message as string}
+                            {String(errors.location?.message)}
                         </p>
                     )}
                 </StyledInputDiv>
@@ -548,7 +560,7 @@ function CoachRegisterForm({
                             ? isLoading ||
                               isErrorExist ||
                               !chipsArray?.length ||
-                              otherAcademies?.length
+                              newAcademies?.length
                             : false
                     }
                     applyWidth={false}
