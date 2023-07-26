@@ -12,9 +12,17 @@ import {
 } from "../../../Redux/Slices/AuthSlice";
 import Urls from "../../../utils/Urls";
 import { borderRadius } from "../Layout/index";
+import mainLogo from "../../../Assets/mainLogo.webp";
 import { AdminLoginInterface } from "./AdminLoginPage";
+import adminLogo from "../../../Assets/AdminLoginLogo.webp";
 import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
-import { StyledForm, loginDiv, loginSectionStyle, paperStyle } from "./style";
+import {
+    loginDiv,
+    StyledForm,
+    paperStyle,
+    NavarLogoImg,
+    loginSectionStyle,
+} from "./style";
 import InputTypeTextAndEmail from "../../../Components/Admin/InputTypeTextAndEmail";
 
 const defaultValues: AdminLoginInterface = {
@@ -68,68 +76,75 @@ function AdminLoginPage() {
     };
 
     return (
-        <Box component="section" sx={loginSectionStyle}>
-            <Paper elevation={2} sx={paperStyle}>
-                <Box sx={loginDiv}>
-                    <Stack spacing={1} sx={{ mb: 3 }}>
-                        <Typography
-                            variant="h1"
-                            sx={{
-                                fontSize: "2rem",
-                                fontWeight: "var(--font500)",
-                            }}
-                        >
-                            Admin Login
-                        </Typography>
-                    </Stack>
-                    <StyledForm
-                        noValidate
-                        onSubmit={handleSubmit((data) =>
-                            handleFormSubmit(data)
-                        )}
-                    >
-                        <Stack spacing={3}>
-                            <InputTypeTextAndEmail
-                                type={email}
-                                registerWith={email}
-                                label="Email Address"
-                                control={control}
-                                register={register}
-                                isError={!!errors?.email?.message}
-                                helperText={errors?.email?.message}
-                            />
-                            <InputTypeTextAndEmail
-                                type={password}
-                                label="Password"
-                                registerWith={password}
-                                watch={watch}
-                                control={control}
-                                register={register}
-                                isError={!!errors?.password?.message}
-                                helperText={errors?.password?.message}
-                            />
+        <Box sx={{ position: "relative" }}>
+            <NavarLogoImg src={mainLogo} />
+            <Box component="section" sx={loginSectionStyle}>
+                <Paper elevation={2} sx={paperStyle}>
+                    <Box sx={loginDiv}>
+                        <Stack spacing={1} sx={{ mb: 3 }} alignItems="center">
+                            <Stack width="4.1rem" sx={{ mb: 3 }}>
+                                <img src={adminLogo} />
+                            </Stack>
+                            <Typography
+                                variant="h1"
+                                sx={{
+                                    fontSize: "1.75rem",
+                                    fontWeight: "var(--font600)",
+                                }}
+                            >
+                                Admin Login
+                            </Typography>
                         </Stack>
-                        <Button
-                            fullWidth
-                            disableElevation
-                            size="large"
-                            type="submit"
-                            variant="contained"
-                            disabled={isLoading}
-                            sx={{
-                                mt: 3,
-                                borderRadius,
-                                marginTop: !!errors?.password?.message
-                                    ? "2.5rem"
-                                    : "2rem",
-                                textTransform: "capitalize",
-                            }}
+                        <StyledForm
+                            noValidate
+                            onSubmit={handleSubmit((data) =>
+                                handleFormSubmit(data)
+                            )}
                         >
-                            {isLoading ? "Logging in..." : "Continue"}
-                        </Button>
-                    </StyledForm>
-                </Box>
-            </Paper>
+                            <Stack spacing={2}>
+                                <InputTypeTextAndEmail
+                                    type={email}
+                                    registerWith={email}
+                                    label="Email Address"
+                                    control={control}
+                                    register={register}
+                                    isError={!!errors?.email?.message}
+                                    helperText={errors?.email?.message}
+                                />
+                                <InputTypeTextAndEmail
+                                    type={password}
+                                    label="Password"
+                                    registerWith={password}
+                                    watch={watch}
+                                    control={control}
+                                    register={register}
+                                    isError={!!errors?.password?.message}
+                                    helperText={errors?.password?.message}
+                                />
+                            </Stack>
+                            <Button
+                                fullWidth
+                                disableElevation
+                                size="large"
+                                type="submit"
+                                variant="contained"
+                                disabled={isLoading}
+                                sx={{
+                                    mt: 4,
+                                    borderRadius,
+                                    marginTop: !!errors?.password?.message
+                                        ? "2.5rem"
+                                        : "3rem",
+                                    textTransform: "capitalize",
+                                    backgroundColor: "var(--color-primary)",
+                                }}
+                            >
+                                {isLoading ? "Logging in..." : "CONTINUE"}
+                            </Button>
+                        </StyledForm>
+                    </Box>
+                </Paper>
+            </Box>
         </Box>
     );
 }

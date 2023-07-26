@@ -186,6 +186,15 @@ export const MyStudentsDiv = styled.div<any>`
             }
         }
     }
+    > div {
+        > button {
+            text-transform: capitalize;
+            background-color: var(--color-table-pagination);
+            color: var(--color-table-pagination-button);
+            margin: 5px;
+            border-radius: 12px;
+        }
+    }
 `;
 
 export const SortingDiv = styled.div<any>`

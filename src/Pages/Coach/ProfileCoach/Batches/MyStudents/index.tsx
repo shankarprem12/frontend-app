@@ -11,7 +11,12 @@ import {
     TableHead,
     TableContainer,
     ClickAwayListener,
+    Button,
+    Stack,
+    Box,
 } from "@mui/material";
+import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
+import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
 import Urls from "../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../..";
@@ -482,6 +487,21 @@ function MyStudents() {
                             )}
                         </Table>
                     </TableContainer>
+
+                    {/* <Box textAlign={"end"} p={1}>
+                        <Button>First</Button>
+
+                        <Button>
+                            <KeyboardArrowLeftIcon />
+                        </Button>
+
+                        <Button>page 1 of 100</Button>
+
+                        <Button>
+                            <KeyboardArrowRightIcon />
+                        </Button>
+                        <Button>Last</Button>
+                    </Box> */}
                 </MyStudentsDiv>
             )}
         </>
@@ -490,7 +510,7 @@ function MyStudents() {
 
 export default MyStudents;
 
-function SortingComponent({ func, children, imgWidth, position }: any) {
+function SortingComponent({ func, children, imgWidth, position }: any) { 
     return (
         <ClickAwayListener onClickAway={() => func(false)} touchEvent={false}>
             <SortingDiv position={position} imgWidth={imgWidth}>
