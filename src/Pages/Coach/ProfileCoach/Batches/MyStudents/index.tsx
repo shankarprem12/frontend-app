@@ -510,7 +510,7 @@ function MyStudents() {
 
 export default MyStudents;
 
-function SortingComponent({ func, children, imgWidth, position }: any) {
+function SortingComponent({ func, children, imgWidth, position }: any) { 
     return (
         <ClickAwayListener onClickAway={() => func(false)} touchEvent={false}>
             <SortingDiv position={position} imgWidth={imgWidth}>
