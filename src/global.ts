@@ -251,9 +251,6 @@ export const convertObjectToFormData = (obj: any) => {
                 for (const iterator of obj[key]) {
                     formData.append(key, iterator);
                 }
-                // for (let i = 0; i < obj[key].length; i++) {
-                //     formData.append(key, obj[key][i]);
-                // }
             } else {
                 formData.append(key, obj[key]);
             }

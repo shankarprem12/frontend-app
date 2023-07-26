@@ -3,7 +3,9 @@ import { useSelector } from "react-redux";
 import {
     Paper,
     Table,
+    Avatar,
     TableRow,
+    Skeleton,
     TableBody,
     TableCell,
     TableHead,
@@ -90,9 +92,16 @@ function MyStudents() {
                         <img src={reset_sort} alt="reset" />
                     </button>
 
-                    <TableContainer component={Paper}>
+                    <TableContainer
+                        component={Paper}
+                        elevation={screen.width < 465 ? 2 : 1}
+                        sx={{ borderRadius: "12px" }}
+                    >
                         <Table
-                            sx={{ minWidth: 650, minHeight: 185 }}
+                            sx={{
+                                minWidth: 650,
+                                minHeight: 200,
+                            }}
                             aria-label="simple table"
                         >
                             <TableHead>
@@ -111,6 +120,7 @@ function MyStudents() {
                                         >
                                             Player Name
                                         </button>
+
                                         {showSortPlayerName && (
                                             <SortingComponent
                                                 func={setShowSortPlayerName}
@@ -152,9 +162,11 @@ function MyStudents() {
                                             </SortingComponent>
                                         )}
                                     </TableCell>
+
                                     <TableCell align="left">
                                         Batch Name
                                     </TableCell>
+
                                     <TableCell
                                         align="left"
                                         className="sort_button_th"
@@ -166,6 +178,7 @@ function MyStudents() {
                                                     (prev) => !prev
                                                 )
                                             }
+                                            style={{ minWidth: "max-content" }}
                                         >
                                             Plan Type
                                         </button>
@@ -214,6 +227,7 @@ function MyStudents() {
                                             </SortingComponent>
                                         )}
                                     </TableCell>
+
                                     <TableCell
                                         align="left"
                                         className="sort_button_th"
@@ -276,28 +290,20 @@ function MyStudents() {
                                             </SortingComponent>
                                         )}
                                     </TableCell>
+
                                     <TableCell align="left">
                                         Joining Date
                                     </TableCell>
+
                                     <TableCell align="left">
                                         Renew Date
                                     </TableCell>
+
                                     <TableCell align="left">Fees</TableCell>
                                 </TableRow>
                             </TableHead>
 
-                            {isFetching ? (
-                                <TableBody>
-                                    <TableRow>
-                                        <TableCell colSpan={7}>
-                                            <Loader
-                                                minHeight="10vh"
-                                                width="80vw"
-                                            />
-                                        </TableCell>
-                                    </TableRow>
-                                </TableBody>
-                            ) : !data?.data.length ? (
+                            {!data?.data.length ? (
                                 <TableBody>
                                     <TableRow>
                                         <TableCell>
@@ -329,55 +335,144 @@ function MyStudents() {
                                                 >
                                                     <TableCell align="left">
                                                         <span>
-                                                            <img
-                                                                src={
-                                                                    item?.playerProfileUrl ||
-                                                                    small_default_dp
-                                                                }
-                                                                alt="player"
+                                                            {isFetching ? (
+                                                                <Skeleton
+                                                                    variant="circular"
+                                                                    width={35}
+                                                                    height={40}
+                                                                />
+                                                            ) : (
+                                                                <Avatar
+                                                                    alt="player"
+                                                                    src={
+                                                                        item?.playerProfileUrl ||
+                                                                        small_default_dp
+                                                                    }
+                                                                />
+                                                            )}
+
+                                                            {isFetching ? (
+                                                                <Skeleton
+                                                                    variant="rectangular"
+                                                                    width={180}
+                                                                    height={40}
+                                                                />
+                                                            ) : (
+                                                                <span
+                                                                    style={{
+                                                                        textTransform:
+                                                                            "capitalize",
+                                                                    }}
+                                                                    id="player-name"
+                                                                >
+                                                                    {
+                                                                        item?.playerName
+                                                                    }
+                                                                </span>
+                                                            )}
+                                                            {!isFetching &&
+                                                            item?.isNewMember ? (
+                                                                <span id="is-new-member"></span>
+                                                            ) : null}
+                                                        </span>
+                                                    </TableCell>
+
+                                                    <TableCell align="left">
+                                                        {isFetching ? (
+                                                            <Skeleton
+                                                                variant="rectangular"
+                                                                width={100}
+                                                                height={40}
                                                             />
-                                                            <span id="player-name">
+                                                        ) : (
+                                                            <span
+                                                                style={{
+                                                                    textTransform:
+                                                                        "capitalize",
+                                                                }}
+                                                            >
                                                                 {
-                                                                    item?.playerName
+                                                                    item?.batchName
                                                                 }
                                                             </span>
-                                                            {item?.isNewMember && (
-                                                                <span id="is-new-member"></span>
-                                                            )}
-                                                        </span>
+                                                        )}
                                                     </TableCell>
+
                                                     <TableCell align="left">
-                                                        <span>
-                                                            {item?.batchName}
-                                                        </span>
-                                                    </TableCell>
-                                                    <TableCell align="left">
-                                                        {" "}
-                                                        <span>
-                                                            {item?.planType}{" "}
-                                                            Plan
-                                                        </span>
+                                                        {isFetching ? (
+                                                            <Skeleton
+                                                                variant="rectangular"
+                                                                width={100}
+                                                                height={40}
+                                                            />
+                                                        ) : (
+                                                            <span
+                                                                style={{
+                                                                    textTransform:
+                                                                        "capitalize",
+                                                                }}
+                                                            >
+                                                                {item?.planType}{" "}
+                                                                plan
+                                                            </span>
+                                                        )}
                                                     </TableCell>
                                                     <TableCell
                                                         className="payment-status"
                                                         align="left"
                                                     >
-                                                        <span
-                                                            style={{
-                                                                background:
-                                                                    item?.status.toLowerCase() ===
-                                                                    "active"
-                                                                        ? "var(--color-payment-paid)"
-                                                                        : "var(--color-payment-unpaid)",
-                                                            }}
-                                                        >
-                                                            {item?.status}
-                                                        </span>
+                                                        {isFetching ? (
+                                                            <Skeleton
+                                                                variant="rectangular"
+                                                                width={80}
+                                                                height={40}
+                                                            />
+                                                        ) : (
+                                                            <span
+                                                                style={{
+                                                                    background:
+                                                                        item?.status.toLowerCase() ===
+                                                                        "active"
+                                                                            ? "var(--color-payment-paid)"
+                                                                            : "var(--color-payment-unpaid)",
+                                                                }}
+                                                            >
+                                                                {item?.status}
+                                                            </span>
+                                                        )}
                                                     </TableCell>
-                                                    <TableCell align="left">{`${joiningDate[2]}-${joiningDate[1]}-${joiningDate[0]}`}</TableCell>
-                                                    <TableCell align="left">{`${renewDate[2]}-${renewDate[1]}-${renewDate[0]}`}</TableCell>
                                                     <TableCell align="left">
-                                                        ₹ {item?.paidAmount}
+                                                        {isFetching ? (
+                                                            <Skeleton
+                                                                variant="rectangular"
+                                                                width={100}
+                                                                height={40}
+                                                            />
+                                                        ) : (
+                                                            `${joiningDate[2]}-${joiningDate[1]}-${joiningDate[0]}`
+                                                        )}
+                                                    </TableCell>
+                                                    <TableCell align="left">
+                                                        {isFetching ? (
+                                                            <Skeleton
+                                                                variant="rectangular"
+                                                                width={100}
+                                                                height={40}
+                                                            />
+                                                        ) : (
+                                                            `${renewDate[2]}-${renewDate[1]}-${renewDate[0]}`
+                                                        )}
+                                                    </TableCell>
+                                                    <TableCell align="left">
+                                                        {isFetching ? (
+                                                            <Skeleton
+                                                                variant="rectangular"
+                                                                width={35}
+                                                                height={40}
+                                                            />
+                                                        ) : (
+                                                            `₹ ${item?.paidAmount}`
+                                                        )}
                                                     </TableCell>
                                                 </TableRow>
                                             );
@@ -395,7 +490,7 @@ function MyStudents() {
 
 export default MyStudents;
 
-export function SortingComponent({ func, children, imgWidth, position }: any) {
+function SortingComponent({ func, children, imgWidth, position }: any) {
     return (
         <ClickAwayListener onClickAway={() => func(false)} touchEvent={false}>
             <SortingDiv position={position} imgWidth={imgWidth}>

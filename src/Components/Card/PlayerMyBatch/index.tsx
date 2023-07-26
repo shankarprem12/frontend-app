@@ -29,6 +29,7 @@ function PlayerMyBatch({
                 <Typography
                     style={{
                         display: !showMoreDetails ? "block" : "none",
+                        textTransform: "capitalize",
                     }}
                 >
                     {userBatchName}
