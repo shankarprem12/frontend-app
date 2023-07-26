@@ -12,7 +12,6 @@ import {
     TableContainer,
     ClickAwayListener,
     Button,
-    Stack,
     Box,
 } from "@mui/material";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
@@ -488,14 +487,14 @@ function MyStudents() {
                         </Table>
                     </TableContainer>
 
-                    {/* <Box textAlign={"end"} p={1}>
+                    {/* <Box p={1} className="pagination">
                         <Button>First</Button>
 
                         <Button>
                             <KeyboardArrowLeftIcon />
                         </Button>
 
-                        <Button>page 1 of 100</Button>
+                        <Button disabled>page 1 of 100</Button>
 
                         <Button>
                             <KeyboardArrowRightIcon />

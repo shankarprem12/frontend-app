@@ -14,7 +14,7 @@ import Urls from "../../../utils/Urls";
 import { borderRadius } from "../Layout/index";
 import mainLogo from "../../../Assets/mainLogo.webp";
 import { AdminLoginInterface } from "./AdminLoginPage";
-import adminLogo from "../../../Assets/AdminLoginLogo.webp";
+import adminLogo from "../../../Assets/adminLoginLogo.webp";
 import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
 import {
     loginDiv,
