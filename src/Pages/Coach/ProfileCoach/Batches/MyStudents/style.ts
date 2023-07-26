@@ -195,21 +195,26 @@ export const MyStudentsDiv = styled.div<any>`
             color: var(--color-table-pagination-button);
             margin: 5px;
             border-radius: 12px;
+            padding: 5px 12px;
+
             :nth-child(3) {
                 padding: 5px 12px;
                 cursor: default;
                 color: var(--color-table-pagination-button);
-                @media (max-width: 465px) {
-                    white-space: nowrap;
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                }
+                
                
+            }
+            @media (max-width:465px){
+               padding:5px 7px;
+               margin:4px;
             }
         }
         @media (max-width:465px){
         justify-content:center;
-        border:2px solid red
+        
+    }
+    @media (max-width:465px){
+        margin-top:2rem;
     }
     }
     

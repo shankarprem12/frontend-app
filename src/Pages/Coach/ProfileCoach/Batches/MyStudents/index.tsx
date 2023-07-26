@@ -487,20 +487,21 @@ function MyStudents() {
                         </Table>
                     </TableContainer>
 
-                    {/* <Box p={1} className="pagination">
-                        <Button>First</Button>
+                    <Box p={1} className="pagination">
+                        <button>First</button>
 
-                        <Button>
+                        <button>
                             <KeyboardArrowLeftIcon />
-                        </Button>
+                        </button>
 
-                        <Button disabled>page 1 of 100</Button>
+                        <button disabled>page 1 of 100</button>
 
-                        <Button>
+                        <button>
                             <KeyboardArrowRightIcon />
-                        </Button>
-                        <Button>Last</Button>
-                    </Box> */}
+                        </button>
+
+                        <button>Last</button>
+                    </Box>
                 </MyStudentsDiv>
             )}
         </>
@@ -509,7 +510,7 @@ function MyStudents() {
 
 export default MyStudents;
 
-function SortingComponent({ func, children, imgWidth, position }: any) { 
+function SortingComponent({ func, children, imgWidth, position }: any) {
     return (
         <ClickAwayListener onClickAway={() => func(false)} touchEvent={false}>
             <SortingDiv position={position} imgWidth={imgWidth}>
