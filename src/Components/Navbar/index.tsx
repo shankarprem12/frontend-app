@@ -2,16 +2,10 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import {
-    Box,
-    Stack,
-    Avatar,
-    Container,
-    ClickAwayListener,
-} from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import SearchIcon from "@mui/icons-material/Search";
+import { Stack, Container, ClickAwayListener } from "@mui/material";
 
 import SearchBar from "../SearchBar";
 import { SelectorInterface } from "../..";
@@ -25,7 +19,7 @@ import Paths from "../../utils/Paths";
 import UserRoles from "../../utils/UserRoles";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
-import sidebarProfile from "../../Assets/profile-space.png";
+// import sidebarProfile from "../../Assets/profile-space.png";
 import location_circle from "../../Assets/location_circle.svg";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
 import { openCloseSidebar } from "../../Redux/Slices/SideDrawerSlice";
@@ -238,7 +232,7 @@ function Navbar() {
                                         <span id="effective-date">
                                             Effective Date:
                                         </span>
-                                        
+
                                         <span id="effective-time">
                                             July 7, 2021
                                         </span>
@@ -259,7 +253,7 @@ function Navbar() {
                             onClick={() => dispatch(openCloseSidebar(false))}
                         />
 
-                        <Box
+                        {/* <Box
                             sx={{
                                 margin: "1rem",
                                 width: "12rem",
@@ -282,7 +276,7 @@ function Navbar() {
                                     <span>9958789938</span>
                                 </div>
                             </Stack>
-                        </Box>
+                        </Box> */}
 
                         <Stack
                             padding="1rem 0"

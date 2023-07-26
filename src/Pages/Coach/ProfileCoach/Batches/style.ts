@@ -44,7 +44,7 @@ export const StyledBatchSection = styled.section<any>`
 
         @media (max-width: 465px) {
             min-height: 70vh;
-            padding: 2rem;
+            padding: 1.5rem;
             overflow-x: auto;
         }
     }

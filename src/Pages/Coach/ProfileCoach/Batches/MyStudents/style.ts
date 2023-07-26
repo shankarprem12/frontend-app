@@ -3,9 +3,6 @@ import sort_arrow_dark from "../../../../../Assets/sort_arrow_dark.svg";
 import sort_arrow_light from "../../../../../Assets/sort_arrow_light.svg";
 
 export const MyStudentsDiv = styled.div<any>`
-    /* min-width: 1000px;
-    max-width: 1200px;
-    position: relative; */
     margin: auto;
     padding-top: 2rem;
 
@@ -35,8 +32,9 @@ export const MyStudentsDiv = styled.div<any>`
 
     @media (max-width: 465px) {
         overflow-x: scroll;
-        padding-top: 4rem;
+        padding: 4rem 0.1rem;
     }
+
     table {
         @media (max-width: 465px) {
             min-height: 13rem;
@@ -155,24 +153,15 @@ export const MyStudentsDiv = styled.div<any>`
                                 white-space: nowrap;
                                 overflow: hidden;
                                 text-overflow: ellipsis;
-                                /* width:100px; */
                             }
                             span#is-new-member {
                                 height: 7px;
                                 width: 7px;
                                 border-radius: 50%;
                                 background-color: var(--color-payment-paid);
-                                /* position: absolute; */
                                 top: 50%;
                                 right: -10px;
                                 transform: translateY(-50%);
-                            }
-                            img {
-                                width: 2.2rem;
-                                height: 2.2rem;
-                                object-fit: cover;
-                                background: gray;
-                                border-radius: 100%;
                             }
                         }
                     }
@@ -201,8 +190,8 @@ export const MyStudentsDiv = styled.div<any>`
 
 export const SortingDiv = styled.div<any>`
     position: absolute;
-    top: 75%;
-    ${({ position }) => position}: 8%;
+    top: 87%;
+    ${({ position }) => position}: 5%;
     min-width: max-content;
     background: white;
     z-index: 5;

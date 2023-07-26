@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
 import { useEffect, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { Skeleton } from "@mui/material";
 
 import Urls from "../../utils/Urls";
 import { SportsSection } from "./style";
@@ -57,7 +58,9 @@ function Sports() {
                             <span>{sportsName} coaches</span>
                         </p>
                         <h1>{sportsName} coaches</h1>
-                        {allCoachesArray?.length ? (
+                        {isLoading ? (
+                            <Skeleton variant="rectangular" width={160} />
+                        ) : allCoachesArray?.length ? (
                             <h2>
                                 Results for {allCoachesArray?.length}
                                 {SPACE_BAR}
