@@ -17,11 +17,11 @@ import { AdminLoginInterface } from "./AdminLoginPage";
 import adminLogo from "../../../Assets/AdminLoginLogo.webp";
 import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
 import {
-    NavarLogoImg,
-    StyledForm,
     loginDiv,
-    loginSectionStyle,
+    StyledForm,
     paperStyle,
+    NavarLogoImg,
+    loginSectionStyle,
 } from "./style";
 import InputTypeTextAndEmail from "../../../Components/Admin/InputTypeTextAndEmail";
 
@@ -76,7 +76,7 @@ function AdminLoginPage() {
     };
 
     return (
-        <Box>
+        <Box sx={{ position: "relative" }}>
             <NavarLogoImg src={mainLogo} />
             <Box component="section" sx={loginSectionStyle}>
                 <Paper elevation={2} sx={paperStyle}>

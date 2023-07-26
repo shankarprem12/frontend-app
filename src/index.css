@@ -46,6 +46,8 @@ html {
     --color-button-hover: rgb(240, 240, 240);
     --color-discover-links: #2b549f;
     --hr-border: rgba(0, 0, 0, 0.1);
+    --color-table-pagination: #e6e8ea;
+    --color-table-pagination-button: #626262;
 
     --color-terms-side-link: #737375;
     --color-terms-side-bg: #f6f6f6;
