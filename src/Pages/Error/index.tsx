@@ -15,6 +15,10 @@ function PageNotFound() {
 
     useEffect(() => {
         dispatch(setIsUserOn404Page(true));
+
+        return () => {
+            dispatch(setIsUserOn404Page(false));
+        };
     }, []);
 
     return (

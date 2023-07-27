@@ -186,33 +186,42 @@ export const MyStudentsDiv = styled.div<any>`
             }
         }
     }
+
     > div.pagination {
         display: flex;
         justify-content: flex-end;
+
         > button {
             text-transform: capitalize;
             background-color: var(--color-table-pagination);
             color: var(--color-table-pagination-button);
             margin: 5px;
             border-radius: 12px;
-            :nth-child(3) {
-                padding: 5px 12px;
-                cursor: default;
-                color: var(--color-table-pagination-button);
-                @media (max-width: 465px) {
-                    white-space: nowrap;
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                }
-               
+            padding: 5px 12px;
+
+            &:active {
+                background-color: rgb(222 222 222);
+            }
+            @media (max-width: 465px) {
+                padding: 5px 7px;
+                margin: 4px;
             }
         }
-        @media (max-width:465px){
-        justify-content:center;
-        border:2px solid red
+
+        span {
+            padding: 5px 12px;
+            color: var(--color-table-pagination-button);
+            background-color: var(--color-table-pagination);
+            margin: 5px;
+            border-radius: 12px;
+            text-transform: capitalize;
+        }
+
+        @media (max-width: 465px) {
+            justify-content: center;
+            margin-top: 2rem;
+        }
     }
-    }
-    
 `;
 
 export const SortingDiv = styled.div<any>`

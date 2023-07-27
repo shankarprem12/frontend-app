@@ -27,7 +27,7 @@ function AdminRoute() {
 
     useEffect(() => {
         if (isUserOn404Page) document.title = "404 | Page not found";
-        else document.title = "Sportzentric | Admin";
+        else document.title = "SportZentric | Admin";
     }, [isUserOn404Page]);
 
     return (
