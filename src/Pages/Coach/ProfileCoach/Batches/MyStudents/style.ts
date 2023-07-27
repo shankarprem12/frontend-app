@@ -186,9 +186,11 @@ export const MyStudentsDiv = styled.div<any>`
             }
         }
     }
+
     > div.pagination {
         display: flex;
         justify-content: flex-end;
+
         > button {
             text-transform: capitalize;
             background-color: var(--color-table-pagination);
@@ -197,14 +199,6 @@ export const MyStudentsDiv = styled.div<any>`
             border-radius: 12px;
             padding: 5px 12px;
 
-            :nth-child(3) {
-                padding: 5px 12px;
-                cursor: default;
-                color: var(--color-table-pagination-button);
-                &:active {
-                    background-color: var(--color-table-pagination);
-                }
-            }
             &:active {
                 background-color: rgb(222 222 222);
             }
@@ -213,10 +207,18 @@ export const MyStudentsDiv = styled.div<any>`
                 margin: 4px;
             }
         }
+
+        span {
+            padding: 5px 12px;
+            color: var(--color-table-pagination-button);
+            background-color: var(--color-table-pagination);
+            margin: 5px;
+            border-radius: 12px;
+            text-transform: capitalize;
+        }
+
         @media (max-width: 465px) {
             justify-content: center;
-        }
-        @media (max-width: 465px) {
             margin-top: 2rem;
         }
     }

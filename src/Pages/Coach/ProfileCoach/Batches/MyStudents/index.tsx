@@ -494,7 +494,7 @@ function MyStudents() {
                             <KeyboardArrowLeftIcon />
                         </button>
 
-                        <button disabled>page 1 of 100</button>
+                        <span>page 1 of 100</span>
 
                         <button>
                             <KeyboardArrowRightIcon />
