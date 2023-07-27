@@ -539,7 +539,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                             variant="outlined"
                             color="inherit"
                             sx={{ borderRadius: "10px" }}
-                            onClick={() => closeAdminModal()}
+                            onClick={closeAdminModal}
                         >
                             Cancel
                         </Button>
