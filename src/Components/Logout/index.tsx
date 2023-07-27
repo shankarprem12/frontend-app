@@ -61,10 +61,17 @@ export default function LogoutModal() {
             }
         } catch (error: any) {
             console.log(error);
-            if (error?.message === "INVALID_ACCESS_TOKEN") {
+            if (
+                error?.status === 401 &&
+                error?.data?.message === "jwt expired"
+            ) {
                 setWillLogout(true);
             } else {
-                openSnackbarFunction(dispatch, String(error), "error");
+                openSnackbarFunction(
+                    dispatch,
+                    String(error?.data?.message),
+                    "error"
+                );
                 setWillLogout(false);
             }
             setLoading(false);
@@ -72,6 +79,9 @@ export default function LogoutModal() {
     };
 
     useEffect(() => {
+        /* VALUE OF isRefreshRefetching IS 'FALSE || NULL' IN REDUX.
+           USING '!isRefreshRefetching' WILL ALWAYS RETURNS 'true' IN BOTH THE CONDITIONS.
+           'FALSE' & 'NULL' BOTH VALUES ARE USED DIFFERANTLY */
         if (willLogout && isRefreshRefetching === false) handleLogout();
     }, [isRefreshRefetching]);
 

@@ -11,7 +11,7 @@ export const loginSectionStyle = {
 
 export const loginDiv = {
     backgroundColor: "var(--color-third)",
-    padding: "3rem 2rem 3rem",
+    padding: "2rem",
     width: "100%",
 };
 
@@ -24,7 +24,8 @@ export const paperStyle = {
 
 export const NavarLogoImg = styled.img`
     position: absolute;
-    width: 4.2rem;
+    object-fit: contain;
+    width: 3.5rem;
     left: 5.25rem;
     top: 0.75rem;
 `;
@@ -41,7 +42,6 @@ export const StyledForm = styled.form`
 
     > button[type="submit"] {
         font-size: 14px;
-        font-weight: var(--font300);
         :hover {
             background-color: rgb(0 138 181);
         }

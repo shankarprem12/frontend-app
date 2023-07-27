@@ -58,11 +58,13 @@ function Navbar() {
 
     const homePage = urlLocation.pathname === "/";
     const isCoach = selector.authSlice.userType === UserRoles.COACH;
+
+    const aboutPage = urlLocation.pathname === Paths.ABOUT_US;
     const welcomePage = urlLocation.pathname === Paths.WELCOME;
     const termsPage = urlLocation.pathname === Paths.TERMS_OF_SERVICES;
     const registrationPage = urlLocation.pathname === Paths.REGISTRATION;
-    const authenticationPage = urlLocation.pathname === Paths.AUTHENTICATION;
     const privacyPolicyPage = urlLocation.pathname === Paths.PRIVACY_POLICY;
+    const authenticationPage = urlLocation.pathname === Paths.AUTHENTICATION;
     const termsOfServicePage = urlLocation.pathname === Paths.TERMS_OF_SERVICES;
 
     const showDrawer = selector.sidebarSlice.showDrawer;
@@ -96,6 +98,14 @@ function Navbar() {
 
     const closeDrawer = (booleanValue: boolean) =>
         dispatch(openCloseSidebar(booleanValue));
+
+    const showNavItems =
+        !aboutPage &&
+        !welcomePage &&
+        !registrationPage &&
+        !authenticationPage &&
+        !termsOfServicePage &&
+        !privacyPolicyPage;
 
     return (
         <NavbarMainHeader top={!top} userAccessToken={userAccessToken}>
@@ -131,12 +141,8 @@ function Navbar() {
                                 }
                                 src={mainLogo}
                             />
-                            {!isCoach &&
-                            !welcomePage &&
-                            !registrationPage &&
-                            !authenticationPage &&
-                            !termsOfServicePage &&
-                            !privacyPolicyPage ? (
+
+                            {!isCoach && showNavItems ? (
                                 <div>
                                     <div className="navSearchBar">
                                         <SearchBar
@@ -170,11 +176,7 @@ function Navbar() {
                             ) : null}
                         </div>
 
-                        {!welcomePage &&
-                        !registrationPage &&
-                        !authenticationPage &&
-                        !termsOfServicePage &&
-                        !privacyPolicyPage ? (
+                        {showNavItems ? (
                             <div className="flex md:inline-flex items-center gap-2 lg:gap-6 last-child-div">
                                 <div>
                                     {!userAccessToken || homePage ? (
@@ -202,6 +204,7 @@ function Navbar() {
                                         </div>
                                     )}
                                 </div>
+
                                 {userAccessToken ? (
                                     <ProfileButton top={top} />
                                 ) : (
