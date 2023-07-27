@@ -54,6 +54,7 @@ function PlayerToCoach() {
         } else {
             setUserDpBlobUrl("");
         }
+        setTabination("about coach");
     }, [coach]);
 
     return (

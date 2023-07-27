@@ -164,7 +164,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                 );
             }
             setLoading(false);
-            dispatch(setShowAdminModal(false));
+            closeAdminModal();
         } catch (error: any) {
             console.log(error);
             openSnackbarFunction(
@@ -173,7 +173,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                 "error"
             );
             setLoading(false);
-            dispatch(setShowAdminModal(false));
+            closeAdminModal();
         }
     };
 
@@ -215,6 +215,11 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
             console.log(error);
             openSnackbarFunction(dispatch, error?.data.message, "error");
         }
+    };
+
+    const closeAdminModal = () => {
+        dispatch(setShowAdminModal(false));
+        setBatchId("");
     };
 
     return (
@@ -457,7 +462,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                 </Stack>
             </SideDrawer>
 
-            <AdminModal>
+            <AdminModal setterFunc={setBatchId}>
                 <Box
                     component="form"
                     sx={{
@@ -534,7 +539,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                             variant="outlined"
                             color="inherit"
                             sx={{ borderRadius: "10px" }}
-                            onClick={() => dispatch(setShowAdminModal(false))}
+                            onClick={closeAdminModal}
                         >
                             Cancel
                         </Button>

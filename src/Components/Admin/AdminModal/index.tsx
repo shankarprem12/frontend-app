@@ -6,7 +6,7 @@ import { SelectorInterface } from "../../..";
 import { AdminModalInterface } from "./AdminModal";
 import { setShowAdminModal } from "../../../Redux/Slices/ModalSlice";
 
-function AdminModal({ children }: AdminModalInterface) {
+function AdminModal({ children, setterFunc }: AdminModalInterface) {
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
     const open = selector.modalSlice.showAdminModal;
@@ -14,7 +14,12 @@ function AdminModal({ children }: AdminModalInterface) {
     return (
         <Modal
             open={open}
-            onClose={() => dispatch(setShowAdminModal(false))}
+            onClose={() => {
+                dispatch(setShowAdminModal(false));
+                if (setterFunc) {
+                    setterFunc("");
+                }
+            }}
             aria-labelledby="admin-modal-title"
             aria-describedby="admin-modal-description"
             disableEnforceFocus={false}
