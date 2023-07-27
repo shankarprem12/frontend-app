@@ -201,23 +201,25 @@ export const MyStudentsDiv = styled.div<any>`
                 padding: 5px 12px;
                 cursor: default;
                 color: var(--color-table-pagination-button);
-                
-               
+                &:active {
+                    background-color: var(--color-table-pagination);
+                }
             }
-            @media (max-width:465px){
-               padding:5px 7px;
-               margin:4px;
+            &:active {
+                background-color: rgb(222 222 222);
+            }
+            @media (max-width: 465px) {
+                padding: 5px 7px;
+                margin: 4px;
             }
         }
-        @media (max-width:465px){
-        justify-content:center;
-        
+        @media (max-width: 465px) {
+            justify-content: center;
+        }
+        @media (max-width: 465px) {
+            margin-top: 2rem;
+        }
     }
-    @media (max-width:465px){
-        margin-top:2rem;
-    }
-    }
-    
 `;
 
 export const SortingDiv = styled.div<any>`

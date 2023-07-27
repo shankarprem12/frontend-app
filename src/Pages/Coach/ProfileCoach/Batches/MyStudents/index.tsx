@@ -487,7 +487,7 @@ function MyStudents() {
                         </Table>
                     </TableContainer>
 
-                    <Box p={1} className="pagination">
+                    {/* <Box p={1} className="pagination">
                         <button>First</button>
 
                         <button>
@@ -501,7 +501,7 @@ function MyStudents() {
                         </button>
 
                         <button>Last</button>
-                    </Box>
+                    </Box> */}
                 </MyStudentsDiv>
             )}
         </>
