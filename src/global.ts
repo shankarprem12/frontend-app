@@ -20,7 +20,7 @@ import { RootState } from "./Redux/Store/Store";
 import { AuthInterface } from "./Redux/Slices/Slices";
 import { openAlert } from "./Redux/Slices/SnackbarSlice";
 import { emptyUserData } from "./Redux/Slices/GetUserDetails";
-import { setShowAdminModal } from "./Redux/Slices/ModalSlice";
+import { setShowAdminModal, setShowModal } from "./Redux/Slices/ModalSlice";
 
 export const SPACE_BAR = " ";
 export const typePdf = "application/pdf";
@@ -218,6 +218,7 @@ export const baseQueryWithReAuth: BaseQueryFn<
                         localStorage.removeItem("userAuthDetails");
                         api.dispatch(logoutAction(""));
                         api.dispatch(emptyUserData({}));
+                        api.dispatch(setShowModal(false));
                         api.dispatch(storeIsRefreshRefetching(null));
                     }
                 } catch (error) {
