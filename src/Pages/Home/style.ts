@@ -26,31 +26,35 @@ export const HomeSection = styled.section<any>`
         position: sticky;
         top: 16rem;
 
-        > div > div {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 80%;
-            margin: auto;
+        > div {
+            padding: 0;
 
-            > img {
-                width: 1.5px;
-            }
-
-            a {
+            > div {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                gap: 1rem;
-                padding: 1rem 3rem;
+                width: 80%;
+                margin: auto;
 
-                img {
-                    width: 1.5rem;
-                    transition: 150ms ease-in;
+                > img {
+                    width: 1.5px;
                 }
 
-                :hover img {
-                    transform: translateX(10px);
+                a {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1rem;
+                    padding: 1rem 3rem;
+
+                    img {
+                        width: 1.5rem;
+                        transition: 150ms ease-in;
+                    }
+
+                    :hover img {
+                        transform: translateX(10px);
+                    }
                 }
             }
         }
@@ -66,6 +70,7 @@ export const HomeSection = styled.section<any>`
             display: grid;
             row-gap: 2rem;
             grid-template-columns: repeat(6, 1fr);
+            padding: 0;
 
             article {
                 margin: auto;
@@ -115,6 +120,7 @@ export const HomeSection = styled.section<any>`
                         span {
                             color: var(--color-primary);
                         }
+
                         img {
                             transform: translateX(10px);
                             filter: invert(44%) sepia(97%) saturate(629%)
@@ -130,6 +136,9 @@ export const HomeSection = styled.section<any>`
                 }
             }
         }
+    }
+
+    > footer {
     }
 
     @media (max-width: 465px) {
@@ -154,6 +163,7 @@ export const HomeSection = styled.section<any>`
                     font-size: clamp(10px, 2.5vw, 1rem);
                     padding: 1rem 0.5rem;
                     gap: 0.2rem;
+                    
                     img {
                         width: 0.8rem;
                     }
