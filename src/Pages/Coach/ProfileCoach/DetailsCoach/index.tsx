@@ -1,4 +1,4 @@
-import { Suspense, useState, useEffect } from "react";
+import { Suspense, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router";
@@ -40,13 +40,15 @@ function DetailsCoach() {
     const data = selector.getUserDetailsSlice.userData;
     const userAccessToken = selector.authSlice.userAccessToken;
     const pathIsProfile = urlLocation.pathname === Paths.PROFILE;
+    const isProfileComplete =
+        selector.getUserDetailsSlice.userData.isProfileComplete;
 
     const isEditingPage =
         urlLocation.pathname === `${Paths.PROFILE}/${Paths.PERSONAL_DETAILS}` ||
         urlLocation.pathname === `${Paths.PROFILE}/${Paths.KYC_DETAILS}`;
 
-    const getProgressValue = (value: any) => {
-        if (value.getUserDetailsSlice.userData.isProfileComplete) {
+    const getProgressValue = (value: boolean) => {
+        if (value) {
             return 100;
         } else if (
             data?.trainingLocations.length &&
@@ -58,13 +60,7 @@ function DetailsCoach() {
         }
     };
 
-    const progressValue = getProgressValue(selector);
-    // const progressValue = selector.getUserDetailsSlice.userData
-    //     .isProfileComplete
-    //     ? 100
-    //     : data?.trainingLocations.length && data?.academicCertificateUrls.length
-    //     ? 60
-    //     : 40;
+    const progressValue = getProgressValue(isProfileComplete);
 
     const handleChangeProfileImages = async (
         e: any,

@@ -87,23 +87,26 @@ function Home() {
             <header>
                 <div id="banner-image-div" />
             </header>
+
             <div id="discover-links-container">
-                <div>
-                    <a href="#">
-                        Discover Academies
-                        <img src={homeSmallArrow} alt="arrow" />
-                    </a>
-                    <img src={line} alt="line" />
-                    <a href="#">
-                        Book your Coach
-                        <img src={homeSmallArrow} alt="arrow" />
-                    </a>
-                    <img src={line} alt="line" />
-                    <a href="#">
-                        Create a batch
-                        <img src={homeSmallArrow} alt="arrow" />
-                    </a>
-                </div>
+                <Container>
+                    <div>
+                        <a href="#">
+                            Discover Academies
+                            <img src={homeSmallArrow} alt="arrow" />
+                        </a>
+                        <img src={line} alt="line" />
+                        <a href="#">
+                            Book your Coach
+                            <img src={homeSmallArrow} alt="arrow" />
+                        </a>
+                        <img src={line} alt="line" />
+                        <a href="#">
+                            Create a batch
+                            <img src={homeSmallArrow} alt="arrow" />
+                        </a>
+                    </div>
+                </Container>
             </div>
 
             {isError ? (

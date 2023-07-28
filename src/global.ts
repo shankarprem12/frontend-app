@@ -13,11 +13,14 @@ import {
 } from "./Redux/Slices/AuthSlice";
 import Urls from "./utils/Urls";
 import Days from "./utils/Days";
+import UserRoles from "./utils/UserRoles";
+
 import { auth } from "./Lib/firebase";
 import { RootState } from "./Redux/Store/Store";
 import { AuthInterface } from "./Redux/Slices/Slices";
 import { openAlert } from "./Redux/Slices/SnackbarSlice";
 import { emptyUserData } from "./Redux/Slices/GetUserDetails";
+import { setShowAdminModal, setShowModal } from "./Redux/Slices/ModalSlice";
 
 export const SPACE_BAR = " ";
 export const typePdf = "application/pdf";
@@ -151,45 +154,62 @@ export const baseQueryWithReAuth: BaseQueryFn<
 > = async (args: any, api: any, extraOptions: any) => {
     const result = await baseQuery(args, api, extraOptions);
     const userAccessToken = api.getState().authSlice.userAccessToken;
+    const isUserAdmin = api.getState().authSlice.userType === UserRoles.ADMIN;
 
     if (result.error) {
-        const response: any = result.error;
+        const response: any = result?.error;
 
         if (
             userAccessToken &&
-            response?.data.message === "INVALID_ACCESS_TOKEN"
+            response?.status === 401 &&
+            response?.data?.message === "jwt expired"
         ) {
             api.dispatch(storeIsRefreshRefetching(true));
+            api.dispatch(setShowAdminModal(false));
             openSnackbarFunction(
                 api.dispatch,
                 "Session expired, refetching data...",
                 "info"
             );
-            const refreshToken: any =
+            const refreshToken: string =
                 JSON.parse(localStorage.getItem("userAuthDetails") ?? "")
                     .userRefreshToken || "";
+
             (async () => {
+                const userRefreshEndPoint = Urls.REFRESH;
+                const adminRefreshEndPoint = `${Urls.ADMIN_URL}/${Urls.REFRESH}`;
+
                 try {
-                    const request = await fetch(`${apiRoot}${Urls.REFRESH}`, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({ refreshToken }),
-                    });
+                    const request = await fetch(
+                        `${apiRoot}${
+                            isUserAdmin
+                                ? adminRefreshEndPoint
+                                : userRefreshEndPoint
+                        }`,
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                Authorization: `Bearer ${refreshToken}`,
+                            },
+                        }
+                    );
                     const response = await request.json();
-                    if (response.success) {
+                    if (response?.success) {
                         api.dispatch(
                             storeUserAccessToken(
-                                response?.data.accessToken || ""
+                                response?.data?.accessToken || ""
                             )
                         );
                         setUserAuthDetailsInLocalStorage(
                             "userRefreshToken",
-                            response?.data.refreshToken
+                            response?.data?.refreshToken
                         );
                         api.dispatch(storeIsRefreshRefetching(false));
-                    } else if (response.message === "INVALID_REFRESH_TOKEN") {
+                    } else if (
+                        response?.status === 401 &&
+                        response?.message === "jwt expired"
+                    ) {
                         openSnackbarFunction(
                             api.dispatch,
                             "Your session has expired, please login to continue",
@@ -197,7 +217,8 @@ export const baseQueryWithReAuth: BaseQueryFn<
                         );
                         localStorage.removeItem("userAuthDetails");
                         api.dispatch(logoutAction(""));
-                        api.dispatch(emptyUserData(""));
+                        api.dispatch(emptyUserData({}));
+                        api.dispatch(setShowModal(false));
                         api.dispatch(storeIsRefreshRefetching(null));
                     }
                 } catch (error) {
