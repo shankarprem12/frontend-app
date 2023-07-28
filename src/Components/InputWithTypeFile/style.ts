@@ -55,10 +55,11 @@ export const PreviewImageDiv = styled.div`
             justify-content: center;
             box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.08);
             width: 35%;
-            height: 5rem;
+            height: 5.5rem;
 
             a {
                 width: 100%;
+                height: 100%;
                 position: relative;
 
                 > div {
@@ -75,9 +76,14 @@ export const PreviewImageDiv = styled.div`
             }
 
             img[alt="document-preview"] {
-                width: 100%;
+                width: 92%;
                 object-fit: contain;
+                margin: auto;
                 height: 100%;
+
+                @media (max-width: 465px) {
+                    width: 100%;
+                }
             }
         }
     }

@@ -47,8 +47,11 @@ function InputWithTypeFile({
 
     const onDocumentLoadSuccess = () => {
         setPageNumber(1);
-        setShowDocDownloadButton(true);
     };
+
+    useEffect(() => {
+        setShowDocDownloadButton(true);
+    }, []);
 
     useEffect(() => {
         if (!imageUrlArray.length) {
@@ -114,6 +117,7 @@ function InputWithTypeFile({
             URL.revokeObjectURL(element);
         }
         setImageUrlArray(arr);
+        setShowDocDownloadButton(false);
     };
 
     const handleDelete = () => {
@@ -192,10 +196,26 @@ function InputWithTypeFile({
                                       </Box>
                                   ) : (
                                       <span className="docs-span" key={item}>
-                                          <img
-                                              src={item}
-                                              alt="document-preview"
-                                          />
+                                          {showDocDownloadButton ? (
+                                              <a href={item}>
+                                                  <img
+                                                      src={item}
+                                                      alt="document-preview"
+                                                  />
+
+                                                  <TooltipCustom
+                                                      title="Download"
+                                                      placement="bottom"
+                                                  >
+                                                      <DownloadForOfflineIcon color="action" />
+                                                  </TooltipCustom>
+                                              </a>
+                                          ) : (
+                                              <img
+                                                  src={item}
+                                                  alt="document-preview"
+                                              />
+                                          )}
                                       </span>
                                   )
                               ) : (

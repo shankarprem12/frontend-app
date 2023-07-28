@@ -8,6 +8,10 @@ export const SignUpOtpDiv = styled.div`
     justify-content: center;
     position: relative;
 
+    @media (max-width: 465px) {
+        margin: 12rem 0 0;
+    }
+
     h2 {
         margin-bottom: 1.3rem;
     }

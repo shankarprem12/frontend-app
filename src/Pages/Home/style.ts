@@ -26,7 +26,7 @@ export const HomeSection = styled.section<any>`
         position: sticky;
         top: 16rem;
 
-        div {
+        > div > div {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -148,7 +148,7 @@ export const HomeSection = styled.section<any>`
         div#discover-links-container {
             top: 12.68rem;
 
-            div {
+            > div > div {
                 width: 100%;
                 a {
                     font-size: clamp(10px, 2.5vw, 1rem);

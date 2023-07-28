@@ -169,7 +169,7 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                                     </p>
                                 ) : (
                                     <p>
-                                        Already have an Account?
+                                        Already have an Account?{" "}
                                         <span onClick={handleIsRegistered}>
                                             Login
                                         </span>
