@@ -71,8 +71,8 @@ function PageNotFound() {
                         color="text.secondary"
                         variant="body1"
                     >
-                        You either tried some shady route or you came here by
-                        mistake. Whichever it is, try using the navigation
+                        You either tried some wrong route or you came here by
+                        mistake.
                     </Typography>
                     <Button
                         startIcon={

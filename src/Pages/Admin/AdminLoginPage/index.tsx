@@ -82,7 +82,7 @@ function AdminLoginPage() {
                 <Paper elevation={2} sx={paperStyle}>
                     <Box sx={loginDiv}>
                         <Stack spacing={1} sx={{ mb: 3 }} alignItems="center">
-                            <Stack width="4.1rem" sx={{ mb: 3 }}>
+                            <Stack width="4rem" sx={{ mb: 2 }}>
                                 <img src={adminLogo} />
                             </Stack>
                             <Typography
@@ -95,6 +95,7 @@ function AdminLoginPage() {
                                 Admin Login
                             </Typography>
                         </Stack>
+
                         <StyledForm
                             noValidate
                             onSubmit={handleSubmit((data) =>
@@ -122,6 +123,7 @@ function AdminLoginPage() {
                                     helperText={errors?.password?.message}
                                 />
                             </Stack>
+
                             <Button
                                 fullWidth
                                 disableElevation

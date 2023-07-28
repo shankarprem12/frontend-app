@@ -103,22 +103,27 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
 
     @media (max-width: 465px) {
         padding: 1.5rem 2rem;
+        margin: 12rem 0 50px;
+
         h1 {
             font-size: clamp(18px, 2.5vw, 1.6rem);
         }
+
         form {
-            /* padding-top: 1rem; */
             header {
                 h2 {
                     font-size: clamp(14px, 2.5vw, 1.5rem);
                 }
             }
+
             footer {
                 gap: 1rem;
+
                 button {
                     width: 90%;
                     padding: 0.75rem;
                 }
+
                 p:nth-child(2) {
                     font-weight: var(--font500);
                 }

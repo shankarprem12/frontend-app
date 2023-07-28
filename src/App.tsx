@@ -12,12 +12,12 @@ import UserRoles from "./utils/UserRoles";
 import LoggedInRoute from "./Routes/LoggedInRoute";
 import LoggedOutRoute from "./Routes/LoggedOutRoute";
 import { setUserLocation } from "./Redux/Slices/GetUserDetails";
+
 import {
     useGetAcademiesQuery,
     useGetAllSportsQuery,
     useGetUserDetailsQuery,
 } from "./Redux/Api/api";
-
 import {
     DEFAULT_LATITUDE,
     DEFAULT_LONGITUDE,
@@ -113,34 +113,30 @@ function App() {
 
     return (
         <>
-            {isAdminRoute &&
-            (userType !== UserRoles.COACH || userType !== UserRoles.PLAYER) ? (
+            {isRefreshRefetching ? (
+                <Loader />
+            ) : isAdminRoute &&
+              (userType !== UserRoles.COACH ||
+                  userType !== UserRoles.PLAYER) ? (
                 <Suspense fallback={<Loader />}>
                     <ThemeProvider theme={theme}>
                         <AdminRoute />
                     </ThemeProvider>
                 </Suspense>
+            ) : userType === UserRoles.ADMIN ? (
+                <Navigate replace to={Paths.ADMIN} />
             ) : (
                 <>
-                    {isRefreshRefetching ? (
-                        <Loader />
-                    ) : userType === UserRoles.ADMIN ? (
-                        <Navigate replace to={Paths.ADMIN} />
-                    ) : (
-                        <>
-                            <Navbar />
-                            <RootMain>
-                                <Suspense fallback={<Loader />}>
-                                    {userAccessToken &&
-                                    userType !== UserRoles.ADMIN ? (
-                                        <LoggedInRoute />
-                                    ) : (
-                                        <LoggedOutRoute />
-                                    )}
-                                </Suspense>
-                            </RootMain>
-                        </>
-                    )}
+                    <Navbar />
+                    <RootMain>
+                        <Suspense fallback={<Loader />}>
+                            {userAccessToken && userType !== UserRoles.ADMIN ? (
+                                <LoggedInRoute />
+                            ) : (
+                                <LoggedOutRoute />
+                            )}
+                        </Suspense>
+                    </RootMain>
                 </>
             )}
         </>

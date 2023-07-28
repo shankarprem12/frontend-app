@@ -57,13 +57,14 @@ function DetailsPlayer() {
     const userAccessToken = selector.authSlice.userAccessToken;
     const userTabination = selector.getUserDetailsSlice.userTabination;
 
-    // @ts-ignore
     useEffect(() => {
         if (userTabination) {
             setTabination(userTabination);
         }
 
-        return () => dispatch(setUserTabination(""));
+        return () => {
+            dispatch(setUserTabination(""));
+        };
     }, []);
 
     const handleChangeProfileImages = async (

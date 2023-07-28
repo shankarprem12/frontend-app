@@ -118,7 +118,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                                 dispatch(storeUserType(response.data.role));
                                 openSnackbarFunction(
                                     dispatch,
-                                    "Login successful !",
+                                    "Login successful",
                                     "success"
                                 );
                                 setIsNumberEntered(false);
