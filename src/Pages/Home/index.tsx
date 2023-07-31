@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { Container, Paper, Typography } from "@mui/material";
+import { Container, Typography } from "@mui/material";
 
 import Paths from "../../utils/Paths";
 import { HomeSection } from "./style";
 import { SelectorInterface } from "../..";
 import { scrollToTop } from "../../global";
 import Loader from "../../Components/Loader";
-import mainLogo from "../../Assets/mainLogo.webp";
+import Footer from "../../Components/Footer";
 import { logoutAction } from "../../Redux/Slices/AuthSlice";
 
 import line from "../../Assets/line.svg";
@@ -38,7 +38,7 @@ function Home() {
     const isError = selector.getUserDetailsSlice.isErrorFetchingSports;
 
     useEffect(() => {
-        // scrollToTop();
+        scrollToTop();
         if (!userAccessToken) {
             localStorage.removeItem("userAuthDetails");
             dispatch(logoutAction(""));
@@ -152,93 +152,7 @@ function Home() {
                 </section>
             )}
 
-            <Container
-                sx={{
-                    padding: "4rem 2rem 2rem",
-
-                    img: {
-                        width: "3rem",
-                    },
-
-                    // "@media(max-width:465px)": {
-                    //     padding: "2rem",
-                    // },
-                }}
-                component="footer"
-            >
-                <Paper
-                    elevation={3}
-                    sx={{
-                        height: "11rem",
-                        width: "100%",
-                        padding: "2rem",
-                        display: "grid",
-                        gridTemplateColumns: "1.5fr repeat(5, 1fr)",
-
-                        // MAIN LOGO CONTAINER
-                        "div:first-child": {
-                            width: "50%",
-                            display: "flex",
-                            flexDirection: "column",
-                            justifyContent: "center",
-                            alignItems: "center",
-                            cursor: "pointer",
-
-                            ":hover": {
-                                span: {
-                                    textDecoration: "underline",
-                                },
-                            },
-
-                            span: {
-                                fontWeight: "var(--font500)",
-                            },
-                        },
-
-                        "div:not(:first-child)": {
-                            h2: {
-                                color: "var(--color-footer-heading)",
-                            },
-                        },
-                    }}
-                >
-                    <div onClick={() => scrollToTop()}>
-                        <img src={mainLogo} alt="sportZentric-logo" />
-                        <span>SportZentric</span>
-                    </div>
-
-                    <div>
-                        <h2>About us</h2>
-                        <a href="#">Who We Are</a>
-                        <a href="#">Value Proposition</a>
-                    </div>
-
-                    <div>
-                        <h2>Our services</h2>
-                        <a href="#">Hire a Coach</a>
-                        <a href="#">Lorem Ipsum</a>
-                    </div>
-
-                    <div>
-                        <h2>Legal</h2>
-                        <a href="#">Terms of Service</a>
-                        <a href="#">Privacy Policy</a>
-                    </div>
-
-                    <div>
-                        <h2>Support</h2>
-                        <a href="#">Contact</a>
-                        <a href="#">Lorem Ipsum</a>
-                    </div>
-
-                    <div>
-                        <h2>Follow us</h2>
-                        <a href="#">Youtube</a>
-                        <a href="#">Facebook</a>
-                        <a href="#">Instagram</a>
-                    </div>
-                </Paper>
-            </Container>
+            <Footer />
         </HomeSection>
     );
 }
