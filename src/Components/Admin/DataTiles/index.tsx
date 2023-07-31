@@ -1,7 +1,15 @@
-import { Box, Paper, Typography } from "@mui/material";
+import { Box, Paper, Skeleton, Typography } from "@mui/material";
 import { DataTilesPropsInterface } from "./DataTiles";
 
-function DataTiles({ title, icon, value, func }: DataTilesPropsInterface) {
+function DataTiles({
+    icon,
+    func,
+    title1,
+    title2,
+    loading,
+    totalValue,
+    activeValue,
+}: DataTilesPropsInterface) {
     return (
         <Paper
             sx={{
@@ -15,31 +23,76 @@ function DataTiles({ title, icon, value, func }: DataTilesPropsInterface) {
             }}
             onClick={func}
         >
-            <Box
-                sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "flex-start",
-                    gap: "1rem",
-                    marginBottom: "1rem",
-                }}
-            >
-                {icon}
-                <Typography
-                    sx={{ fontSize: "1.25rem", fontWeight: "var(--font400)" }}
-                >
-                    {title}
-                </Typography>
-            </Box>
-            <Typography
-                sx={{
-                    fontSize: "1.25rem",
-                    fontWeight: "var(--font500)",
-                    marginLeft: "3rem",
-                }}
-            >
-                {value}
-            </Typography>
+            {loading ? (
+                <Skeleton
+                    variant="rectangular"
+                    width={360}
+                    height={100}
+                    sx={{ padding: "1rem", borderRadius: "12px" }}
+                />
+            ) : (
+                <>
+                    <Box
+                        sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "flex-start",
+                            gap: "1rem",
+                            marginBottom: "1rem",
+                        }}
+                    >
+                        {icon}
+                        <Typography
+                            sx={{
+                                fontSize: "1.25rem",
+                                fontWeight: "var(--font400)",
+                            }}
+                        >
+                            {title1}
+                        </Typography>
+
+                        <Typography
+                            sx={{
+                                fontSize: "1.25rem",
+                                fontWeight: "var(--font500)",
+                                marginLeft: "3rem",
+                            }}
+                        >
+                            {totalValue}
+                        </Typography>
+                    </Box>
+
+                    <Box
+                        sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "flex-start",
+                            gap: "1rem",
+                            marginBottom: "1rem",
+                        }}
+                    >
+                        <Typography
+                            sx={{
+                                fontSize: "1.20rem",
+                                fontWeight: "var(--font400)",
+                                paddingLeft: "3.3rem",
+                            }}
+                        >
+                            {title2}
+                        </Typography>
+
+                        <Typography
+                            sx={{
+                                fontSize: "1.25rem",
+                                fontWeight: "var(--font500)",
+                                marginLeft: "2.8rem",
+                            }}
+                        >
+                            {activeValue}
+                        </Typography>
+                    </Box>
+                </>
+            )}
         </Paper>
     );
 }

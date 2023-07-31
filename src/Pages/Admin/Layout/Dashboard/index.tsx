@@ -1,25 +1,27 @@
 import { useNavigate } from "react-router";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
     Box,
+    Stack,
     Button,
-    Typography,
-    MenuItem,
-    FormControl,
     Select,
+    MenuItem,
+    Typography,
+    FormControl,
 } from "@mui/material";
 import dayjs from "dayjs";
 import CloseIcon from "@mui/icons-material/Close";
 import SportsIcon from "@mui/icons-material/Sports";
+import RemoveIcon from "@mui/icons-material/Remove";
 import { DesktopDatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import SportsBasketballIcon from "@mui/icons-material/SportsBasketball";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 
-import { useGetDashboardDetailsQuery } from "../../../../Redux/Api/api";
 import { setShowAdminModal } from "../../../../Redux/Slices/ModalSlice";
+import { useGetDashboardDetailsQuery } from "../../../../Redux/Api/api";
 
 import Urls from "../../../../utils/Urls";
 import { DashboardSection } from "./style";
@@ -44,18 +46,18 @@ function Dashboard() {
     let start = "";
     let end = "";
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         handleBeforeDays(30);
     }, []);
 
     const reqObject = {
-        url: `${Urls.ADMIN_URL}/dashboard?startDate=${startDate}&endDate=${endDate}`,
+        url: `${Urls.ADMIN_URL}/${Urls.ADMIN_DASHBOARD}?startDate=${startDate}&endDate=${endDate}`,
         headers: {
             Authorization: `Bearer ${userAccessToken}`,
         },
     };
 
-    const { data } = useGetDashboardDetailsQuery(reqObject, {
+    const { data, isFetching } = useGetDashboardDetailsQuery(reqObject, {
         skip: !startDate && !endDate,
     });
 
@@ -108,15 +110,17 @@ function Dashboard() {
         const isDate1AfterDate2 = date1 > date2;
 
         if (isDate1AfterDate2) {
-            console.log("failed to search");
             setErrorMsg("Please Choose appropriate Date!");
         } else {
             setStartDate(start);
             setEndDate(end);
-            dispatch(setShowAdminModal(false));
-            start = "";
-            end = "";
+            closeAdminModal();
         }
+    };
+
+    const closeAdminModal = () => {
+        dispatch(setShowAdminModal(false));
+        setErrorMsg("");
     };
 
     return (
@@ -139,7 +143,7 @@ function Dashboard() {
                                 borderRadius: "12px",
                                 "&:focus": {
                                     background: "red",
-                                    border:"2px solid red"
+                                    border: "2px solid red",
                                 },
                             }}
                         >
@@ -164,25 +168,34 @@ function Dashboard() {
                 </div>
 
                 <DataTiles
+                    loading={isFetching}
                     icon={<SportsBasketballIcon fontSize="large" />}
-                    title="Total number of Players"
-                    value={`${data?.data?.totalPlayerCount | 0}`}
+                    title1="Total number of Players"
+                    totalValue={`${data?.data?.totalPlayerCount | 0}`}
+                    title2={"Number of Active Players"}
+                    activeValue={`${data?.data?.activePlayerCount | 0}`}
                     func={() => navigate(Paths.USER_MANAGEMENT)}
                 />
 
                 <DataTiles
+                    loading={isFetching}
                     icon={<SportsIcon fontSize="large" />}
-                    title="Total number of Coaches"
-                    value={`${data?.data?.totalCoachCount | 0}`}
+                    title1="Total number of Coaches"
+                    totalValue={`${data?.data?.totalCoachCount | 0}`}
+                    title2="Number of Active Coaches"
+                    activeValue={`${data?.data?.totalPlayerCount | 0}`}
                     func={() =>
                         navigate(`${Paths.USER_MANAGEMENT}?page=1&role=coach`)
                     }
                 />
 
                 <DataTiles
+                    loading={isFetching}
                     icon={<CurrencyRupeeIcon fontSize="large" />}
-                    title="Total Revenue generated"
-                    value={`₹ ${numberFormatter(data?.data?.totalRevenue | 0)}`}
+                    title1="Total Revenue generated"
+                    totalValue={`₹ ${numberFormatter(
+                        data?.data?.totalRevenue | 0
+                    )}`}
                     func={() => navigate(Paths.TRANSACTIONS)}
                 />
             </DashboardSection>
@@ -196,7 +209,7 @@ function Dashboard() {
                             position: "absolute",
                             right: "0",
                         }}
-                        onClick={() => dispatch(setShowAdminModal(false))}
+                        onClick={closeAdminModal}
                     />
 
                     <Typography
@@ -207,29 +220,32 @@ function Dashboard() {
                         Select Date Range
                     </Typography>
 
-                    <Box sx={{ display: "flex" }}>
+                    <Box
+                        sx={{
+                            display: "flex",
+                            "& *": { borderRadius: "12px !important" },
+                        }}
+                    >
                         <LocalizationProvider dateAdapter={AdapterDayjs}>
                             <DesktopDatePicker
                                 label="Select Start date"
-                                value={dayjs(start)}
+                                format="DD/MM/YYYY"
+                                value={start || null}
                                 onChange={handleStartDate}
+                            />
+
+                            <RemoveIcon
                                 sx={{
-                                    paddingRight: "1rem",
-                                    "& div": {
-                                        borderRadius: "12px",
-                                    },
+                                    transform: "translateY(13px)",
+                                    color: "var(--color-dark-dull)",
                                 }}
                             />
 
                             <DesktopDatePicker
                                 label="Select End date"
-                                value={dayjs(end)}
+                                format="DD/MM/YYYY"
+                                value={end || null}
                                 onChange={handleEndDate}
-                                sx={{
-                                    "& div": {
-                                        borderRadius: "12px",
-                                    },
-                                }}
                             />
                         </LocalizationProvider>
                     </Box>
@@ -238,14 +254,33 @@ function Dashboard() {
                         <span className="invalid_form_error">{errorMsg}</span>
                     ) : null}
 
-                    <Typography align="center" sx={{ padding: "1rem 0" }}>
-                        <Button onClick={handleSearchCustomDate}>Search</Button>
+                    <Stack
+                        direction="row"
+                        width="100%"
+                        gap="1rem"
+                        sx={{
+                            justifyContent: "flex-end",
+                            margin: "2rem 0 0.5rem",
+                        }}
+                    >
                         <Button
-                            onClick={() => dispatch(setShowAdminModal(false))}
+                            onClick={closeAdminModal}
+                            variant="outlined"
+                            color="inherit"
+                            sx={{ borderRadius: "10px" }}
                         >
                             Cancel
                         </Button>
-                    </Typography>
+
+                        <Button
+                            onClick={handleSearchCustomDate}
+                            sx={{ borderRadius: "10px", width: "100px" }}
+                            variant="contained"
+                            disableElevation
+                        >
+                            Search
+                        </Button>
+                    </Stack>
                 </Box>
             </AdminModal>
         </>
