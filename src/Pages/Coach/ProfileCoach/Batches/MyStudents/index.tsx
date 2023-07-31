@@ -311,7 +311,7 @@ function MyStudents() {
                                 </TableRow>
                             </TableHead>
 
-                            {!data?.data.length ? (
+                            {!data?.data?.players.length ? (
                                 <TableBody>
                                     <TableRow>
                                         <TableCell>
@@ -324,7 +324,7 @@ function MyStudents() {
                                 </TableBody>
                             ) : (
                                 <TableBody>
-                                    {data?.data?.map(
+                                    {data?.data?.players?.map(
                                         (item: any, index: number) => {
                                             const joiningDate =
                                                 item?.joiningDate
