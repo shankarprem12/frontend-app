@@ -26,8 +26,8 @@ function DataTiles({
             {loading ? (
                 <Skeleton
                     variant="rectangular"
-                    width={360}
-                    height={100}
+                    width="100%"
+                    height="100%"
                     sx={{ padding: "1rem", borderRadius: "12px" }}
                 />
             ) : (

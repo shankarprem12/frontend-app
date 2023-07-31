@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import {
+    // Box,
     Paper,
     Table,
+    // Button,
     Avatar,
     TableRow,
     Skeleton,
@@ -11,11 +13,9 @@ import {
     TableHead,
     TableContainer,
     ClickAwayListener,
-    Button,
-    Box,
 } from "@mui/material";
-import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
+// import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
+// import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
 import Urls from "../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../..";
@@ -50,7 +50,7 @@ function MyStudents() {
             Authorization: `Bearer ${userAccessToken}`,
         },
     };
-    const { data, isLoading, isFetching } =
+    const { data, isLoading, isFetching, isError } =
         useGetSubscribedPlayersQuery(reqObject);
 
     const handlePlayerNameSort = (order: string) => {
@@ -84,6 +84,10 @@ function MyStudents() {
                     <h3>No player has enrolled any batch</h3>
                     <h4>Nothing to show</h4>
                 </NothingToShow>
+            ) : isError ? (
+                <span id="nothing-to-show">
+                    Something went wrong fetching data!
+                </span>
             ) : (
                 <MyStudentsDiv
                     showSortPlayerName={showSortPlayerName}

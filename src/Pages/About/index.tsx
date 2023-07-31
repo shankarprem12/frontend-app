@@ -1,5 +1,9 @@
+import { useEffect } from "react";
 import { Container } from "@mui/material";
+
 import { AboutSection } from "./style";
+import { scrollToTop } from "../../global";
+
 import aboutUsSmoke from "../../Assets/AboutUs/aboutUsSmoke.webp";
 import aboutBackground from "../../Assets/AboutUs/aboutBackground.webp";
 import aboutSecondContent1 from "../../Assets/AboutUs/aboutSecondContent1.svg";
@@ -8,6 +12,10 @@ import aboutSecondContent3 from "../../Assets/AboutUs/aboutSecondContent3.svg";
 import aboutBackgroundAbove from "../../Assets/AboutUs/aboutBackgroundAbove.webp";
 
 function About() {
+    useEffect(() => {
+        scrollToTop();
+    }, []);
+
     return (
         <AboutSection>
             <section id="first-half-content">

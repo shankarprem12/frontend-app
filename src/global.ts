@@ -207,8 +207,10 @@ export const baseQueryWithReAuth: BaseQueryFn<
                         );
                         api.dispatch(storeIsRefreshRefetching(false));
                     } else if (
-                        response?.status === 401 &&
-                        response?.message === "jwt expired"
+                        [401, 403].includes(response?.status) &&
+                        ["jwt expired", "INVALID_REFRESH_TOKEN"].includes(
+                            response?.message
+                        )
                     ) {
                         openSnackbarFunction(
                             api.dispatch,
