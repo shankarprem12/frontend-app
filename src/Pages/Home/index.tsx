@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { Container, Typography } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
+import { Container, Typography } from "@mui/material";
 
 import Paths from "../../utils/Paths";
 import { HomeSection } from "./style";
 import { SelectorInterface } from "../..";
 import { scrollToTop } from "../../global";
 import Loader from "../../Components/Loader";
+import Footer from "../../Components/Footer";
 import { logoutAction } from "../../Redux/Slices/AuthSlice";
 
 import line from "../../Assets/line.svg";
@@ -120,7 +121,7 @@ function Home() {
                     Something went wrong !
                 </Typography>
             ) : (
-                <section id="all-sports-home">
+                <section>
                     <Container>
                         {!allSports.length ? (
                             <Loader minHeight="35vh" width="85vw" />
@@ -150,6 +151,8 @@ function Home() {
                     </Container>
                 </section>
             )}
+
+            <Footer />
         </HomeSection>
     );
 }
