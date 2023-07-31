@@ -202,10 +202,17 @@ export const MyStudentsDiv = styled.div<any>`
             &:active {
                 background-color: rgb(222 222 222);
             }
+
+            &:disabled {
+                background-color:var(--color-four);
+                color:var(--color-dull);
+                cursor: not-allowed;
+            }
             @media (max-width: 465px) {
                 padding: 5px 7px;
                 margin: 4px;
             }
+            
         }
 
         span {
