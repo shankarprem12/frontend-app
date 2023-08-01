@@ -183,7 +183,7 @@ function Dashboard() {
                     title1="Total number of Coaches"
                     totalValue={`${data?.data?.totalCoachCount | 0}`}
                     title2="Number of Active Coaches"
-                    activeValue={`${data?.data?.totalPlayerCount | 0}`}
+                    activeValue={`${data?.data?.activeCoachCount| 0}`}
                     func={() =>
                         navigate(`${Paths.USER_MANAGEMENT}?page=1&role=coach`)
                     }

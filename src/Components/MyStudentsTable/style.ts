@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import sort_arrow_dark from "../../../../../Assets/sort_arrow_dark.svg";
-import sort_arrow_light from "../../../../../Assets/sort_arrow_light.svg";
+import sort_arrow_dark from "../../Assets/sort_arrow_dark.svg";
+import sort_arrow_light from "../../Assets/sort_arrow_light.svg";
 
 export const MyStudentsDiv = styled.div<any>`
     margin: auto;
@@ -202,10 +202,17 @@ export const MyStudentsDiv = styled.div<any>`
             &:active {
                 background-color: rgb(222 222 222);
             }
+
+            &:disabled {
+                background-color:var(--color-four);
+                color:var(--color-dull);
+                cursor: not-allowed;
+            }
             @media (max-width: 465px) {
                 padding: 5px 7px;
                 margin: 4px;
             }
+            
         }
 
         span {

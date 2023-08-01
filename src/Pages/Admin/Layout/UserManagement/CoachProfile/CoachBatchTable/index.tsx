@@ -105,8 +105,8 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
 
     const batchDetails = currentData?.data;
     const transferToBatchList =
-        selector.adminSlice?.userProfileDetails?.batches.filter(
-            (item: any) => item._id !== batchId
+        selector.adminSlice?.userProfileDetails?.batches?.filter(
+            (item: any) => item?._id !== batchId
         );
 
     useEffect(() => {
