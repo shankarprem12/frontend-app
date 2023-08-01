@@ -34,8 +34,8 @@ function MyStudents() {
             isLoading={isLoading}
             isFetching={isFetching}
             isError={isError}
-            setCurrentPage={setCurrentPage}
             currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
             setPlayerNameParam={setPlayerNameParam}
             setPlanTypeParam={setPlanTypeParam}
             setStatusParam={setStatusParam}
