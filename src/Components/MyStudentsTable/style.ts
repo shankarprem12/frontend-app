@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import sort_arrow_dark from "../../../../../Assets/sort_arrow_dark.svg";
-import sort_arrow_light from "../../../../../Assets/sort_arrow_light.svg";
+import sort_arrow_dark from "../../Assets/sort_arrow_dark.svg";
+import sort_arrow_light from "../../Assets/sort_arrow_light.svg";
 
 export const MyStudentsDiv = styled.div<any>`
     margin: auto;
