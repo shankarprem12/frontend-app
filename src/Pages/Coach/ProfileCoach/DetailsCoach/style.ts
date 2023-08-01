@@ -86,7 +86,7 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
                 gap: 10px;
                 align-items: center;
                 justify-content: flex-start;
-                width: max-content;
+                /* width: max-content; */
 
                 img {
                     width: 1.5rem;

@@ -30,6 +30,7 @@ function SideDrawer({
             onClose={toggleDrawer(false)}
             onOpen={toggleDrawer(true)}
             sx={{ zIndex: 1202 }}
+            disableSwipeToOpen
         >
             <Box
                 sx={{

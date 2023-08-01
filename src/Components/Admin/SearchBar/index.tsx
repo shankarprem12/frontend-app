@@ -1,18 +1,29 @@
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, MouseEvent, useState } from "react";
+import CloseIcon from "@mui/icons-material/Close";
 import SearchIcon from "@mui/icons-material/Search";
 import { IconButton, InputBase, Paper } from "@mui/material";
 
+import AdminTooltip from "../AdminTooltip";
 import { borderRadius } from "../../../Pages/Admin/Layout";
 
-function SearchBar({ userRole }: any) {
+function SearchBar({ userRole, searchNameSetterFunc }: any) {
     const [searchValue, setSearchValue] = useState<string>("");
 
-    const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
-        setSearchValue(e.target.value);
+    const searchIconsStyle = {
+        p: 0,
+        transition: "300ms ease",
+        visibility: searchValue.length ? "visible" : "hidden",
+        opacity: searchValue.length ? 1 : 0,
     };
 
-    const handleSearchClick = () => {
-        console.log(searchValue);
+    const handleSearchClick = (e: MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        searchNameSetterFunc(searchValue);
+    };
+
+    const handleClearValue = () => {
+        setSearchValue("");
+        searchNameSetterFunc("");
     };
 
     return (
@@ -36,21 +47,36 @@ function SearchBar({ userRole }: any) {
                 }}
                 placeholder={`Search for ${userRole}`}
                 inputProps={{ "aria-label": `Search for ${userRole}` }}
-                onChange={handleSearch}
-            />
-            <IconButton
-                type="button"
-                sx={{
-                    p: "10px",
-                    transition: "300ms ease",
-                    visibility: searchValue.length ? "visible" : "hidden",
-                    opacity: searchValue.length ? 1 : 0,
+                value={searchValue}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                    setSearchValue(e.target.value);
                 }}
-                aria-label="search"
-                onClick={handleSearchClick}
-            >
-                <SearchIcon />
-            </IconButton>
+            />
+
+            <AdminTooltip title="Clear">
+                <IconButton
+                    type="button"
+                    sx={searchIconsStyle}
+                    aria-label="clear-value"
+                    onClick={handleClearValue}
+                >
+                    <CloseIcon />
+                </IconButton>
+            </AdminTooltip>
+
+            <AdminTooltip title="Search">
+                <IconButton
+                    type="submit"
+                    sx={{
+                        ...searchIconsStyle,
+                        p: "10px",
+                    }}
+                    aria-label="search-value"
+                    onClick={handleSearchClick}
+                >
+                    <SearchIcon />
+                </IconButton>
+            </AdminTooltip>
         </Paper>
     );
 }

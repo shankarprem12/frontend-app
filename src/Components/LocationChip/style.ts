@@ -27,7 +27,7 @@ export const LocationChipPara = styled.p<LocationChipParaStyledInterface>`
         width: auto;
 
         span {
-            font-size: 0.8rem;
+            font-size: clamp(8px, 3vw, 1rem);
         }
     }
 `;

@@ -280,27 +280,29 @@ function PlayerSessionTable({ sessions }: PlayerSessionTableInterface) {
                                             />
                                         </TableCell>
                                         <TableCell align="center">
-                                            <Box
-                                                sx={{
-                                                    visibility:
-                                                        showMoreOptions ===
-                                                        item?._id
-                                                            ? "visible"
-                                                            : "hidden",
-                                                }}
-                                                onClick={() =>
-                                                    handleTransferModalOpen(
-                                                        item?.coach._id,
-                                                        item?._id
-                                                    )
-                                                }
-                                            >
-                                                <AdminTooltip title="Transfer">
-                                                    <IconButton>
-                                                        <ExitToAppIcon />
-                                                    </IconButton>
-                                                </AdminTooltip>
-                                            </Box>
+                                            {item.status === "active" && (
+                                                <Box
+                                                    sx={{
+                                                        visibility:
+                                                            showMoreOptions ===
+                                                            item?._id
+                                                                ? "visible"
+                                                                : "hidden",
+                                                    }}
+                                                    onClick={() =>
+                                                        handleTransferModalOpen(
+                                                            item?.coach._id,
+                                                            item?._id
+                                                        )
+                                                    }
+                                                >
+                                                    <AdminTooltip title="Transfer">
+                                                        <IconButton>
+                                                            <ExitToAppIcon />
+                                                        </IconButton>
+                                                    </AdminTooltip>
+                                                </Box>
+                                            )}
                                         </TableCell>
                                     </TableRow>
                                 );

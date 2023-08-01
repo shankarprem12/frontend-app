@@ -45,6 +45,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 align-items: center;
                 justify-content: space-evenly;
                 width: 90%;
+                /* border: 1px solid red; */
 
                 @media (max-width: 465px) {
                     flex-direction: row-reverse;
@@ -55,7 +56,8 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                     width: 70%;
 
                     @media (max-width: 465px) {
-                        width: 95%;
+                        /* width: 95%; */
+                        width: 100%;
                     }
                 }
 
@@ -113,7 +115,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
             @media (max-width: 465px) {
                 justify-content: start;
                 gap: 0.5rem;
-                width: 60%;
+                width: 63%;
 
                 img[alt="logo"] {
                     width: 2.5rem;
@@ -157,8 +159,8 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
         color: var(--color-terms-side-link);
         font-weight: var(--font500);
         font-size: 1rem;
-        @media (max-width:465px){
-            width:60%;
+        @media (max-width: 465px) {
+            width: 60%;
             font-size: 0.7rem;
         }
 

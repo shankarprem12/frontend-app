@@ -1,4 +1,4 @@
-import { MouseEvent, useEffect, useMemo, useState, useRef } from "react";
+import { useRef, useMemo, useState, useEffect, ChangeEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
@@ -9,9 +9,9 @@ import { CSVLink } from "react-csv";
 import InfoIcon from "@mui/icons-material/Info";
 import CloseIcon from "@mui/icons-material/Close";
 import IosShareIcon from "@mui/icons-material/IosShare";
-import PersonOffIcon from "@mui/icons-material/PersonOff";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import PersonOffTwoToneIcon from "@mui/icons-material/PersonOffTwoTone";
 import {
     Box,
     Stack,
@@ -96,6 +96,7 @@ const headCells: readonly HeadCell[] = [
 
 const recordsPerPage = 10;
 let userId = "";
+let userBlacklistStatusInBackend = false;
 
 function EnhancedTableHead(props: EnhancedTableProps) {
     // const { onSelectAllClick, numSelected, rowCount } = props;
@@ -318,6 +319,9 @@ export default function EnhancedTable() {
 
     // const [selected, setSelected] = useState<readonly string[]>([]);
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");
+    const [blacklistReason, setBlacklistReason] = useState<string>("");
+    const [searchUserName, setSearchUserName] = useState<string>("");
+    // const [isBlacklisting, setIsBlacklisting] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
 
     const pageFromParams = searchParams.get("page") || "1";
@@ -325,7 +329,9 @@ export default function EnhancedTable() {
     const userAccessToken = selector.authSlice.userAccessToken;
 
     const reqObj = {
-        url: `${Urls.ADMIN_URL}/${Urls.ADMIN_USERS}?role=${roleFromParams}&page=${pageFromParams}&recordsPerPage=${recordsPerPage}`,
+        url: `${Urls.ADMIN_URL}/${
+            Urls.ADMIN_USERS
+        }?role=${roleFromParams}&page=${pageFromParams}&recordsPerPage=${recordsPerPage}&searchQuery=${searchUserName.toLowerCase()}`,
         headers: {
             Authorization: `Bearer ${selector.authSlice.userAccessToken}`,
         },
@@ -390,8 +396,7 @@ export default function EnhancedTable() {
         userId = "";
     };
 
-    const handleBlacklistUser = async (e: MouseEvent<HTMLButtonElement>) => {
-        setLoading(true);
+    const handleBlacklistUser = async () => {
         const reqObject = {
             url: `${Urls.ADMIN_URL}/${Urls.ADMIN_USERS}/blacklist`,
             headers: {
@@ -400,10 +405,13 @@ export default function EnhancedTable() {
             body: {
                 role: roleFromParams,
                 resourceId: userId,
+                blacklistReason,
+                blacklist: !userBlacklistStatusInBackend,
             },
         };
 
         try {
+            setLoading(true);
             const response: any = await blacklistUser(reqObject).unwrap();
             if (response?.success) {
                 openSnackbarFunction(
@@ -427,7 +435,7 @@ export default function EnhancedTable() {
         </Typography>
     ) : (
         <>
-            <BasicTabs />
+            <BasicTabs searchNameSetterFunc={setSearchUserName} />
             <Box sx={{ width: "100%" }}>
                 <Paper
                     sx={{
@@ -450,16 +458,7 @@ export default function EnhancedTable() {
                         }}
                     >
                         {isLoading || isFetching ? (
-                            <Box
-                                sx={{
-                                    position: "absolute",
-                                    top: 0,
-                                    left: "50%",
-                                    transform: "translate(-50%, 0)",
-                                }}
-                            >
-                                <Loader minHeight="50vh" />
-                            </Box>
+                            <Loader />
                         ) : visibleRows.length ? (
                             <Table
                                 sx={{ minWidth: 750 }}
@@ -614,7 +613,14 @@ export default function EnhancedTable() {
                                                                     <InfoIcon />
                                                                 </IconButton>
                                                             </AdminTooltip>
-                                                            <AdminTooltip title="Blacklist">
+
+                                                            <AdminTooltip
+                                                                title={
+                                                                    row?.isBlacklisted
+                                                                        ? "Un-blacklist"
+                                                                        : "Blacklist"
+                                                                }
+                                                            >
                                                                 <IconButton
                                                                     onClick={(
                                                                         e
@@ -627,12 +633,20 @@ export default function EnhancedTable() {
                                                                         );
                                                                         userId =
                                                                             row?._id;
+                                                                        userBlacklistStatusInBackend =
+                                                                            row?.isBlacklisted;
                                                                     }}
                                                                     sx={
                                                                         iconButtonStyle
                                                                     }
                                                                 >
-                                                                    <PersonOffIcon />
+                                                                    <PersonOffTwoToneIcon
+                                                                        sx={{
+                                                                            color: row?.isBlacklisted
+                                                                                ? "var(--color-primary)"
+                                                                                : "red",
+                                                                        }}
+                                                                    />
                                                                 </IconButton>
                                                             </AdminTooltip>
                                                         </Box>
@@ -724,6 +738,10 @@ export default function EnhancedTable() {
                         label="Reason to blacklist"
                         variant="outlined"
                         helperText="* Optional field"
+                        value={blacklistReason}
+                        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                            setBlacklistReason(e.target.value)
+                        }
                         FormHelperTextProps={{
                             classes: {
                                 root: classes.helperText,
