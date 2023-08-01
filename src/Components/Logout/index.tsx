@@ -44,6 +44,7 @@ export default function LogoutModal() {
         setTimeout(() => {
             setLoading(false);
         }, 2000);
+
         try {
             const response: any = await userLogOut(reqObject).unwrap();
             if (!response.success && response.status != 200) return;

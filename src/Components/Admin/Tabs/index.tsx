@@ -17,7 +17,7 @@ export const userTabsStyle = {
     },
 };
 
-export default function BasicTabs() {
+export default function BasicTabs({ searchNameSetterFunc }: any) {
     const [value, setValue] = useState<number>(0);
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -63,7 +63,10 @@ export default function BasicTabs() {
                     />
                     <Tab label="Coaches" sx={userTabsStyle} id="coach-tab" />
                 </Tabs>
-                <SearchBar userRole={userRole} />
+                <SearchBar
+                    userRole={userRole}
+                    searchNameSetterFunc={searchNameSetterFunc}
+                />
             </Box>
         </TabsContainerDiv>
     );

@@ -228,10 +228,16 @@ function Layout(props: any) {
                         SportZentric
                     </Button>
                 </Toolbar>
+
                 <Avatar
                     alt="A"
                     src="null"
-                    sx={{ marginRight: "24px", cursor: "pointer" }}
+                    sx={{
+                        marginRight: "24px",
+                        cursor: "pointer",
+                        background: "white",
+                        color: "black",
+                    }}
                     onClick={handleAvatarClick}
                 />
 
@@ -312,6 +318,7 @@ function Layout(props: any) {
                     </MenuItem>
                 </Menu>
             </AppBar>
+
             <Drawer variant="permanent" open={open}>
                 <DrawerHeader
                     sx={{ gap: "10px", justifyContent: "space-between" }}
@@ -427,6 +434,7 @@ function Layout(props: any) {
                     )}
                 </List>
             </Drawer>
+
             <Box
                 component="main"
                 sx={{

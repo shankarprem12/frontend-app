@@ -13,20 +13,22 @@ import {
 import dayjs from "dayjs";
 import CloseIcon from "@mui/icons-material/Close";
 import SportsIcon from "@mui/icons-material/Sports";
-import RemoveIcon from "@mui/icons-material/Remove";
+// import RemoveIcon from "@mui/icons-material/Remove";
 import { DesktopDatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import SportsBasketballIcon from "@mui/icons-material/SportsBasketball";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 
+import Urls from "../../../../utils/Urls";
+import Paths from "../../../../utils/Paths";
+import UserRoles from "../../../../utils/UserRoles";
 import { setShowAdminModal } from "../../../../Redux/Slices/ModalSlice";
 import { useGetDashboardDetailsQuery } from "../../../../Redux/Api/api";
 
-import Urls from "../../../../utils/Urls";
 import { DashboardSection } from "./style";
-import Paths from "../../../../utils/Paths";
 import { SelectorInterface } from "../../../..";
+import { ContentObjInterface } from "./Dashboard";
 import { numberFormatter } from "../../../../global";
 import DataTiles from "../../../../Components/Admin/DataTiles";
 import AdminModal from "../../../../Components/Admin/AdminModal";
@@ -102,15 +104,15 @@ function Dashboard() {
         const date1 = new Date(start);
         const date2 = new Date(end);
 
-        if (start === "" || end === "") {
-            setErrorMsg("please choose appropriate Date!");
+        if (!start || !end) {
+            setErrorMsg("Please select a date range");
             return;
         }
 
         const isDate1AfterDate2 = date1 > date2;
 
         if (isDate1AfterDate2) {
-            setErrorMsg("Please Choose appropriate Date!");
+            setErrorMsg("Please select appropriate Date!");
         } else {
             setStartDate(start);
             setEndDate(end);
@@ -122,6 +124,35 @@ function Dashboard() {
         dispatch(setShowAdminModal(false));
         setErrorMsg("");
     };
+
+    const playerTileContent: readonly ContentObjInterface[] = [
+        {
+            title: "Total number of Players",
+            value: String(data?.data?.totalPlayerCount | 0),
+        },
+        {
+            title: "Number of Active Players",
+            value: String(data?.data?.activePlayerCount | 0),
+        },
+    ];
+
+    const coachTileContent: readonly ContentObjInterface[] = [
+        {
+            title: "Total number of Coaches",
+            value: String(data?.data?.totalCoachCount | 0),
+        },
+        {
+            title: "Number of Active Coaches",
+            value: String(data?.data?.activeCoachCount | 0),
+        },
+    ];
+
+    const revenueTileContent: readonly ContentObjInterface[] = [
+        {
+            title: "Total Revenue generated",
+            value: numberFormatter(data?.data?.totalRevenue | 0),
+        },
+    ];
 
     return (
         <>
@@ -170,52 +201,49 @@ function Dashboard() {
                 <DataTiles
                     loading={isFetching}
                     icon={<SportsBasketballIcon fontSize="large" />}
-                    title1="Total number of Players"
-                    totalValue={`${data?.data?.totalPlayerCount | 0}`}
-                    title2={"Number of Active Players"}
-                    activeValue={`${data?.data?.activePlayerCount | 0}`}
+                    contentArray={playerTileContent}
                     func={() => navigate(Paths.USER_MANAGEMENT)}
                 />
 
                 <DataTiles
                     loading={isFetching}
                     icon={<SportsIcon fontSize="large" />}
-                    title1="Total number of Coaches"
-                    totalValue={`${data?.data?.totalCoachCount | 0}`}
-                    title2="Number of Active Coaches"
-                    activeValue={`${data?.data?.activeCoachCount| 0}`}
+                    contentArray={coachTileContent}
                     func={() =>
-                        navigate(`${Paths.USER_MANAGEMENT}?page=1&role=coach`)
+                        navigate(
+                            `${Paths.USER_MANAGEMENT}?page=1&role=${UserRoles.COACH}`
+                        )
                     }
                 />
 
                 <DataTiles
                     loading={isFetching}
+                    contentArray={revenueTileContent}
                     icon={<CurrencyRupeeIcon fontSize="large" />}
-                    title1="Total Revenue generated"
-                    totalValue={`₹ ${numberFormatter(
-                        data?.data?.totalRevenue | 0
-                    )}`}
                     func={() => navigate(Paths.TRANSACTIONS)}
                 />
             </DashboardSection>
 
             <AdminModal setterFunc={setErrorMsg}>
-                <Box position="relative">
+                <>
                     <CloseIcon
                         sx={{
                             cursor: "pointer",
                             fontSize: "1.5rem",
                             position: "absolute",
-                            right: "0",
+                            right: 5,
+                            top: 5,
                         }}
                         onClick={closeAdminModal}
                     />
 
                     <Typography
                         align="center"
-                        variant="h5"
-                        sx={{ padding: "1rem 0 2rem" }}
+                        sx={{
+                            marginBottom: "2rem",
+                            fontSize: "1.5rem",
+                            fontWeight: "var(--font500)",
+                        }}
                     >
                         Select Date Range
                     </Typography>
@@ -223,35 +251,44 @@ function Dashboard() {
                     <Box
                         sx={{
                             display: "flex",
+                            gap: "1rem",
+                            alignItems: "center",
+
                             "& *": { borderRadius: "12px !important" },
                         }}
                     >
                         <LocalizationProvider dateAdapter={AdapterDayjs}>
                             <DesktopDatePicker
-                                label="Select Start date"
+                                label="Start date"
                                 format="DD/MM/YYYY"
                                 value={start || null}
                                 onChange={handleStartDate}
+                                disableFuture
                             />
-
-                            <RemoveIcon
+                            {/* <RemoveIcon
                                 sx={{
                                     transform: "translateY(13px)",
                                     color: "var(--color-dark-dull)",
                                 }}
-                            />
-
+                            /> */}
+                            -
                             <DesktopDatePicker
-                                label="Select End date"
+                                label="End date"
                                 format="DD/MM/YYYY"
                                 value={end || null}
                                 onChange={handleEndDate}
+                                disableFuture
                             />
                         </LocalizationProvider>
                     </Box>
 
                     {errorMsg ? (
-                        <span className="invalid_form_error">{errorMsg}</span>
+                        <p
+                            style={{ width: "95%", marginTop: "5px" }}
+                            className="invalid_form_error"
+                        >
+                            * {errorMsg}
+                        </p>
                     ) : null}
 
                     <Stack
@@ -281,7 +318,7 @@ function Dashboard() {
                             Search
                         </Button>
                     </Stack>
-                </Box>
+                </>
             </AdminModal>
         </>
     );

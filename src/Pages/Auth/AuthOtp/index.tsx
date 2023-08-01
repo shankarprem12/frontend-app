@@ -61,8 +61,8 @@ function SignUpOtp({ setIsNumberEntered }: any) {
             setIsSubmitting(true);
             setOtpError(false);
             try {
-                const request = await confirmObj.confirm(inputOtp);
-                const firebaseToken = request.user.accessToken;
+                const request = await confirmObj?.confirm(inputOtp);
+                const firebaseToken = request?.user?.accessToken;
                 if (firebaseToken) {
                     // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
                     if (!isUserLoggingIn) {
@@ -105,17 +105,17 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                             const response: any = await userSignUpAndLogin(
                                 reqObject
                             ).unwrap();
-                            if (response.data.accessToken) {
+                            if (response?.data?.accessToken) {
                                 setUserAuthDetailsInLocalStorage(
                                     "userRefreshToken",
-                                    response.data.refreshToken
+                                    response?.data?.refreshToken
                                 );
                                 dispatch(
                                     storeUserAccessToken(
-                                        response.data.accessToken
+                                        response?.data?.accessToken
                                     )
                                 );
-                                dispatch(storeUserType(response.data.role));
+                                dispatch(storeUserType(response?.data?.role));
                                 openSnackbarFunction(
                                     dispatch,
                                     "Login successful",
@@ -126,24 +126,24 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                             }
                         } catch (error: any) {
                             console.log(error);
-                            if (error.status === 400) {
+                            if (error?.status === 400) {
                                 openSnackbarFunction(
                                     dispatch,
-                                    error.data.message.concat(
+                                    error?.data?.message.concat(
                                         ", Please try Signing up"
                                     ),
                                     "error"
                                 );
-                            } else if (error.status === 422) {
+                            } else if (error?.status === 422) {
                                 openSnackbarFunction(
                                     dispatch,
-                                    error.data.message,
+                                    error?.data?.message,
                                     "error"
                                 );
                             } else {
                                 openSnackbarFunction(
                                     dispatch,
-                                    String(error.status),
+                                    String(error?.status),
                                     "error"
                                 );
                             }
@@ -154,13 +154,13 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                 }
             } catch (error: any) {
                 console.log(error);
-                if (error.code === "auth/invalid-verification-code") {
+                if (error?.code === "auth/invalid-verification-code") {
                     openSnackbarFunction(
                         dispatch,
                         "The OTP entered is incorrect",
                         "error"
                     );
-                } else if (error.code === "auth/invalid-app-credential") {
+                } else if (error?.code === "auth/invalid-app-credential") {
                     openSnackbarFunction(
                         dispatch,
                         "Something went wrong, Please try again",
@@ -191,7 +191,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
             );
             if (response?.verificationId) {
                 openSnackbarFunction(dispatch, "The OTP was resent", "info");
-                grecaptcha.reset();
+                grecaptcha?.reset();
                 setIsSubmitting(false);
             }
         } catch (error) {
@@ -210,7 +210,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                 <SignUpOtpDiv>
                     <h2>OTP Verification</h2>
                     <p>Enter the OTP you received to</p>
-                    <p>{userMobileNo.split("-")[0]}-XXXXX</p>
+                    <p>{userMobileNo?.split("-")[0]}-XXXXX</p>
 
                     <OTPInput
                         value={otp}

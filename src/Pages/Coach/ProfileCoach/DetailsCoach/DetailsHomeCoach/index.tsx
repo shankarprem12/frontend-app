@@ -23,6 +23,7 @@ function DetailsHomeCoach() {
                     help them towards their fitness goal.
                 </p>
             </article>
+
             <article>
                 <h2>Sport Specialization</h2>
                 {userData?.sportsExperties?.map(
@@ -31,11 +32,17 @@ function DetailsHomeCoach() {
                     )
                 )}
             </article>
+
             <article>
                 <h2>Training Locations</h2>
                 {userData?.trainingLocations?.length ? (
                     userData?.trainingLocations?.map((location: any) => (
-                        <p key={location._id}>&#x2022; {location.title}</p>
+                        <p
+                            key={location._id}
+                            style={{ textTransform: "capitalize" }}
+                        >
+                            &#x2022; {location.title}
+                        </p>
                     ))
                 ) : (
                     <p>* Please choose your training location(s) *</p>

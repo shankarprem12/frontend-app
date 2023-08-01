@@ -1,7 +1,8 @@
 import styled from "styled-components";
 import searchIcon from "../../Assets/searchIcon.svg";
+import { SearchBarPropsInterface } from "./SearchBar";
 
-export const StyledSearchBar = styled.div<any>`
+export const StyledSearchBar = styled.div<SearchBarPropsInterface>`
     width: 90%;
     position: relative;
     display: flex;
