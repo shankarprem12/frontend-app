@@ -71,7 +71,6 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
     const userAccessToken = selector.authSlice.userAccessToken;
     const allSports = selector.getUserDetailsSlice.allSports;
     const coachId = selector.adminSlice.userProfileDetails?._id;
-    // console.log(selector.adminSlice?.userProfileDetails?.batches);
 
     const csvButtonRef = useRef<any>(null);
     const [showMoreOptions, setShowMoreOptions] = useState<string>("");

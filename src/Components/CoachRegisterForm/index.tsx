@@ -54,7 +54,7 @@ function CoachRegisterForm({
     const selector = useSelector((store: SelectorInterface) => store);
     const [updateCoachProfile] = useUpdateCoachProfileMutation();
 
-    const [locationObj, setLocationObj] = useState<object>({});
+    const [locationObj, setLocationObj] = useState<any>({});
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [autoComplete, setAutoComplete] = useState<any>(null);
     const [inputFieldValue, setInputFieldValue] = useState<string>("");
@@ -135,6 +135,27 @@ function CoachRegisterForm({
 
     const handleAddOtherAcademy = () => {
         if (!newAcademies.length || !checkObjectLength(locationObj)) return;
+
+        const itemExists = trainingLocationsArray?.find((item: any) => {
+            if (item?.location) {
+                return item?.location?.coordinates?.includes(
+                    locationObj?.latitude || locationObj?.longitude
+                );
+            } else {
+                return [item?.latitude, item?.longitude].includes(
+                    locationObj?.latitude || locationObj?.longitude
+                );
+            }
+        });
+
+        if (Boolean(itemExists)) {
+            openSnackbarFunction(
+                dispatch,
+                "Location with same latitude and longitude is already selected !",
+                "info"
+            );
+            return;
+        }
 
         dispatch(
             storeTrainingLocations({
@@ -451,6 +472,10 @@ function CoachRegisterForm({
                         sx={{
                             position: "relative",
                             "& label": { display: "none" },
+                            " input": {
+                                padding:
+                                    "0.5rem 2.5rem 0.5rem 0.5rem !important",
+                            },
                         }}
                     >
                         <InputTextAndEmail
@@ -533,7 +558,8 @@ function CoachRegisterForm({
                                     type="text"
                                     placeholder=""
                                     {...register("location", {
-                                        required: "* Location is a mandatory requirement",
+                                        required:
+                                            "* Location is a mandatory requirement",
                                     })}
                                 />
                             </Autocomplete>
@@ -541,6 +567,7 @@ function CoachRegisterForm({
                             "Loading..."
                         )}
                     </div>
+
                     {errors.location?.message && (
                         <p className="invalid_form_error">
                             {String(errors.location?.message)}
