@@ -74,7 +74,7 @@ export const numberFormatter = (num: number) => {
     if (num >= 1000) {
         return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
     }
-    return num;
+    return String(num);
 };
 
 // RETURNS ARRAY OF DAYS WITHOUT EMPTY TIME SLOTS
@@ -156,6 +156,19 @@ export const baseQueryWithReAuth: BaseQueryFn<
     const userAccessToken = api.getState().authSlice.userAccessToken;
     const isUserAdmin = api.getState().authSlice.userType === UserRoles.ADMIN;
 
+    function handleUserLogout() {
+        openSnackbarFunction(
+            api.dispatch,
+            "Your session has expired, please login to continue",
+            "info"
+        );
+        localStorage.removeItem("userAuthDetails");
+        api.dispatch(logoutAction(""));
+        api.dispatch(emptyUserData({}));
+        api.dispatch(setShowModal(false));
+        api.dispatch(storeIsRefreshRefetching(null));
+    }
+
     if (result.error) {
         const response: any = result?.error;
 
@@ -206,25 +219,30 @@ export const baseQueryWithReAuth: BaseQueryFn<
                             response?.data?.refreshToken
                         );
                         api.dispatch(storeIsRefreshRefetching(false));
-                    } else if (
-                        [401, 403].includes(response?.status) &&
-                        ["jwt expired", "INVALID_REFRESH_TOKEN"].includes(
-                            response?.message
-                        )
-                    ) {
-                        openSnackbarFunction(
-                            api.dispatch,
-                            "Your session has expired, please login to continue",
-                            "info"
-                        );
-                        localStorage.removeItem("userAuthDetails");
-                        api.dispatch(logoutAction(""));
-                        api.dispatch(emptyUserData({}));
-                        api.dispatch(setShowModal(false));
-                        api.dispatch(storeIsRefreshRefetching(null));
+                    }
+                    //  else if (
+                    //     [401, 403].includes(response?.status) &&
+                    //     ["jwt expired", "INVALID_REFRESH_TOKEN"].includes(
+                    //         response?.message
+                    //     )
+                    // ) {
+                    //     openSnackbarFunction(
+                    //         api.dispatch,
+                    //         "Your session has expired, please login to continue",
+                    //         "info"
+                    //     );
+                    //     localStorage.removeItem("userAuthDetails");
+                    //     api.dispatch(logoutAction(""));
+                    //     api.dispatch(emptyUserData({}));
+                    //     api.dispatch(setShowModal(false));
+                    //     api.dispatch(storeIsRefreshRefetching(null));
+                    // }
+                    else {
+                        handleUserLogout();
                     }
                 } catch (error) {
                     console.log(error);
+                    handleUserLogout();
                     api.dispatch(storeIsRefreshRefetching(null));
                 }
             })();

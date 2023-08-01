@@ -20,6 +20,7 @@ export const DetailsSection = styled.section`
         p {
             font-weight: var(--font400);
             font-size: 14px;
+            text-transform: capitalize;
         }
 
         &::before {

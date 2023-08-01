@@ -109,6 +109,14 @@ export const api = createApi({
                 headers: data.headers,
                 method: "GET",
             }),
+        }),   
+        
+        getDashboardDetails: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
         }),
 
         // ********** ALL MUTATIONS **********
@@ -299,6 +307,7 @@ export const {
     useGetSubscribedPlayersQuery,
     useGetSingleUserDetailsQuery,
     useGetTransferableBatchesQuery,
+    useGetDashboardDetailsQuery,
 
     useUserLogOutMutation,
     useCreateBatchMutation,
