@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useSelector } from "react-redux";
 import {
     Box,
     Paper,
@@ -38,8 +37,6 @@ function MyStudentsTable({
     setPlanTypeParam,
     setPlayerNameParam,
 }: MyStudentsTableInterface) {
-    const selector = useSelector((store: SelectorInterface) => store);
-
     const [showSortPlayerName, setShowSortPlayerName] =
         useState<boolean>(false);
     const [showSortPlanType, setShowSortPlanType] = useState<boolean>(false);
