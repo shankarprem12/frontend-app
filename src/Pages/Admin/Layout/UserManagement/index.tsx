@@ -416,12 +416,16 @@ export default function EnhancedTable() {
             if (response?.success) {
                 openSnackbarFunction(
                     dispatch,
-                    "User blacklisted successfully",
+                    String(
+                        response?.message.charAt(0).toUpperCase() +
+                            response?.message.slice(1)
+                    ),
                     "success"
                 );
+                setBlacklistReason("");
+                handleBlacklistModalClose();
+                setLoading(false);
             }
-            handleBlacklistModalClose();
-            setLoading(false);
         } catch (error: any) {
             console.log(error);
             openSnackbarFunction(dispatch, error?.data.message, "error");
@@ -489,6 +493,10 @@ export default function EnhancedTable() {
                                                     key={row?._id}
                                                     sx={{
                                                         cursor: "pointer",
+                                                        textDecoration:
+                                                            row?.isBlacklisted
+                                                                ? "line-through"
+                                                                : "none",
                                                     }}
                                                     onMouseEnter={() =>
                                                         setShowMoreOptions(
@@ -564,18 +572,21 @@ export default function EnhancedTable() {
                                                             {row?.fullName}
                                                         </Box>
                                                     </TableCell>
+
                                                     <TableCell
                                                         align="left"
                                                         className={classes.cell}
                                                     >
                                                         {row?.email}
                                                     </TableCell>
+
                                                     <TableCell
                                                         align="center"
                                                         className={classes.cell}
                                                     >
                                                         {row?.registeredNumber}
                                                     </TableCell>
+
                                                     <TableCell
                                                         align="center"
                                                         className={classes.cell}
@@ -586,6 +597,7 @@ export default function EnhancedTable() {
                                                     >
                                                         {row?.gender}
                                                     </TableCell>
+
                                                     <TableCell
                                                         align="center"
                                                         className={classes.cell}
@@ -643,8 +655,8 @@ export default function EnhancedTable() {
                                                                     <PersonOffTwoToneIcon
                                                                         sx={{
                                                                             color: row?.isBlacklisted
-                                                                                ? "var(--color-primary)"
-                                                                                : "red",
+                                                                                ? "var(--admin-mui-primary)"
+                                                                                : "var(--admin-mui-error)",
                                                                         }}
                                                                     />
                                                                 </IconButton>
@@ -723,41 +735,52 @@ export default function EnhancedTable() {
                             margin: "-8px -20px 0 0",
                             cursor: "pointer",
                             fontSize: "1.5rem",
+                            position: "absolute",
                         }}
                         onClick={handleBlacklistModalClose}
                     />
                     <Typography variant="h6">
-                        Are you sure you want to BLACKLIST this user ?
+                        Are you sure you want to{" "}
+                        {userBlacklistStatusInBackend ? (
+                            <span style={{ display: "inline-block" }}>
+                                UN-BLACKLIST
+                            </span>
+                        ) : (
+                            <span>BLACKLIST</span>
+                        )}{" "}
+                        this user ?
                     </Typography>
 
-                    <TextField
-                        multiline
-                        rows={3}
-                        fullWidth={true}
-                        type="text"
-                        label="Reason to blacklist"
-                        variant="outlined"
-                        helperText="* Optional field"
-                        value={blacklistReason}
-                        onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                            setBlacklistReason(e.target.value)
-                        }
-                        FormHelperTextProps={{
-                            classes: {
-                                root: classes.helperText,
-                            },
-                        }}
-                        InputProps={{
-                            style: {
-                                borderRadius,
-                                height: "90px",
-                                margin: "0 !important",
-                            },
-                        }}
-                        sx={{
-                            margin: "1rem 0",
-                        }}
-                    />
+                    {!userBlacklistStatusInBackend && (
+                        <TextField
+                            multiline
+                            rows={3}
+                            fullWidth={true}
+                            type="text"
+                            label="Reason to blacklist"
+                            variant="outlined"
+                            helperText="* Optional field"
+                            value={blacklistReason}
+                            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                                setBlacklistReason(e.target.value)
+                            }
+                            FormHelperTextProps={{
+                                classes: {
+                                    root: classes.helperText,
+                                },
+                            }}
+                            InputProps={{
+                                style: {
+                                    borderRadius,
+                                    height: "90px",
+                                    margin: "0 !important",
+                                },
+                            }}
+                            sx={{
+                                margin: "1rem 0",
+                            }}
+                        />
+                    )}
 
                     <Stack
                         width="100%"
@@ -765,6 +788,7 @@ export default function EnhancedTable() {
                         alignItems="center"
                         justifyContent="flex-end"
                         gap="1rem"
+                        marginTop={userBlacklistStatusInBackend ? "2rem" : 0}
                     >
                         <Button
                             disableElevation
