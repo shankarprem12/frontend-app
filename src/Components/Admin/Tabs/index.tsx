@@ -17,6 +17,7 @@ export const userTabsStyle = {
     },
 };
 
+
 export default function BasicTabs() {
     const [value, setValue] = useState<number>(0);
     const [searchParams, setSearchParams] = useSearchParams();

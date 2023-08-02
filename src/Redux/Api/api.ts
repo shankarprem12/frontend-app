@@ -109,8 +109,16 @@ export const api = createApi({
                 headers: data.headers,
                 method: "GET",
             }),
-        }),   
-        
+        }),
+
+        getPlayersOfBatches: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
+
         getDashboardDetails: builder.query<any, any>({
             query: (data: any) => ({
                 url: `${apiRoot}${data.url}`,
@@ -308,6 +316,7 @@ export const {
     useGetSingleUserDetailsQuery,
     useGetTransferableBatchesQuery,
     useGetDashboardDetailsQuery,
+    useGetPlayersOfBatchesQuery,
 
     useUserLogOutMutation,
     useCreateBatchMutation,

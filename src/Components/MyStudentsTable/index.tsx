@@ -12,10 +12,7 @@ import {
     TableContainer,
     ClickAwayListener,
 } from "@mui/material";
-import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
-import { SelectorInterface } from "../..";
 import { MyStudentsDiv, SortingDiv } from "./style";
 import { MyStudentsTableInterface } from "./MyStudentsTable";
 
@@ -30,9 +27,9 @@ function MyStudentsTable({
     data,
     isError,
     isLoading,
+    children,
     isFetching,
-    currentPage,
-    setCurrentPage,
+    isAdminPanel,
     setStatusParam,
     setPlanTypeParam,
     setPlayerNameParam,
@@ -83,6 +80,7 @@ function MyStudentsTable({
                     showSortPlanType={showSortPlanType}
                     showSortStatus={showSortStatus}
                     rotateImage={rotateImage}
+                    isAdminPanel={isAdminPanel}
                 >
                     <button id="reset-sort" onClick={handleReset}>
                         Reset
@@ -90,7 +88,7 @@ function MyStudentsTable({
                     </button>
 
                     <TableContainer
-                        component={Paper}
+                        component={!isAdminPanel ? Paper : Box}
                         elevation={screen.width < 465 ? 2 : 1}
                         sx={{ borderRadius: "12px" }}
                     >
@@ -332,20 +330,28 @@ function MyStudentsTable({
                                                 >
                                                     <TableCell align="left">
                                                         <span>
-                                                            {isFetching ? (
-                                                                <Skeleton
-                                                                    variant="circular"
-                                                                    width={35}
-                                                                    height={40}
-                                                                />
-                                                            ) : (
-                                                                <Avatar
-                                                                    alt="player"
-                                                                    src={
-                                                                        item?.playerProfileUrl ||
-                                                                        small_default_dp
-                                                                    }
-                                                                />
+                                                            {!isAdminPanel && (
+                                                                <>
+                                                                    {isFetching ? (
+                                                                        <Skeleton
+                                                                            variant="circular"
+                                                                            width={
+                                                                                35
+                                                                            }
+                                                                            height={
+                                                                                40
+                                                                            }
+                                                                        />
+                                                                    ) : (
+                                                                        <Avatar
+                                                                            alt="player"
+                                                                            src={
+                                                                                item?.playerProfileUrl ||
+                                                                                small_default_dp
+                                                                            }
+                                                                        />
+                                                                    )}
+                                                                </>
                                                             )}
 
                                                             {isFetching ? (
@@ -479,42 +485,7 @@ function MyStudentsTable({
                             )}
                         </Table>
                     </TableContainer>
-
-                    <Box p={1} className="pagination">
-                        <button
-                            onClick={() => setCurrentPage(1)}
-                            disabled={currentPage === 1}
-                        >
-                            First
-                        </button>
-
-                        <button
-                            onClick={() => setCurrentPage(currentPage - 1)}
-                            disabled={currentPage === 1}
-                        >
-                            <KeyboardArrowLeftIcon />
-                        </button>
-
-                        <span>
-                            page {currentPage} of {data?.data.totalPages}
-                        </span>
-
-                        <button
-                            onClick={() => setCurrentPage(currentPage + 1)}
-                            disabled={currentPage === data?.data?.totalPages}
-                        >
-                            <KeyboardArrowRightIcon />
-                        </button>
-
-                        <button
-                            onClick={() =>
-                                setCurrentPage(data?.data?.totalPages)
-                            }
-                            disabled={currentPage === data?.data?.totalPages}
-                        >
-                            Last
-                        </button>
-                    </Box>
+                    {children}
                 </MyStudentsDiv>
             )}
         </>

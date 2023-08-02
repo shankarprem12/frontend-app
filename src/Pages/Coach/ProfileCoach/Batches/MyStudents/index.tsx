@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
+import { Box } from "@mui/material";
+import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
+import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
 import Urls from "../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../..";
@@ -34,12 +37,45 @@ function MyStudents() {
             isLoading={isLoading}
             isFetching={isFetching}
             isError={isError}
-            currentPage={currentPage}
-            setCurrentPage={setCurrentPage}
+            isAdminPanel={false}
             setPlayerNameParam={setPlayerNameParam}
             setPlanTypeParam={setPlanTypeParam}
             setStatusParam={setStatusParam}
-        />
+        >
+            <Box p={1} className="pagination">
+                <button
+                    onClick={() => setCurrentPage(1)}
+                    disabled={currentPage === 1}
+                >
+                    First
+                </button>
+
+                <button
+                    onClick={() => setCurrentPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                >
+                    <KeyboardArrowLeftIcon />
+                </button>
+
+                <span>
+                    page {currentPage} of {data?.data.totalPages}
+                </span>
+
+                <button
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                    disabled={currentPage === data?.data?.totalPages}
+                >
+                    <KeyboardArrowRightIcon />
+                </button>
+
+                <button
+                    onClick={() => setCurrentPage(data?.data?.totalPages)}
+                    disabled={currentPage === data?.data?.totalPages}
+                >
+                    Last
+                </button>
+            </Box>
+        </MyStudentsTable>
     );
 }
 
