@@ -52,7 +52,8 @@ export const MyStudentsDiv = styled.div<any>`
         thead {
             color: var(--color-dark-dull);
             th {
-                padding: ${({isAdminPanel})=>isAdminPanel?"1rem 1.5rem":""};
+                padding: ${({ isAdminPanel }) =>
+                    isAdminPanel ? "6px 0px 6px 12px" : ""};
                 &#th-batch-name {
                     text-align: left;
                     padding-left: 3rem;
@@ -63,7 +64,7 @@ export const MyStudentsDiv = styled.div<any>`
                     > button {
                         border-radius: 12px;
                         position: relative;
-                        padding: ${({isAdminPanel})=>isAdminPanel?"0 24px 0px 0px":"10px 25px 10px 12px"};
+                        padding: 10px 24px 10px 12px;
 
                         &:hover {
                             background-color: rgb(249 249 249);
@@ -161,6 +162,7 @@ export const MyStudentsDiv = styled.div<any>`
                                 white-space: nowrap;
                                 overflow: hidden;
                                 text-overflow: ellipsis;
+                                max-width: 150px;
                             }
                             span#is-new-member {
                                 height: 7px;

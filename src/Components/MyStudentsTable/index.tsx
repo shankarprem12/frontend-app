@@ -71,7 +71,7 @@ function MyStudentsTable({
                     <h4>Nothing to show</h4>
                 </NothingToShow>
             ) : isError ? (
-                <span id="nothing-to-show">
+                <span id="nothing-to-show" style={{ paddingLeft: "1.5rem" }}>
                     Something went wrong fetching data!
                 </span>
             ) : (
