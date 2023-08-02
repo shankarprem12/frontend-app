@@ -56,17 +56,16 @@ function BatchDetailsComponent({ batch, children }: any) {
 
                 <div>
                     <p>Age Group</p>
-                    <p>{`${batch?.minAge}-${batch?.maxAge}`}</p>
+                    <p>{`${batch?.minAge}-${batch?.maxAge}`} years</p>
                 </div>
 
-                <div className="time-slots-days">
+                <div className="time-slots-container">
                     <p>Time Slot</p>
 
                     <Box
                         sx={{
                             display: "flex",
                             alignItems: "center",
-                            justifyContent: "flex-start",
                             gap: "0.5rem",
 
                             "@media(max-width:465px)": {

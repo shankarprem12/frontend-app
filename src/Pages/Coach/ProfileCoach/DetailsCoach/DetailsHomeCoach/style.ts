@@ -20,6 +20,7 @@ export const DetailsSection = styled.section`
         p {
             font-weight: var(--font400);
             font-size: 14px;
+            text-transform: capitalize;
         }
 
         &::before {
@@ -61,12 +62,12 @@ export const DetailsSection = styled.section`
     }
 
     @media (max-width: 465px) {
-        padding: 2rem 2rem 0 4rem;
+        padding: 2rem 2rem 2rem 4rem;
 
         article {
             h2 {
                 font-size: 1.3rem;
-                width: max-content;
+                /* width: max-content; */
                 margin-bottom: 0.5rem;
             }
             p {

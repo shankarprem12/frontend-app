@@ -1,8 +1,6 @@
 export const footerStyles = {
     padding: "4rem 2rem 2rem",
-    img: {
-        width: "3rem",
-    },
+    img: { width: "3rem" },
 
     "> div": {
         width: "100%",
@@ -21,14 +19,10 @@ export const footerStyles = {
             gap: "8px",
 
             ":hover": {
-                span: {
-                    textDecoration: "underline",
-                },
+                span: { textDecoration: "underline" },
             },
 
-            span: {
-                fontWeight: "var(--font500)",
-            },
+            span: { fontWeight: "var(--font500)" },
         },
 
         "div:not(:first-of-type)": {
@@ -52,9 +46,7 @@ export const footerStyles = {
                 alignItems: "center",
                 gap: "8px",
 
-                img: {
-                    width: "1.5rem",
-                },
+                img: { width: "1.5rem" },
 
                 ":hover": { textDecoration: "underline" },
             },
@@ -70,40 +62,23 @@ export const footerStyles = {
             columnGap: "1rem",
             padding: "1rem",
 
-            h2: {
-                fontSize: "0.8rem",
-                marginBottom: "0.25rem !important",
-            },
-            span: {
-                fontSize: "0.8rem",
-            },
+            h2: { fontSize: "0.7rem", marginBottom: "0.25rem !important" },
+
+            span: { fontSize: "0.8rem" },
 
             a: {
-                fontSize: "0.7rem !important",
+                fontSize: "0.6rem !important",
+                gap: "5px !important",
+
+                img: { width: "1rem !important" },
             },
 
-            "div:last-of-type": {
-                gap: 0,
-            },
-
-            "> div:nth-of-type(1)": {
-                order: 4,
-            },
-            "> div:nth-of-type(2)": {
-                order: 1,
-            },
-            "> div:nth-of-type(3)": {
-                order: 2,
-            },
-            "> div:nth-of-type(4)": {
-                order: 6,
-            },
-            "> div:nth-of-type(5)": {
-                order: 3,
-            },
-            "> div:last-of-type": {
-                order: 5,
-            },
+            "> div:nth-of-type(1)": { order: 4, width: "100%" },
+            "> div:nth-of-type(2)": { order: 1 },
+            "> div:nth-of-type(3)": { order: 2 },
+            "> div:nth-of-type(4)": { order: 6 },
+            "> div:nth-of-type(5)": { order: 3 },
+            "> div:last-of-type": { order: 5 },
         },
     },
 };

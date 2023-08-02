@@ -1,20 +1,21 @@
 import { Box, Paper, Skeleton, Typography } from "@mui/material";
+
 import { DataTilesPropsInterface } from "./DataTiles";
+import { ContentObjInterface } from "../../../Pages/Admin/Layout/Dashboard/Dashboard";
+
+const revenueTitle = "Total Revenue generated";
 
 function DataTiles({
     icon,
     func,
-    title1,
-    title2,
     loading,
-    totalValue,
-    activeValue,
+    contentArray,
 }: DataTilesPropsInterface) {
     return (
         <Paper
             sx={{
                 width: "100%",
-                height: 130,
+                minHeight: 110,
                 padding: 2,
                 borderRadius: "12px",
                 cursor: "pointer",
@@ -31,67 +32,54 @@ function DataTiles({
                     sx={{ padding: "1rem", borderRadius: "12px" }}
                 />
             ) : (
-                <>
-                    <Box
-                        sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "flex-start",
-                            gap: "1rem",
-                            marginBottom: "1rem",
-                        }}
-                    >
-                        {icon}
-                        <Typography
-                            sx={{
-                                fontSize: "1.25rem",
-                                fontWeight: "var(--font400)",
-                            }}
-                        >
-                            {title1}
-                        </Typography>
-
-                        <Typography
-                            sx={{
-                                fontSize: "1.25rem",
-                                fontWeight: "var(--font500)",
-                                marginLeft: "3rem",
-                            }}
-                        >
-                            {totalValue}
-                        </Typography>
-                    </Box>
+                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                    {icon}
 
                     <Box
                         sx={{
                             display: "flex",
-                            alignItems: "center",
-                            justifyContent: "flex-start",
+                            flexDirection: "column",
                             gap: "1rem",
-                            marginBottom: "1rem",
+                            width: "85%",
                         }}
                     >
-                        <Typography
-                            sx={{
-                                fontSize: "1.20rem",
-                                fontWeight: "var(--font400)",
-                                paddingLeft: "3.3rem",
-                            }}
-                        >
-                            {title2}
-                        </Typography>
+                        {contentArray.map((item: ContentObjInterface) => {
+                            return (
+                                <Box
+                                    key={item.title}
+                                    sx={{
+                                        display:
+                                            item?.title === revenueTitle
+                                                ? "block"
+                                                : "flex",
+                                        justifyContent: "space-between",
+                                        alignItems: "self-start",
+                                        gap: "0.5rem",
+                                    }}
+                                >
+                                    <Typography
+                                        sx={{
+                                            fontSize: "1.1rem",
+                                            fontWeight: "var(--font400)",
+                                            marginBottom: revenueTitle ? 1 : 0,
+                                        }}
+                                    >
+                                        {item.title}
+                                    </Typography>
 
-                        <Typography
-                            sx={{
-                                fontSize: "1.25rem",
-                                fontWeight: "var(--font500)",
-                                marginLeft: "2.8rem",
-                            }}
-                        >
-                            {activeValue}
-                        </Typography>
+                                    <Typography
+                                        sx={{
+                                            fontSize: "1.25rem",
+                                            fontWeight: "var(--font500)",
+                                        }}
+                                    >
+                                        {item.value}
+                                    </Typography>
+                                </Box>
+                            );
+                        })}
                     </Box>
-                </>
+                </Box>
             )}
         </Paper>
     );

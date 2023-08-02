@@ -75,12 +75,12 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                 );
                 setErrorState(false);
                 setIsLoading(false);
-                grecaptcha.reset();
+                grecaptcha?.reset();
                 setIsNumberEntered(true);
             }
         } catch (error: any) {
-            console.log(error.code);
-            if (error.code === "auth/quota-exceeded") {
+            console.log(error?.code);
+            if (error?.code === "auth/quota-exceeded") {
                 openSnackbarFunction(
                     dispatch,
                     String("auth/quota-exceeded, Please try after some time."),

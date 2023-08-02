@@ -46,40 +46,48 @@ export const BatchDetailsArticle = styled.article`
     }
 
     > div {
-        padding: 1rem 3rem;
-        width: 500px;
+        padding: 1rem 2rem;
 
         > div {
-            display: flex;
+            display: grid;
             align-items: center;
-            justify-content: flex-start;
+            grid-template-columns: 1fr 1fr;
             margin-bottom: 1rem;
 
             p:first-child {
                 font-weight: var(--font600);
-                width: 35%;
-                min-width: 140px;
                 font-size: 1rem;
             }
 
             p:nth-child(2) {
                 font-weight: var(--font400);
                 font-size: 14px;
+                text-align: left;
                 text-transform: capitalize;
             }
         }
 
         @media (max-width: 465px) {
             padding: 1rem 1.2rem 0;
-            width: 330px;
 
             > div {
                 p:first-child {
                     font-size: clamp(13px, 2.5vw, 1rem);
-                    min-width: 120px;
                 }
                 p:nth-child(2) {
                     font-size: clamp(13px, 2.5vw, 1rem);
+                }
+            }
+            div.time-slots-container {
+                display: block;
+
+                > p {
+                    margin-bottom: 5px;
+                }
+
+                > div {
+                    display: flex;
+                    justify-content: space-between;
                 }
             }
         }

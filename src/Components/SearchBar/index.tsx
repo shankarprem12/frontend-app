@@ -10,9 +10,10 @@ import Paths from "../../utils/Paths";
 import { StyledSearchBar } from "./style";
 import { SelectorInterface } from "../..";
 import { openSnackbarFunction } from "../../global";
+import { SearchBarPropsInterface } from "./SearchBar";
 import { useSearchUserOrSportMutation } from "../../Redux/Api/api";
 
-function SearchBar({ top, mobileSearch }: any) {
+function SearchBar({ top, mobileSearch }: SearchBarPropsInterface) {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
