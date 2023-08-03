@@ -12,6 +12,7 @@ import IosShareIcon from "@mui/icons-material/IosShare";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import PersonOffTwoToneIcon from "@mui/icons-material/PersonOffTwoTone";
+import PersonOutlineTwoToneIcon from "@mui/icons-material/PersonOutlineTwoTone";
 import {
     Box,
     Stack,
@@ -652,13 +653,11 @@ export default function EnhancedTable() {
                                                                         iconButtonStyle
                                                                     }
                                                                 >
-                                                                    <PersonOffTwoToneIcon
-                                                                        sx={{
-                                                                            color: row?.isBlacklisted
-                                                                                ? "var(--admin-mui-primary)"
-                                                                                : "var(--admin-mui-error)",
-                                                                        }}
-                                                                    />
+                                                                    {row?.isBlacklisted ? (
+                                                                        <PersonOutlineTwoToneIcon color="primary" />
+                                                                    ) : (
+                                                                        <PersonOffTwoToneIcon color="error" />
+                                                                    )}
                                                                 </IconButton>
                                                             </AdminTooltip>
                                                         </Box>

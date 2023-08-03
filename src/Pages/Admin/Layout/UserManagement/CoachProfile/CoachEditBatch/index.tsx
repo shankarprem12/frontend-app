@@ -627,7 +627,7 @@ const CustomTimePicker = ({ time, setTime }: any) => {
     const hours = Array.from({ length: 12 }, (_, i) =>
         (i + 1).toString().padStart(2, "0")
     );
-    const minutes = Array.from({ length: 13 }, (_, i) =>
+    const minutes = Array.from({ length: 12 }, (_, i) =>
         (i * 5).toString().padStart(2, "0")
     );
 

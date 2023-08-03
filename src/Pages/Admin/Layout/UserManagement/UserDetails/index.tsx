@@ -157,7 +157,15 @@ function UserDetails() {
                         }}
                     >
                         <Box>
-                            {userDetails?.fullName}'s Profile
+                            {userDetails?.fullName}'s Profile{" "}
+                            {userDetails?.isBlacklisted && (
+                                <strong
+                                    style={{ color: "red", fontSize: "1rem" }}
+                                >
+                                    {" "}
+                                    [ BLACKLISTED ]
+                                </strong>
+                            )}
                             <FormHelperText sx={{ margin: "0 0 0 3px" }}>
                                 This Profile details can be edited.
                             </FormHelperText>
@@ -251,6 +259,7 @@ function UserDetails() {
                                         </AdminTooltip>
                                     )}
                                 </Box>
+
                                 <Box component="span">
                                     {userDetails?.gender}{" "}
                                     <span
@@ -259,7 +268,9 @@ function UserDetails() {
                                         ({userRole})
                                     </span>
                                 </Box>
+
                                 <Box component="span">{userDetails?.email}</Box>
+
                                 <Box
                                     component="div"
                                     sx={{
@@ -271,21 +282,18 @@ function UserDetails() {
                                     {(
                                         userDetails?.preferredSports ||
                                         userDetails?.sportsExperties
-                                    )?.map((sports: any) => {
-                                        return (
-                                            <Chip
-                                                variant="outlined"
-                                                size="small"
-                                                key={sports._id}
-                                                label={sports.name}
-                                                sx={{
-                                                    textTransform: "capitalize",
-                                                    fontWeight:
-                                                        "var(--font300)",
-                                                }}
-                                            />
-                                        );
-                                    })}
+                                    )?.map((sports: any) => (
+                                        <Chip
+                                            variant="outlined"
+                                            size="small"
+                                            key={sports._id}
+                                            label={sports.name}
+                                            sx={{
+                                                textTransform: "capitalize",
+                                                fontWeight: "var(--font300)",
+                                            }}
+                                        />
+                                    ))}
                                 </Box>
                             </Typography>
                         </Box>
