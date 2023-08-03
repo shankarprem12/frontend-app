@@ -169,8 +169,6 @@ function CreateBatch() {
             body: finalObject,
         };
 
-        console.log(reqObject.body);
-
         try {
             setLoading(true);
             const response: any = await createBatch(reqObject).unwrap();

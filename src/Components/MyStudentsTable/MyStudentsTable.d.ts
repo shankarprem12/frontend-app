@@ -2,9 +2,9 @@ export interface MyStudentsTableInterface {
     data: any;
     isError: boolean;
     isLoading: boolean;
-    currentPage: number;
+    children: JSX.Element;
     isFetching: boolean;
-    setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
+    isAdminPanel: boolean;
     setPlayerNameParam: React.Dispatch<React.SetStateAction<string>>;
     setPlanTypeParam: React.Dispatch<React.SetStateAction<string>>;
     setStatusParam: React.Dispatch<React.SetStateAction<string>>;

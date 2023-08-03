@@ -4,20 +4,25 @@ import sort_arrow_light from "../../Assets/sort_arrow_light.svg";
 
 export const MyStudentsDiv = styled.div<any>`
     margin: auto;
-    padding-top: 2rem;
+    padding-top: ${({ isAdminPanel }) => (isAdminPanel ? "0" : "2rem")};
+    position: ${({ isAdminPanel }) => (isAdminPanel ? "relative" : "")};
 
     > button#reset-sort {
-        padding: 5px 10px;
+        padding: ${({ isAdminPanel }) =>
+            isAdminPanel ? "5px 15px" : " 5px 10px"};
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 7px;
         border-radius: 12px;
-        background: var(--color-button-hover);
+        background: ${({ isAdminPanel }) =>
+            isAdminPanel ? "white" : " var(--color-button-hover)"};
         position: absolute;
-        top: 4rem;
-        right: 10%;
+        top: ${({ isAdminPanel }) => (isAdminPanel ? "-1.5rem" : "4rem")};
+        right: ${({ isAdminPanel }) => (isAdminPanel ? "3%" : "10%")};
         transform: translateY(-100%);
+        border: ${({ isAdminPanel }) =>
+            isAdminPanel ? "1px solid black" : ""};
 
         img {
             width: 1rem;
@@ -47,17 +52,24 @@ export const MyStudentsDiv = styled.div<any>`
         thead {
             color: var(--color-dark-dull);
             th {
+                padding: ${({ isAdminPanel }) =>
+                    isAdminPanel ? "1rem 1.5rem" : ""};
+
                 &#th-batch-name {
                     text-align: left;
                     padding-left: 3rem;
                 }
+
                 &.sort_button_th {
                     position: relative;
 
                     > button {
                         border-radius: 12px;
                         position: relative;
-                        padding: 10px 25px 10px 12px;
+                        padding: ${({ isAdminPanel }) =>
+                            isAdminPanel
+                                ? "0 24px 0px 0px"
+                                : "10px 25px 10px 12px"};
 
                         &:hover {
                             background-color: rgb(249 249 249);
@@ -133,12 +145,15 @@ export const MyStudentsDiv = styled.div<any>`
                 }
             }
         }
+
         tbody {
             tr {
                 td {
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
+                    padding: ${({ isAdminPanel }) =>
+                        isAdminPanel ? "1rem 1.5rem" : ""};
 
                     &:nth-child(1) {
                         > span {
@@ -204,15 +219,14 @@ export const MyStudentsDiv = styled.div<any>`
             }
 
             &:disabled {
-                background-color:var(--color-four);
-                color:var(--color-dull);
+                background-color: var(--color-four);
+                color: var(--color-dull);
                 cursor: not-allowed;
             }
             @media (max-width: 465px) {
                 padding: 5px 7px;
                 margin: 4px;
             }
-            
         }
 
         span {

@@ -27,6 +27,7 @@ enum Urls {
     ADMIN_PLAYERS = "players",
     ADMIN_CSV_REPORT = "report",
     ADMIN_DASHBOARD = "dashboard",
+    ADMIN_TRANSACTIONS = "transactions",
     ADMIN_TRANSFERABLES = "transferrables",
 }
 

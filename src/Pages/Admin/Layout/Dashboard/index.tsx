@@ -172,10 +172,6 @@ function Dashboard() {
                             sx={{
                                 height: "3rem",
                                 borderRadius: "12px",
-                                "&:focus": {
-                                    background: "red",
-                                    border: "2px solid red",
-                                },
                             }}
                         >
                             {dashboardFilterOption.map((name) => (
