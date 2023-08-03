@@ -13,7 +13,6 @@ import {
 import dayjs from "dayjs";
 import CloseIcon from "@mui/icons-material/Close";
 import SportsIcon from "@mui/icons-material/Sports";
-// import RemoveIcon from "@mui/icons-material/Remove";
 import { DesktopDatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
@@ -35,22 +34,37 @@ import AdminModal from "../../../../Components/Admin/AdminModal";
 
 const dashboardFilterOption = ["30", "60", "90", "choose custom"];
 
+let isDate1AfterDate2 = false;
+
 function Dashboard() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const selector = useSelector((store: SelectorInterface) => store);
 
-    const [endDate, setEndDate] = useState<string>("");
-    const [startDate, setStartDate] = useState<string>("");
+    const [endDate, setEndDate] = useState<Date | string>("");
+    const [startDate, setStartDate] = useState<Date | string>("");
     const [errorMsg, setErrorMsg] = useState<string>("");
+    const [customStartDate, setCustomStartDate] = useState<string>("");
+    const [customEndDate, setCustomEndDate] = useState<string>("");
 
     const userAccessToken = selector.authSlice.userAccessToken;
-    let start = "";
-    let end = "";
 
     useLayoutEffect(() => {
         handleBeforeDays(30);
     }, []);
+
+    const checkingStartDate = new Date(customStartDate);
+    const checkingEndDate = new Date(customEndDate);
+
+    useLayoutEffect(() => {
+        isDate1AfterDate2 = checkingStartDate > checkingEndDate;
+
+        if (isDate1AfterDate2) {
+            setErrorMsg("Please choose appropriate date");
+        } else {
+            setErrorMsg("");
+        }
+    }, [customStartDate, customEndDate]);
 
     const reqObject = {
         url: `${Urls.ADMIN_URL}/${Urls.ADMIN_DASHBOARD}?startDate=${startDate}&endDate=${endDate}`,
@@ -93,36 +107,40 @@ function Dashboard() {
     };
 
     const handleStartDate = (date: any) => {
-        start = dayjs(date).format("YYYY-MM-DD");
+        setCustomStartDate(dayjs(date).format("YYYY-MM-DD"));
     };
 
     const handleEndDate = (date: any) => {
-        end = dayjs(date).format("YYYY-MM-DD");
+        setCustomEndDate(dayjs(date).format("YYYY-MM-DD"));
     };
 
     const handleSearchCustomDate = () => {
-        const date1 = new Date(start);
-        const date2 = new Date(end);
-
-        if (!start || !end) {
+        if (!customEndDate && customStartDate) {
+            setErrorMsg("Please choose end date");
+            return;
+        }
+        if (!customStartDate && customEndDate) {
+            setErrorMsg("Please choose start date");
+            return;
+        }
+        if (!customStartDate || !customEndDate) {
             setErrorMsg("Please select a date range");
             return;
         }
-
-        const isDate1AfterDate2 = date1 > date2;
-
         if (isDate1AfterDate2) {
-            setErrorMsg("Please select appropriate Date!");
-        } else {
-            setStartDate(start);
-            setEndDate(end);
-            closeAdminModal();
+            return;
         }
+        setStartDate(checkingStartDate);
+        setEndDate(checkingEndDate);
+        closeAdminModal();
     };
 
     const closeAdminModal = () => {
         dispatch(setShowAdminModal(false));
         setErrorMsg("");
+
+        setCustomStartDate("");
+        setCustomEndDate("");
     };
 
     const playerTileContent: readonly ContentObjInterface[] = [
@@ -257,21 +275,15 @@ function Dashboard() {
                             <DesktopDatePicker
                                 label="Start date"
                                 format="DD/MM/YYYY"
-                                value={start || null}
+                                value={customStartDate || null}
                                 onChange={handleStartDate}
                                 disableFuture
                             />
-                            {/* <RemoveIcon
-                                sx={{
-                                    transform: "translateY(13px)",
-                                    color: "var(--color-dark-dull)",
-                                }}
-                            /> */}
                             -
                             <DesktopDatePicker
                                 label="End date"
                                 format="DD/MM/YYYY"
-                                value={end || null}
+                                value={customEndDate || null}
                                 onChange={handleEndDate}
                                 disableFuture
                             />

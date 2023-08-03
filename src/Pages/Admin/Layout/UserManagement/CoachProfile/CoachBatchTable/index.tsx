@@ -4,7 +4,9 @@ import dayjs, { Dayjs } from "dayjs";
 import { CSVLink } from "react-csv";
 import { Data } from "react-csv/components/CommonPropTypes";
 import {
+    Tab,
     Box,
+    Tabs,
     Stack,
     Table,
     Button,
@@ -15,8 +17,6 @@ import {
     Typography,
     IconButton,
     TableContainer,
-    Tabs,
-    Tab,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
@@ -86,8 +86,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
     const [open, setOpen] = useState<boolean>(false);
     const [batchId, setBatchId] = useState<string>("");
     const [batchName, setBatchName] = useState<string>("");
-    const [tabinationCoachPlayer, setTabinationCoachPlayer] =
-        useState<boolean>(true);
+    const [tabValue, setTabValue] = useState<string>("Batches");
     const [batchIdForDeactivate, setBatchIdForDeactivate] =
         useState<string>("");
     const [dateValue, setDateValue] = useState<Dayjs | null>(null);
@@ -245,13 +244,8 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
 
     const playerResponse = useGetPlayersOfBatchesQuery(reqObject);
 
-    const [value, setValue] = useState("Batches");
-
     const handleChange = (_event: React.SyntheticEvent, newValue: string) => {
-        newValue === "Batches" && setTabinationCoachPlayer(true);
-        newValue === "Players" && setTabinationCoachPlayer(false);
-
-        setValue(newValue);
+        setTabValue(newValue);
     };
 
     return (
@@ -272,7 +266,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                 >
                     <Box>
                         <Tabs
-                            value={value}
+                            value={tabValue}
                             onChange={handleChange}
                             sx={{
                                 display: "flex",
@@ -295,7 +289,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                     </Box>
 
                     <Stack direction="row" alignItems="center" gap="1rem">
-                        {tabinationCoachPlayer && batches?.length ? (
+                        {tabValue === "Batches" && batches?.length ? (
                             <>
                                 <CSVLink
                                     data={coachBatchesCsvData}
@@ -313,8 +307,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                                 </AdminTooltip>
                             </>
                         ) : null}
-
-                        {tabinationCoachPlayer && (
+                        {tabValue === "Batches" && (
                             <Button
                                 color="inherit"
                                 variant="outlined"
@@ -337,7 +330,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                     </Stack>
                 </Stack>
 
-                {tabinationCoachPlayer ? (
+                {tabValue === "Batches" ? (
                     <>
                         {batches?.length ? (
                             <Table
