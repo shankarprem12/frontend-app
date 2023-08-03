@@ -127,6 +127,14 @@ export const api = createApi({
             }),
         }),
 
+        getAdminTransactions: builder.query<any, any>({
+            query: (data: any) => ({
+                url: `${apiRoot}${data.url}`,
+                headers: data.headers,
+                method: "GET",
+            }),
+        }),
+
         // ********** ALL MUTATIONS **********
 
         registerPlayer: builder.mutation<any, any>({
@@ -312,11 +320,12 @@ export const {
     useGetPlayerSessionsQuery,
     useGetBatchesForAdminQuery,
     useGetBatchesByCoachIdQuery,
-    useGetSubscribedPlayersQuery,
-    useGetSingleUserDetailsQuery,
-    useGetTransferableBatchesQuery,
     useGetDashboardDetailsQuery,
     useGetPlayersOfBatchesQuery,
+    useGetSubscribedPlayersQuery,
+    useGetSingleUserDetailsQuery,
+    useGetAdminTransactionsQuery,
+    useGetTransferableBatchesQuery,
 
     useUserLogOutMutation,
     useCreateBatchMutation,

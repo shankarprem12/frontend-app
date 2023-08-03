@@ -58,6 +58,7 @@ export const MyStudentsDiv = styled.div<any>`
                     text-align: left;
                     padding-left: 3rem;
                 }
+
                 &.sort_button_th {
                     position: relative;
 
@@ -140,6 +141,7 @@ export const MyStudentsDiv = styled.div<any>`
                 }
             }
         }
+
         tbody {
             tr {
                 td {

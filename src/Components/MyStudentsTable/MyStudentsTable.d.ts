@@ -2,7 +2,7 @@ export interface MyStudentsTableInterface {
     data: any;
     isError: boolean;
     isLoading: boolean;
-    children?: JSX.Element | null;
+    children: JSX.Element;
     isFetching: boolean;
     isAdminPanel: boolean;
     setPlayerNameParam: React.Dispatch<React.SetStateAction<string>>;

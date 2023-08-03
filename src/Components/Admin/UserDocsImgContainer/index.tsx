@@ -33,12 +33,12 @@ function UserDocsImgContainer({ item }: { item: string }) {
 
             <AdminTooltip title="Download">
                 <DownloadForOfflineIcon
-                    color="action"
                     sx={{
                         position: "absolute",
                         top: "50%",
                         left: "50%",
                         transform: "translate(-50%, -50%)",
+                        color: "black",
                     }}
                 />
             </AdminTooltip>

@@ -26,8 +26,8 @@ import small_default_dp from "../../Assets/small_default_dp.svg";
 function MyStudentsTable({
     data,
     isError,
-    isLoading,
     children,
+    isLoading,
     isFetching,
     isAdminPanel,
     setStatusParam,
@@ -61,6 +61,7 @@ function MyStudentsTable({
             setRotateImage(false);
         }, 1000);
     };
+
     return (
         <>
             {isLoading ? (
@@ -494,7 +495,7 @@ function MyStudentsTable({
 
 export default MyStudentsTable;
 
-function SortingComponent({ func, children, imgWidth, position }: any) {
+export function SortingComponent({ func, children, imgWidth, position }: any) {
     return (
         <ClickAwayListener onClickAway={() => func(false)} touchEvent={false}>
             <SortingDiv position={position} imgWidth={imgWidth}>

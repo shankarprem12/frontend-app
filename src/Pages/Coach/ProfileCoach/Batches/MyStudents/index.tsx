@@ -6,9 +6,8 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
 import Urls from "../../../../../utils/Urls";
 import { SelectorInterface } from "../../../../..";
-import { useGetSubscribedPlayersQuery } from "../../../../../Redux/Api/api";
-
 import MyStudentsTable from "../../../../../Components/MyStudentsTable";
+import { useGetSubscribedPlayersQuery } from "../../../../../Redux/Api/api";
 
 const recordsPerPage = 10;
 
@@ -51,7 +50,7 @@ function MyStudents() {
                 </button>
 
                 <button
-                    onClick={() => setCurrentPage(currentPage - 1)}
+                    onClick={() => setCurrentPage((prev) => prev - 1)}
                     disabled={currentPage === 1}
                 >
                     <KeyboardArrowLeftIcon />
@@ -62,7 +61,7 @@ function MyStudents() {
                 </span>
 
                 <button
-                    onClick={() => setCurrentPage(currentPage + 1)}
+                    onClick={() => setCurrentPage((prev) => prev + 1)}
                     disabled={currentPage === data?.data?.totalPages}
                 >
                     <KeyboardArrowRightIcon />

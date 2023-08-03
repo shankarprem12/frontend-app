@@ -4,7 +4,9 @@ import dayjs, { Dayjs } from "dayjs";
 import { CSVLink } from "react-csv";
 import { Data } from "react-csv/components/CommonPropTypes";
 import {
+    Tab,
     Box,
+    Tabs,
     Stack,
     Table,
     Button,
@@ -15,8 +17,6 @@ import {
     Typography,
     IconButton,
     TableContainer,
-    Tabs,
-    Tab,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
@@ -472,10 +472,10 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                 ) : (
                     <MyStudentsTable
                         isAdminPanel={true}
-                        data={playerResponse.data}
-                        isLoading={playerResponse.isLoading}
-                        isFetching={playerResponse.isFetching}
-                        isError={playerResponse.isError}
+                        data={playerResponse?.data}
+                        isLoading={playerResponse?.isLoading}
+                        isFetching={playerResponse?.isFetching}
+                        isError={playerResponse?.isError}
                         setPlayerNameParam={setPlayerNameParam}
                         setPlanTypeParam={setPlanTypeParam}
                         setStatusParam={setStatusParam}
