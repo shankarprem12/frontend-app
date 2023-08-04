@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import dayjs, { Dayjs } from "dayjs";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
-import { LocalizationProvider, TimePicker } from "@mui/x-date-pickers";
+import { MobileTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 
 import {
     BatchDayInterface,
@@ -115,16 +115,6 @@ function CreateBatch() {
                 batchDayAndTime[
                     timeSlotArray[i] as keyof BatchDayAndTimeInterface
                 ];
-            // const timeSlotIsEmpty = arr.map((item: string) => item.includes("12:00 AM")).filter((item: boolean) => item);
-            // if (timeSlotIsEmpty.length) {
-            //     openSnackbarFunction(
-            //         dispatch,
-            //         "Time slot can't be empty !",
-            //         "error"
-            //     );
-            //     return;
-            // }
-
             if (arr.includes("12:00 AM - 12:00 AM")) {
                 openSnackbarFunction(
                     dispatch,
@@ -134,6 +124,7 @@ function CreateBatch() {
                 return;
             }
         }
+
         const timeSlotObj: any = {};
         for (const day in batchDayAndTime) {
             const element =
@@ -503,14 +494,18 @@ const BatchTime = ({
                         flexDirection: "row !important",
                     }}
                 >
-                    <TimePicker
+                    <MobileTimePicker
                         value={batchStartTime}
                         onChange={(value: any) => setBatchStartTime(value)}
+                        minutesStep={5}
                         sx={timePickerStyle}
                     />
+
                     <span className="right-arrow">&rarr;</span>
-                    <TimePicker
+
+                    <MobileTimePicker
                         value={batchEndTime}
+                        minutesStep={5}
                         onChange={(value: any) => setBatchEndTime(value)}
                         sx={timePickerStyle}
                     />
