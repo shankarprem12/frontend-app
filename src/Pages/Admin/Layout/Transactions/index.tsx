@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import dayjs from "dayjs";
 import {
@@ -28,10 +28,11 @@ import { SortingComponent } from "../../../../Components/MyStudentsTable";
 import Urls from "../../../../utils/Urls";
 import { AllTransactionsDiv } from "./style";
 import { SelectorInterface } from "../../../..";
+import { scrollToTop } from "../../../../global";
 import up_arrow_sort from "../../../../Assets/up_arrow_sort.svg";
 import { useGetAdminTransactionsQuery } from "../../../../Redux/Api/api";
 
-const recordsPerPage = 5;
+const recordsPerPage = 10;
 
 function Transactions() {
     const selector = useSelector((store: SelectorInterface) => store);
@@ -60,6 +61,10 @@ function Transactions() {
                 Authorization: `Bearer ${userAccessToken}`,
             },
         });
+
+    useEffect(() => {
+        scrollToTop();
+    }, []);
 
     const handleSorting = (columnName: string, order: string) => {
         setSortParam(`sortColumn=${columnName}&sortOrder=${order}`);
