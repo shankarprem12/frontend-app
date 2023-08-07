@@ -9,15 +9,17 @@ export const batchVenueStyle = {
 
 export const timePickerStyle = {
     margin: "0 !important",
-    width: "103px !important",
+    width: "90px !important",
     minWidth: "0 !important",
 
     "& > div": {
         borderRadius: "8px !important",
+        display: "flex",
+        justifyContent: "center",
     },
     "& input": {
         padding: "4px 4px 4px 8px !important",
-        width: "4rem !important",
+        width: "4.2rem !important",
         fontSize: "0.9em !important",
 
         "& + div": {
