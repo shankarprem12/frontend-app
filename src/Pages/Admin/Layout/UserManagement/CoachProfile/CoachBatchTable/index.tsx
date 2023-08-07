@@ -21,9 +21,9 @@ import {
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import IosShareIcon from "@mui/icons-material/IosShare";
-import DoNotDisturbAltIcon from "@mui/icons-material/DoNotDisturbAlt";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import DoNotDisturbAltIcon from "@mui/icons-material/DoNotDisturbAlt";
 
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -93,10 +93,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
     const [shouldCreateNewBatch, setShouldCreateNewBatch] =
         useState<boolean>(false);
     const [coachBatchesCsvData, setCoachBatchesCsvData] = useState<Data[]>([]);
-    const [playerNameParam, setPlayerNameParam] = useState<string>("");
-    const [planTypeParam, setPlanTypeParam] = useState<string>("");
-    const [statusParam, setStatusParam] = useState<string>("");
-    const [currentPage, setCurrentPage] = useState<number>(1);
+
     const transferDate = dayjs(dateValue).format("YYYY-MM-DD");
 
     const [deactivateBatch] = useDeactivateBatchMutation();
@@ -233,16 +230,6 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
         dispatch(setShowAdminModal(false));
         setBatchId("");
     };
-
-    // function for call players for coach
-    const reqObject = {
-        url: `${Urls.ADMIN_URL}/${Urls.GET_SUBSCRIBED_PLAYERS}?${playerNameParam}${planTypeParam}${statusParam}&recordsPerPage=${recordsPerPage}&page=${currentPage}&coachId=${coachId}`,
-        headers: {
-            Authorization: `Bearer ${userAccessToken}`,
-        },
-    };
-
-    const playerResponse = useGetPlayersOfBatchesQuery(reqObject);
 
     const handleChange = (_event: React.SyntheticEvent, newValue: string) => {
         setTabValue(newValue);
@@ -470,51 +457,7 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                         )}
                     </>
                 ) : (
-                    <MyStudentsTable
-                        isAdminPanel={true}
-                        data={playerResponse?.data}
-                        isLoading={playerResponse?.isLoading}
-                        isFetching={playerResponse?.isFetching}
-                        isError={playerResponse?.isError}
-                        setPlayerNameParam={setPlayerNameParam}
-                        setPlanTypeParam={setPlanTypeParam}
-                        setStatusParam={setStatusParam}
-                    >
-                        <Box
-                            sx={{
-                                padding: "10px",
-                                display: "flex",
-                                justifyContent: "flex-end",
-                                alignItems: "center",
-                            }}
-                        >
-                            <Typography
-                                sx={{
-                                    fontSize: "0.85rem",
-                                    marginRight: "1rem",
-                                }}
-                            >
-                                {currentPage} of{" "}
-                                {playerResponse?.data?.data?.totalPages}&nbsp;
-                                pages
-                            </Typography>
-                            <IconButton
-                                disabled={currentPage === 1}
-                                onClick={() => setCurrentPage(currentPage - 1)}
-                            >
-                                <ChevronLeftIcon />
-                            </IconButton>
-                            <IconButton
-                                disabled={
-                                    currentPage ==
-                                    playerResponse?.data?.data?.totalPages
-                                }
-                                onClick={() => setCurrentPage(currentPage + 1)}
-                            >
-                                <ChevronRightIcon />
-                            </IconButton>
-                        </Box>
-                    </MyStudentsTable>
+                    <PlayersOfCoaches />
                 )}
             </TableContainer>
 
@@ -669,3 +612,69 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
 }
 
 export default CoachBatchesTable;
+
+const PlayersOfCoaches = () => {
+    const selector = useSelector((store: SelectorInterface) => store);
+    const coachId = selector.adminSlice.userProfileDetails?._id;
+    const userAccessToken = selector.authSlice.userAccessToken;
+
+    const [currentPage, setCurrentPage] = useState<number>(1);
+    const [statusParam, setStatusParam] = useState<string>("");
+    const [planTypeParam, setPlanTypeParam] = useState<string>("");
+    const [playerNameParam, setPlayerNameParam] = useState<string>("");
+
+    // FUNCTION TO FETCH ALL PLAYERS OF A COACH
+    const reqObject = {
+        url: `${Urls.ADMIN_URL}/${Urls.GET_SUBSCRIBED_PLAYERS}?${playerNameParam}${planTypeParam}${statusParam}&recordsPerPage=${recordsPerPage}&page=${currentPage}&coachId=${coachId}`,
+        headers: {
+            Authorization: `Bearer ${userAccessToken}`,
+        },
+    };
+    const playerResponse = useGetPlayersOfBatchesQuery(reqObject);
+
+    return (
+        <MyStudentsTable
+            isAdminPanel={true}
+            data={playerResponse?.data}
+            isLoading={playerResponse?.isLoading}
+            isFetching={playerResponse?.isFetching}
+            isError={playerResponse?.isError}
+            setPlayerNameParam={setPlayerNameParam}
+            setPlanTypeParam={setPlanTypeParam}
+            setStatusParam={setStatusParam}
+        >
+            <Box
+                sx={{
+                    padding: "10px",
+                    display: "flex",
+                    justifyContent: "flex-end",
+                    alignItems: "center",
+                }}
+            >
+                <Typography
+                    sx={{
+                        fontSize: "0.85rem",
+                        marginRight: "1rem",
+                    }}
+                >
+                    {currentPage} of {playerResponse?.data?.data?.totalPages}
+                    &nbsp; pages
+                </Typography>
+                <IconButton
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(currentPage - 1)}
+                >
+                    <ChevronLeftIcon />
+                </IconButton>
+                <IconButton
+                    disabled={
+                        currentPage == playerResponse?.data?.data?.totalPages
+                    }
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                >
+                    <ChevronRightIcon />
+                </IconButton>
+            </Box>
+        </MyStudentsTable>
+    );
+};
