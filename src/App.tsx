@@ -126,7 +126,7 @@ function App() {
             ) : userType === UserRoles.ADMIN ? (
                 <Navigate replace to={Paths.ADMIN} />
             ) : (
-                <> 
+                <>
                     <Navbar />
                     <RootMain>
                         <Suspense fallback={<Loader />}>

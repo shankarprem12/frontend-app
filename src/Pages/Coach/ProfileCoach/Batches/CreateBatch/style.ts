@@ -19,7 +19,7 @@ export const timePickerStyle = {
     },
     "& input": {
         padding: "4px 4px 4px 8px !important",
-        width: "4rem !important",
+        width: "4.2rem !important",
         fontSize: "0.9em !important",
 
         "& + div": {

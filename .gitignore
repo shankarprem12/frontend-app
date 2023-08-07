@@ -52,5 +52,4 @@ Thumbs.db
 .eslintcache
 
 # .env
-.env.development
-.env.test
+.env.*
