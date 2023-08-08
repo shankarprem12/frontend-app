@@ -214,7 +214,7 @@ function BatchDetails({ batchObject }: any) {
                     <progress
                         id="file"
                         value={batchObject?.currentStrength}
-                        max="100"
+                        max={batchObject?.batchStrength}
                     />
                     <span>
                         {batchObject?.currentStrength} of{" "}

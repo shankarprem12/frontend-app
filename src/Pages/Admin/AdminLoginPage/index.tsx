@@ -13,8 +13,8 @@ import {
 import Urls from "../../../utils/Urls";
 import { borderRadius } from "../Layout/index";
 import mainLogo from "../../../Assets/mainLogo.webp";
+import adminbackgroundImage from "../../../Assets/adminBackground.webp";
 import { AdminLoginInterface } from "./AdminLoginPage";
-import adminLogo from "../../../Assets/adminLoginLogo.webp";
 import { useUserSignUpAndLoginMutation } from "../../../Redux/Api/api";
 import {
     loginDiv,
@@ -22,6 +22,7 @@ import {
     paperStyle,
     NavarLogoImg,
     loginSectionStyle,
+    BackgroundImage,
 } from "./style";
 import InputTypeTextAndEmail from "../../../Components/Admin/InputTypeTextAndEmail";
 
@@ -81,10 +82,7 @@ function AdminLoginPage() {
             <Box component="section" sx={loginSectionStyle}>
                 <Paper elevation={2} sx={paperStyle}>
                     <Box sx={loginDiv}>
-                        <Stack spacing={1} sx={{ mb: 3 }} alignItems="center">
-                            <Stack width="4rem" sx={{ mb: 2 }}>
-                                <img src={adminLogo} />
-                            </Stack>
+                        <Stack spacing={1} sx={{ mb: 3 }} alignItems="left">
                             <Typography
                                 variant="h1"
                                 sx={{
@@ -146,6 +144,9 @@ function AdminLoginPage() {
                         </StyledForm>
                     </Box>
                 </Paper>
+                <BackgroundImage>
+                    <img src={adminbackgroundImage} />
+                </BackgroundImage>
             </Box>
         </Box>
     );
