@@ -12,11 +12,8 @@ import {
 } from "@mui/material";
 import dayjs from "dayjs";
 import CloseIcon from "@mui/icons-material/Close";
-import SportsIcon from "@mui/icons-material/Sports";
 import { DesktopDatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
-import SportsBasketballIcon from "@mui/icons-material/SportsBasketball";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 
 import Urls from "../../../../utils/Urls";
@@ -31,6 +28,10 @@ import { ContentObjInterface } from "./Dashboard";
 import { numberFormatter } from "../../../../global";
 import DataTiles from "../../../../Components/Admin/DataTiles";
 import AdminModal from "../../../../Components/Admin/AdminModal";
+import revenueImage from "../../../../Assets/AdminDashboard/revenue.svg";
+import totalCoachImage from "../../../../Assets/AdminDashboard/coach.svg";
+import totalPlayersImage from "../../../../Assets/AdminDashboard/totalPlayers.svg";
+import activePlayersCoachImage from "../../../../Assets/AdminDashboard/activePlayerCoach.svg";
 
 const dashboardFilterOption = ["30", "60", "90", "choose custom"];
 
@@ -145,29 +146,35 @@ function Dashboard() {
 
     const playerTileContent: readonly ContentObjInterface[] = [
         {
-            title: "Total number of Players",
+            title: "Total Players",
             value: String(data?.data?.totalPlayerCount | 0),
         },
+    ];
+
+    const activePlayerTileContent: readonly ContentObjInterface[] = [
         {
-            title: "Number of Active Players",
-            value: String(data?.data?.activePlayerCount | 0),
+            title: "Active Players",
+            value: String(data?.data?.newPlayerRegistrationCount | 0),
         },
     ];
 
     const coachTileContent: readonly ContentObjInterface[] = [
         {
-            title: "Total number of Coaches",
+            title: "Total Coaches",
             value: String(data?.data?.totalCoachCount | 0),
         },
+    ];
+
+    const activeCoachTileContent: readonly ContentObjInterface[] = [
         {
-            title: "Number of Active Coaches",
-            value: String(data?.data?.activeCoachCount | 0),
+            title: "Active Coaches",
+            value: String(data?.data?.newCoachRegistrationCount | 0),
         },
     ];
 
     const revenueTileContent: readonly ContentObjInterface[] = [
         {
-            title: "Total Revenue generated",
+            title: "Total Revenue Generated",
             value: numberFormatter(data?.data?.totalRevenue | 0),
         },
     ];
@@ -214,14 +221,14 @@ function Dashboard() {
 
                 <DataTiles
                     loading={isFetching}
-                    icon={<SportsBasketballIcon fontSize="large" />}
+                    icon={<img src={totalPlayersImage} />}
                     contentArray={playerTileContent}
                     func={() => navigate(Paths.USER_MANAGEMENT)}
                 />
 
                 <DataTiles
                     loading={isFetching}
-                    icon={<SportsIcon fontSize="large" />}
+                    icon={<img src={totalCoachImage} />}
                     contentArray={coachTileContent}
                     func={() =>
                         navigate(
@@ -230,11 +237,27 @@ function Dashboard() {
                     }
                 />
 
+                <div className="transaction">
+                    <DataTiles
+                        loading={isFetching}
+                        contentArray={revenueTileContent}
+                        icon={<img src={revenueImage} />}
+                        func={() => navigate(Paths.TRANSACTIONS)}
+                    />
+                </div>
+
                 <DataTiles
                     loading={isFetching}
-                    contentArray={revenueTileContent}
-                    icon={<CurrencyRupeeIcon fontSize="large" />}
-                    func={() => navigate(Paths.TRANSACTIONS)}
+                    icon={<img src={activePlayersCoachImage} />}
+                    contentArray={activePlayerTileContent}
+                    func={() => navigate(Paths.USER_MANAGEMENT)}
+                />
+
+                <DataTiles
+                    loading={isFetching}
+                    icon={<img src={activePlayersCoachImage} />}
+                    contentArray={activeCoachTileContent}
+                    func={() => navigate(Paths.USER_MANAGEMENT)}
                 />
             </DashboardSection>
 
