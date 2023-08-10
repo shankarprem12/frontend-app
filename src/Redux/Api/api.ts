@@ -257,7 +257,10 @@ export const api = createApi({
                 headers: data.headers,
                 body: data.body,
             }),
-            invalidatesTags: ["getUserDetailsInAdminPanel"],
+            invalidatesTags: [
+                "getAllUsersAdminPanel",
+                "getUserDetailsInAdminPanel",
+            ],
         }),
 
         transferPlayer: builder.mutation<any, any>({

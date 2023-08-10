@@ -1,12 +1,15 @@
 export const footerStyles = {
-    padding: "4rem 2rem 2rem",
+    padding: "4rem 0 0",
+    "*": { color: "white !important" },
     img: { width: "3rem" },
 
     "> div": {
         width: "100%",
         padding: "2rem",
         display: "grid",
-        gridTemplateColumns: "repeat(6, 1fr)",
+        gridTemplateColumns: "repeat(5, 1fr)",
+        backgroundColor: "var(--color-footer-bg)",
+        borderRadius: 0,
 
         // MAIN LOGO CONTAINER
         "div:first-of-type": {

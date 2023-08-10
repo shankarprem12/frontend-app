@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Container, Paper } from "@mui/material";
+import { Paper, Box } from "@mui/material";
 
 import Paths from "../../utils/Paths";
 import { footerStyles } from "./style";
@@ -12,7 +12,7 @@ import footerYoutube from "../../Assets/footerYoutube.svg";
 
 function Footer() {
     return (
-        <Container sx={footerStyles} component="footer">
+        <Box sx={footerStyles} component="footer">
             <Paper elevation={3}>
                 <div onClick={() => scrollToTop()}>
                     <img src={mainLogo} alt="sportZentric-logo" />
@@ -21,15 +21,15 @@ function Footer() {
 
                 <div>
                     <h2>About us</h2>
-                    <Link to={Paths.ABOUT_US}>Who We Are</Link>
+                    {/* <Link to={Paths.ABOUT_US}>Who We Are</Link> */}
                     <a href="#">Value Proposition</a>
                 </div>
 
-                <div>
+                {/* <div>
                     <h2>Our services</h2>
                     <a href="#">Hire a Coach</a>
                     <a href="#">Lorem Ipsum</a>
-                </div>
+                </div> */}
 
                 <div>
                     <h2>Legal</h2>
@@ -39,8 +39,7 @@ function Footer() {
 
                 <div>
                     <h2>Support</h2>
-                    <a href="#">Contact</a>
-                    <a href="#">Lorem Ipsum</a>
+                    <a href="#">Contact us</a>
                 </div>
 
                 <div>
@@ -59,7 +58,7 @@ function Footer() {
                     </a>
                 </div>
             </Paper>
-        </Container>
+        </Box>
     );
 }
 
