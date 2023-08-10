@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Box, Typography } from "@mui/material";
-import { TimeSlotsToolInterface } from "./TimeSlotsTool";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import { TimeSlotsToolInterface } from "./TimeSlotsTool";
 
 const TimeSlotsTool = ({ content, time }: TimeSlotsToolInterface) => {
-    const [hoursDifference, setHoursDifference] = useState<string>();
+    const [hoursDifference, setHoursDifference] = useState<string>("");
 
     return (
         <Box sx={{ display: "grid" }}>
@@ -12,10 +12,11 @@ const TimeSlotsTool = ({ content, time }: TimeSlotsToolInterface) => {
                 <Typography
                     sx={{
                         textTransform: "capitalize",
-                        fontWeight: "normal !important",
+                        fontWeight: "var(--font400) !important",
+                        marginBottom: "-10px",
                     }}
                 >
-                    {content.slice(0, 3)}
+                    {content?.slice(0, 3)}
                 </Typography>
 
                 {time?.map((item: string, index: number) => {
@@ -81,10 +82,11 @@ const TimeSlotsTool = ({ content, time }: TimeSlotsToolInterface) => {
                                 border: "1px solid black",
                                 borderRadius: "12px",
                                 display: "flex",
-                                justifyContent: "center",
-                                alignContent: "center",
                                 flexDirection: "column",
-                                padding: "1rem",
+                                justifyContent: "flex-start",
+                                alignItems: "flex-start",
+                                padding: "0.8rem",
+                                minHeight: "4.5rem",
 
                                 "@media (max-width:465px)": {
                                     padding: "0.5rem",
@@ -94,7 +96,7 @@ const TimeSlotsTool = ({ content, time }: TimeSlotsToolInterface) => {
                         >
                             <Typography
                                 sx={{
-                                    fontWeight: "normal !important",
+                                    fontWeight: "var(--font400) !important",
                                     fontSize: "0.8rem !important",
 
                                     "@media(max-width:465px)": {
@@ -106,7 +108,9 @@ const TimeSlotsTool = ({ content, time }: TimeSlotsToolInterface) => {
                             </Typography>
 
                             <Typography>
-                                <AccessTimeIcon sx={{ paddingRight: "10px" }} />{" "}
+                                <AccessTimeIcon
+                                    sx={{ width: "1rem", height: "1rem" }}
+                                />{" "}
                                 {hoursDifference} hr
                             </Typography>
                         </Box>

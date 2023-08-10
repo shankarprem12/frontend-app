@@ -1,4 +1,4 @@
-export interface TimeSlotsToolInterface{
-    content:string,
-    time:string[]
+export interface TimeSlotsToolInterface {
+    content: string;
+    time: string[];
 }

@@ -62,7 +62,7 @@ function BatchDetailsComponent({ batch, children }: any) {
                 </div>
 
                 <div className="time-slots-container">
-                    <p>Time Slot</p>
+                    <p>Time Slots</p>
 
                     <Box
                         sx={{
@@ -91,21 +91,23 @@ function BatchDetailsComponent({ batch, children }: any) {
                         })}
                     </Box>
                 </div>
+
                 {/* <Box
                     sx={{
                         display: "grid",
-                        gridTemplateColumns: "repeat( 4, 1fr) !important",
+                        gridTemplateColumns: "repeat(4, 1fr) !important",
                         alignItems: "start !important",
                         gap: "1rem",
 
                         "@media(max-width:465px)": {
-                            gap: "0.5rem",
-                            gridTemplateColumns: "repeat( 2, 1fr) !important",
+                            // gap: "0.5rem",
+                            gridTemplateColumns: "repeat(2, 1fr) !important",
                         },
                     }}
                 >
                     {Object.keys(batch?.timeSlots)?.map((item: string) => {
                         const isDayEmpty = batch?.timeSlots[item].length === 0;
+
                         return (
                             <React.Fragment key={item}>
                                 {!isDayEmpty && (
@@ -121,10 +123,15 @@ function BatchDetailsComponent({ batch, children }: any) {
                     })}
                 </Box> */}
 
-                <div>
+                <Box
+                    sx={{
+                        marginTop: "2rem",
+                        "@media(max-width:465px)": { marginTop: "0.5rem" },
+                    }}
+                >
                     <p>Venue</p>
                     <p>{batch?.venue.title}</p>
-                </div>
+                </Box>
 
                 <div>
                     <p>Batch Strength</p>
