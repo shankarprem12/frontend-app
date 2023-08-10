@@ -64,7 +64,7 @@ function About() {
                     <div>
                         <p>
                             <span>For Player (User)</span>
-                            This is an interactive app for all your sports needs
+                            This is an interactive platform for all your sports needs
                             that allows you to find the right
                             mentor/trainer/coach for you, track your progress,
                             improve your specific skill set, career counselling
