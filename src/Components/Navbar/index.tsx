@@ -5,7 +5,13 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import SearchIcon from "@mui/icons-material/Search";
-import { Stack, Container, ClickAwayListener } from "@mui/material";
+import {
+    Box,
+    Stack,
+    Avatar,
+    Container,
+    ClickAwayListener,
+} from "@mui/material";
 
 import SearchBar from "../SearchBar";
 import { SelectorInterface } from "../..";
@@ -19,7 +25,6 @@ import Paths from "../../utils/Paths";
 import UserRoles from "../../utils/UserRoles";
 import location from "../../Assets/location.svg";
 import mainLogo from "../../Assets/mainLogo.webp";
-// import sidebarProfile from "../../Assets/profile-space.png";
 import location_circle from "../../Assets/location_circle.svg";
 import { setLocationModal } from "../../Redux/Slices/ModalSlice";
 import { openCloseSidebar } from "../../Redux/Slices/SideDrawerSlice";
@@ -27,23 +32,23 @@ import { openCloseSidebar } from "../../Redux/Slices/SideDrawerSlice";
 const listItemsArr: readonly SideNavListInterface[] = [
     {
         title: "Home",
-        link: "#",
+        link: "/",
     },
     {
         title: "About Us",
-        link: "#",
+        link: Paths.ABOUT_US,
     },
     {
         title: "How it Works?",
         link: "#",
     },
     {
-        title: "Testimonials",
-        link: "#",
+        title: "Terms & Conditions",
+        link: Paths.TERMS_OF_SERVICES,
     },
     {
-        title: "Help",
-        link: "#",
+        title: "Privacy Policy",
+        link: Paths.PRIVACY_POLICY,
     },
 ];
 
@@ -71,6 +76,7 @@ function Navbar() {
     const userAccessToken = selector.authSlice.userAccessToken;
     const userLocation =
         selector.getUserDetailsSlice.userLocation.formattedAddress;
+    const data = selector.getUserDetailsSlice.userData;
 
     // NAVBAR SHADOW AND COLOR CHANGE
     useEffect(() => {
@@ -96,8 +102,9 @@ function Navbar() {
         setMobileSearch(false);
     };
 
-    const closeDrawer = (booleanValue: boolean) =>
+    const closeDrawer = (booleanValue: boolean) => {
         dispatch(openCloseSidebar(booleanValue));
+    };
 
     const showNavItems =
         !aboutPage &&
@@ -259,7 +266,7 @@ function Navbar() {
                             onClick={() => dispatch(openCloseSidebar(false))}
                         />
 
-                        {/* <Box
+                        <Box
                             sx={{
                                 margin: "1rem",
                                 width: "12rem",
@@ -276,13 +283,27 @@ function Navbar() {
                                 alignItems="center"
                                 gap="1rem"
                             >
-                                <Avatar alt="" src={sidebarProfile} />
-                                <div>
-                                    <p>Rahul Sharma</p>
-                                    <span>9958789938</span>
+                                <Avatar
+                                    alt="profile-image"
+                                    src={data?.profileImageUrl}
+                                />
+                                <div
+                                    onClick={() =>
+                                        dispatch(openCloseSidebar(false))
+                                    }
+                                >
+                                    {userAccessToken ? (
+                                        <Link to={Paths.PROFILE}>
+                                            {data?.fullName}
+                                        </Link>
+                                    ) : (
+                                        <Link to={Paths.WELCOME}>
+                                            Login/Sign Up
+                                        </Link>
+                                    )}
                                 </div>
                             </Stack>
-                        </Box> */}
+                        </Box>
 
                         <Stack
                             padding="1rem 0"
@@ -295,6 +316,7 @@ function Navbar() {
                                     },
                                 },
                             }}
+                            onClick={() => dispatch(openCloseSidebar(false))}
                         >
                             {listItemsArr.map((item: SideNavListInterface) => (
                                 <Link
