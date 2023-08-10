@@ -25,7 +25,7 @@ function DataTiles({
                 justifyContent: "center",
                 alignItems: "center",
 
-                ":hover svg": { color: "var(--admin-mui-primary)" },
+                ":hover": { color: "var(--admin-mui-primary)" },
             }}
             onClick={func}
         >

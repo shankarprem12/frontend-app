@@ -257,7 +257,7 @@ function Dashboard() {
                     loading={isFetching}
                     icon={<img src={activePlayersCoachImage} />}
                     contentArray={activeCoachTileContent}
-                    func={() => navigate(Paths.USER_MANAGEMENT)}
+                    func={() => navigate( `${Paths.USER_MANAGEMENT}?page=1&role=${UserRoles.COACH}`)}
                 />
             </DashboardSection>
 

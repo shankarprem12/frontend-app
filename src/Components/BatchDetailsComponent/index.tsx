@@ -1,3 +1,4 @@
+import React from "react";
 import { Box } from "@mui/material";
 
 import TimeSlotsToolTip from "../TimeSlotsToolTip";
@@ -14,6 +15,7 @@ import skating_icon from "../../Assets/SportsIcons/skating_icon.svg";
 import swimming_icon from "../../Assets/SportsIcons/swimming_icon.svg";
 import taekwondo_icon from "../../Assets/SportsIcons/taekwondo_icon.svg";
 import wrestling_icon from "../../Assets/SportsIcons/wrestling_icon.svg";
+import TimeSlotsTool from "../TimeSlotsTool";
 
 function BatchDetailsComponent({ batch, children }: any) {
     const title = batch?.sport.name.toLowerCase();
@@ -89,6 +91,35 @@ function BatchDetailsComponent({ batch, children }: any) {
                         })}
                     </Box>
                 </div>
+                {/* <Box
+                    sx={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat( 4, 1fr) !important",
+                        alignItems: "start !important",
+                        gap: "1rem",
+
+                        "@media(max-width:465px)": {
+                            gap: "0.5rem",
+                            gridTemplateColumns: "repeat( 2, 1fr) !important",
+                        },
+                    }}
+                >
+                    {Object.keys(batch?.timeSlots)?.map((item: string) => {
+                        const isDayEmpty = batch?.timeSlots[item].length === 0;
+                        return (
+                            <React.Fragment key={item}>
+                                {!isDayEmpty && (
+                                    <Box>
+                                        <TimeSlotsTool
+                                            content={item}
+                                            time={batch?.timeSlots[item]}
+                                        />
+                                    </Box>
+                                )}
+                            </React.Fragment>
+                        );
+                    })}
+                </Box> */}
 
                 <div>
                     <p>Venue</p>
