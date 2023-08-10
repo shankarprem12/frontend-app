@@ -280,7 +280,7 @@ function Navbar() {
                                 alignItems="center"
                                 gap="1rem"
                             >
-                                <Avatar alt="" src={data?.profileImageUrl} />
+                                <Avatar alt="profile-image" src={data?.profileImageUrl} />
                                 <div
                                     onClick={() =>
                                         dispatch(openCloseSidebar(false))
