@@ -37,21 +37,21 @@ function BatchDetails({ batchObject }: any) {
         plan: "monthly",
         subTotal: batchObject?.monthlyFee,
         platformFees: 400,
-        taxes: 200,
+        taxes: 0,
     };
     const quarterlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "quaterly",
         subTotal: batchObject?.quaterlyFee,
         platformFees: 600,
-        taxes: 350,
+        taxes: 0,
     };
     const halfYearlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "halfYearly",
         subTotal: batchObject?.halfYearlyFee,
         platformFees: 800,
-        taxes: 500,
+        taxes: 0,
     };
 
     const dispatch = useDispatch();
@@ -214,7 +214,7 @@ function BatchDetails({ batchObject }: any) {
                     <progress
                         id="file"
                         value={batchObject?.currentStrength}
-                        max="100"
+                        max={batchObject?.batchStrength}
                     />
                     <span>
                         {batchObject?.currentStrength} of{" "}
@@ -280,7 +280,7 @@ function BatchDetails({ batchObject }: any) {
             <article>
                 <div>
                     <header>
-                        <h3>Plan Summay</h3>
+                        <h3>Plan Summary</h3>
                     </header>
 
                     <div>
@@ -289,16 +289,12 @@ function BatchDetails({ batchObject }: any) {
                             <p>{feesPlan.plan}</p>
                         </div>
                         <div>
-                            <p>Subtotal</p>
-                            <p>{feesPlan.subTotal}</p>
+                            <p>Fees</p>
+                            <p>₹ {feesPlan.subTotal}</p>
                         </div>
                         <div>
                             <p>Taxes</p>
-                            <p>{feesPlan.taxes}</p>
-                        </div>
-                        <div>
-                            <p>RFID</p>
-                            <p>994281</p>
+                            <p>₹ {feesPlan.taxes}</p>
                         </div>
                     </div>
                 </div>
@@ -307,8 +303,8 @@ function BatchDetails({ batchObject }: any) {
                     <div className="total-payment">
                         <p>Total</p>
                         <p>
+                            ₹{" "}
                             {feesPlan.subTotal +
-                                feesPlan.platformFees +
                                 feesPlan.taxes}
                         </p>
                     </div>

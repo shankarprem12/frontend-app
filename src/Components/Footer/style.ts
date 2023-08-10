@@ -1,7 +1,7 @@
 export const footerStyles = {
     padding: "4rem 0 0",
     "*": { color: "white !important" },
-    img: { width: "3rem" },
+    img: { width: "3.5rem" },
 
     "> div": {
         width: "100%",
@@ -57,8 +57,6 @@ export const footerStyles = {
     },
 
     "@media(max-width:465px)": {
-        padding: "2rem",
-
         "> div": {
             gridTemplateColumns: "repeat(3, 1fr)",
             gridTemplateRows: "1fr 1fr",
@@ -80,8 +78,8 @@ export const footerStyles = {
             "> div:nth-of-type(2)": { order: 1 },
             "> div:nth-of-type(3)": { order: 2 },
             "> div:nth-of-type(4)": { order: 6 },
-            "> div:nth-of-type(5)": { order: 3 },
-            "> div:last-of-type": { order: 5 },
+            "> div:nth-of-type(5)": { order: 5 },
+            // "> div:last-of-type": { order: 5 },
         },
     },
 };

@@ -1,9 +1,10 @@
 import { Box, Paper, Skeleton, Typography } from "@mui/material";
+import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 
 import { DataTilesPropsInterface } from "./DataTiles";
 import { ContentObjInterface } from "../../../Pages/Admin/Layout/Dashboard/Dashboard";
 
-const revenueTitle = "Total Revenue generated";
+const revenueTitle = "Total Revenue Generated";
 
 function DataTiles({
     icon,
@@ -15,12 +16,16 @@ function DataTiles({
         <Paper
             sx={{
                 width: "100%",
+                height: "100%",
                 minHeight: 110,
                 padding: 2,
                 borderRadius: "12px",
                 cursor: "pointer",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
 
-                ":hover svg": { color: "var(--admin-mui-primary)" },
+                ":hover": { color: "var(--admin-mui-primary)" },
             }}
             onClick={func}
         >
@@ -32,12 +37,20 @@ function DataTiles({
                     sx={{ padding: "1rem", borderRadius: "12px" }}
                 />
             ) : (
-                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                    {icon}
+                <Box
+                    sx={{
+                        display: "flex",
+                        gap: "2rem",
+                        justifyContent: "center",
+                        alignItems: "center",
+                    }}
+                >
+                    {contentArray[0]?.title !== revenueTitle && icon}
 
                     <Box
                         sx={{
                             display: "flex",
+                            flexGrow: "1",
                             flexDirection: "column",
                             gap: "1rem",
                             width: "85%",
@@ -54,14 +67,16 @@ function DataTiles({
                                                 : "flex",
                                         justifyContent: "space-between",
                                         alignItems: "self-start",
-                                        gap: "0.5rem",
+                                        gap: "1rem",
                                     }}
                                 >
                                     <Typography
                                         sx={{
-                                            fontSize: "1.1rem",
+                                            fontSize:
+                                                item?.title === revenueTitle
+                                                    ? "1.5rem"
+                                                    : "1.1rem",
                                             fontWeight: "var(--font400)",
-                                            marginBottom: revenueTitle ? 1 : 0,
                                         }}
                                     >
                                         {item.title}
@@ -69,10 +84,16 @@ function DataTiles({
 
                                     <Typography
                                         sx={{
-                                            fontSize: "1.25rem",
+                                            fontSize:
+                                                item?.title === revenueTitle
+                                                    ? "2.5rem"
+                                                    : "1.25rem",
                                             fontWeight: "var(--font500)",
                                         }}
                                     >
+                                        {item?.title === revenueTitle && (
+                                            <CurrencyRupeeIcon fontSize="large" />
+                                        )}
                                         {item.value}
                                     </Typography>
                                 </Box>

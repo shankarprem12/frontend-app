@@ -4,22 +4,21 @@ import { borderRadius } from "../Layout/index";
 export const loginSectionStyle = {
     backgroundColor: "var(--admin-breadcrumbs)",
     display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
     height: "100vh",
 };
 
 export const loginDiv = {
     backgroundColor: "var(--color-third)",
     padding: "2rem",
-    width: "100%",
+    width: "30rem",
 };
 
 export const paperStyle = {
-    width: "30rem",
-    backgroundColor: "white",
-    borderRadius,
+    backgroundColor: "var(--color-third)",
     overflow: "hidden",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
 };
 
 export const NavarLogoImg = styled.img`
@@ -45,5 +44,17 @@ export const StyledForm = styled.form`
         :hover {
             background-color: rgb(0 138 181);
         }
+    }
+`;
+
+export const BackgroundImage = styled.div`
+    padding-top: 3rem;
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    > img {
+        height: 100%;
     }
 `;

@@ -7,15 +7,21 @@ import { scrollToTop } from "../../global";
 
 import mainLogo from "../../Assets/mainLogo.webp";
 import footerFb from "../../Assets/footerFb.svg";
-import footerInsta from "../../Assets/footerInsta.svg";
+// import footerInsta from "../../Assets/footerInsta.svg";
 import footerYoutube from "../../Assets/footerYoutube.svg";
+
+const fbLink =
+    "https://www.facebook.com/profile.php?id=100087769971545&mibextid=LQQJ4d";
+const youtubeLink = "https://youtube.com/@sportzentric";
+const email = "chaudhary.shubham361@gmail.com";
+const emailSubject = "SportZentric - Regarding any complaint/enquiry";
 
 function Footer() {
     return (
         <Box sx={footerStyles} component="footer">
             <Paper elevation={3}>
                 <div onClick={() => scrollToTop()}>
-                    <img src={mainLogo} alt="sportZentric-logo" />
+                    <img src={mainLogo} alt="SportZentric-logo" />
                     <span>SportZentric</span>
                 </div>
 
@@ -39,23 +45,28 @@ function Footer() {
 
                 <div>
                     <h2>Support</h2>
-                    <a href="#">Contact us</a>
+                    <a
+                        href={`mailto:${email}?subject=${emailSubject}`}
+                        target="_blank"
+                    >
+                        Contact us
+                    </a>
                 </div>
 
                 <div>
                     <h2>Follow us</h2>
-                    <a href="#">
+                    <a href={youtubeLink} target="_blank">
                         <img src={footerYoutube} alt="youtube-link" />
                         Youtube
                     </a>
-                    <a href="#">
+                    <a href={fbLink} target="_blank">
                         <img src={footerFb} alt="fb-link" />
                         Facebook
                     </a>
-                    <a href="#">
+                    {/* <a href="#" target="_blank">
                         <img src={footerInsta} alt="insta-link" />
                         Instagram
-                    </a>
+                    </a> */}
                 </div>
             </Paper>
         </Box>
