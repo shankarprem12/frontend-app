@@ -4,9 +4,6 @@ import { borderRadius } from "../Layout/index";
 export const loginSectionStyle = {
     backgroundColor: "var(--admin-breadcrumbs)",
     display: "flex",
-    // flexDirection:"start",
-    // alignItems: "center",
-    // justifyContent: "center",
     height: "100vh",
 };
 
@@ -17,12 +14,11 @@ export const loginDiv = {
 };
 
 export const paperStyle = {
-    // width: "30rem",
     backgroundColor: "var(--color-third)",
     overflow: "hidden",
-    display:"flex",
-    justifyContent:"center",
-    alignItems:"center"
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
 };
 
 export const NavarLogoImg = styled.img`
@@ -59,7 +55,6 @@ export const BackgroundImage = styled.div`
     align-items: center;
     height: 100%;
     > img {
-        /* width: 100%; */
         height: 100%;
     }
 `;
