@@ -127,20 +127,23 @@ function Navbar() {
                                       />
                                   )
                                 : null}
-                            <img
-                                alt="logo"
-                                className="mr-1"
-                                onClick={() =>
-                                    isCoach
-                                        ? navigate(
-                                              Paths.PROFILE +
-                                                  "/" +
-                                                  Paths.BATCHES
-                                          )
-                                        : navigate("/")
-                                }
-                                src={mainLogo}
-                            />
+
+                            {!homePage && (
+                                <img
+                                    alt="logo"
+                                    className="mr-1"
+                                    onClick={() =>
+                                        isCoach
+                                            ? navigate(
+                                                  Paths.PROFILE +
+                                                      "/" +
+                                                      Paths.BATCHES
+                                              )
+                                            : navigate("/")
+                                    }
+                                    src={mainLogo}
+                                />
+                            )}
 
                             {!isCoach && showNavItems ? (
                                 <div>

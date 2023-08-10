@@ -64,7 +64,7 @@ function BatchDetailsComponent({ batch, children }: any) {
                 <div className="time-slots-container">
                     <p>Time Slots</p>
 
-                    <Box
+                    {/* <Box
                         sx={{
                             display: "flex",
                             alignItems: "center",
@@ -89,10 +89,10 @@ function BatchDetailsComponent({ batch, children }: any) {
                                 </TimeSlotsToolTip>
                             );
                         })}
-                    </Box>
+                    </Box> */}
                 </div>
 
-                {/* <Box
+                <Box
                     sx={{
                         display: "grid",
                         gridTemplateColumns: "repeat(4, 1fr) !important",
@@ -121,7 +121,7 @@ function BatchDetailsComponent({ batch, children }: any) {
                             </React.Fragment>
                         );
                     })}
-                </Box> */}
+                </Box>
 
                 <Box
                     sx={{

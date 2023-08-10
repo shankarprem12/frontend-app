@@ -5,9 +5,9 @@ export const footerStyles = {
 
     "> div": {
         width: "100%",
-        padding: "2rem",
+        padding: "2rem 2rem 4rem 2rem",
         display: "grid",
-        gridTemplateColumns: "repeat(5, 1fr)",
+        gridTemplateColumns: "repeat(4, 1fr)",
         backgroundColor: "var(--color-footer-bg)",
         borderRadius: 0,
 
@@ -28,7 +28,7 @@ export const footerStyles = {
             span: { fontWeight: "var(--font500)" },
         },
 
-        "div:not(:first-of-type)": {
+        "> div:not(:first-of-type)": {
             display: "flex",
             flexDirection: "column",
             gap: "5px",
@@ -54,6 +54,10 @@ export const footerStyles = {
                 ":hover": { textDecoration: "underline" },
             },
         },
+
+        "> div:last-of-type": {
+            "> div": { alignItems: "flex-start" },
+        },
     },
 
     "@media(max-width:465px)": {
@@ -61,7 +65,10 @@ export const footerStyles = {
             gridTemplateColumns: "repeat(3, 1fr)",
             gridTemplateRows: "1fr 1fr",
             columnGap: "1rem",
-            padding: "1rem",
+            rowGap: "2rem",
+            padding: "1rem 1rem 2rem 1rem",
+
+            img: { width: "2rem" },
 
             h2: { fontSize: "0.7rem", marginBottom: "0.25rem !important" },
 
@@ -74,12 +81,17 @@ export const footerStyles = {
                 img: { width: "1rem !important" },
             },
 
-            "> div:nth-of-type(1)": { order: 4, width: "100%" },
-            "> div:nth-of-type(2)": { order: 1 },
-            "> div:nth-of-type(3)": { order: 2 },
-            "> div:nth-of-type(4)": { order: 6 },
-            "> div:nth-of-type(5)": { order: 5 },
-            // "> div:last-of-type": { order: 5 },
+            "> div:last-of-type": {
+                gridColumn: "span 3",
+                alignItems: "center",
+
+                "> div": {
+                    gap: "1rem",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "center",
+                },
+            },
         },
     },
 };
