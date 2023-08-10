@@ -70,6 +70,10 @@ const CoachRoutes = () => {
             element: <PrivacyPolicy />,
         },
         {
+            path: Paths.ABOUT_US,
+            element: <About />,
+        },
+        {
             path: Paths.PROFILE,
             element: <Profile />,
             children: [

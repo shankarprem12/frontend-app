@@ -1,8 +1,11 @@
 import React from "react";
+import { useLocation } from "react-router";
 import { Box } from "@mui/material";
 
-import TimeSlotsToolTip from "../TimeSlotsToolTip";
-import { BatchDetailsArticle, TimesPara } from "./style";
+import Paths from "../../utils/Paths";
+import TimeSlotsTool from "../TimeSlotsTool";
+import { BatchDetailsArticle } from "./style";
+
 import athletics_icon from "../../Assets/SportsIcons/athletics_icon.svg";
 import badminton_icon from "../../Assets/SportsIcons/badminton_icon.svg";
 import basketball_icon from "../../Assets/SportsIcons/basketball_icon.svg";
@@ -15,10 +18,13 @@ import skating_icon from "../../Assets/SportsIcons/skating_icon.svg";
 import swimming_icon from "../../Assets/SportsIcons/swimming_icon.svg";
 import taekwondo_icon from "../../Assets/SportsIcons/taekwondo_icon.svg";
 import wrestling_icon from "../../Assets/SportsIcons/wrestling_icon.svg";
-import TimeSlotsTool from "../TimeSlotsTool";
 
 function BatchDetailsComponent({ batch, children }: any) {
+    const { pathname } = useLocation();
     const title = batch?.sport.name.toLowerCase();
+
+    const hideScroll =
+        pathname === `${Paths.SPORTS_COACHES}/${Paths.COACH_PROFILE}`;
 
     const imageData: any = {
         badminton: badminton_icon,
@@ -37,7 +43,7 @@ function BatchDetailsComponent({ batch, children }: any) {
     const image = title === "basket ball" ? basketball_icon : imageData[title];
 
     return (
-        <BatchDetailsArticle>
+        <BatchDetailsArticle hideScroll={hideScroll}>
             <header>
                 <img
                     src={image}

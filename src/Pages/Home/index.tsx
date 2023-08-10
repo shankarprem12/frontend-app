@@ -145,12 +145,15 @@ function Home() {
                 </Typography>
             ) : (
                 <section>
-                    <div>
-                        <p>
-                            Choose Your <span>Sport</span>
-                        </p>{" "}
-                        <img src={downArrowHome} alt="choose-sport" />
-                    </div>
+                    {allSports.length ? (
+                        <div>
+                            <p>
+                                Choose Your <span>Sport</span>
+                            </p>{" "}
+                            <img src={downArrowHome} alt="choose-sport" />
+                        </div>
+                    ) : null}
+
                     <Container>
                         {!allSports.length ? (
                             <Loader minHeight="35vh" width="85vw" />
