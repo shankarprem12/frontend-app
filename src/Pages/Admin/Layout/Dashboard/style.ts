@@ -12,4 +12,8 @@ export const DashboardSection = styled.section`
         top: -2rem;
         transform: translateY(-60%);
     }
+
+    div.transaction {
+        grid-row: span 2;
+    }
 `;
