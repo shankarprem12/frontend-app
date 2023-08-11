@@ -448,11 +448,11 @@ function Transactions() {
                                         )}
                                     </TableCell>
 
-                                    <TableCell align="left">Amount</TableCell>
-
                                     <TableCell align="left">
                                         Transactions ID
                                     </TableCell>
+
+                                    <TableCell align="center">Amount</TableCell>
                                 </TableRow>
                             </TableHead>
 
@@ -595,11 +595,14 @@ function Transactions() {
                                                                 height={30}
                                                             />
                                                         ) : (
-                                                            `₹ ${item?.amount}`
+                                                            `${
+                                                                item?.transactionId ||
+                                                                "null"
+                                                            }`
                                                         )}
                                                     </TableCell>
 
-                                                    <TableCell align="left">
+                                                    <TableCell align="center">
                                                         {isFetching ? (
                                                             <Skeleton
                                                                 variant="rectangular"
@@ -607,10 +610,7 @@ function Transactions() {
                                                                 height={30}
                                                             />
                                                         ) : (
-                                                            `${
-                                                                item?.transactionId ||
-                                                                "null"
-                                                            }`
+                                                            `₹ ${item?.amount}`
                                                         )}
                                                     </TableCell>
                                                 </TableRow>

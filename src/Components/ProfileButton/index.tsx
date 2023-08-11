@@ -7,6 +7,7 @@ import TooltipCustom from "../Tooltip";
 import { SelectorInterface } from "../..";
 import UserRoles from "../../utils/UserRoles";
 import { ProfileIconsContainer } from "./style";
+import { openSnackbarFunction } from "../../global";
 import { setShowModal } from "../../Redux/Slices/ModalSlice";
 
 import small_default_dp from "../../Assets/small_default_dp.svg";
@@ -77,9 +78,17 @@ function ProfileButton({ top }: any) {
                     <button
                         id="coach-create-batch-button"
                         onClick={() => {
-                            navigate(
-                                `${Paths.PROFILE}/${Paths.BATCHES}/${Paths.CREATE_BATCH}`
-                            );
+                            if (data?.isProfileComplete) {
+                                navigate(
+                                    `${Paths.PROFILE}/${Paths.BATCHES}/${Paths.CREATE_BATCH}`
+                                );
+                            } else {
+                                openSnackbarFunction(
+                                    dispatch,
+                                    "Please complete your profile in order to create a batch",
+                                    "info"
+                                );
+                            }
                             setShow(false);
                         }}
                     >

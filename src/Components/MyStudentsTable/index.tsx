@@ -321,6 +321,9 @@ function MyStudentsTable({
                                             const renewDate = item?.renewDate
                                                 .split("T")[0]
                                                 .split("-");
+                                            const playerTransferMsg =
+                                                "player was transferred to this batch";
+
                                             return (
                                                 <TableRow
                                                     key={index}
@@ -437,7 +440,11 @@ function MyStudentsTable({
                                                                     background:
                                                                         item?.status.toLowerCase() ===
                                                                         "active"
-                                                                            ? "var(--color-payment-paid)"
+                                                                            ? isAdminPanel
+                                                                                ? "var(--admin-mui-success)"
+                                                                                : "var(--color-payment-paid)"
+                                                                            : isAdminPanel
+                                                                            ? "var(--admin-mui-error)"
                                                                             : "var(--color-payment-unpaid)",
                                                                 }}
                                                             >
@@ -467,13 +474,22 @@ function MyStudentsTable({
                                                             `${renewDate[2]}-${renewDate[1]}-${renewDate[0]}`
                                                         )}
                                                     </TableCell>
-                                                    <TableCell align="left">
+                                                    <TableCell
+                                                        align="left"
+                                                        sx={{
+                                                            textTransform:
+                                                                "capitalize",
+                                                        }}
+                                                    >
                                                         {isFetching ? (
                                                             <Skeleton
                                                                 variant="rectangular"
                                                                 width={35}
                                                                 height={40}
                                                             />
+                                                        ) : item?.paidAmount ===
+                                                          playerTransferMsg ? (
+                                                            playerTransferMsg
                                                         ) : (
                                                             `₹ ${item?.paidAmount}`
                                                         )}

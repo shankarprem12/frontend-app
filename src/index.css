@@ -63,10 +63,12 @@ html {
     --admin-breadcrumbs: rgba(0, 0, 0, 0.06);
     --admin-sidenav-bg: #212529;
     --admin-mui-error: #d32f2f;
+    --admin-mui-success: #2e7d32;
     --admin-mui-primary: #1976d2;
     --admin-mui-input-border: #e5e7eb;
     --admin-mui-text-color: rgba(0, 0, 0, 0.6);
     --admin-font: "Roboto", sans-serif;
+    --admin-inactive-color: #ff000017;
 
     --fontPoppins: "Poppins", sans-serif;
     --font100: 100;

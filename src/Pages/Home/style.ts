@@ -1,7 +1,7 @@
 import styled from "styled-components";
 // import hero from "../../Assets/hero.webp";
-import mainBannerNew from "../../Assets/mainBannerNew.webp";
-import mainBannerNew_mob from "../../Assets/mainBannerNew_mob.svg";
+import mainBannerNew1 from "../../Assets/mainBannerNew1.webp";
+import mainBannerNew_mob1 from "../../Assets/mainBannerNew_mob1.svg";
 
 export const HomeSection = styled.section<any>`
     > header {
@@ -12,7 +12,7 @@ export const HomeSection = styled.section<any>`
         top: 0;
 
         div#banner-image-div {
-            background: url(${mainBannerNew}) center
+            background: url(${mainBannerNew1}) center
                 ${({ value }) => (value ? "-26px" : "top")} no-repeat;
             transition: 200ms ease background-position;
             width: 100%;
@@ -78,7 +78,7 @@ export const HomeSection = styled.section<any>`
             margin-bottom: 2rem;
             cursor: default;
 
-            p {
+            h2 {
                 font-weight: var(--font600);
                 font-size: 1.1rem;
 
@@ -170,7 +170,7 @@ export const HomeSection = styled.section<any>`
             z-index: 10;
 
             div#banner-image-div {
-                background: url(${mainBannerNew_mob}) center top no-repeat;
+                background: url(${mainBannerNew_mob1}) center top no-repeat;
                 transition: 200ms ease background-position;
                 background-size: cover;
                 height: 100%;

@@ -498,6 +498,17 @@ export default function EnhancedTable() {
                                                             row?.isBlacklisted
                                                                 ? "line-through"
                                                                 : "none",
+                                                        backgroundColor:
+                                                            row?.isBlacklisted
+                                                                ? "var(--admin-inactive-color)"
+                                                                : "",
+
+                                                        "&:hover": {
+                                                            background:
+                                                                row?.isBlacklisted
+                                                                    ? "var(--admin-inactive-color) !important"
+                                                                    : "",
+                                                        },
                                                     }}
                                                     onMouseEnter={() =>
                                                         setShowMoreOptions(

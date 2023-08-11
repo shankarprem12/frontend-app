@@ -351,6 +351,9 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                                 </TableHead>
                                 <TableBody>
                                     {batches?.map((item) => {
+                                        const isBatchInactive =
+                                            item?.status === "inactive";
+
                                         return (
                                             <TableRow
                                                 key={item?._id}
@@ -363,6 +366,17 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                                                     "&:hover": {
                                                         background:
                                                             "rgba(0, 0, 0, 0.04)",
+                                                    },
+
+                                                    "& th, td": {
+                                                        textDecoration:
+                                                            isBatchInactive
+                                                                ? "line-through"
+                                                                : "none",
+                                                        backgroundColor:
+                                                            isBatchInactive
+                                                                ? "var(--admin-inactive-color)"
+                                                                : "",
                                                     },
                                                 }}
                                                 onMouseEnter={() =>
@@ -424,25 +438,28 @@ function CoachBatchesTable({ batches }: CoachBatchesTableInterface) {
                                                                 <EditIcon />
                                                             </IconButton>
                                                         </AdminTooltip>
-                                                        <AdminTooltip title="De-activate">
-                                                            <IconButton
-                                                                onClick={() => {
-                                                                    dispatch(
-                                                                        setShowAdminModal(
-                                                                            true
-                                                                        )
-                                                                    );
-                                                                    setBatchId(
-                                                                        item._id
-                                                                    );
-                                                                    setBatchName(
-                                                                        item.batchName
-                                                                    );
-                                                                }}
-                                                            >
-                                                                <DoNotDisturbAltIcon />
-                                                            </IconButton>
-                                                        </AdminTooltip>
+
+                                                        {!isBatchInactive && (
+                                                            <AdminTooltip title="De-activate">
+                                                                <IconButton
+                                                                    onClick={() => {
+                                                                        dispatch(
+                                                                            setShowAdminModal(
+                                                                                true
+                                                                            )
+                                                                        );
+                                                                        setBatchId(
+                                                                            item._id
+                                                                        );
+                                                                        setBatchName(
+                                                                            item.batchName
+                                                                        );
+                                                                    }}
+                                                                >
+                                                                    <DoNotDisturbAltIcon />
+                                                                </IconButton>
+                                                            </AdminTooltip>
+                                                        )}
                                                     </Box>
                                                 </TableCell>
                                             </TableRow>

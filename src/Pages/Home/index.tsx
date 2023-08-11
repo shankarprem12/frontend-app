@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { Container, Typography, Box } from "@mui/material";
+import { Container, Typography } from "@mui/material";
 
 import Paths from "../../utils/Paths";
 import { HomeSection } from "./style";
@@ -11,7 +11,7 @@ import Loader from "../../Components/Loader";
 import Footer from "../../Components/Footer";
 import { logoutAction } from "../../Redux/Slices/AuthSlice";
 
-import line from "../../Assets/line.svg";
+// import line from "../../Assets/line.svg";
 import downArrowHome from "../../Assets/downArrowHome.svg";
 import chess from "../../Assets/SportsCategory/chess.svg";
 import hockey from "../../Assets/SportsCategory/hockey.svg";
@@ -26,7 +26,7 @@ import badminton from "../../Assets/SportsCategory/badminton.svg";
 import taekwondo from "../../Assets/SportsCategory/taekwondo.svg";
 import basketball from "../../Assets/SportsCategory/basketball.svg";
 import sportsArrow from "../../Assets/SportsCategory/sportsArrow.svg";
-import homeSmallArrow from "../../Assets/homeSmallArrow.svg";
+// import homeSmallArrow from "../../Assets/homeSmallArrow.svg";
 
 function Home() {
     const dispatch = useDispatch();
@@ -112,6 +112,7 @@ function Home() {
             </div> */}
 
             <Typography
+                component="h1"
                 sx={{
                     width: "100%",
                     background: "var(--color-discover-links)",
@@ -147,9 +148,9 @@ function Home() {
                 <section>
                     {allSports.length ? (
                         <div>
-                            <p>
+                            <h2>
                                 Choose Your <span>Sport</span>
-                            </p>{" "}
+                            </h2>{" "}
                             <img src={downArrowHome} alt="choose-sport" />
                         </div>
                     ) : null}
