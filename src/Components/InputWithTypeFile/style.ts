@@ -107,6 +107,8 @@ export const InputFileLabel = styled.label`
 export const InputFileContainerSpan = styled.span<{ content: string }>`
     margin-bottom: 0 !important;
     position: relative;
+    width: 100%;
+    display: inline-block;
 
     &::before {
         content: "${({ content }) => content}";

@@ -13,14 +13,15 @@ function DetailsHomeCoach() {
         <DetailsSection>
             <article>
                 <h2>About {userData.fullName}</h2>
-                <p>
+                <p style={{ textTransform: "none" }}>
                     <span>{userData.fullName}</span> believes it does not matter
                     how slowly you go, as long as you don't stop. “The right
                     habits play the most crucial role in one's health and
                     wellness journey”, according to {SPACE_BAR}
-                    <span>{userData.fullName}</span>, AS a Football Coach, He
-                    intends to inculate these qualities in his clients lives and
-                    help them towards their fitness goal.
+                    <span>{userData.fullName}</span>, AS a{" "}
+                    {userData?.sportsExperties[0]?.name} Coach, He intends to
+                    inculate these qualities in his clients lives and help them
+                    towards their fitness goal.
                 </p>
             </article>
 

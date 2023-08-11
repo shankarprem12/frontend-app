@@ -99,7 +99,7 @@ const recordsPerPage = 10;
 let userId = "";
 let userBlacklistStatusInBackend = false;
 
-function EnhancedTableHead(props: EnhancedTableProps) {
+function EnhancedTableHead(_props: EnhancedTableProps) {
     // const { onSelectAllClick, numSelected, rowCount } = props;
     // const { numSelected, rowCount } = props;
 
@@ -394,6 +394,7 @@ export default function EnhancedTable() {
 
     const handleBlacklistModalClose = () => {
         dispatch(setShowAdminModal(false));
+        setBlacklistReason("");
         userId = "";
     };
 
