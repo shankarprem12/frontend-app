@@ -278,10 +278,18 @@ function Navbar() {
                             <Stack
                                 direction="row"
                                 alignItems="center"
-                                gap="1rem"
+                                gap="0.5rem"
                             >
-                                <Avatar alt="profile-image" src={data?.profileImageUrl} />
+                                <Avatar
+                                    alt="profile-image"
+                                    src={data?.profileImageUrl}
+                                />
                                 <div
+                                    style={{
+                                        whiteSpace: "nowrap",
+                                        overflow: "hidden",
+                                        textOverflow: "ellipsis",
+                                    }}
                                     onClick={() =>
                                         dispatch(openCloseSidebar(false))
                                     }

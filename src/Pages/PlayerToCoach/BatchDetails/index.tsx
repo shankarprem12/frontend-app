@@ -37,21 +37,21 @@ function BatchDetails({ batchObject }: any) {
         plan: "monthly",
         subTotal: batchObject?.monthlyFee,
         platformFees: 400,
-        taxes: 0,
+        taxes: 0.18 * (batchObject?.monthlyFee || 0),
     };
     const quarterlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "quaterly",
         subTotal: batchObject?.quaterlyFee,
         platformFees: 600,
-        taxes: 0,
+        taxes: 0.18 * (batchObject?.quaterlyFee || 0),
     };
     const halfYearlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "halfYearly",
         subTotal: batchObject?.halfYearlyFee,
         platformFees: 800,
-        taxes: 0,
+        taxes: 0.18 * (batchObject?.halfYearlyFee || 0),
     };
 
     const dispatch = useDispatch();
@@ -294,7 +294,7 @@ function BatchDetails({ batchObject }: any) {
                         </div>
                         <div>
                             <p>Taxes</p>
-                            <p>₹ {feesPlan.taxes}</p>
+                            <p>₹ {(feesPlan.taxes).toFixed(2)}</p>
                         </div>
                     </div>
                 </div>
@@ -302,11 +302,7 @@ function BatchDetails({ batchObject }: any) {
                 <footer>
                     <div className="total-payment">
                         <p>Total</p>
-                        <p>
-                            ₹{" "}
-                            {feesPlan.subTotal +
-                                feesPlan.taxes}
-                        </p>
+                        <p>₹ {feesPlan.subTotal + feesPlan.taxes}</p>
                     </div>
 
                     <ButtonCustom
