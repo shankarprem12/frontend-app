@@ -71,7 +71,7 @@ const TimeSlotsTool = ({ content, time }: TimeSlotsToolInterface) => {
                         const finalHours = Math.floor(
                             updateHoursDifference / 60
                         );
-                        
+
                         const finalMinutes =
                             updateHoursDifference % 60 > 10
                                 ? updateHoursDifference % 60
@@ -111,7 +111,12 @@ const TimeSlotsTool = ({ content, time }: TimeSlotsToolInterface) => {
                                 {item}
                             </Typography>
 
-                            <Typography>
+                            <Typography
+                                sx={{
+                                    marginTop: "5px",
+                                    fontSize: "12px !important",
+                                }}
+                            >
                                 <AccessTimeIcon
                                     sx={{ width: "1rem", height: "1rem" }}
                                 />{" "}

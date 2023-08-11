@@ -54,18 +54,18 @@ function InputWithTypeFile({
     }, []);
 
     useEffect(() => {
-        if (!imageUrlArray.length) {
+        if (!imageUrlArray?.length) {
             trigger(registerWith);
-            setBeforeContent("There is no file available");
-        } else if (imageUrlArray.length === 1) {
+            setBeforeContent("No file available");
+        } else if (imageUrlArray?.length === 1) {
             setBeforeContent("1 file available");
         } else {
-            setBeforeContent(`${imageUrlArray.length} files available`);
+            setBeforeContent(`${imageUrlArray?.length} files available`);
         }
     }, [imageUrlArray]);
 
     useEffect(() => {
-        if (urls.length) {
+        if (urls?.length) {
             setImageUrlArray(urls);
             setTimeout(() => {
                 clearErrors(registerWith);

@@ -17,7 +17,8 @@ function DataTiles({
             sx={{
                 width: "100%",
                 height: "100%",
-                minHeight: 110,
+                // minHeight: 110,
+                minHeight: 75,
                 padding: 2,
                 borderRadius: "12px",
                 cursor: "pointer",

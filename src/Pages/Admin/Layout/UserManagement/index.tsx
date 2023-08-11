@@ -277,7 +277,7 @@ EnhancedTableToolbarProps) {
                 </AdminTooltip>
             ) : ( */}
 
-            {showExportCsvButton && (
+            {showExportCsvButton ? (
                 <>
                     <CSVLink
                         data={userCsvData}
@@ -303,7 +303,7 @@ EnhancedTableToolbarProps) {
                         {isLoading ? "Exporting..." : "Export all"}
                     </Button>
                 </>
-            )}
+            ) : null}
             {/* )} */}
         </Toolbar>
     );
