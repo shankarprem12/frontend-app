@@ -91,7 +91,7 @@ function BatchDetails({ batchObject }: any) {
     };
 
     const handlePlanChange = (plan: string) => {
-        if (plan === "quaterly") {
+        if (plan === "quarterly") {
             setFeesPlan(quarterlyFeesPlan);
         } else if (plan === "halfYearly") {
             setFeesPlan(halfYearlyFeesPlan);
@@ -242,9 +242,9 @@ function BatchDetails({ batchObject }: any) {
                         </article>
                         <article
                             id="quaterly"
-                            onClick={() => handlePlanChange("quaterly")}
+                            onClick={() => handlePlanChange("quarterly")}
                             className={
-                                feesPlan.plan === "quaterly"
+                                feesPlan.plan === "quarterly"
                                     ? "active-amount"
                                     : ""
                             }
@@ -283,7 +283,11 @@ function BatchDetails({ batchObject }: any) {
                     <div>
                         <div>
                             <p>Plan</p>
-                            <p>{feesPlan.plan}</p>
+                            <p>
+                                {feesPlan.plan === "halfYearly"
+                                    ? "Half Yearly"
+                                    : feesPlan.plan}
+                            </p>
                         </div>
                         <div>
                             <p>Fees</p>
@@ -291,7 +295,7 @@ function BatchDetails({ batchObject }: any) {
                         </div>
                         <div>
                             <p>Taxes</p>
-                            <p>₹ {(feesPlan.taxes).toFixed(2)}</p>
+                            <p>₹ {feesPlan.taxes.toFixed(2)}</p>
                         </div>
                     </div>
                 </div>

@@ -448,11 +448,11 @@ function Transactions() {
                                         )}
                                     </TableCell>
 
-                                    <TableCell align="left">Amount</TableCell>
-
                                     <TableCell align="left">
                                         Transactions ID
                                     </TableCell>
+
+                                    <TableCell align="center">Amount</TableCell>
                                 </TableRow>
                             </TableHead>
 
@@ -462,7 +462,7 @@ function Transactions() {
                                         <TableCell>
                                             {" "}
                                             <span id="nothing-to-show">
-                                                Nothing to show !
+                                                Nothing to show
                                             </span>
                                         </TableCell>
                                     </TableRow>
@@ -595,11 +595,14 @@ function Transactions() {
                                                                 height={30}
                                                             />
                                                         ) : (
-                                                            `₹ ${item?.amount}`
+                                                            `${
+                                                                item?.transactionId ||
+                                                                "null"
+                                                            }`
                                                         )}
                                                     </TableCell>
 
-                                                    <TableCell align="left">
+                                                    <TableCell align="center">
                                                         {isFetching ? (
                                                             <Skeleton
                                                                 variant="rectangular"
@@ -607,10 +610,7 @@ function Transactions() {
                                                                 height={30}
                                                             />
                                                         ) : (
-                                                            `${
-                                                                item?.transactionId ||
-                                                                "null"
-                                                            }`
+                                                            `₹ ${item?.amount}`
                                                         )}
                                                     </TableCell>
                                                 </TableRow>
@@ -623,56 +623,62 @@ function Transactions() {
 
                         <Divider />
 
-                        <Box
-                            sx={{
-                                padding: "10px",
-                                display: "flex",
-                                justifyContent: "flex-end",
-                                alignItems: "center",
-                            }}
-                        >
-                            <Typography
+                        {data?.data?.transactions?.length ? (
+                            <Box
                                 sx={{
-                                    fontSize: "0.85rem",
-                                    marginRight: "1rem",
+                                    padding: "10px",
+                                    display: "flex",
+                                    justifyContent: "flex-end",
+                                    alignItems: "center",
                                 }}
                             >
-                                {currentPage} of {data?.data?.totalPages}
-                                &nbsp; pages
-                            </Typography>
+                                <Typography
+                                    sx={{
+                                        fontSize: "0.85rem",
+                                        marginRight: "1rem",
+                                    }}
+                                >
+                                    {currentPage} of {data?.data?.totalPages}
+                                    &nbsp; pages
+                                </Typography>
 
-                            <IconButton
-                                disabled={currentPage === 1}
-                                onClick={() => setCurrentPage(1)}
-                            >
-                                <FirstPageIcon />
-                            </IconButton>
-                            <IconButton
-                                disabled={currentPage === 1}
-                                onClick={() =>
-                                    setCurrentPage((prev) => prev - 1)
-                                }
-                            >
-                                <ChevronLeftIcon />
-                            </IconButton>
+                                <IconButton
+                                    disabled={currentPage === 1}
+                                    onClick={() => setCurrentPage(1)}
+                                >
+                                    <FirstPageIcon />
+                                </IconButton>
+                                <IconButton
+                                    disabled={currentPage === 1}
+                                    onClick={() =>
+                                        setCurrentPage((prev) => prev - 1)
+                                    }
+                                >
+                                    <ChevronLeftIcon />
+                                </IconButton>
 
-                            <IconButton
-                                disabled={currentPage == data?.data?.totalPages}
-                                onClick={() =>
-                                    setCurrentPage((prev) => prev + 1)
-                                }
-                            >
-                                <ChevronRightIcon />
-                            </IconButton>
-                            <IconButton
-                                disabled={currentPage == data?.data?.totalPages}
-                                onClick={() =>
-                                    setCurrentPage(data?.data?.totalPages)
-                                }
-                            >
-                                <LastPageIcon />
-                            </IconButton>
-                        </Box>
+                                <IconButton
+                                    disabled={
+                                        currentPage == data?.data?.totalPages
+                                    }
+                                    onClick={() =>
+                                        setCurrentPage((prev) => prev + 1)
+                                    }
+                                >
+                                    <ChevronRightIcon />
+                                </IconButton>
+                                <IconButton
+                                    disabled={
+                                        currentPage == data?.data?.totalPages
+                                    }
+                                    onClick={() =>
+                                        setCurrentPage(data?.data?.totalPages)
+                                    }
+                                >
+                                    <LastPageIcon />
+                                </IconButton>
+                            </Box>
+                        ) : null}
                     </TableContainer>
                 </AllTransactionsDiv>
             )}

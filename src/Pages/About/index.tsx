@@ -23,27 +23,27 @@ function About() {
                     <h1>SportZentric</h1>
 
                     <p>
-                        At SZ we are providing a marketplace for all the sports
-                        enthusiast and people who want to take extra steps for
-                        sports development. We aim to motivate, encourage,
-                        inspire, promote sports by providing omni platform for
-                        all the sport's needs. One stop shop for all your sports
-                        needs from scratch from finding the right person for
-                        your training, to court booking, to overall player
-                        development, to being on the field to create your mark.
-                        We will help you overcome your sports hurdle by
-                        providing 360-degree sports development with continues
-                        engagement and skill up-gradation.
+                        At SportZentric we are providing a marketplace for all
+                        the sports enthusiast and people who want to take extra
+                        steps for sports development. We aim to motivate,
+                        encourage, inspire, promote sports by providing omni
+                        platform for all the sport’s needs. One stop shop for
+                        all your sports needs from scratch from finding the
+                        right person for your training, to court booking, to
+                        overall player development, to being on the field to
+                        create your mark. We will help you overcome your sports
+                        hurdle by providing 360-degree sports development with
+                        continues engagement and skill up-gradation.
                     </p>
 
                     <div>
                         <p>
-                            SZ wants to improve sports performance at the elite
-                            level, fueling strong demand across the spectrum of
-                            sports. Demand will continue to grow for sports
-                            training and development. The rate of the grassroot
-                            participation is low, but the scale and potential is
-                            immense.
+                            SportZentric wants to improve sports performance at
+                            the elite level, fueling strong demand across the
+                            spectrum of sports. Demand will continue to grow for
+                            sports training and development. The rate of the
+                            grassroot participation is low, but the scale and
+                            potential is immense.
                             <br />
                             <br />
                             We want to integrate sports science in business
@@ -64,8 +64,8 @@ function About() {
                     <div>
                         <p>
                             <span>For Player (User)</span>
-                            This is an interactive platform for all your sports needs
-                            that allows you to find the right
+                            This is an interactive platform for all your sports
+                            needs that allows you to find the right
                             mentor/trainer/coach for you, track your progress,
                             improve your specific skill set, career counselling
                             with tailor made services for your specific demand.
@@ -102,7 +102,7 @@ function About() {
                             We want to help you de-clutter your concerns
                             regarding sports and providing 360 degree sports
                             development. Giving you multiple features from
-                            choosing the court to coach to your kid's location
+                            choosing the court to coach to your kid’s location
                             for safety purpose, payment security. To help your
                             kid realise their potential and change the
                             perception for sports.

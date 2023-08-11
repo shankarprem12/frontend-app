@@ -35,7 +35,7 @@ function InputTypeFile({
     };
 
     useEffect(() => {
-        if (urls.length) {
+        if (urls?.length) {
             setImageUrlArray(urls);
         }
     }, []);

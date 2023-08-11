@@ -463,7 +463,10 @@ function CoachRegisterForm({
                         errorMsg="* Training Location(s) are required"
                     />
                     {errors?.trainingLocations && (
-                        <p className="invalid_form_error">
+                        <p
+                            className="invalid_form_error"
+                            style={{ marginTop: "-2rem" }}
+                        >
                             {String(errors?.trainingLocations?.message)}
                         </p>
                     )}

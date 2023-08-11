@@ -13,7 +13,7 @@ import footerYoutube from "../../Assets/footerYoutube.svg";
 const fbLink =
     "https://www.facebook.com/profile.php?id=100087769971545&mibextid=LQQJ4d";
 const youtubeLink = "https://youtube.com/@sportzentric";
-const email = "";
+const email = "support@sportzentric.com";
 const emailSubject = "SportZentric - Regarding any complaint/enquiry";
 
 function Footer() {

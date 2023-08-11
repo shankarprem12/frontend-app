@@ -277,7 +277,7 @@ EnhancedTableToolbarProps) {
                 </AdminTooltip>
             ) : ( */}
 
-            {showExportCsvButton && (
+            {showExportCsvButton ? (
                 <>
                     <CSVLink
                         data={userCsvData}
@@ -303,7 +303,7 @@ EnhancedTableToolbarProps) {
                         {isLoading ? "Exporting..." : "Export all"}
                     </Button>
                 </>
-            )}
+            ) : null}
             {/* )} */}
         </Toolbar>
     );
@@ -498,6 +498,17 @@ export default function EnhancedTable() {
                                                             row?.isBlacklisted
                                                                 ? "line-through"
                                                                 : "none",
+                                                        backgroundColor:
+                                                            row?.isBlacklisted
+                                                                ? "var(--admin-inactive-color)"
+                                                                : "",
+
+                                                        "&:hover": {
+                                                            background:
+                                                                row?.isBlacklisted
+                                                                    ? "var(--admin-inactive-color) !important"
+                                                                    : "",
+                                                        },
                                                     }}
                                                     onMouseEnter={() =>
                                                         setShowMoreOptions(

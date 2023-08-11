@@ -153,7 +153,7 @@ function Dashboard() {
 
     const activePlayerTileContent: readonly ContentObjInterface[] = [
         {
-            title: "Active Players",
+            title: "New Players",
             value: String(data?.data?.newPlayerRegistrationCount | 0),
         },
     ];
@@ -167,7 +167,7 @@ function Dashboard() {
 
     const activeCoachTileContent: readonly ContentObjInterface[] = [
         {
-            title: "Active Coaches",
+            title: "New Coaches",
             value: String(data?.data?.newCoachRegistrationCount | 0),
         },
     ];

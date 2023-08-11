@@ -31,7 +31,10 @@ export const footerStyles = {
         "> div:not(:first-of-type)": {
             display: "flex",
             flexDirection: "column",
+            alignItems: "flex-start",
             gap: "5px",
+
+            "@media(max-width:465px)": { alignItems: "center" },
 
             h2: {
                 color: "var(--color-footer-heading)",
