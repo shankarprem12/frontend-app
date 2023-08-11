@@ -146,112 +146,122 @@ function InputWithTypeFile({
                 ) : null}
             </InputFileLabel>
 
-            <PreviewImageDiv
-                onMouseEnter={() => setShowButton(id)}
-                onMouseLeave={() => setShowButton("")}
-            >
-                <div>
-                    {imageUrlArray.length
-                        ? imageUrlArray.map((item: any) =>
-                              typeof item !== "object" ? (
-                                  item.split(".").slice(-1)[0] === "pdf" ? (
-                                      <Box
-                                          sx={{
-                                              width: "35%",
-                                              "&:hover": {
-                                                  color: "var(--color-primary)",
-                                                  textDecoration: "underline",
-                                              },
-                                          }}
-                                          key={item}
-                                      >
+            {imageUrlArray.length ? (
+                <PreviewImageDiv
+                    onMouseEnter={() => setShowButton(id)}
+                    onMouseLeave={() => setShowButton("")}
+                >
+                    <div>
+                        {imageUrlArray.length
+                            ? imageUrlArray.map((item: any) =>
+                                  typeof item !== "object" ? (
+                                      item.split(".").slice(-1)[0] === "pdf" ? (
+                                          <Box
+                                              sx={{
+                                                  width: "35%",
+                                                  "&:hover": {
+                                                      color: "var(--color-primary)",
+                                                      textDecoration:
+                                                          "underline",
+                                                  },
+                                              }}
+                                              key={item}
+                                          >
+                                              <span
+                                                  className="docs-span"
+                                                  style={{ width: "100%" }}
+                                              >
+                                                  <a href={item}>
+                                                      <Document
+                                                          file={item}
+                                                          onLoadSuccess={
+                                                              onDocumentLoadSuccess
+                                                          }
+                                                      >
+                                                          <Page
+                                                              pageNumber={
+                                                                  pageNumber
+                                                              }
+                                                          />
+                                                      </Document>
+
+                                                      {showDocDownloadButton && (
+                                                          <TooltipCustom
+                                                              title="Download"
+                                                              placement="bottom"
+                                                          >
+                                                              <DownloadForOfflineIcon color="action" />
+                                                          </TooltipCustom>
+                                                      )}
+                                                  </a>
+                                              </span>
+                                          </Box>
+                                      ) : (
                                           <span
                                               className="docs-span"
-                                              style={{ width: "100%" }}
+                                              key={item}
                                           >
-                                              <a href={item}>
-                                                  <Document
-                                                      file={item}
-                                                      onLoadSuccess={
-                                                          onDocumentLoadSuccess
-                                                      }
-                                                  >
-                                                      <Page
-                                                          pageNumber={
-                                                              pageNumber
-                                                          }
+                                              {showDocDownloadButton ? (
+                                                  <a href={item}>
+                                                      <img
+                                                          src={item}
+                                                          alt="document-preview"
                                                       />
-                                                  </Document>
 
-                                                  {showDocDownloadButton && (
                                                       <TooltipCustom
                                                           title="Download"
                                                           placement="bottom"
                                                       >
                                                           <DownloadForOfflineIcon color="action" />
                                                       </TooltipCustom>
-                                                  )}
-                                              </a>
-                                          </span>
-                                      </Box>
-                                  ) : (
-                                      <span className="docs-span" key={item}>
-                                          {showDocDownloadButton ? (
-                                              <a href={item}>
+                                                  </a>
+                                              ) : (
                                                   <img
                                                       src={item}
                                                       alt="document-preview"
                                                   />
-
-                                                  <TooltipCustom
-                                                      title="Download"
-                                                      placement="bottom"
-                                                  >
-                                                      <DownloadForOfflineIcon color="action" />
-                                                  </TooltipCustom>
-                                              </a>
-                                          ) : (
-                                              <img
-                                                  src={item}
-                                                  alt="document-preview"
-                                              />
-                                          )}
+                                              )}
+                                          </span>
+                                      )
+                                  ) : (
+                                      <span className="docs-span" key={item}>
+                                          <Document
+                                              file={item}
+                                              onLoadSuccess={
+                                                  onDocumentLoadSuccess
+                                              }
+                                          >
+                                              <Page pageNumber={pageNumber} />
+                                          </Document>
                                       </span>
                                   )
-                              ) : (
-                                  <span className="docs-span" key={item}>
-                                      <Document
-                                          file={item}
-                                          onLoadSuccess={onDocumentLoadSuccess}
-                                      >
-                                          <Page pageNumber={pageNumber} />
-                                      </Document>
-                                  </span>
                               )
-                          )
-                        : null}
-                </div>
+                            : null}
+                    </div>
 
-                {imageUrlArray.length ? (
-                    <TooltipCustom title="Delete Document" placement="top">
-                        <DeleteTwoToneIcon
-                            sx={{
-                                color: "var(--color-primary)",
-                                cursor: "pointer",
-                                transition: "200ms ease all",
-                                opacity: showButton === id ? 1 : 0,
-                                visibility:
-                                    showButton === id ? "visible" : "hidden",
-                                ":hover": {
-                                    color: "red",
-                                },
-                            }}
-                            fontSize="medium"
-                            onClick={handleDelete}
-                        />
-                    </TooltipCustom>
-                ) : null}
-            </PreviewImageDiv>
+                    {imageUrlArray.length ? (
+                        <TooltipCustom title="Delete Document" placement="top">
+                            <DeleteTwoToneIcon
+                                sx={{
+                                    color: "var(--color-primary)",
+                                    cursor: "pointer",
+                                    transition: "200ms ease all",
+                                    opacity: showButton === id ? 1 : 0,
+                                    visibility:
+                                        showButton === id
+                                            ? "visible"
+                                            : "hidden",
+                                    ":hover": {
+                                        color: "red",
+                                    },
+                                }}
+                                fontSize="medium"
+                                onClick={handleDelete}
+                            />
+                        </TooltipCustom>
+                    ) : null}
+                </PreviewImageDiv>
+            ) : null}
 
             <InputFileContainerSpan content={beforeContent}>
                 <FileInput
