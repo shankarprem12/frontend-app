@@ -71,7 +71,11 @@ const TimeSlotsTool = ({ content, time }: TimeSlotsToolInterface) => {
                         const finalHours = Math.floor(
                             updateHoursDifference / 60
                         );
-                        const finalMinutes = updateHoursDifference % 60;
+                        
+                        const finalMinutes =
+                            updateHoursDifference % 60 > 10
+                                ? updateHoursDifference % 60
+                                : "0" + (updateHoursDifference % 60);
 
                         setHoursDifference(finalHours + ":" + finalMinutes);
                     }, []);

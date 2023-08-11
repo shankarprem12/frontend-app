@@ -66,11 +66,19 @@ function MyStudentsTable({
         <>
             {isLoading ? (
                 <Loader minHeight="40vh" />
-            ) : data?.data.message === "No joined players" ? (
-                <NothingToShow>
-                    <h3>No player has enrolled any batch</h3>
-                    <h4>Nothing to show</h4>
-                </NothingToShow>
+            ) : data?.message === "No joined players" ? (
+                <>
+                    {isAdminPanel ? (
+                        <p style={{ paddingLeft: "1.5rem" }}>
+                            No Players Joined
+                        </p>
+                    ) : (
+                        <NothingToShow>
+                            <h3>No player has enrolled any batch</h3>
+                            <h4>Nothing to show</h4>
+                        </NothingToShow>
+                    )}
+                </>
             ) : isError ? (
                 <span id="nothing-to-show" style={{ paddingLeft: "1.5rem" }}>
                     Something went wrong fetching data!
@@ -299,7 +307,7 @@ function MyStudentsTable({
                                 </TableRow>
                             </TableHead>
 
-                            {!data?.data?.players.length ? (
+                            {!data?.data?.players?.length ? (
                                 <TableBody>
                                     <TableRow>
                                         <TableCell>
