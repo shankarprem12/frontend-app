@@ -281,13 +281,18 @@ function Navbar() {
                             <Stack
                                 direction="row"
                                 alignItems="center"
-                                gap="1rem"
+                                gap="0.5rem"
                             >
                                 <Avatar
                                     alt="profile-image"
                                     src={data?.profileImageUrl}
                                 />
-                                <div
+                                <Stack
+                                    sx={{
+                                        whiteSpace: "nowrap",
+                                        overflow: "hidden",
+                                        textOverflow: "ellipsis",
+                                    }}
                                     onClick={() =>
                                         dispatch(openCloseSidebar(false))
                                     }
@@ -301,7 +306,7 @@ function Navbar() {
                                             Login/Sign Up
                                         </Link>
                                     )}
-                                </div>
+                                </Stack>
                             </Stack>
                         </Box>
 
