@@ -1,15 +1,18 @@
 import styled from "styled-components";
-import hero from "../../Assets/hero.webp";
+// import hero from "../../Assets/hero.webp";
+import mainBannerNew from "../../Assets/mainBannerNew.webp";
+import mainBannerNew_mob from "../../Assets/mainBannerNew_mob.svg";
 
 export const HomeSection = styled.section<any>`
     > header {
-        height: 22rem;
+        /* height: 22rem; */
+        height: 21rem;
         z-index: ${({ value }) => (value ? 10 : 0)};
         position: sticky;
         top: 0;
 
         div#banner-image-div {
-            background: url(${hero}) center
+            background: url(${mainBannerNew}) center
                 ${({ value }) => (value ? "-26px" : "top")} no-repeat;
             transition: 200ms ease background-position;
             width: 100%;
@@ -18,7 +21,7 @@ export const HomeSection = styled.section<any>`
         }
     }
 
-    div#discover-links-container {
+    /* div#discover-links-container {
         width: 100%;
         background: var(--color-discover-links);
         color: white;
@@ -58,7 +61,7 @@ export const HomeSection = styled.section<any>`
                 }
             }
         }
-    }
+    } */
 
     section {
         padding: 30px 60px;
@@ -66,7 +69,30 @@ export const HomeSection = styled.section<any>`
         position: relative;
         z-index: 5;
 
-        > div {
+        > div:first-child {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: -0.5rem;
+            margin-bottom: 2rem;
+            cursor: default;
+
+            p {
+                font-weight: var(--font600);
+                font-size: 1.1rem;
+
+                span {
+                    color: var(--color-discover-links);
+                }
+            }
+
+            img {
+                width: 2rem;
+            }
+        }
+
+        > div:not(:first-child) {
             display: grid;
             row-gap: 2rem;
             grid-template-columns: repeat(6, 1fr);
@@ -138,23 +164,20 @@ export const HomeSection = styled.section<any>`
         }
     }
 
-    > footer {
-    }
-
     @media (max-width: 465px) {
         > header {
             height: 12.7rem;
             z-index: 10;
 
             div#banner-image-div {
-                background: url(${hero}) center top no-repeat;
+                background: url(${mainBannerNew_mob}) center top no-repeat;
                 transition: 200ms ease background-position;
                 background-size: cover;
                 height: 100%;
             }
         }
 
-        div#discover-links-container {
+        /* div#discover-links-container {
             top: 12.68rem;
 
             > div > div {
@@ -163,7 +186,7 @@ export const HomeSection = styled.section<any>`
                     font-size: clamp(10px, 2.5vw, 1rem);
                     padding: 1rem 0.5rem;
                     gap: 0.2rem;
-                    
+
                     img {
                         width: 0.8rem;
                     }
@@ -172,11 +195,11 @@ export const HomeSection = styled.section<any>`
                     display: none;
                 }
             }
-        }
+        } */
 
         section {
             padding: 1.5rem;
-            > div {
+            > div:not(:first-child) {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 2rem;
 

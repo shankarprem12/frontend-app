@@ -1,7 +1,10 @@
 import styled from "styled-components";
 
-export const BatchDetailsArticle = styled.article`
+export const BatchDetailsArticle = styled.article<{ hideScroll: boolean }>`
     width: 100%;
+    max-height: ${({ hideScroll }) => (hideScroll ? "" : "85vh")};
+    overflow-y: ${({ hideScroll }) => (hideScroll ? "" : "scroll")};
+    margin: ${({ hideScroll }) => (hideScroll ? "" : "5px 0")};
 
     header {
         display: flex;
@@ -168,6 +171,17 @@ export const BatchDetailsArticle = styled.article`
         @media (max-width: 465px) {
             margin-top: 0;
         }
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+        /* background: transparent; */
+        /* border-radius: 12px; */
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--color-batch-text);
+        border-radius: 12px;
     }
 `;
 
