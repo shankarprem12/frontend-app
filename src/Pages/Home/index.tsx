@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { Container, Typography } from "@mui/material";
+import { Container, Typography, Box } from "@mui/material";
 
 import Paths from "../../utils/Paths";
 import { HomeSection } from "./style";
@@ -12,6 +12,7 @@ import Footer from "../../Components/Footer";
 import { logoutAction } from "../../Redux/Slices/AuthSlice";
 
 import line from "../../Assets/line.svg";
+import downArrowHome from "../../Assets/downArrowHome.svg";
 import chess from "../../Assets/SportsCategory/chess.svg";
 import hockey from "../../Assets/SportsCategory/hockey.svg";
 import boxing from "../../Assets/SportsCategory/boxing.svg";
@@ -89,7 +90,7 @@ function Home() {
                 <div id="banner-image-div" />
             </header>
 
-            <div id="discover-links-container">
+            {/* <div id="discover-links-container">
                 <Container>
                     <div>
                         <a href="#">
@@ -108,7 +109,29 @@ function Home() {
                         </a>
                     </div>
                 </Container>
-            </div>
+            </div> */}
+
+            <Typography
+                sx={{
+                    width: "100%",
+                    background: "var(--color-discover-links)",
+                    color: "white",
+                    zIndex: 15,
+                    position: "sticky",
+                    top: "16rem",
+                    padding: "0.7rem",
+                    textAlign: "center",
+                    fontStyle: "italic",
+
+                    "@media(max-width:465px)": {
+                        top: "12.6rem",
+                        fontSize: "12px",
+                    },
+                }}
+            >
+                Omni platform for 360⁰ sports centric development for
+                professionals & sports enthusiasts
+            </Typography>
 
             {isError ? (
                 <Typography
@@ -122,6 +145,15 @@ function Home() {
                 </Typography>
             ) : (
                 <section>
+                    {allSports.length ? (
+                        <div>
+                            <p>
+                                Choose Your <span>Sport</span>
+                            </p>{" "}
+                            <img src={downArrowHome} alt="choose-sport" />
+                        </div>
+                    ) : null}
+
                     <Container>
                         {!allSports.length ? (
                             <Loader minHeight="35vh" width="85vw" />

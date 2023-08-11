@@ -6,11 +6,11 @@ import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import SearchIcon from "@mui/icons-material/Search";
 import {
+    Box,
     Stack,
+    Avatar,
     Container,
     ClickAwayListener,
-    Box,
-    Avatar,
 } from "@mui/material";
 
 import SearchBar from "../SearchBar";
@@ -134,20 +134,23 @@ function Navbar() {
                                       />
                                   )
                                 : null}
-                            <img
-                                alt="logo"
-                                className="mr-1"
-                                onClick={() =>
-                                    isCoach
-                                        ? navigate(
-                                              Paths.PROFILE +
-                                                  "/" +
-                                                  Paths.BATCHES
-                                          )
-                                        : navigate("/")
-                                }
-                                src={mainLogo}
-                            />
+
+                            {!homePage && (
+                                <img
+                                    alt="logo"
+                                    className="mr-1"
+                                    onClick={() =>
+                                        isCoach
+                                            ? navigate(
+                                                  Paths.PROFILE +
+                                                      "/" +
+                                                      Paths.BATCHES
+                                              )
+                                            : navigate("/")
+                                    }
+                                    src={mainLogo}
+                                />
+                            )}
 
                             {!isCoach && showNavItems ? (
                                 <div>

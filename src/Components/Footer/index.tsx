@@ -25,11 +25,11 @@ function Footer() {
                     <span>SportZentric</span>
                 </div>
 
-                <div>
+                {/* <div>
                     <h2>About us</h2>
-                    {/* <Link to={Paths.ABOUT_US}>Who We Are</Link> */}
+                    <Link to={Paths.ABOUT_US}>Who We Are</Link>
                     <a href="#">Value Proposition</a>
-                </div>
+                </div> */}
 
                 {/* <div>
                     <h2>Our services</h2>
@@ -55,14 +55,16 @@ function Footer() {
 
                 <div>
                     <h2>Follow us</h2>
-                    <a href={youtubeLink} target="_blank">
-                        <img src={footerYoutube} alt="youtube-link" />
-                        Youtube
-                    </a>
-                    <a href={fbLink} target="_blank">
-                        <img src={footerFb} alt="fb-link" />
-                        Facebook
-                    </a>
+                    <div>
+                        <a href={youtubeLink} target="_blank">
+                            <img src={footerYoutube} alt="youtube-link" />
+                            Youtube
+                        </a>
+                        <a href={fbLink} target="_blank">
+                            <img src={footerFb} alt="fb-link" />
+                            Facebook
+                        </a>
+                    </div>
                     {/* <a href="#" target="_blank">
                         <img src={footerInsta} alt="insta-link" />
                         Instagram
