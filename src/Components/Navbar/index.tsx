@@ -287,8 +287,8 @@ function Navbar() {
                                     alt="profile-image"
                                     src={data?.profileImageUrl}
                                 />
-                                <div
-                                    style={{
+                                <Stack
+                                    sx={{
                                         whiteSpace: "nowrap",
                                         overflow: "hidden",
                                         textOverflow: "ellipsis",
@@ -306,7 +306,7 @@ function Navbar() {
                                             Login/Sign Up
                                         </Link>
                                     )}
-                                </div>
+                                </Stack>
                             </Stack>
                         </Box>
 

@@ -45,7 +45,6 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                 align-items: center;
                 justify-content: space-evenly;
                 width: 90%;
-                /* border: 1px solid red; */
 
                 @media (max-width: 465px) {
                     flex-direction: row-reverse;
