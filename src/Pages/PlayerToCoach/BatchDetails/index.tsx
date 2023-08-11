@@ -36,21 +36,18 @@ function BatchDetails({ batchObject }: any) {
         subscriptionDate: "10-04-2023",
         plan: "monthly",
         subTotal: batchObject?.monthlyFee,
-        platformFees: 400,
         taxes: 0.18 * (batchObject?.monthlyFee || 0),
     };
     const quarterlyFeesPlan = {
         subscriptionDate: "10-04-2023",
-        plan: "quaterly",
+        plan: "quarterly",
         subTotal: batchObject?.quaterlyFee,
-        platformFees: 600,
         taxes: 0.18 * (batchObject?.quaterlyFee || 0),
     };
     const halfYearlyFeesPlan = {
         subscriptionDate: "10-04-2023",
         plan: "halfYearly",
         subTotal: batchObject?.halfYearlyFee,
-        platformFees: 800,
         taxes: 0.18 * (batchObject?.halfYearlyFee || 0),
     };
 
