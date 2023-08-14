@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { Container } from "@mui/material";
 
 import { SelectorInterface } from "../..";
 import { scrollToTop } from "../../global";
@@ -12,7 +13,6 @@ import CoachBatches from "./CoachBatches";
 import Loader from "../../Components/Loader";
 import ProfileTabination from "../../Components/ProfileTabination";
 import { ProfileCoachDiv } from "../Coach/ProfileCoach/DetailsCoach/style";
-import { Container } from "@mui/material";
 
 function PlayerToCoach() {
     useEffect(() => {
@@ -92,15 +92,17 @@ function PlayerToCoach() {
                     />
 
                     <section>
-                        {tabination === "about coach" ? (
-                            <AboutCoach
-                                fullName={coach?.fullName}
-                                sportsExperties={coach?.sportsExperties}
-                                trainingLocations={coach?.trainingLocations}
-                            />
-                        ) : tabination === "batches" ? (
-                            <CoachBatches coachId={coachId} />
-                        ) : null}
+                        <Container sx={{ padding: "0 !important" }}>
+                            {tabination === "about coach" ? (
+                                <AboutCoach
+                                    fullName={coach?.fullName}
+                                    sportsExperties={coach?.sportsExperties}
+                                    trainingLocations={coach?.trainingLocations}
+                                />
+                            ) : tabination === "batches" ? (
+                                <CoachBatches coachId={coachId} />
+                            ) : null}
+                        </Container>
                     </section>
                 </ProfileCoachDiv>
             )}

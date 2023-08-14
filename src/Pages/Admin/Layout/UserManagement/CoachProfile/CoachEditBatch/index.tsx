@@ -50,7 +50,7 @@ function CoachEditBatch({
     };
 
     const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
-    const [batchDayAndTime, setBatchDayAndTime] = useState(
+    const [batchDayAndTime, setBatchDayAndTime] = useState<any>(
         initialBatchDayAndTime
     );
     const [loading, setLoading] = useState<boolean>(false);
@@ -65,7 +65,10 @@ function CoachEditBatch({
     } = useForm<any>({ defaultValues });
 
     useEffect(() => {
-        if (!open) reset();
+        if (!open) {
+            reset();
+            setBatchDayAndTime(initialBatchDayAndTime);
+        }
     }, [open]);
 
     const handleBatchEdit = async (data: any) => {
@@ -92,15 +95,6 @@ function CoachEditBatch({
 
         for (let i = 0; i < timeSlotArray.length; i++) {
             const arr = batchDayAndTime[timeSlotArray[i]];
-            // const timeSlotIsEmpty = arr.map((item: string) => item.includes("Invalid Date")).filter((item: boolean) => item);
-            // if (timeSlotIsEmpty.length) {
-            //     openSnackbarFunction(
-            //         dispatch,
-            //         "Time slot can't be empty !",
-            //         "error"
-            //     );
-            //     return;
-            // }
             if (arr.includes("12:00 AM - 12:00 AM")) {
                 openSnackbarFunction(
                     dispatch,
@@ -181,15 +175,6 @@ function CoachEditBatch({
         }
         for (let i = 0; i < timeSlotArray.length; i++) {
             const arr = batchDayAndTime[timeSlotArray[i]];
-            // const timeSlotIsEmpty = arr.map((item: string) => item.includes("Invalid Date")).filter((item: boolean) => item);
-            // if (timeSlotIsEmpty.length) {
-            //     openSnackbarFunction(
-            //         dispatch,
-            //         "Time slot can't be empty !",
-            //         "error"
-            //     );
-            //     return;
-            // }
             if (arr.includes("12:00 AM - 12:00 AM")) {
                 openSnackbarFunction(
                     dispatch,
@@ -250,6 +235,7 @@ function CoachEditBatch({
 
     return (
         <Stack
+            gap="1.5rem"
             component="form"
             onSubmit={handleSubmit((data) => {
                 if (shouldCreateNewBatch) {
@@ -258,7 +244,6 @@ function CoachEditBatch({
                     handleBatchEdit(data);
                 }
             })}
-            gap="1.5rem"
         >
             <InputTypeTextAndEmail
                 type="text"

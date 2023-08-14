@@ -1,9 +1,9 @@
 import styled from "styled-components";
 import userAbout from "../../../../../Assets/userAbout.svg";
-import userAward from "../../../../../Assets/userAward.svg";
 
 export const DetailsSection = styled.section`
-    padding: 4rem 10rem;
+    /* padding: 4rem 10rem; */
+    padding: 4rem;
     display: grid;
     grid-template-columns: 1fr;
     gap: 3rem;
