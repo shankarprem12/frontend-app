@@ -12,6 +12,7 @@ import CoachBatches from "./CoachBatches";
 import Loader from "../../Components/Loader";
 import ProfileTabination from "../../Components/ProfileTabination";
 import { ProfileCoachDiv } from "../Coach/ProfileCoach/DetailsCoach/style";
+import { Container } from "@mui/material";
 
 function PlayerToCoach() {
     useEffect(() => {
@@ -67,17 +68,19 @@ function PlayerToCoach() {
                     bannerUrl={userBannerBlobUrl}
                 >
                     <header>
-                        <div>
-                            <img
-                                src={userDpBlobUrl || coachProfilePic}
-                                alt="coach"
-                            />
-                        </div>
+                        <Container>
+                            <div>
+                                <img
+                                    src={userDpBlobUrl || coachProfilePic}
+                                    alt="coach"
+                                />
+                            </div>
 
-                        <div>
-                            <h1>{coach?.fullName}</h1>
-                            <p>{sportsName || "Sports"} Coach</p>
-                        </div>
+                            <div>
+                                <h1>{coach?.fullName}</h1>
+                                <p>{sportsName || "Sports"} Coach</p>
+                            </div>
+                        </Container>
                     </header>
 
                     <ProfileTabination
