@@ -4,31 +4,69 @@ export const AboutSection = styled.section`
     padding-top: 0;
 
     > section#first-half-content {
-        background-color: var(--color-primary);
-        padding: 5rem 5rem 0;
+        /* background-color: var(--color-primary); */
+        /* padding: 2rem 0rem 0; */
         position: relative;
 
-        @media (max-width: 465px) {
-            padding: 4rem 2rem 0rem;
-            font-size: 12px;
-        }
-
-        h1 {
-            text-align: center;
-            padding-bottom: 2rem;
+        header {
+            background-color: var(--color-primary);
+            padding: 2rem 0;
+            margin-bottom: 2rem;
             color: white;
-            font-size: 3.5rem;
-            font-style: italic;
-            padding-top: 1rem;
+
+            > h1 {
+                font-size: 5rem;
+                display: flex;
+                justify-content: center;
+                gap: 1.5rem;
+                font-style: italic;
+                margin-bottom: -1.5rem;
+
+                > img {
+                    height: 7rem;
+                    cursor: pointer;
+                }
+            }
+
+            > h2 {
+                font-size: 3rem;
+                text-align: justify;
+                display: flex;
+                justify-content: center;
+                font-weight: 400;
+                margin-left: 8rem;
+                font-style: italic;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+                    "Helvetica Neue", sans-serif;
+            }
 
             @media (max-width: 465px) {
-                font-size: 2.4rem;
-                padding-top: 0.5rem;
+                padding: 3rem 0 2rem;
+
+                > h1 {
+                    font-size: 2.5rem;
+                    margin-bottom: -1rem;
+
+                    > img {
+                        height: 3rem;
+                    }
+                }
+
+                > h2 {
+                    font-size: 1.5rem;
+                    margin-left: 4.8rem;
+                }
             }
         }
 
+        /* @media (max-width: 465px) {
+            padding: 4rem 2rem 0rem;
+            font-size: 12px;
+        } */
+
         p {
-            color: white;
+            /* color: white; */
             text-align: justify;
             font-size: 1.1rem;
             letter-spacing: 0.5px;
@@ -36,6 +74,7 @@ export const AboutSection = styled.section`
 
             @media (max-width: 465px) {
                 font-size: 12px;
+                padding: 0 2rem 0;
             }
         }
 
@@ -65,7 +104,7 @@ export const AboutSection = styled.section`
         }
 
         img[alt="center-image"] {
-            width: 50rem;
+            width: 45rem;
             position: absolute;
             bottom: 0;
             right: 0;
@@ -100,7 +139,7 @@ export const AboutSection = styled.section`
             position: absolute;
             bottom: 0;
             right: 0;
-            
+
             @media (max-width: 465px) {
                 height: 30rem;
             }
