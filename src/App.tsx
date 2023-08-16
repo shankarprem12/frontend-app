@@ -38,6 +38,8 @@ function App() {
     const isPlayer = selector.authSlice.userType === UserRoles.PLAYER;
     const isAdminRoute = url.pathname.split("/").includes(UserRoles.ADMIN);
     const userType = selector.authSlice.userType;
+    const isUserNotAdmin =
+        userType === UserRoles.COACH || userType === UserRoles.PLAYER;
 
     const getUserDataReqObj = {
         url: Urls.GET_PLAYER_DETAILS,
@@ -115,9 +117,7 @@ function App() {
         <>
             {isRefreshRefetching ? (
                 <Loader />
-            ) : isAdminRoute &&
-              (userType !== UserRoles.COACH ||
-                  userType !== UserRoles.PLAYER) ? (
+            ) : isAdminRoute && !isUserNotAdmin ? (
                 <Suspense fallback={<Loader />}>
                     <ThemeProvider theme={theme}>
                         <AdminRoute />
