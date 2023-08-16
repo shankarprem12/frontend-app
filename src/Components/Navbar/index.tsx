@@ -197,6 +197,7 @@ function Navbar() {
                                             About us
                                         </Link>
                                     ) : null}
+
                                     {!isCoach && (
                                         <div className="block md:hidden">
                                             {!mobileSearch && (
@@ -259,7 +260,7 @@ function Navbar() {
                         setOpen={closeDrawer}
                         open={showDrawer}
                         direction="left"
-                        width={250}
+                        width={275}
                     >
                         <CloseIcon
                             sx={{ margin: "0.75rem" }}
@@ -269,12 +270,21 @@ function Navbar() {
                         <Box
                             sx={{
                                 margin: "1rem",
-                                width: "12rem",
+                                // width: "80%",
                                 backgroundColor: "whitesmoke",
                                 padding: "0.5rem",
                                 borderRadius: "4rem",
+
                                 "& p, span": {
                                     fontFamily: "var(--fontPoppins) !important",
+                                },
+
+                                a: {
+                                    whiteSpace: "nowrap",
+                                    overflow: "hidden",
+                                    textOverflow: "ellipsis",
+                                    textTransform: "capitalize",
+                                    // width: "11rem",
                                 },
                             }}
                         >
@@ -288,14 +298,10 @@ function Navbar() {
                                     src={data?.profileImageUrl}
                                 />
                                 <Stack
-                                    sx={{
-                                        whiteSpace: "nowrap",
-                                        overflow: "hidden",
-                                        textOverflow: "ellipsis",
-                                    }}
                                     onClick={() =>
                                         dispatch(openCloseSidebar(false))
                                     }
+                                    sx={{ width: "80%" }}
                                 >
                                     {userAccessToken ? (
                                         <Link to={Paths.PROFILE}>

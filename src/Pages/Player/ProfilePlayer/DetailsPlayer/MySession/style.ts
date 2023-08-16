@@ -6,12 +6,15 @@ export const MySessionSection = styled.section`
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
     position: relative;
+    min-height: 60vh;
 
     div.nothing-to-show {
         position: absolute;
-        top: 50%;
+        /* top: 50%; */
+        top: 25%;
         left: 50%;
         transform: translate(-50%, 0%);
+        width: 80%;
 
         > div {
             width: 100px;
@@ -21,9 +24,9 @@ export const MySessionSection = styled.section`
                 width: 2rem;
             }
         }
-        @media (max-width: 465px) {
+        /* @media (max-width: 465px) {
             transform: translate(-50%, 50%);
-        }
+        } */
     }
 
     @media (max-width: 465px) {

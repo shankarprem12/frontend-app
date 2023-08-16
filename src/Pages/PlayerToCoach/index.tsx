@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { Container } from "@mui/material";
 
 import { SelectorInterface } from "../..";
 import { scrollToTop } from "../../global";
@@ -67,17 +68,19 @@ function PlayerToCoach() {
                     bannerUrl={userBannerBlobUrl}
                 >
                     <header>
-                        <div>
-                            <img
-                                src={userDpBlobUrl || coachProfilePic}
-                                alt="coach"
-                            />
-                        </div>
+                        <Container>
+                            <div>
+                                <img
+                                    src={userDpBlobUrl || coachProfilePic}
+                                    alt="coach"
+                                />
+                            </div>
 
-                        <div>
-                            <h1>{coach?.fullName}</h1>
-                            <p>{sportsName || "Sports"} Coach</p>
-                        </div>
+                            <div>
+                                <h1>{coach?.fullName}</h1>
+                                <p>{sportsName || "Sports"} Coach</p>
+                            </div>
+                        </Container>
                     </header>
 
                     <ProfileTabination
@@ -89,15 +92,17 @@ function PlayerToCoach() {
                     />
 
                     <section>
-                        {tabination === "about coach" ? (
-                            <AboutCoach
-                                fullName={coach?.fullName}
-                                sportsExperties={coach?.sportsExperties}
-                                trainingLocations={coach?.trainingLocations}
-                            />
-                        ) : tabination === "batches" ? (
-                            <CoachBatches coachId={coachId} />
-                        ) : null}
+                        <Container sx={{ padding: "0 !important" }}>
+                            {tabination === "about coach" ? (
+                                <AboutCoach
+                                    fullName={coach?.fullName}
+                                    sportsExperties={coach?.sportsExperties}
+                                    trainingLocations={coach?.trainingLocations}
+                                />
+                            ) : tabination === "batches" ? (
+                                <CoachBatches coachId={coachId} />
+                            ) : null}
+                        </Container>
                     </section>
                 </ProfileCoachDiv>
             )}

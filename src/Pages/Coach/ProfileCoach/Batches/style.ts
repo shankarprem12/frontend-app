@@ -48,4 +48,21 @@ export const StyledBatchSection = styled.section<any>`
             overflow-x: auto;
         }
     }
+
+    div.nothing-to-show {
+        position: absolute;
+        top: 25%;
+        left: 50%;
+        transform: translate(-50%, 0%);
+        width: 80%;
+
+        > div {
+            width: 100px;
+            height: 100px;
+
+            img {
+                width: 2rem;
+            }
+        }
+    }
 `;

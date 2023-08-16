@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import { useEffect, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Skeleton } from "@mui/material";
+import { Container, Skeleton } from "@mui/material";
 
 import Urls from "../../utils/Urls";
 import { SportsSection } from "./style";
@@ -52,56 +52,65 @@ function Sports() {
             ) : (
                 <>
                     <header>
-                        <p>
-                            <span onClick={() => navigate("/")}>Home</span>
-                            <span>&gt;</span>
-                            <span>{sportsName} coaches</span>
-                        </p>
-                        <h1>{sportsName} coaches</h1>
-                        {isLoading ? (
-                            <Skeleton variant="rectangular" width={160} />
-                        ) : allCoachesArray?.length ? (
-                            <h2>
-                                Results for {allCoachesArray?.length}
-                                {SPACE_BAR}
-                                {sportsName} coaches
-                            </h2>
-                        ) : (
-                            <h2>No results found</h2>
-                        )}
+                        <Container sx={{ padding: "0 !important" }}>
+                            <p>
+                                <span onClick={() => navigate("/")}>Home</span>
+                                <span>&gt;</span>
+                                <span>{sportsName} coaches</span>
+                            </p>
+                            <h1>{sportsName} coaches</h1>
+                            {isLoading ? (
+                                <Skeleton variant="rectangular" width={160} />
+                            ) : allCoachesArray?.length ? (
+                                <h2>
+                                    Results for {allCoachesArray?.length}
+                                    {SPACE_BAR}
+                                    {sportsName} coaches
+                                </h2>
+                            ) : (
+                                <h2>No results found</h2>
+                            )}
+                        </Container>
                     </header>
 
-                    <section>
-                        {isLoading ? (
-                            <Loader minHeight="30vh" width="85vw" />
-                        ) : allCoachesArray?.length ? (
-                            allCoachesArray.map((coach: any) => {
-                                return (
-                                    <CoachBriefCard
-                                        key={coach._id}
-                                        _id={coach._id}
-                                        sportsId={sportsId}
-                                        profileImage={coach.profileImageUrl}
-                                        fullName={coach.fullName}
-                                        location={
-                                            coach.location.formattedAddress.split(
-                                                ","
-                                            )[0]
-                                        }
-                                        experience={coach.experience}
-                                    />
-                                );
-                            })
-                        ) : (
-                            <NothingToShow>
-                                <h3>
-                                    We couldn't find any coaches available for{" "}
-                                    <span>{sportsName}</span>
-                                </h3>
-                                <h4>No results to display</h4>
-                            </NothingToShow>
-                        )}
-                    </section>
+                    {isLoading ? (
+                        <Loader minHeight="50vh" />
+                    ) : (
+                        <section>
+                            <Container>
+                                {allCoachesArray?.length ? (
+                                    allCoachesArray.map((coach: any) => {
+                                        return (
+                                            <CoachBriefCard
+                                                key={coach._id}
+                                                _id={coach._id}
+                                                sportsId={sportsId}
+                                                profileImage={
+                                                    coach.profileImageUrl
+                                                }
+                                                fullName={coach.fullName}
+                                                location={
+                                                    coach.location.formattedAddress.split(
+                                                        ","
+                                                    )[0]
+                                                }
+                                                experience={coach.experience}
+                                            />
+                                        );
+                                    })
+                                ) : (
+                                    <NothingToShow>
+                                        <h3>
+                                            We couldn't find any coaches
+                                            available for{" "}
+                                            <span>{sportsName}</span>
+                                        </h3>
+                                        <h4>No results to display</h4>
+                                    </NothingToShow>
+                                )}
+                            </Container>
+                        </section>
+                    )}
                 </>
             )}
         </SportsSection>

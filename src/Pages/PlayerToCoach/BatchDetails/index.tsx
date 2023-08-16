@@ -40,7 +40,7 @@ function BatchDetails({ batchObject }: any) {
     };
     const quarterlyFeesPlan = {
         subscriptionDate: "10-04-2023",
-        plan: "quarterly",
+        plan: "quaterly",
         subTotal: batchObject?.quaterlyFee,
         taxes: 0.18 * (batchObject?.quaterlyFee || 0),
     };
@@ -244,7 +244,7 @@ function BatchDetails({ batchObject }: any) {
                             id="quaterly"
                             onClick={() => handlePlanChange("quarterly")}
                             className={
-                                feesPlan.plan === "quarterly"
+                                feesPlan.plan === "quaterly"
                                     ? "active-amount"
                                     : ""
                             }
@@ -286,6 +286,8 @@ function BatchDetails({ batchObject }: any) {
                             <p>
                                 {feesPlan.plan === "halfYearly"
                                     ? "Half Yearly"
+                                    : feesPlan.plan === "quaterly"
+                                    ? "Quarterly"
                                     : feesPlan.plan}
                             </p>
                         </div>

@@ -7,6 +7,7 @@ export const SportsSection = styled.section`
     > div.nothing-to-show {
         margin-top: 12rem;
     }
+
     > header {
         padding: 30px 60px;
 
@@ -67,26 +68,33 @@ export const SportsSection = styled.section`
         padding: 40px 60px;
         background-color: var(--color-third);
         position: relative;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        column-gap: 1.5rem;
-        row-gap: 2rem;
-        min-height: 75vh;
-        grid-template-rows: repeat(2,1fr);
+        min-height: 90vh;
 
-        div.nothing-to-show {
-            position: absolute;
-            top: 45%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 90%;
+        > div {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 2rem;
+            padding: 0;
+
+            div.nothing-to-show {
+                position: absolute;
+                top: 45%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 90%;
+            }
         }
 
         @media (max-width: 456px) {
             padding: 40px 20px;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            column-gap: 1rem;
+            min-height: 75vh;
+
+            > div {
+                grid-template-columns: repeat(2, 1fr);
+                column-gap: 1rem;
+            }
         }
     }
 

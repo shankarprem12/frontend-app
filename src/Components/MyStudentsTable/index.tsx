@@ -65,7 +65,7 @@ function MyStudentsTable({
     return (
         <>
             {isLoading ? (
-                <Loader minHeight="40vh" />
+                <Loader minHeight="60vh" />
             ) : data?.message === "No joined players" ? (
                 <>
                     {isAdminPanel ? (

@@ -1,4 +1,5 @@
 import { useSelector } from "react-redux";
+import { Container } from "@mui/material";
 
 import { PersonalDetailsSection } from "./style";
 import { SelectorInterface } from "../../../../..";
@@ -23,9 +24,11 @@ function PersonalDetailsCoach() {
     };
 
     return (
-        <PersonalDetailsSection>
-            <CoachRegisterForm defaultValues={defaultValues} />
-        </PersonalDetailsSection>
+        <Container style={{ padding: 0 }}>
+            <PersonalDetailsSection>
+                <CoachRegisterForm defaultValues={defaultValues} />
+            </PersonalDetailsSection>
+        </Container>
     );
 }
 
