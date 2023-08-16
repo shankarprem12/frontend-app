@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
 import { Suspense, useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Container } from "@mui/material";
 
 import Paths from "../../../../utils/Paths";
 import { StyledBatchSection } from "./style";
@@ -36,10 +37,13 @@ function Batches() {
     return (
         <StyledBatchSection backgroundImage={data?.bannerImageUrl}>
             <header>
-                <h1>
-                    <span>hello</span> {data?.fullName?.split(" ")[0]}
-                </h1>
+                <Container style={{ padding: 0 }}>
+                    <h1>
+                        <span>hello</span> {data?.fullName?.split(" ")[0]}
+                    </h1>
+                </Container>
             </header>
+
             <ProfileTabination
                 link1={`${Paths.PROFILE}/${Paths.BATCHES}`}
                 link2={Paths.STUDENTS}
@@ -47,6 +51,7 @@ function Batches() {
                 addActive2={tabination === Paths.STUDENTS}
                 setTabination={setTabination}
             />
+
             <section>
                 <Suspense fallback={<Loader minHeight="40vh" />}>
                     <Outlet />

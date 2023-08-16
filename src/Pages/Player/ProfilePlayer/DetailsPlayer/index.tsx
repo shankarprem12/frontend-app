@@ -2,6 +2,7 @@ import { useState, Suspense, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router";
+import { Container } from "@mui/material";
 
 import {
     ProfilePlayerDiv,
@@ -122,138 +123,148 @@ function DetailsPlayer() {
             bannerUrl={data?.bannerImageUrl}
         >
             <header>
-                <div>
-                    <img
-                        src={data?.profileImageUrl || coachProfilePic}
-                        alt="player"
-                    />
-                    {isEditingPage && (
-                        <label
-                            htmlFor="update-dp"
-                            style={{
-                                cursor: isLoading ? "default" : "pointer",
-                            }}
-                        >
-                            {isLoading && type === PROFILE ? (
-                                <Loader minHeight="15px" color="inherit" />
-                            ) : (
-                                <TooltipCustom
-                                    title="Edit profile picture"
-                                    placement="top"
-                                    children={
-                                        <img src={profileEditIcon} alt="edit" />
-                                    }
-                                />
-                            )}
-                        </label>
-                    )}
-                    <input
-                        type="file"
-                        id="update-dp"
-                        accept={ACCEPT_IMAGE_TYPE}
-                        disabled={isLoading}
-                        style={{ display: "none" }}
-                        onChange={(e) =>
-                            handleChangeProfileImages(
-                                e,
-                                PROFILE,
-                                "Profile picture updated"
-                            )
-                        }
-                    />
-                </div>
-
-                <div className="col-span-2">
-                    <h1>
-                        <span>{data.fullName}</span>
-                        {data?.isProfileComplete && (
-                            <TooltipCustom
-                                title="Profile Completed"
-                                placement="top"
-                                children={<img src={verify} alt="verified" />}
-                            />
-                        )}
-                    </h1>
-                    <p>{data?.preferredSports[0].name} Player</p>
-
-                    {!pathIsProfileDetails && (
-                        <ProfileProgressDiv
-                            isProfileComplete={
-                                selector.getUserDetailsSlice.userData
-                                    .isProfileComplete
-                            }
-                        >
-                            {!data.isProfileComplete && (
-                                <>
-                                    <div className="profile-progress-value">
-                                        <p>{progressValue}%</p>
-                                        <progress
-                                            id="file"
-                                            value={progressValue}
-                                            max="100"
-                                        />
-                                    </div>
-
-                                    <ButtonCustom
-                                        type="button"
-                                        name="complete your profile"
-                                        padding="6px 12px 6px 8px"
-                                        disabled={false}
-                                        applyWidth={false}
-                                        fontSize="12px"
-                                        onClick={() =>
-                                            navigate(Paths.PERSONAL_DETAILS)
+                <Container>
+                    <div>
+                        <img
+                            src={data?.profileImageUrl || coachProfilePic}
+                            alt="player"
+                        />
+                        {isEditingPage && (
+                            <label
+                                htmlFor="update-dp"
+                                style={{
+                                    cursor: isLoading ? "default" : "pointer",
+                                }}
+                            >
+                                {isLoading && type === PROFILE ? (
+                                    <Loader minHeight="15px" color="inherit" />
+                                ) : (
+                                    <TooltipCustom
+                                        title="Edit profile picture"
+                                        placement="top"
+                                        children={
+                                            <img
+                                                src={profileEditIcon}
+                                                alt="edit"
+                                            />
                                         }
                                     />
-                                </>
-                            )}
-                        </ProfileProgressDiv>
-                    )}
+                                )}
+                            </label>
+                        )}
+                        <input
+                            type="file"
+                            id="update-dp"
+                            accept={ACCEPT_IMAGE_TYPE}
+                            disabled={isLoading}
+                            style={{ display: "none" }}
+                            onChange={(e) =>
+                                handleChangeProfileImages(
+                                    e,
+                                    PROFILE,
+                                    "Profile picture updated"
+                                )
+                            }
+                        />
+                    </div>
 
-                    {isEditingPage && (
-                        <label
-                            className="md:col-start-4 md:col-end-6 "
-                            htmlFor="update-banner"
-                            style={{
-                                cursor: isLoading ? "default" : "pointer",
-                            }}
-                        >
-                            {isLoading && type === BANNER ? (
-                                <Loader minHeight="45px" color="inherit" />
-                            ) : (
+                    <div className="col-span-2">
+                        <h1>
+                            <span>{data.fullName}</span>
+                            {data?.isProfileComplete && (
                                 <TooltipCustom
-                                    title="Edit cover photo"
+                                    title="Profile Completed"
                                     placement="top"
                                     children={
-                                        <img src={profileEditIcon} alt="edit" />
+                                        <img src={verify} alt="verified" />
                                     }
                                 />
                             )}
-                        </label>
-                    )}
-                    <input
-                        type="file"
-                        id="update-banner"
-                        accept={ACCEPT_IMAGE_TYPE}
-                        disabled={isLoading}
-                        style={{ display: "none" }}
-                        onChange={(e) =>
-                            handleChangeProfileImages(
-                                e,
-                                BANNER,
-                                "Cover photo updated"
-                            )
-                        }
-                    />
+                        </h1>
+                        <p>{data?.preferredSports[0].name} Player</p>
 
-                    {pathIsProfileDetails && (
-                        <CompleteProfileDiv>
-                            <NavLink replace to={Paths.PERSONAL_DETAILS}>
-                                personal details
-                            </NavLink>
-                        </CompleteProfileDiv>
-                    )}
-                </div>
+                        {!pathIsProfileDetails && (
+                            <ProfileProgressDiv
+                                isProfileComplete={
+                                    selector.getUserDetailsSlice.userData
+                                        .isProfileComplete
+                                }
+                            >
+                                {!data.isProfileComplete && (
+                                    <>
+                                        <div className="profile-progress-value">
+                                            <p>{progressValue}%</p>
+                                            <progress
+                                                id="file"
+                                                value={progressValue}
+                                                max="100"
+                                            />
+                                        </div>
+
+                                        <ButtonCustom
+                                            type="button"
+                                            name="complete your profile"
+                                            padding="6px 12px 6px 8px"
+                                            disabled={false}
+                                            applyWidth={false}
+                                            fontSize="12px"
+                                            onClick={() =>
+                                                navigate(Paths.PERSONAL_DETAILS)
+                                            }
+                                        />
+                                    </>
+                                )}
+                            </ProfileProgressDiv>
+                        )}
+
+                        {isEditingPage && (
+                            <label
+                                className="md:col-start-4 md:col-end-6 "
+                                htmlFor="update-banner"
+                                style={{
+                                    cursor: isLoading ? "default" : "pointer",
+                                }}
+                            >
+                                {isLoading && type === BANNER ? (
+                                    <Loader minHeight="45px" color="inherit" />
+                                ) : (
+                                    <TooltipCustom
+                                        title="Edit cover photo"
+                                        placement="top"
+                                        children={
+                                            <img
+                                                src={profileEditIcon}
+                                                alt="edit"
+                                            />
+                                        }
+                                    />
+                                )}
+                            </label>
+                        )}
+                        <input
+                            type="file"
+                            id="update-banner"
+                            accept={ACCEPT_IMAGE_TYPE}
+                            disabled={isLoading}
+                            style={{ display: "none" }}
+                            onChange={(e) =>
+                                handleChangeProfileImages(
+                                    e,
+                                    BANNER,
+                                    "Cover photo updated"
+                                )
+                            }
+                        />
+
+                        {pathIsProfileDetails && (
+                            <CompleteProfileDiv>
+                                <NavLink replace to={Paths.PERSONAL_DETAILS}>
+                                    personal details
+                                </NavLink>
+                            </CompleteProfileDiv>
+                        )}
+                    </div>
+                </Container>
             </header>
 
             {pathIsProfileDetails ? null : (

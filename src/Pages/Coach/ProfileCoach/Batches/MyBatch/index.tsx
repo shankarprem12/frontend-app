@@ -1,5 +1,6 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { Container } from "@mui/material";
 
 import { MyBatchDiv } from "./style";
 import Urls from "../../../../../utils/Urls";
@@ -35,22 +36,29 @@ const MyBatches = () => {
     };
 
     return (
-        <MyBatchDiv>
-            {isLoading ? (
-                <Loader minHeight="35vh" width="85vw" />
-            ) : (
-                <>
-                    <div className="create_batch_large" onClick={handleClick}>
-                        <img src={createBatchPlus} alt="add-batch" />
-                        <span>Create a Batch</span>
-                    </div>
+        <Container style={{ padding: 0 }}>
+            <MyBatchDiv>
+                {isLoading ? (
+                    <Loader minHeight="35vh" width="85vw" />
+                ) : (
+                    <>
+                        <div
+                            className="create_batch_large"
+                            onClick={handleClick}
+                        >
+                            <img src={createBatchPlus} alt="add-batch" />
+                            <span>Create a Batch</span>
+                        </div>
 
-                    {allBatches?.map((batch: any) => {
-                        return <CoachMyBatch key={batch?._id} batch={batch} />;
-                    })}
-                </>
-            )}
-        </MyBatchDiv>
+                        {allBatches?.map((batch: any) => {
+                            return (
+                                <CoachMyBatch key={batch?._id} batch={batch} />
+                            );
+                        })}
+                    </>
+                )}
+            </MyBatchDiv>
+        </Container>
     );
 };
 

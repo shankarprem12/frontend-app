@@ -52,7 +52,7 @@ function Sports() {
             ) : (
                 <>
                     <header>
-                        <Container>
+                        <Container sx={{ padding: "0 !important" }}>
                             <p>
                                 <span onClick={() => navigate("/")}>Home</span>
                                 <span>&gt;</span>

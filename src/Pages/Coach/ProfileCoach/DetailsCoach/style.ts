@@ -21,6 +21,7 @@ export const ProfileCoachDiv = styled.div<ProfileCoachDivInterface>`
 
         @media (max-width: 465px) {
             padding: 0px 1rem 0px 1.5rem;
+
             > div {
                 display: flex;
                 justify-content: space-between;

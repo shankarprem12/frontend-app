@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 
 import dayjs, { Dayjs } from "dayjs";
+import { Container } from "@mui/material";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { MobileTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
@@ -26,7 +27,7 @@ import {
     scrollToTop,
     loopThroughObject,
     openSnackbarFunction,
-    BATCH_CREATE_MESSAGE,
+    BATCH_CREATED_MESSAGE,
 } from "../../../../../global";
 import {
     batchVenueStyle,
@@ -167,12 +168,13 @@ function CreateBatch() {
                 dispatch(
                     setShowCongratulations({
                         show: true,
-                        content: BATCH_CREATE_MESSAGE,
+                        content: BATCH_CREATED_MESSAGE,
                     })
                 );
                 reset();
                 setBatchVenue("");
                 setIsFormSubmitted(true);
+                setBatchDayAndTime(initialBatchDayAndTime);
             }
             setLoading(false);
         } catch (error: any) {
@@ -184,180 +186,186 @@ function CreateBatch() {
 
     return (
         <CreateBatchStyledSection>
-            <header>
-                <BackButton />
-                <h1>Create Batch</h1>
-                <h2>Create Batches with unique time slots.</h2>
-            </header>
-
-            <hr />
-
-            <form
-                onSubmit={handleSubmit((data: CreateBatchInterface) =>
-                    onSubmit(data)
-                )}
-            >
-                {/******* BATCH NAME ***** div:first-child *******/}
-                <InputTextAndEmail
-                    register={register}
-                    isRequired={true}
-                    errors={errors.batchName?.message || ""}
-                    label="Batch Name"
-                    id="batchName"
-                    errorMsg="* Please enter your batch name"
-                    type="text"
-                />
-                {/******* BATCH NAME ENDS *******/}
-
-                {/******* GENDER AND AGE ***** div.batch_age_gender *******/}
-                <div className="batch_age_gender">
-                    <InputSelectOption
-                        isRequired={true}
-                        label="Gender"
-                        register={register}
-                        registerWith="gender"
-                        errorMsg="* Please select a gender"
-                        array={["male", "female", "both"]}
-                        errors={errors.gender?.message || ""}
-                    />
-                    <InputSelectOption
-                        isRequired={true}
-                        label="Age Group"
-                        register={register}
-                        registerWith="ageGroup"
-                        errorMsg="* Please select group age"
-                        array={["10-20", "20-30", "30-40", "40-50"]}
-                        errors={errors.ageGroup?.message || ""}
-                    />
-                </div>
-                {/******* GENDER AND AGE ENDS *******/}
-
-                {/******* SPORTS ***** div.batch_sports *******/}
-                <div className="batch_sports">
-                    <InputSelectOption
-                        isRequired={true}
-                        label="select sports"
-                        register={register}
-                        registerWith="sportId"
-                        errorMsg="* Please select sports"
-                        array={userData?.sportsExperties}
-                        errors={errors.sportId?.message || ""}
-                    />
-                </div>
-                {/******* SPORTS ENDS *******/}
-
-                {/******* BATCH STRENGTH *******/}
-                <div className="batch_sports">
-                    <InputTextAndEmail
-                        isRequired={true}
-                        register={register}
-                        errors={errors.batchStrength?.message || ""}
-                        label="Batch Strength"
-                        id="batchStrength"
-                        errorMsg="* Please enter batch strength"
-                        type="number"
-                    />
-                </div>
-                {/******* BATCH STRENGTH ENDS *******/}
-
-                <div className="batch_days">
-                    <label>select time slots</label>
-                    {days.map((item) => (
-                        <BatchDay
-                            key={item}
-                            day={item}
-                            batchDayAndTime={batchDayAndTime}
-                            setBatchDayAndTime={setBatchDayAndTime}
-                            isFormSubmitted={isFormSubmitted}
-                            setIsFormSubmitted={setIsFormSubmitted}
-                        />
-                    ))}
-                </div>
-
-                {/******* VENUE ***** div.batch_venue *******/}
-                <div className="batch_venue">
-                    <label htmlFor="">Venue</label>
-                    <div>
-                        {userData?.trainingLocations &&
-                        userData?.trainingLocations?.length ? (
-                            userData?.trainingLocations?.map((item: any) => {
-                                return (
-                                    <span
-                                        id={item._id}
-                                        key={item._id}
-                                        style={
-                                            batchVenue === item._id
-                                                ? batchVenueStyle
-                                                : {}
-                                        }
-                                        onClick={() => setBatchVenue(item._id)}
-                                    >
-                                        {item.title}
-                                    </span>
-                                );
-                            })
-                        ) : (
-                            <p>{noTrainingLocation}</p>
-                        )}
-                    </div>
-                </div>
-                {/******* VENUE ENDS *******/}
-
-                {/******* FEES ***** div.coach_batch_fees *******/}
-                <div className="coach_batch_fees">
-                    <label>Fees</label>
-                    <InputTextAndEmail
-                        isRequired={true}
-                        register={register}
-                        errors={errors.monthlyFee?.message || ""}
-                        label="monthly"
-                        id="monthlyFee"
-                        errorMsg="* Please provide monthly fees"
-                        type="number"
-                    />
-                    <InputTextAndEmail
-                        isRequired={true}
-                        register={register}
-                        errors={errors.quaterlyFee?.message || ""}
-                        label="quarterly"
-                        id="quaterlyFee"
-                        errorMsg="* Please provide quarterly fees"
-                        type="number"
-                    />
-                    <InputTextAndEmail
-                        isRequired={true}
-                        register={register}
-                        errors={errors.halfYearlyFee?.message || ""}
-                        label="half yearly"
-                        id="halfYearlyFee"
-                        errorMsg="* Please provide half yearly fees"
-                        type="number"
-                    />
-                </div>
-                {/******* FEES ENDS *******/}
+            <Container style={{ padding: 0 }} component="section">
+                <header>
+                    <BackButton />
+                    <h1>Create Batch</h1>
+                    <h2>Create Batches with unique time slots.</h2>
+                </header>
 
                 <hr />
 
-                <footer>
-                    <button
-                        type="button"
-                        onClick={() =>
-                            navigate(Paths.PROFILE + "/" + Paths.BATCHES)
-                        }
-                    >
-                        cancel
-                    </button>
-                    <ButtonCustom
-                        type="submit"
-                        name="continue"
-                        padding="8px 3rem"
-                        disabled={loading || !isDirty || !isValid}
-                        isLoading={loading}
-                        applyWidth={false}
-                        fontSize="14px"
+                <form
+                    onSubmit={handleSubmit((data: CreateBatchInterface) =>
+                        onSubmit(data)
+                    )}
+                >
+                    {/******* BATCH NAME ***** div:first-child *******/}
+                    <InputTextAndEmail
+                        register={register}
+                        isRequired={true}
+                        errors={errors.batchName?.message || ""}
+                        label="Batch Name"
+                        id="batchName"
+                        errorMsg="* Please enter your batch name"
+                        type="text"
                     />
-                </footer>
-            </form>
+                    {/******* BATCH NAME ENDS *******/}
+
+                    {/******* GENDER AND AGE ***** div.batch_age_gender *******/}
+                    <div className="batch_age_gender">
+                        <InputSelectOption
+                            isRequired={true}
+                            label="Gender"
+                            register={register}
+                            registerWith="gender"
+                            errorMsg="* Please select a gender"
+                            array={["male", "female", "both"]}
+                            errors={errors.gender?.message || ""}
+                        />
+                        <InputSelectOption
+                            isRequired={true}
+                            label="Age Group"
+                            register={register}
+                            registerWith="ageGroup"
+                            errorMsg="* Please select group age"
+                            array={["10-20", "20-30", "30-40", "40-50"]}
+                            errors={errors.ageGroup?.message || ""}
+                        />
+                    </div>
+                    {/******* GENDER AND AGE ENDS *******/}
+
+                    {/******* SPORTS ***** div.batch_sports *******/}
+                    <div className="batch_sports">
+                        <InputSelectOption
+                            isRequired={true}
+                            label="select sports"
+                            register={register}
+                            registerWith="sportId"
+                            errorMsg="* Please select sports"
+                            array={userData?.sportsExperties}
+                            errors={errors.sportId?.message || ""}
+                        />
+                    </div>
+                    {/******* SPORTS ENDS *******/}
+
+                    {/******* BATCH STRENGTH *******/}
+                    <div className="batch_sports">
+                        <InputTextAndEmail
+                            isRequired={true}
+                            register={register}
+                            errors={errors.batchStrength?.message || ""}
+                            label="Batch Strength"
+                            id="batchStrength"
+                            errorMsg="* Please enter batch strength"
+                            type="number"
+                        />
+                    </div>
+                    {/******* BATCH STRENGTH ENDS *******/}
+
+                    <div className="batch_days">
+                        <label>select time slots</label>
+                        {days.map((item) => (
+                            <BatchDay
+                                key={item}
+                                day={item}
+                                batchDayAndTime={batchDayAndTime}
+                                setBatchDayAndTime={setBatchDayAndTime}
+                                isFormSubmitted={isFormSubmitted}
+                                setIsFormSubmitted={setIsFormSubmitted}
+                            />
+                        ))}
+                    </div>
+
+                    {/******* VENUE ***** div.batch_venue *******/}
+                    <div className="batch_venue">
+                        <label htmlFor="">Venue</label>
+                        <div>
+                            {userData?.trainingLocations &&
+                            userData?.trainingLocations?.length ? (
+                                userData?.trainingLocations?.map(
+                                    (item: any) => {
+                                        return (
+                                            <span
+                                                id={item._id}
+                                                key={item._id}
+                                                style={
+                                                    batchVenue === item._id
+                                                        ? batchVenueStyle
+                                                        : {}
+                                                }
+                                                onClick={() =>
+                                                    setBatchVenue(item._id)
+                                                }
+                                            >
+                                                {item.title}
+                                            </span>
+                                        );
+                                    }
+                                )
+                            ) : (
+                                <p>{noTrainingLocation}</p>
+                            )}
+                        </div>
+                    </div>
+                    {/******* VENUE ENDS *******/}
+
+                    {/******* FEES ***** div.coach_batch_fees *******/}
+                    <div className="coach_batch_fees">
+                        <label>Fees</label>
+                        <InputTextAndEmail
+                            isRequired={true}
+                            register={register}
+                            errors={errors.monthlyFee?.message || ""}
+                            label="monthly"
+                            id="monthlyFee"
+                            errorMsg="* Please provide monthly fees"
+                            type="number"
+                        />
+                        <InputTextAndEmail
+                            isRequired={true}
+                            register={register}
+                            errors={errors.quaterlyFee?.message || ""}
+                            label="quarterly"
+                            id="quaterlyFee"
+                            errorMsg="* Please provide quarterly fees"
+                            type="number"
+                        />
+                        <InputTextAndEmail
+                            isRequired={true}
+                            register={register}
+                            errors={errors.halfYearlyFee?.message || ""}
+                            label="half yearly"
+                            id="halfYearlyFee"
+                            errorMsg="* Please provide half yearly fees"
+                            type="number"
+                        />
+                    </div>
+                    {/******* FEES ENDS *******/}
+
+                    <hr />
+
+                    <footer>
+                        <button
+                            type="button"
+                            onClick={() =>
+                                navigate(Paths.PROFILE + "/" + Paths.BATCHES)
+                            }
+                        >
+                            cancel
+                        </button>
+                        <ButtonCustom
+                            type="submit"
+                            name="continue"
+                            padding="8px 3rem"
+                            disabled={loading || !isDirty || !isValid}
+                            isLoading={loading}
+                            applyWidth={false}
+                            fontSize="14px"
+                        />
+                    </footer>
+                </form>
+            </Container>
         </CreateBatchStyledSection>
     );
 }

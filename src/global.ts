@@ -25,7 +25,7 @@ import { setShowAdminModal, setShowModal } from "./Redux/Slices/ModalSlice";
 export const SPACE_BAR = " ";
 export const typePdf = "application/pdf";
 export const BATCH_ENROL_MESSAGE = "You have been enrolled for this Batch.";
-export const BATCH_CREATE_MESSAGE = "Your batch has been created successfully.";
+export const BATCH_CREATED_MESSAGE = "Your batch has been created successfully.";
 
 // .env.development VARIABLES
 export const apiRoot = import.meta.env.VITE_API_ROOT;

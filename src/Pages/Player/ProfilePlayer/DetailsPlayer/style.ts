@@ -2,146 +2,152 @@ import styled from "styled-components";
 
 export const ProfilePlayerDiv = styled.div<any>`
     > header {
+        display: flex;
         padding: var(--padding-top-right-left) 0;
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 3fr 1fr;
         height: var(--all-hero-height);
+        width: 100%;
+        color: white;
         background: ${({ bannerUrl }) =>
             bannerUrl
                 ? `linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000000 100%), url(${bannerUrl})`
                 : "linear-gradient(to bottom,var(--color-profile-header),black)"};
         align-items: end;
-        color: white;
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
 
         @media (max-width: 465px) {
-            /* padding: 0 1.5rem; */
             padding: 0px 1rem 0px 1.5rem;
-            display: flex;
-            justify-content: flex-start;
+
+            > div {
+                display: flex;
+                justify-content: space-between;
+            }
         }
 
-        > div:first-child {
-            position: relative;
+        > div {
+            display: grid;
+            grid-template-columns: 1fr 3fr 1fr;
+            align-items: end;
+            padding: 0;
 
-            .MuiCircularProgress-indeterminate {
-                width: 1rem !important;
-                height: 1rem !important;
-            }
+            > div:first-child {
+                position: relative;
 
-            > img {
-                width: 10rem;
-                height: 9rem;
-                float: right;
-                object-fit: cover;
-                background: #c9c9c9;
-                border-top-left-radius: 20px;
-                border-top-right-radius: 20px;
-                background: var(--color-search-input);
-            }
-
-            label {
-                width: 1.5rem;
-                position: absolute;
-                top: 10px;
-                right: 10px;
-                display: flex;
-                border-radius: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-
-                img {
-                    width: 100%;
+                .MuiCircularProgress-indeterminate {
+                    width: 1rem !important;
+                    height: 1rem !important;
                 }
-            }
 
-            @media (max-width: 465px) {
-                width: 30%;
-                min-width: 110px;
                 > img {
-                    width: 100%;
-                    height: 7rem;
+                    width: 10rem;
+                    height: 9rem;
+                    float: right;
+                    object-fit: cover;
+                    background: #c9c9c9;
+                    border-top-left-radius: 20px;
+                    border-top-right-radius: 20px;
+                    background: var(--color-search-input);
                 }
-            }
-        }
 
-        > div:nth-child(2) {
-            padding: ${({ addPadding }) =>
-                addPadding ? "0 20px 0" : "0 20px 10px"};
-            display: flex;
-            flex-direction: column;
-
-            h1 {
-                font-size: 1.5rem;
-                font-weight: var(--font600);
-                text-transform: capitalize;
-                display: flex;
-                gap: 10px;
-                align-items: center;
-                justify-content: flex-start;
-                /* width: max-content; */
-
-                img {
+                label {
                     width: 1.5rem;
-                    margin-bottom: -5px;
-                }
-            }
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    display: flex;
+                    border-radius: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
 
-            > p {
-                font-size: 1rem;
-                font-weight: var(--font500);
-                margin-bottom: 0.5rem;
-            }
-            @media (max-width: 465px) {
-                width: 70%;
-                padding-right: 0;
-                h1 {
-                    font-size: 1.1rem;
-                }
-                p {
-                    font-size: 0.9rem;
-                    font-weight: var(--font400);
-                }
-            }
-        }
-
-        > div:last-child {
-            position: relative;
-
-            label {
-                position: absolute;
-                cursor: pointer;
-                bottom: 10px;
-                right: 5px;
-                width: 3rem;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 100%;
-
-                img {
-                    width: 100%;
+                    img {
+                        width: 100%;
+                    }
                 }
 
                 @media (max-width: 465px) {
-                    /* width: 2rem;
-                    right: -5px;
-                    bottom: 0px; */
-                    width: 1.5rem;
-                    right: -5px;
-                    bottom: 2rem;
+                    width: 30%;
+                    min-width: 110px;
+                    > img {
+                        width: 100%;
+                        height: 7rem;
+                    }
+                }
+            }
+
+            > div:nth-child(2) {
+                padding: ${({ addPadding }) =>
+                    addPadding ? "0 20px 0" : "0 20px 10px"};
+                display: flex;
+                flex-direction: column;
+
+                h1 {
+                    font-size: 1.5rem;
+                    font-weight: var(--font600);
+                    text-transform: capitalize;
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    justify-content: flex-start;
+                    /* width: max-content; */
+
+                    img {
+                        width: 1.5rem;
+                        margin-bottom: -5px;
+                    }
+                }
+
+                > p {
+                    font-size: 1rem;
+                    font-weight: var(--font500);
+                    margin-bottom: 0.5rem;
+                }
+                
+                @media (max-width: 465px) {
+                    /* width: 70%; */
+                    padding-right: 0;
+                    h1 {
+                        font-size: 1.1rem;
+                    }
+                    p {
+                        font-size: 0.9rem;
+                        font-weight: var(--font400);
+                    }
+                }
+            }
+
+            > div:last-child {
+                position: relative;
+
+                label {
+                    position: absolute;
+                    cursor: pointer;
+                    bottom: 10px;
+                    right: 5px;
+                    width: 3rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 100%;
 
                     img {
                         width: 100%;
                     }
 
-                    .MuiCircularProgress-indeterminate {
-                        width: 1.5rem !important;
-                        height: 1.5rem !important;
+                    @media (max-width: 465px) {
+                        width: 1.5rem;
+                        right: -5px;
+                        bottom: 2rem;
+
+                        img {
+                            width: 100%;
+                        }
+
+                        .MuiCircularProgress-indeterminate {
+                            width: 1.5rem !important;
+                            height: 1.5rem !important;
+                        }
                     }
                 }
             }
