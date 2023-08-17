@@ -25,7 +25,8 @@ import { setShowAdminModal, setShowModal } from "./Redux/Slices/ModalSlice";
 export const SPACE_BAR = " ";
 export const typePdf = "application/pdf";
 export const BATCH_ENROL_MESSAGE = "You have been enrolled for this Batch.";
-export const BATCH_CREATED_MESSAGE = "Your batch has been created successfully.";
+export const BATCH_CREATED_MESSAGE =
+    "Your batch has been created successfully.";
 
 // .env.development VARIABLES
 export const apiRoot = import.meta.env.VITE_API_ROOT;
@@ -104,6 +105,36 @@ export const openSnackbarFunction = (
 };
 
 // RECAPTCHA AND SIGN-IN-WITH-PHONE-NUMNER FUNCTION
+const foundElement = () => {
+    const recaptchaWindow = [...document.getElementsByTagName("iframe")]?.find(
+        (x) => x.src.includes("google.com/recaptcha/api2/bframe")
+    )?.parentNode?.parentNode as HTMLDivElement;
+
+    return recaptchaWindow;
+};
+
+const initObserver = () => {
+    const interval = setInterval(() => {
+        const recaptchaWindow = foundElement();
+        if (recaptchaWindow) {
+            clearInterval(interval);
+            new MutationObserver(() => {
+                if (
+                    recaptchaWindow.style.visibility !== "visible" ||
+                    recaptchaWindow.style.opacity !== "1" ||
+                    recaptchaWindow.style.top !== "10px"
+                ) {
+                    recaptchaWindow.style.opacity = "1";
+                    recaptchaWindow.style.visibility = "visible";
+                    recaptchaWindow.style.top = "10px";
+                }
+            }).observe(recaptchaWindow, {
+                attributeFilter: ["style"],
+            });
+        }
+    }, 500);
+};
+
 export const setUpRecaptcha = async (
     recaptchaContainer: string,
     number: string
@@ -115,6 +146,7 @@ export const setUpRecaptcha = async (
         },
         auth
     );
+    initObserver();
     const verificationToken = await window.recaptchaVerifier.verify();
     if (verificationToken) {
         return signInWithPhoneNumber(auth, number, window.recaptchaVerifier);

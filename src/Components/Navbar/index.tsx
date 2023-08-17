@@ -38,10 +38,10 @@ const listItemsArr: readonly SideNavListInterface[] = [
         title: "About Us",
         link: Paths.ABOUT_US,
     },
-    {
-        title: "How it Works?",
-        link: "#",
-    },
+    // {
+    //     title: "How it Works?",
+    //     link: "/",
+    // },
     {
         title: "Terms & Conditions",
         link: Paths.TERMS_OF_SERVICES,
