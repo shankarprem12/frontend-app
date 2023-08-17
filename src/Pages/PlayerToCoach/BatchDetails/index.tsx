@@ -13,13 +13,9 @@ import {
     BATCH_ENROL_MESSAGE,
     openSnackbarFunction,
 } from "../../../global";
-import {
-    api,
-    useSendOrderResponseMutation,
-    useCreateOrderForRazorpayMutation,
-} from "../../../Redux/Api/api";
 import { BatchDetailsDiv, BatchProgressContainerSpan } from "./style";
 import { setShowCongratulations } from "../../../Redux/Slices/ModalSlice";
+import { api, useCreateOrderForRazorpayMutation } from "../../../Redux/Api/api";
 
 import ButtonCustom from "../../../Components/ButtonCustom";
 import { setUserTabination } from "../../../Redux/Slices/GetUserDetails";
@@ -63,7 +59,7 @@ function BatchDetails({ batchObject }: any) {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [daysDifference, setDaysDifference] = useState<number>(0);
 
-    const [sendOrderResponse] = useSendOrderResponseMutation();
+    // const [sendOrderResponse] = useSendOrderResponseMutation();
     const [createOrderForRazorpay] = useCreateOrderForRazorpayMutation();
 
     useEffect(() => {
@@ -76,19 +72,19 @@ function BatchDetails({ batchObject }: any) {
         setDaysDifference(difference);
     };
 
-    const returnRequestObject = (orderId: string, status: string) => {
-        const reqObj = {
-            url: Urls.PAYMENT_ORDERS_COMPLETE,
-            headers: {
-                Authorization: `Bearer ${userAccessToken}`,
-            },
-            body: {
-                orderId: orderId,
-                status: status,
-            },
-        };
-        return reqObj;
-    };
+    // const returnRequestObject = (orderId: string, status: string) => {
+    //     const reqObj = {
+    //         url: Urls.PAYMENT_ORDERS_COMPLETE,
+    //         headers: {
+    //             Authorization: `Bearer ${userAccessToken}`,
+    //         },
+    //         body: {
+    //             orderId: orderId,
+    //             status: status,
+    //         },
+    //     };
+    //     return reqObj;
+    // };
 
     const handlePlanChange = (plan: string) => {
         if (plan === "quarterly") {
@@ -133,8 +129,8 @@ function BatchDetails({ batchObject }: any) {
             },
             handler: async (response: any) => {
                 if (response.razorpay_payment_id) {
-                    const obj = returnRequestObject(String(orderId), "paid");
-                    await sendOrderResponse(obj);
+                    // const obj = returnRequestObject(String(orderId), "paid");
+                    // await sendOrderResponse(obj);
                     dispatch(
                         setShowCongratulations({
                             show: true,
@@ -159,10 +155,9 @@ function BatchDetails({ batchObject }: any) {
         paymentObject.open();
         paymentObject.on("payment.failed", async (res: any) => {
             console.log("res", res);
-
-            const obj = returnRequestObject(String(orderId), "failed");
-            const request = await sendOrderResponse(obj);
-            console.log("backend failure request", request);
+            // const obj = returnRequestObject(String(orderId), "failed");
+            // const request = await sendOrderResponse(obj);
+            // console.log("backend failure request", request);
         });
     };
 

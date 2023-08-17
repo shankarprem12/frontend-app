@@ -240,15 +240,15 @@ export const api = createApi({
             invalidatesTags: ["getUserDataModule"],
         }),
 
-        sendOrderResponse: builder.mutation<any, any>({
-            query: (data: any) => ({
-                url: `${apiRoot}${data.url}`,
-                method: "POST",
-                headers: data.headers,
-                body: data.body,
-            }),
-            invalidatesTags: ["getUserDataModule"],
-        }),
+        // sendOrderResponse: builder.mutation<any, any>({
+        //     query: (data: any) => ({
+        //         url: `${apiRoot}${data.url}`,
+        //         method: "POST",
+        //         headers: data.headers,
+        //         body: data.body,
+        //     }),
+        //     invalidatesTags: ["getUserDataModule"],
+        // }),
 
         updateUserFromAdmin: builder.mutation<any, any>({
             query: (data: any) => ({
@@ -340,7 +340,7 @@ export const {
     useDeactivateBatchMutation,
     useUpdateProfilePicMutation,
     useSearchUserOrSportMutation,
-    useSendOrderResponseMutation,
+    // useSendOrderResponseMutation,
     useUserSignUpAndLoginMutation,
     useUpdateCoachProfileMutation,
     useUpdatePlayerProfileMutation,

@@ -153,7 +153,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                     }
                 }
             } catch (error: any) {
-                console.log(error);
+                console.log(error, "error message");
                 if (error?.code === "auth/invalid-verification-code") {
                     openSnackbarFunction(
                         dispatch,
@@ -161,6 +161,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                         "error"
                     );
                 } else if (error?.code === "auth/invalid-app-credential") {
+                    // auth/code-expired
                     openSnackbarFunction(
                         dispatch,
                         "Something went wrong, Please try again",
@@ -177,8 +178,6 @@ function SignUpOtp({ setIsNumberEntered }: any) {
     };
 
     const handleReSendOtp = async () => {
-        setMinutes(0);
-        setSeconds(45);
         setOtp("");
         setOtpError(false);
         setIsSubmitting(true);
@@ -190,13 +189,19 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                 userMobileNo
             );
             if (response?.verificationId) {
+                setMinutes(0);
+                setSeconds(45);
                 openSnackbarFunction(dispatch, "The OTP was resent", "info");
                 grecaptcha?.reset();
                 setIsSubmitting(false);
             }
-        } catch (error) {
+        } catch (error: any) {
             console.log(error);
-            openSnackbarFunction(dispatch, String(error), "error");
+            if (error?.code === "auth/too-many-requests") {
+                openSnackbarFunction(dispatch, "Too many attempts", "error");
+            } else {
+                openSnackbarFunction(dispatch, String(error), "error");
+            }
             setIsSubmitting(false);
             navigate(Paths.WELCOME);
         }
@@ -240,11 +245,13 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                             />
                         )}
                     />
+
                     {otpError ? (
                         <p className="invalid_form_error">
                             * Please enter valid OTP
                         </p>
                     ) : null}
+
                     <button
                         type="button"
                         onClick={handleReSendOtp}

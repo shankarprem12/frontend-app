@@ -86,6 +86,8 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                     String("auth/quota-exceeded, Please try after some time."),
                     "error"
                 );
+            } else if (error?.code === "auth/too-many-requests") {
+                openSnackbarFunction(dispatch, "Too many attempts", "error");
             } else {
                 openSnackbarFunction(dispatch, String(error), "error");
             }
