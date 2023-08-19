@@ -7,6 +7,7 @@ export interface InputTextAndEmailInterface {
     textLength?: number;
     isRequired: boolean;
     placeholder?: string;
+    // makeFieldDisable?: boolean;
     errors: FieldError | undefined;
     register: UseFormRegister<TFieldValues>;
 }

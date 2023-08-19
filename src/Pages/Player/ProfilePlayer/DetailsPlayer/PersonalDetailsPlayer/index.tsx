@@ -186,6 +186,7 @@ function PersonalDetailsPlayer() {
                         id="dob"
                         errorMsg="* Please enter your DOB"
                         type="text"
+                        // makeFieldDisable={userAccessToken}
                     />
                     {/****** DOB ENDS ******/}
 

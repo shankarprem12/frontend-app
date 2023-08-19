@@ -30,6 +30,17 @@ export const SignUpOtpDiv = styled.div`
         font-size: 12px !important;
         margin-bottom: 0.8rem;
         margin-top: -8px;
+
+        br {
+            display: none;
+            @media (max-width: 465px) {
+                display: block;
+            }
+        }
+
+        span {
+            font-weight: var(--font500);
+        }
     }
 
     > div {

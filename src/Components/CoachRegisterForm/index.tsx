@@ -342,6 +342,7 @@ function CoachRegisterForm({
                 errorMsg="* Please enter your DOB"
                 type="text"
                 placeholder="DD/MM/YYYY"
+                // makeFieldDisable={userAccessToken}
             />
             {/****** NAME, DOB ENDS ******/}
 

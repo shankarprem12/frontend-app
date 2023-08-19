@@ -61,105 +61,67 @@ function TermsOfServices() {
                 fontWeight="var(--font500)"
                 height="calc(100vh - 80px)"
             >
-                <Stack
+                <Typography
                     sx={{
                         cursor: "pointer",
                         marginTop: "-20px",
                         marginBottom: "20px",
                     }}
+                    variant="h5"
+                    onClick={() => setStyleElement("terms-of-service")}
+                    className={
+                        styleElement === "terms-of-service" ? "active-link" : ""
+                    }
                 >
+                    Terms of Service
+                </Typography>
+
+                <Stack spacing={2} sx={{ h6: { cursor: "pointer" } }}>
                     <Typography
-                        variant="h5"
-                        onClick={() => setStyleElement("terms-of-service")}
+                        variant="subtitle1"
+                        onClick={() => setStyleElement("registration")}
                         className={
-                            styleElement === "terms-of-service"
-                                ? "active-link"
-                                : ""
+                            styleElement === "registration" ? "active-link" : ""
                         }
                     >
-                        Terms of Service
+                        1. Registration and Accounts
                     </Typography>
-                </Stack>
-                <Stack spacing={2}>
-                    <Stack
-                        sx={{
-                            cursor: "pointer",
-                        }}
+                    <Typography
+                        variant="subtitle1"
+                        onClick={() => setStyleElement("payments")}
+                        className={
+                            styleElement === "payments" ? "active-link" : ""
+                        }
                     >
-                        <Typography
-                            variant="subtitle1"
-                            onClick={() => setStyleElement("registration")}
-                            className={
-                                styleElement === "registration"
-                                    ? "active-link"
-                                    : ""
-                            }
-                        >
-                            1. Registration and Accounts
-                        </Typography>
-                    </Stack>
-                    <Stack
-                        sx={{
-                            cursor: "pointer",
-                        }}
+                        2. Payments and Fees
+                    </Typography>
+                    <Typography
+                        variant="subtitle1"
+                        onClick={() => setStyleElement("cancellation")}
+                        className={
+                            styleElement === "cancellation" ? "active-link" : ""
+                        }
                     >
-                        <Typography
-                            variant="subtitle1"
-                            onClick={() => setStyleElement("payments")}
-                            className={
-                                styleElement === "payments" ? "active-link" : ""
-                            }
-                        >
-                            2. Payments and Fees
-                        </Typography>
-                    </Stack>
-                    <Stack
-                        sx={{
-                            cursor: "pointer",
-                        }}
+                        3. Cancellation
+                    </Typography>
+                    <Typography
+                        variant="subtitle1"
+                        onClick={() => setStyleElement("content")}
+                        className={
+                            styleElement === "content" ? "active-link" : ""
+                        }
                     >
-                        <Typography
-                            variant="subtitle1"
-                            onClick={() => setStyleElement("cancellation")}
-                            className={
-                                styleElement === "cancellation"
-                                    ? "active-link"
-                                    : ""
-                            }
-                        >
-                            3. Cancellation
-                        </Typography>
-                    </Stack>
-                    <Stack
-                        sx={{
-                            cursor: "pointer",
-                        }}
+                        4. Content and Conduct
+                    </Typography>
+                    <Typography
+                        variant="subtitle1"
+                        onClick={() => setStyleElement("dispute")}
+                        className={
+                            styleElement === "dispute" ? "active-link" : ""
+                        }
                     >
-                        <Typography
-                            variant="subtitle1"
-                            onClick={() => setStyleElement("content")}
-                            className={
-                                styleElement === "content" ? "active-link" : ""
-                            }
-                        >
-                            4. Content and Conduct
-                        </Typography>
-                    </Stack>
-                    <Stack
-                        sx={{
-                            cursor: "pointer",
-                        }}
-                    >
-                        <Typography
-                            variant="subtitle1"
-                            onClick={() => setStyleElement("dispute")}
-                            className={
-                                styleElement === "dispute" ? "active-link" : ""
-                            }
-                        >
-                            5. Dispute Resolution
-                        </Typography>
-                    </Stack>
+                        5. Dispute Resolution
+                    </Typography>
                 </Stack>
             </Stack>
         );
