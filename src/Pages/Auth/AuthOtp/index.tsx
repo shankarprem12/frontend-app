@@ -15,9 +15,9 @@ import {
     setUserAuthDetailsInLocalStorage,
 } from "../../../global";
 import {
+    storeUserType,
     storeUserAccessToken,
     storeUserFirebaseToken,
-    storeUserType,
 } from "../../../Redux/Slices/AuthSlice";
 import { confirmObj } from "../AuthPhone";
 import { CountDownPropsInterface } from "./AuthOtp";
@@ -27,12 +27,14 @@ import {
     useCheckIsUserRegisteredMutation,
 } from "../../../Redux/Api/api";
 
+const inputOtpLength = 6;
 const recaptchaResendContainerId = [
     "recaptcha-container-resend-1",
     "recaptcha-container-resend-2",
     "recaptcha-container-resend-3",
     "recaptcha-container-resend-4",
     "recaptcha-container-resend-5",
+    "recaptcha-container-resend-6",
 ];
 
 function SignUpOtp({ setIsNumberEntered }: any) {
@@ -45,13 +47,13 @@ function SignUpOtp({ setIsNumberEntered }: any) {
     const [otp, setOtp] = useState<string>("");
     const [index, setIndex] = useState<number>(0);
     const [minutes, setMinutes] = useState<number>(0);
-    const [seconds, setSeconds] = useState<number>(45);
+    const [seconds, setSeconds] = useState<number>(60);
     const [otpError, setOtpError] = useState<boolean>(false);
+    const [wrongOtpCount, setWrongOtpCount] = useState<number>(2);
     const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
     const [enableResendOtpBtn, setEnableResendOtpBtn] =
         useState<boolean>(false);
 
-    const inputOtpLength = 6;
     const userMobileNo = selector.authSlice.userMobileNo;
     const isUserLoggingIn = selector.authSlice.isUserRegistered;
 
@@ -64,7 +66,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                 const request = await confirmObj?.confirm(inputOtp);
                 const firebaseToken = request?.user?.accessToken;
                 if (firebaseToken) {
-                    // WHILE SIGNING-UP, 'isUserRegistered' IS FALSE
+                    // WHILE SIGNING-UP, 'isUserRegistered || isUserLoggingIn' IS FALSE
                     if (!isUserLoggingIn) {
                         const response: any =
                             await checkIsUserRegisteredInBackend({
@@ -93,7 +95,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                         setOtpError(false);
                         setIsNumberEntered(false);
                     } else {
-                        // WHILE LOGGING-IN, 'isUserRegistered' IS TRUE
+                        // WHILE LOGGING-IN, 'isUserRegistered || isUserLoggingIn' IS TRUE
                         const reqObject = {
                             url: Urls.AUTH,
                             body: { isSignup: false },
@@ -153,21 +155,33 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                     }
                 }
             } catch (error: any) {
-                console.log(error, "error message");
+                console.log(error);
                 if (error?.code === "auth/invalid-verification-code") {
                     openSnackbarFunction(
                         dispatch,
-                        "The OTP entered is incorrect",
+                        `The OTP entered is incorrect,
+                        ${wrongOtpCount} ${
+                            wrongOtpCount === 1 ? "attempt" : "attempts"
+                        } remaining`,
                         "error"
                     );
+                    setWrongOtpCount((prev) => prev - 1);
                 } else if (error?.code === "auth/invalid-app-credential") {
-                    // auth/code-expired
                     openSnackbarFunction(
                         dispatch,
                         "Something went wrong, Please try again",
                         "error"
                     );
                     navigate(Paths.WELCOME);
+                } else if (error?.code === "auth/code-expired") {
+                    openSnackbarFunction(
+                        dispatch,
+                        "Too many Incorrect Attempts, please try again",
+                        "error"
+                    );
+                    isUserLoggingIn
+                        ? setIsNumberEntered(false)
+                        : navigate(Paths.WELCOME);
                 } else {
                     openSnackbarFunction(dispatch, String(error), "error");
                 }
@@ -190,7 +204,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
             );
             if (response?.verificationId) {
                 setMinutes(0);
-                setSeconds(45);
+                setSeconds(60);
                 openSnackbarFunction(dispatch, "The OTP was resent", "info");
                 grecaptcha?.reset();
                 setIsSubmitting(false);
@@ -206,6 +220,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
             navigate(Paths.WELCOME);
         }
     };
+
     return (
         <>
             {recaptchaResendContainerId.map((id) => (
@@ -248,7 +263,12 @@ function SignUpOtp({ setIsNumberEntered }: any) {
 
                     {otpError ? (
                         <p className="invalid_form_error">
-                            * Please enter valid OTP
+                            * Please enter valid OTP <br />
+                            {/* <span>
+                                [ {wrongOtpCount}{" "}
+                                {wrongOtpCount === 1 ? "attempt" : "attempts"}{" "}
+                                remaining ]
+                            </span> */}
                         </p>
                     ) : null}
 
@@ -312,7 +332,7 @@ function CountDown({
             if (seconds === 0) {
                 if (minutes === 0) clearInterval(interval);
                 else {
-                    setSeconds(45);
+                    setSeconds(60);
                     setMinutes((prev: number) => prev - 1);
                 }
             }

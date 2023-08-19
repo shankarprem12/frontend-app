@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
-import { Box } from "@mui/material";
+import { Box, Container } from "@mui/material";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
@@ -31,50 +31,52 @@ function MyStudents() {
         useGetSubscribedPlayersQuery(reqObject);
 
     return (
-        <MyStudentsTable
-            data={data}
-            isLoading={isLoading}
-            isFetching={isFetching}
-            isError={isError}
-            isAdminPanel={false}
-            setPlayerNameParam={setPlayerNameParam}
-            setPlanTypeParam={setPlanTypeParam}
-            setStatusParam={setStatusParam}
-        >
-            <Box p={1} className="pagination">
-                <button
-                    onClick={() => setCurrentPage(1)}
-                    disabled={currentPage === 1}
-                >
-                    First
-                </button>
+        <Container style={{ padding: 0 }}>
+            <MyStudentsTable
+                data={data}
+                isLoading={isLoading}
+                isFetching={isFetching}
+                isError={isError}
+                isAdminPanel={false}
+                setPlayerNameParam={setPlayerNameParam}
+                setPlanTypeParam={setPlanTypeParam}
+                setStatusParam={setStatusParam}
+            >
+                <Box p={1} className="pagination">
+                    <button
+                        onClick={() => setCurrentPage(1)}
+                        disabled={currentPage === 1}
+                    >
+                        First
+                    </button>
 
-                <button
-                    onClick={() => setCurrentPage((prev) => prev - 1)}
-                    disabled={currentPage === 1}
-                >
-                    <KeyboardArrowLeftIcon />
-                </button>
+                    <button
+                        onClick={() => setCurrentPage((prev) => prev - 1)}
+                        disabled={currentPage === 1}
+                    >
+                        <KeyboardArrowLeftIcon />
+                    </button>
 
-                <span>
-                    page {currentPage} of {data?.data.totalPages}
-                </span>
+                    <span>
+                        page {currentPage} of {data?.data.totalPages}
+                    </span>
 
-                <button
-                    onClick={() => setCurrentPage((prev) => prev + 1)}
-                    disabled={currentPage === data?.data?.totalPages}
-                >
-                    <KeyboardArrowRightIcon />
-                </button>
+                    <button
+                        onClick={() => setCurrentPage((prev) => prev + 1)}
+                        disabled={currentPage === data?.data?.totalPages}
+                    >
+                        <KeyboardArrowRightIcon />
+                    </button>
 
-                <button
-                    onClick={() => setCurrentPage(data?.data?.totalPages)}
-                    disabled={currentPage === data?.data?.totalPages}
-                >
-                    Last
-                </button>
-            </Box>
-        </MyStudentsTable>
+                    <button
+                        onClick={() => setCurrentPage(data?.data?.totalPages)}
+                        disabled={currentPage === data?.data?.totalPages}
+                    >
+                        Last
+                    </button>
+                </Box>
+            </MyStudentsTable>
+        </Container>
     );
 }
 

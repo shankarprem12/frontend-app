@@ -127,6 +127,7 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                                     {SPACE_BAR}
                                     phone number!
                                 </h2>
+
                                 <ReactPhoneInput
                                     placeholder="Enter your number"
                                     country={"in"}
@@ -153,6 +154,7 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                                     your mobile number!
                                 </p>
                             </header>
+
                             <footer>
                                 <ButtonCustom
                                     type="submit"
