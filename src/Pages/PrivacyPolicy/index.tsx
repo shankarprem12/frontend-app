@@ -140,7 +140,7 @@ function PrivacyPolicy() {
                 setOpen={closeDrawer}
                 open={showDrawer}
                 direction="left"
-                width={250}
+                width={275}
             >
                 <Box
                     sx={{

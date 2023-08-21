@@ -20,7 +20,7 @@ export const PersonalDetailSection = styled.section`
 
         div.radio_button_container {
             display: flex;
-            gap: 20px;
+            gap: 1rem;
             margin-bottom: 6px;
             font-size: 14px;
 
@@ -39,6 +39,10 @@ export const PersonalDetailSection = styled.section`
             div {
                 flex-direction: row-reverse;
                 gap: 6px;
+            }
+
+            @media (max-width: 465px) {
+                gap: 1rem;
             }
         }
 
@@ -92,7 +96,8 @@ export const PersonalDetailSection = styled.section`
         }
 
         @media (max-width: 465px) {
-            width: 70%;
+            /* width: 70%; */
+            width: 80%;
             margin: 0 auto;
 
             > button:last-child {

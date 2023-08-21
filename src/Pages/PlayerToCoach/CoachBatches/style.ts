@@ -13,6 +13,7 @@ export const CoachBatchesDiv = styled.div<any>`
         left: 50%;
         transform: translate(-50%, 0%);
         padding-bottom: 3rem;
+        width: 100%;
 
         > div {
             width: 100px;

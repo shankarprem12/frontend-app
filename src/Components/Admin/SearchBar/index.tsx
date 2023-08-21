@@ -43,7 +43,7 @@ function SearchBar({ userRole, searchNameSetterFunc }: any) {
                 sx={{
                     ml: 1,
                     flex: 1,
-                    "& input": { textTransform: "capitalize" },
+                    // "& input": { textTransform: "capitalize" },
                 }}
                 placeholder={`Search for ${userRole}`}
                 inputProps={{ "aria-label": `Search for ${userRole}` }}
