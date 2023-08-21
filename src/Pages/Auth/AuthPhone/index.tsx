@@ -86,6 +86,8 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                     String("auth/quota-exceeded, Please try after some time."),
                     "error"
                 );
+            } else if (error?.code === "auth/too-many-requests") {
+                openSnackbarFunction(dispatch, "Too many attempts", "error");
             } else {
                 openSnackbarFunction(dispatch, String(error), "error");
             }
@@ -125,6 +127,7 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                                     {SPACE_BAR}
                                     phone number!
                                 </h2>
+
                                 <ReactPhoneInput
                                     placeholder="Enter your number"
                                     country={"in"}
@@ -151,6 +154,7 @@ function SignUpPhone({ setIsNumberEntered }: any) {
                                     your mobile number!
                                 </p>
                             </header>
+
                             <footer>
                                 <ButtonCustom
                                     type="submit"

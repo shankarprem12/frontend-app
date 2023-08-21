@@ -5,11 +5,11 @@ import {
     dobRegex,
     ifscRegex,
     emailRegex,
+    UpiIdRegex,
     accountNoRegex,
     experienceRegex,
     min4LettersRegex,
     min8Max40LetterRegex,
-    UpiIdRegex,
 } from "../../utils/Regex";
 
 const injuryLabel = "What are your Past Injury / Injuries?";
@@ -26,7 +26,8 @@ function InputTextAndEmail({
     isRequired,
     textLength,
     placeholder,
-}: InputTextAndEmailInterface) {
+}: // makeFieldDisable,
+InputTextAndEmailInterface) {
     return (
         <StyledInputDiv error={errors} className={className}>
             <label className="label_for_input" htmlFor={id}>
@@ -60,6 +61,7 @@ function InputTextAndEmail({
                         type={type}
                         id={id}
                         placeholder={placeholder}
+                        // disabled={makeFieldDisable || false}
                         {...register(id, {
                             required: isRequired ? errorMsg : false,
                             validate:

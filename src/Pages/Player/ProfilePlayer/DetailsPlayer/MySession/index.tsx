@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
+import { Container } from "@mui/material";
 
 import { MySessionSection } from "./style";
 import Urls from "../../../../../utils/Urls";
@@ -24,47 +25,45 @@ function MySession() {
         refetchOnMountOrArgChange: true,
     });
 
-    return (
+    return isLoading ? (
+        <Loader minHeight="60vh" />
+    ) : (
         <MySessionSection>
-            {isLoading ? (
-                <Loader minHeight="40vh" width="85vw" />
-            ) : (
-                <>
-                    {data?.data.length ? (
-                        data?.data.map((batch: any) => {
-                            const obj = {
-                                ...batch?.batch,
-                                renewDate: batch?.renewDate,
-                                latestAmountPaid: batch?.latestAmountPaid,
-                                joiningDate: batch?.joiningDate,
-                            };
-                            return (
-                                <PlayerMyBatch
-                                    key={obj?._id}
-                                    sportName={obj?.sport.name.toLowerCase()}
-                                    userBatchName={obj?.batchName}
-                                    venue={obj?.venue.title}
-                                    gender={obj?.gender}
-                                    days={obj?.timeSlots}
-                                    func={() =>
-                                        dispatch(
-                                            setBatchDetailsModal({
-                                                show: true,
-                                                batch: obj,
-                                            })
-                                        )
-                                    }
-                                />
-                            );
-                        })
-                    ) : (
-                        <NothingToShow>
-                            <h3>No sessions were found</h3>
-                            <h4>There is nothing to show</h4>
-                        </NothingToShow>
-                    )}
-                </>
-            )}
+            <Container style={{ padding: 0 }}>
+                {data?.data.length ? (
+                    data?.data.map((batch: any) => {
+                        const obj = {
+                            ...batch?.batch,
+                            renewDate: batch?.renewDate,
+                            latestAmountPaid: batch?.latestAmountPaid,
+                            joiningDate: batch?.joiningDate,
+                        };
+                        return (
+                            <PlayerMyBatch
+                                key={obj?._id}
+                                sportName={obj?.sport.name.toLowerCase()}
+                                userBatchName={obj?.batchName}
+                                venue={obj?.venue.title}
+                                gender={obj?.gender}
+                                days={obj?.timeSlots}
+                                func={() =>
+                                    dispatch(
+                                        setBatchDetailsModal({
+                                            show: true,
+                                            batch: obj,
+                                        })
+                                    )
+                                }
+                            />
+                        );
+                    })
+                ) : (
+                    <NothingToShow>
+                        <h3>No sessions were found</h3>
+                        <h4>There is nothing to show</h4>
+                    </NothingToShow>
+                )}
+            </Container>
         </MySessionSection>
     );
 }

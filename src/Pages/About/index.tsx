@@ -10,6 +10,7 @@ import aboutSecondContent1 from "../../Assets/AboutUs/aboutSecondContent1.svg";
 import aboutSecondContent2 from "../../Assets/AboutUs/aboutSecondContent2.svg";
 import aboutSecondContent3 from "../../Assets/AboutUs/aboutSecondContent3.svg";
 import aboutBackgroundAbove from "../../Assets/AboutUs/aboutBackgroundAbove.webp";
+import makeYourMark from "../../Assets/AboutUs/MakeYourMark.svg";
 import logo from "../../Assets/mainLogo.webp";
 import { useNavigate } from "react-router";
 
@@ -24,12 +25,11 @@ function About() {
         <AboutSection>
             <section id="first-half-content">
                 <header>
+                    <img alt="logo" src={logo} onClick={() => navigate("/")} />
                     <h1>
-                        <img alt="logo" src={logo} onClick={() => navigate("/")} />
                         SportZentric{" "}
+                        <img alt="Make Your Mark" src={makeYourMark} />
                     </h1>
-
-                    <h2>Make Your Mark</h2>
                 </header>
 
                 <Container sx={{ padding: 0 }}>
@@ -55,6 +55,7 @@ function About() {
                             sports training and development. The rate of the
                             grassroot participation is low, but the scale and
                             potential is immense.
+                            <br />
                             <br />
                             <br />
                             We want to integrate sports science in business

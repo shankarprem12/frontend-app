@@ -442,6 +442,7 @@ export default function EnhancedTable() {
     ) : (
         <>
             <BasicTabs searchNameSetterFunc={setSearchUserName} />
+
             <Box sx={{ width: "100%" }}>
                 <Paper
                     sx={{
@@ -456,6 +457,7 @@ export default function EnhancedTable() {
                         showExportCsvButton={visibleRows?.length}
                         // numSelected={selected.length}
                     />
+
                     <TableContainer
                         sx={{
                             position: "relative",
@@ -733,7 +735,7 @@ export default function EnhancedTable() {
                 </Paper>
             </Box>
 
-            <AdminModal>
+            <AdminModal setterFunc={setBlacklistReason}>
                 <Box
                     sx={{
                         display: "flex",

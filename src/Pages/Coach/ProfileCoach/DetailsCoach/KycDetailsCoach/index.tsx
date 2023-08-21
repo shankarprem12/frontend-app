@@ -2,6 +2,7 @@ import { useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
+import { Container } from "@mui/material";
 
 import { KycDetailsSection } from "./style";
 import Urls from "../../../../../utils/Urls";
@@ -126,62 +127,63 @@ function KycDetailsCoach() {
     };
 
     return (
-        <KycDetailsSection>
-            <form
-                onSubmit={handleSubmit((data: KycCoachInterface) =>
-                    onSubmit(data)
-                )}
-            >
-                {/****** ID PROOF: AADHAAR, PAN, DRIVING LICENSE ******/}
-                <div>
-                    <div className="label_bolder">
-                        <p>ID Proof</p>
-                        <span className="straight_line more_width"></span>
-                    </div>
-                    <div className="radio_button_container">
-                        <InputRadio
-                            register={register}
-                            label="Aadhaar Card"
-                            id="coachAadharCard"
-                            registerWith="idProofType"
-                            errorMsg="* Please select your ID type"
-                        />
-                        <InputRadio
-                            register={register}
-                            label="Pan Card"
-                            id="coachPanCard"
-                            registerWith="idProofType"
-                            errorMsg="* Please select your ID type"
-                        />
-                        <InputRadio
-                            register={register}
-                            label="DL"
-                            id="coachDL"
-                            registerWith="idProofType"
-                            errorMsg="* Please select your ID type"
-                        />
-                    </div>
-                    <InputWithTypeFile
-                        id="idProof"
-                        trigger={trigger}
-                        clearErrors={clearErrors}
-                        errors={
-                            errors.idProofType?.message ||
-                            errors.idProofs?.message ||
-                            ""
-                        }
-                        errorMsg="* ID proof docs. is required"
-                        register={register}
-                        registerWith="idProofs"
-                        urls={userData.idProofUrls}
-                    />
-                    {(errors.idProofType || errors.idProofs) && (
-                        <p className="invalid_form_error">
-                            {errors.idProofType?.message ||
-                                errors.idProofs?.message}
-                        </p>
+        <Container style={{ padding: 0 }}>
+            <KycDetailsSection>
+                <form
+                    onSubmit={handleSubmit((data: KycCoachInterface) =>
+                        onSubmit(data)
                     )}
-                    {/* {errors.idProofType ? (
+                >
+                    {/****** ID PROOF: AADHAAR, PAN, DRIVING LICENSE ******/}
+                    <div>
+                        <div className="label_bolder">
+                            <p>ID Proof</p>
+                            <span className="straight_line more_width"></span>
+                        </div>
+                        <div className="radio_button_container">
+                            <InputRadio
+                                register={register}
+                                label="Aadhaar Card"
+                                id="coachAadharCard"
+                                registerWith="idProofType"
+                                errorMsg="* Please select your ID type"
+                            />
+                            <InputRadio
+                                register={register}
+                                label="Pan Card"
+                                id="coachPanCard"
+                                registerWith="idProofType"
+                                errorMsg="* Please select your ID type"
+                            />
+                            <InputRadio
+                                register={register}
+                                label="DL"
+                                id="coachDL"
+                                registerWith="idProofType"
+                                errorMsg="* Please select your ID type"
+                            />
+                        </div>
+                        <InputWithTypeFile
+                            id="idProof"
+                            trigger={trigger}
+                            clearErrors={clearErrors}
+                            errors={
+                                errors.idProofType?.message ||
+                                errors.idProofs?.message ||
+                                ""
+                            }
+                            errorMsg="* ID proof docs. is required"
+                            register={register}
+                            registerWith="idProofs"
+                            urls={userData.idProofUrls}
+                        />
+                        {(errors.idProofType || errors.idProofs) && (
+                            <p className="invalid_form_error">
+                                {errors.idProofType?.message ||
+                                    errors.idProofs?.message}
+                            </p>
+                        )}
+                        {/* {errors.idProofType ? (
                         <p className="invalid_form_error">
                             {errors.idProofType?.message}
                            
@@ -192,88 +194,90 @@ function KycDetailsCoach() {
                             
                         </p>
                     ) : null} */}
-                </div>
-                {/****** ID PROOF: AADHAAR, PAN, DRIVING LICENSE ENDS ******/}
+                    </div>
+                    {/****** ID PROOF: AADHAAR, PAN, DRIVING LICENSE ENDS ******/}
 
-                {/****** PAN CARD ******/}
-                <InputWithTypeFile
-                    id="panCard"
-                    trigger={trigger}
-                    clearErrors={clearErrors}
-                    label="Pan Card"
-                    errors={errors.panCard?.message || ""}
-                    errorMsg="* Pan Card is required"
-                    register={register}
-                    registerWith="panCard"
-                    urls={userData.panCardUrls}
-                />
-                {/****** PAN CARD ENDS ******/}
+                    {/****** PAN CARD ******/}
+                    <InputWithTypeFile
+                        id="panCard"
+                        trigger={trigger}
+                        clearErrors={clearErrors}
+                        label="Pan Card"
+                        errors={errors.panCard?.message || ""}
+                        errorMsg="* Pan Card is required"
+                        register={register}
+                        registerWith="panCard"
+                        urls={userData.panCardUrls}
+                    />
+                    {/****** PAN CARD ENDS ******/}
 
-                <div className="label_bolder bank_details_br">
-                    <p>Bank Details</p> <span className="straight_line"></span>
-                </div>
+                    <div className="label_bolder bank_details_br">
+                        <p>Bank Details</p>{" "}
+                        <span className="straight_line"></span>
+                    </div>
 
-                {/****** BANK NAME ******/}
-                <InputSelectOption
-                    label="Bank Name"
-                    register={register}
-                    isRequired={!upiId}
-                    registerWith="bankName"
-                    errorMsg="* Please select your Bank"
-                    array={bankNames}
-                    errors={errors.bankName?.message || ""}
-                />
-                {/****** BANK NAME ENDS ******/}
+                    {/****** BANK NAME ******/}
+                    <InputSelectOption
+                        label="Bank Name"
+                        register={register}
+                        isRequired={!upiId}
+                        registerWith="bankName"
+                        errorMsg="* Please select your Bank"
+                        array={bankNames}
+                        errors={errors.bankName?.message || ""}
+                    />
+                    {/****** BANK NAME ENDS ******/}
 
-                {/****** ACCOUNT NUMBER ENDS ******/}
-                <InputTextAndEmail
-                    register={register}
-                    isRequired={!upiId}
-                    errors={errors.accountNumber?.message || ""}
-                    label="Account Number"
-                    id="accountNumber"
-                    errorMsg="* Please enter your Account Number"
-                    type="number"
-                />
-                {/****** ACCOUNT NUMBER ENDS ******/}
+                    {/****** ACCOUNT NUMBER ENDS ******/}
+                    <InputTextAndEmail
+                        register={register}
+                        isRequired={!upiId}
+                        errors={errors.accountNumber?.message || ""}
+                        label="Account Number"
+                        id="accountNumber"
+                        errorMsg="* Please enter your Account Number"
+                        type="number"
+                    />
+                    {/****** ACCOUNT NUMBER ENDS ******/}
 
-                {/****** IFSC CODE ******/}
-                <InputTextAndEmail
-                    register={register}
-                    isRequired={!upiId}
-                    errors={errors.ifscCode?.message || ""}
-                    label="IFSC Code"
-                    id="ifscCode"
-                    errorMsg="* Please enter your IFSC Code"
-                    type="text"
-                />
-                {/****** IFSC CODE ENDS ******/}
+                    {/****** IFSC CODE ******/}
+                    <InputTextAndEmail
+                        register={register}
+                        isRequired={!upiId}
+                        errors={errors.ifscCode?.message || ""}
+                        label="IFSC Code"
+                        id="ifscCode"
+                        errorMsg="* Please enter your IFSC Code"
+                        type="text"
+                    />
+                    {/****** IFSC CODE ENDS ******/}
 
-                <div className="or_br">OR</div>
+                    <div className="or_br">OR</div>
 
-                {/****** UPI ID ******/}
-                <InputTextAndEmail
-                    register={register}
-                    isRequired={!bankName || !ifscCode || !accountNumber}
-                    errors={errors.upiId?.message || ""}
-                    label="UPI ID"
-                    id="upiId"
-                    errorMsg="* Please enter your UPI ID"
-                    type="text"
-                />
-                {/****** UPI ID ENDS ******/}
+                    {/****** UPI ID ******/}
+                    <InputTextAndEmail
+                        register={register}
+                        isRequired={!bankName || !ifscCode || !accountNumber}
+                        errors={errors.upiId?.message || ""}
+                        label="UPI ID"
+                        id="upiId"
+                        errorMsg="* Please enter your UPI ID"
+                        type="text"
+                    />
+                    {/****** UPI ID ENDS ******/}
 
-                <ButtonCustom
-                    type="submit"
-                    name="save"
-                    padding="8px"
-                    disabled={isErrorExist || loading}
-                    applyWidth={false}
-                    isLoading={loading}
-                    fontSize="14px"
-                />
-            </form>
-        </KycDetailsSection>
+                    <ButtonCustom
+                        type="submit"
+                        name="save"
+                        padding="8px"
+                        disabled={isErrorExist || loading}
+                        applyWidth={false}
+                        isLoading={loading}
+                        fontSize="14px"
+                    />
+                </form>
+            </KycDetailsSection>
+        </Container>
     );
 }
 

@@ -27,6 +27,7 @@ export const SignUpPhoneDiv = styled.div<SignUpStyledInterface>`
                 border-radius: 12px;
                 appearance: textfield;
                 -moz-appearance: textfield;
+                font-size: 1rem !important;
                 border: ${({ error }) =>
                     error
                         ? "1px solid red !important"

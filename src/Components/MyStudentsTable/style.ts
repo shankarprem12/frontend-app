@@ -233,11 +233,16 @@ export const MyStudentsDiv = styled.div<any>`
             margin: 5px;
             border-radius: 12px;
             text-transform: capitalize;
+            font-size: 1rem;
         }
 
         @media (max-width: 465px) {
             justify-content: center;
             margin-top: 2rem;
+
+            span {
+                font-size: 14px;
+            }
         }
     }
 `;

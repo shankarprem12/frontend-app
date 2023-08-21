@@ -4,59 +4,64 @@ import userAward from "../../../../../Assets/userAward.svg";
 import userLocations from "../../../../../Assets/userLocations.svg";
 
 export const DetailsSection = styled.section`
-    padding: 4rem 10rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
+    /* padding: 4rem 10rem; */
+    padding: 4rem;
 
-    article {
-        position: relative;
-        h2 {
-            font-weight: var(--font500);
-            font-size: 2rem;
-            text-transform: capitalize;
-        }
+    > div {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        /* padding: 0; */
 
-        p {
-            font-weight: var(--font400);
-            font-size: 14px;
-            text-transform: capitalize;
-        }
-
-        &::before {
-            content: "";
-            position: absolute;
-            height: 40px;
-            width: 40px;
-            left: -60px;
-            top: 2px;
-        }
-
-        &:nth-child(1) {
-            span {
+        article {
+            position: relative;
+            h2 {
+                font-weight: var(--font500);
+                font-size: 2rem;
                 text-transform: capitalize;
             }
-            &::before {
-                background: url(${userAbout}) no-repeat center;
-                background-size: contain;
-            }
-        }
-        &:nth-child(2) {
+
             p {
-                margin-bottom: 5px;
+                font-weight: var(--font400);
+                font-size: 14px;
+                text-transform: capitalize;
             }
+
             &::before {
-                background: url(${userAward}) no-repeat center;
-                background-size: contain;
+                content: "";
+                position: absolute;
+                height: 40px;
+                width: 40px;
+                left: -60px;
+                top: 2px;
             }
-        }
-        &:nth-child(3) {
-            p {
-                margin-bottom: 5px;
+
+            &:nth-child(1) {
+                span {
+                    text-transform: capitalize;
+                }
+                &::before {
+                    background: url(${userAbout}) no-repeat center;
+                    background-size: contain;
+                }
             }
-            &::before {
-                background: url(${userLocations}) no-repeat center;
-                background-size: contain;
+            &:nth-child(2) {
+                p {
+                    margin-bottom: 5px;
+                }
+                &::before {
+                    background: url(${userAward}) no-repeat center;
+                    background-size: contain;
+                }
+            }
+            &:nth-child(3) {
+                p {
+                    margin-bottom: 5px;
+                }
+                &::before {
+                    background: url(${userLocations}) no-repeat center;
+                    background-size: contain;
+                }
             }
         }
     }
@@ -64,20 +69,22 @@ export const DetailsSection = styled.section`
     @media (max-width: 465px) {
         padding: 2rem 2rem 2rem 4rem;
 
-        article {
-            h2 {
-                font-size: 1.3rem;
-                /* width: max-content; */
-                margin-bottom: 0.5rem;
-            }
-            p {
-                font-size: 0.8rem;
-            }
-            &::before {
-                height: 35px;
-                width: 35px;
-                left: -50px;
-                top: 0.4rem;
+        > div {
+            article {
+                h2 {
+                    font-size: 1.3rem;
+                    /* width: max-content; */
+                    margin-bottom: 0.5rem;
+                }
+                p {
+                    font-size: 0.8rem;
+                }
+                &::before {
+                    height: 35px;
+                    width: 35px;
+                    left: -50px;
+                    top: 0.4rem;
+                }
             }
         }
     }

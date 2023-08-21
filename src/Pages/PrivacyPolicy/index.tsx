@@ -60,91 +60,75 @@ function PrivacyPolicy() {
                 fontWeight="var(--font500)"
                 height="calc(100vh - 80px)"
             >
-                <Stack
+                <Typography
                     sx={{
                         cursor: "pointer",
                         marginTop: "20px",
                         marginBottom: "20px",
                     }}
+                    variant="h5"
+                    onClick={() => setStyleElement("privacy-policy")}
+                    className={
+                        styleElement === "privacy-policy" ? "active-link" : ""
+                    }
                 >
+                    Privacy Policy
+                </Typography>
+
+                <Stack spacing={2} sx={{ h6: { cursor: "pointer" } }}>
                     <Typography
-                        variant="h5"
-                        onClick={() => setStyleElement("privacy-policy")}
+                        variant="subtitle1"
+                        onClick={() => setStyleElement("information")}
                         className={
-                            styleElement === "privacy-policy"
+                            styleElement === "information" ? "active-link" : ""
+                        }
+                    >
+                        1. Information SportZentric collects
+                    </Typography>
+                    <Typography
+                        variant="subtitle1"
+                        onClick={() =>
+                            setStyleElement("sportZentric-uses-information")
+                        }
+                        className={
+                            styleElement === "sportZentric-uses-information"
                                 ? "active-link"
                                 : ""
                         }
                     >
-                        Privacy Policy
+                        2. How SportZentric Uses Information
                     </Typography>
-                </Stack>
-                <Stack spacing={2}>
-                    <Stack sx={{ cursor: "pointer" }}>
-                        <Typography
-                            variant="subtitle1"
-                            onClick={() => setStyleElement("information")}
-                            className={
-                                styleElement === "information"
-                                    ? "active-link"
-                                    : ""
-                            }
-                        >
-                            1. Information SportZentric collects
-                        </Typography>
-                    </Stack>
-                    <Stack sx={{ cursor: "pointer" }}>
-                        <Typography
-                            variant="subtitle1"
-                            onClick={() =>
-                                setStyleElement("sportZentric-uses-information")
-                            }
-                            className={
-                                styleElement === "sportZentric-uses-information"
-                                    ? "active-link"
-                                    : ""
-                            }
-                        >
-                            2. How SportZentric Uses Information
-                        </Typography>
-                    </Stack>
-                    <Stack sx={{ cursor: "pointer" }}>
-                        <Typography
-                            variant="subtitle1"
-                            onClick={() =>
-                                setStyleElement("how-information-is-shared")
-                            }
-                            className={
-                                styleElement === "how-information-is-shared"
-                                    ? "active-link"
-                                    : ""
-                            }
-                        >
-                            3. How Information is shared
-                        </Typography>
-                    </Stack>
-                    <Stack sx={{ cursor: "pointer" }}>
-                        <Typography
-                            variant="subtitle1"
-                            onClick={() => setStyleElement("managing")}
-                            className={
-                                styleElement === "managing" ? "active-link" : ""
-                            }
-                        >
-                            4. Managing Your Settings
-                        </Typography>
-                    </Stack>
-                    <Stack sx={{ cursor: "pointer" }}>
-                        <Typography
-                            variant="subtitle1"
-                            onClick={() => setStyleElement("rights")}
-                            className={
-                                styleElement === "rights" ? "active-link" : ""
-                            }
-                        >
-                            5. Your Rights and our Legal Bases
-                        </Typography>
-                    </Stack>
+                    <Typography
+                        variant="subtitle1"
+                        onClick={() =>
+                            setStyleElement("how-information-is-shared")
+                        }
+                        className={
+                            styleElement === "how-information-is-shared"
+                                ? "active-link"
+                                : ""
+                        }
+                    >
+                        3. How Information is shared
+                    </Typography>
+                    <Typography
+                        variant="subtitle1"
+                        onClick={() => setStyleElement("managing")}
+                        className={
+                            styleElement === "managing" ? "active-link" : ""
+                        }
+                    >
+                        4. Managing Your Settings
+                    </Typography>
+                    <Typography
+                        variant="subtitle1"
+                        onClick={() => setStyleElement("rights")}
+                        className={
+                            styleElement === "rights" ? "active-link" : ""
+                        }
+                    >
+                        5. Your Rights and our Legal Bases
+                    </Typography>
                 </Stack>
             </Stack>
         );

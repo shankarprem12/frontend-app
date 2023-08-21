@@ -73,6 +73,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
                     background-color: transparent;
                     transition: 150ms ease;
                     gap: 5px;
+
                     @media (max-width: 465px) {
                         width: 100%;
                         padding: 0 3px;
@@ -158,6 +159,7 @@ export const NavbarMainHeader = styled.header<NavbarHeaderInterface>`
         color: var(--color-terms-side-link);
         font-weight: var(--font500);
         font-size: 1rem;
+
         @media (max-width: 465px) {
             width: 60%;
             font-size: 0.7rem;
