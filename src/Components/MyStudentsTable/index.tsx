@@ -12,6 +12,7 @@ import {
     TableContainer,
     ClickAwayListener,
 } from "@mui/material";
+import dayjs from "dayjs";
 
 import { MyStudentsDiv, SortingDiv } from "./style";
 import { MyStudentsTableInterface } from "./MyStudentsTable";
@@ -322,13 +323,12 @@ function MyStudentsTable({
                                 <TableBody>
                                     {data?.data?.players?.map(
                                         (item: any, index: number) => {
-                                            const joiningDate =
+                                            const joiningDate = dayjs(
                                                 item?.joiningDate
-                                                    .split("T")[0]
-                                                    .split("-");
-                                            const renewDate = item?.renewDate
-                                                .split("T")[0]
-                                                .split("-");
+                                            ).format("DD-MM-YYYY");
+                                            const renewDate = dayjs(
+                                                item?.renewDate
+                                            ).format("DD-MM-YYYY");
                                             const playerTransferMsg =
                                                 "player was transferred to this batch";
 
@@ -468,7 +468,7 @@ function MyStudentsTable({
                                                                 height={40}
                                                             />
                                                         ) : (
-                                                            `${joiningDate[2]}-${joiningDate[1]}-${joiningDate[0]}`
+                                                            joiningDate
                                                         )}
                                                     </TableCell>
                                                     <TableCell align="left">
@@ -479,7 +479,7 @@ function MyStudentsTable({
                                                                 height={40}
                                                             />
                                                         ) : (
-                                                            `${renewDate[2]}-${renewDate[1]}-${renewDate[0]}`
+                                                            renewDate
                                                         )}
                                                     </TableCell>
                                                     <TableCell

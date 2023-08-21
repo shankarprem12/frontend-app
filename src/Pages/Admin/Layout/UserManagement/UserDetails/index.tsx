@@ -87,10 +87,10 @@ function UserDetails() {
     const handleChangeProfile = async (e: any) => {
         e.preventDefault();
         const image = e.target.files[0];
-        const maxSize = 1048580;
+        const maxSize = 5242880;
 
         if (image.size > maxSize) {
-            openSnackbarFunction(dispatch, "Maximum file size is 1MB", "error");
+            openSnackbarFunction(dispatch, "Maximum file size is 5MB", "error");
             e.target.value = null;
             return;
         }
