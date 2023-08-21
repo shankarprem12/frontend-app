@@ -124,7 +124,7 @@ function BatchDetails({ batchObject }: any) {
                     hide: [{ method: "paylater" }],
                 },
             },
-            handler: async (response: any) => {
+            handler: (response: any) => {
                 if (response.razorpay_payment_id) {
                     // const obj = returnRequestObject(String(orderId), "paid");
                     // await sendOrderResponse(obj);

@@ -117,7 +117,6 @@ export const HomeSection = styled.section<any>`
                     transition: 200ms ease all;
 
                     img {
-                        width: 70%;
                         margin: 1rem auto;
                     }
                 }

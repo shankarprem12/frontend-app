@@ -76,7 +76,7 @@ function InputWithTypeFile({
     const handleFileChange = (e: any) => {
         e.preventDefault();
         const allFiles = e.target.files;
-        const maxSize = 1048580;
+        const maxSize = 5242880;
 
         if (!allFiles.length) return;
 
@@ -84,7 +84,7 @@ function InputWithTypeFile({
             if (file.size > maxSize) {
                 openSnackbarFunction(
                     dispatch,
-                    "Maximum file size is 1MB",
+                    "Maximum file size is 5MB",
                     "error"
                 );
                 e.target.value = null;

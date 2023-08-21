@@ -12,6 +12,7 @@ import Footer from "../../Components/Footer";
 import { logoutAction } from "../../Redux/Slices/AuthSlice";
 
 // import line from "../../Assets/line.svg";
+import yoga from "../../Assets/SportsCategory/yoga.svg";
 import downArrowHome from "../../Assets/downArrowHome.svg";
 import chess from "../../Assets/SportsCategory/chess.svg";
 import hockey from "../../Assets/SportsCategory/hockey.svg";
@@ -79,6 +80,8 @@ function Home() {
             return taekwondo;
         } else if (name === "Wrestling") {
             return wrestling;
+        } else if (name === "Yoga") {
+            return yoga;
         } else {
             return "";
         }
@@ -159,27 +162,38 @@ function Home() {
                         {!allSports.length ? (
                             <Loader minHeight="35vh" width="85vw" />
                         ) : (
-                            allSports?.map(({ name, _id }: any) => (
-                                <article
-                                    key={name}
-                                    onClick={() =>
-                                        navigate(
-                                            `${Paths.SPORTS_COACHES}?sports=${_id}`
-                                        )
-                                    }
-                                >
-                                    <header>
-                                        <img
-                                            src={getImageSources(name)}
-                                            alt={name}
-                                        />
-                                    </header>
-                                    <footer>
-                                        <span>{name}</span>
-                                        <img src={sportsArrow} alt="arrow" />
-                                    </footer>
-                                </article>
-                            ))
+                            allSports?.map(({ name, _id }: any) => {
+                                return (
+                                    <article
+                                        key={name}
+                                        onClick={() =>
+                                            navigate(
+                                                `${Paths.SPORTS_COACHES}?sports=${_id}`
+                                            )
+                                        }
+                                    >
+                                        <header>
+                                            <img
+                                                style={{
+                                                    width:
+                                                        name === "Yoga"
+                                                            ? "35%"
+                                                            : "70%",
+                                                }}
+                                                src={getImageSources(name)}
+                                                alt={name}
+                                            />
+                                        </header>
+                                        <footer>
+                                            <span>{name}</span>
+                                            <img
+                                                src={sportsArrow}
+                                                alt="arrow"
+                                            />
+                                        </footer>
+                                    </article>
+                                );
+                            })
                         )}
                     </Container>
                 </section>

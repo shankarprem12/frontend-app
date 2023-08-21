@@ -65,17 +65,26 @@ export const checkObjectLength = (obj: any) => {
 };
 
 // CONVERTS NUMBER INTO RUPEES VALUE LIKE "1K, 20K, 2M, etc."
-export const numberFormatter = (num: number) => {
-    if (num >= 1000000000) {
-        return (num / 1000000000).toFixed(1).replace(/\.0$/, "") + "G";
+// export const numberFormatter = (num: number) => {
+//     if (num >= 1000000000) {
+//         return (num / 1000000000).toFixed(1).replace(/\.0$/, "") + "G";
+//     }
+//     if (num >= 1000000) {
+//         return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+//     }
+//     if (num >= 1000) {
+//         return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+//     }
+//     return String(num);
+// };
+
+export const formatNumberToRupees = (amount: any) => {
+    const numberString = String(amount);
+    const parts = [];
+    for (let i = numberString.length; i > 0; i -= 3) {
+        parts.unshift(numberString.slice(Math.max(i - 3, 0), i));
     }
-    if (num >= 1000000) {
-        return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
-    }
-    if (num >= 1000) {
-        return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
-    }
-    return String(num);
+    return parts.join(",");
 };
 
 // RETURNS ARRAY OF DAYS WITHOUT EMPTY TIME SLOTS

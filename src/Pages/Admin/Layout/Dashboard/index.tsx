@@ -25,7 +25,7 @@ import { useGetDashboardDetailsQuery } from "../../../../Redux/Api/api";
 import { DashboardSection } from "./style";
 import { SelectorInterface } from "../../../..";
 import { ContentObjInterface } from "./Dashboard";
-import { numberFormatter } from "../../../../global";
+import { formatNumberToRupees } from "../../../../global";
 import DataTiles from "../../../../Components/Admin/DataTiles";
 import AdminModal from "../../../../Components/Admin/AdminModal";
 import revenueImage from "../../../../Assets/AdminDashboard/revenue.svg";
@@ -175,7 +175,8 @@ function Dashboard() {
     const revenueTileContent: readonly ContentObjInterface[] = [
         {
             title: "Total Revenue Generated",
-            value: numberFormatter(data?.data?.totalRevenue | 0),
+            // value: numberFormatter(data?.data?.totalRevenue | 0),
+            value: formatNumberToRupees(data?.data?.totalRevenue),
         },
     ];
 
@@ -257,7 +258,11 @@ function Dashboard() {
                     loading={isFetching}
                     icon={<img src={activePlayersCoachImage} />}
                     contentArray={activeCoachTileContent}
-                    func={() => navigate( `${Paths.USER_MANAGEMENT}?page=1&role=${UserRoles.COACH}`)}
+                    func={() =>
+                        navigate(
+                            `${Paths.USER_MANAGEMENT}?page=1&role=${UserRoles.COACH}`
+                        )
+                    }
                 />
             </DashboardSection>
 

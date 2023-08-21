@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { Box, Modal } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+import dayjs from "dayjs";
 
 import { SelectorInterface } from "../..";
 import UserRoles from "../../utils/UserRoles";
@@ -13,10 +14,10 @@ function BatchModal() {
     const selector = useSelector((store: SelectorInterface) => store);
 
     const batchModal = selector.modalSlice.showBatchModal;
-    const joiningDate =
-        batchModal?.batch?.joiningDate?.split("T")[0].split("-") || "";
-    const renewDate =
-        batchModal?.batch?.renewDate?.split("T")[0].split("-") || "";
+    const joiningDate = dayjs(batchModal?.batch?.joiningDate).format(
+        "DD-MM-YYYY"
+    );
+    const renewDate = dayjs(batchModal?.batch?.renewDate).format("DD-MM-YYYY");
 
     const handleClose = () =>
         dispatch(setBatchDetailsModal({ show: false, batch: {} }));
@@ -88,11 +89,11 @@ function BatchModal() {
                             </div>
                             <div>
                                 <p>Joining Date</p>
-                                <p>{`${joiningDate[2]}-${joiningDate[1]}-${joiningDate[0]}`}</p>
+                                <p>{joiningDate}</p>
                             </div>
                             <div>
                                 <p>Renew Date</p>
-                                <p>{`${renewDate[2]}-${renewDate[1]}-${renewDate[0]}`}</p>
+                                <p>{renewDate}</p>
                             </div>
                         </div>
                     )}
