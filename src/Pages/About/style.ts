@@ -77,7 +77,6 @@ export const AboutSection = styled.section`
 
                 p {
                     margin-bottom: 32rem;
-                    /* margin-top: 4rem; */
                 }
             }
 

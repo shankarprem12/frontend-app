@@ -1,18 +1,18 @@
 import { useEffect } from "react";
 import { Container } from "@mui/material";
+import { useNavigate } from "react-router";
 
 import { AboutSection } from "./style";
 import { scrollToTop } from "../../global";
 
-import aboutUsSmoke from "../../Assets/AboutUs/aboutUsSmoke.webp";
+import logo from "../../Assets/mainLogo.webp";
 import aboutBackground from "../../Assets/adminBackground.webp";
+import makeYourMark from "../../Assets/AboutUs/MakeYourMark.svg";
+import aboutUsSmoke from "../../Assets/AboutUs/aboutUsSmoke.webp";
 import aboutSecondContent1 from "../../Assets/AboutUs/aboutSecondContent1.svg";
 import aboutSecondContent2 from "../../Assets/AboutUs/aboutSecondContent2.svg";
 import aboutSecondContent3 from "../../Assets/AboutUs/aboutSecondContent3.svg";
 import aboutBackgroundAbove from "../../Assets/AboutUs/aboutBackgroundAbove.webp";
-import makeYourMark from "../../Assets/AboutUs/MakeYourMark.svg";
-import logo from "../../Assets/mainLogo.webp";
-import { useNavigate } from "react-router";
 
 function About() {
     const navigate = useNavigate();
