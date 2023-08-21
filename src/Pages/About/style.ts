@@ -4,31 +4,58 @@ export const AboutSection = styled.section`
     padding-top: 0;
 
     > section#first-half-content {
-        background-color: var(--color-primary);
-        padding: 5rem 5rem 0;
         position: relative;
 
-        @media (max-width: 465px) {
-            padding: 4rem 2rem 0rem;
-            font-size: 12px;
-        }
-
-        h1 {
-            text-align: center;
-            padding-bottom: 2rem;
+        header {
+            background-color: var(--color-discover-links);
+            padding: 2rem 0;
+            margin-bottom: 5rem;
             color: white;
-            font-size: 3.5rem;
-            font-style: italic;
-            padding-top: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+
+            > img {
+                height: 6rem;
+                cursor: pointer;
+                transform: translateY(-15%);
+            }
+
+            > h1 {
+                font-size: 4.5rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                font-style: italic;
+
+                > img {
+                    height: 2.5rem;
+                    margin-top: -1rem;
+                }
+            }
 
             @media (max-width: 465px) {
-                font-size: 2.4rem;
-                padding-top: 0.5rem;
+                padding: 3rem 2rem 1rem;
+                gap: 0.5rem;
+                margin-bottom: 3rem;
+
+                > img {
+                    height: 3.2rem;
+                }
+
+                > h1 {
+                    font-size: 2.5rem;
+
+                    > img {
+                        height: 1.5rem;
+                        margin-top: -0.5rem;
+                    }
+                }
             }
         }
 
         p {
-            color: white;
             text-align: justify;
             font-size: 1.1rem;
             letter-spacing: 0.5px;
@@ -36,20 +63,20 @@ export const AboutSection = styled.section`
 
             @media (max-width: 465px) {
                 font-size: 12px;
+                padding: 0 2rem 0;
             }
         }
 
         > div {
             > p {
-                margin-bottom: 20rem;
+                margin-bottom: 5rem;
             }
             > div {
                 display: grid;
                 grid-template-columns: 1fr 1.5fr;
 
                 p {
-                    margin-bottom: 14rem;
-                    margin-top: 4rem;
+                    margin-bottom: 32rem;
                 }
             }
 
@@ -65,7 +92,7 @@ export const AboutSection = styled.section`
         }
 
         img[alt="center-image"] {
-            width: 50rem;
+            width: 45rem;
             position: absolute;
             bottom: 0;
             right: 0;
@@ -73,6 +100,7 @@ export const AboutSection = styled.section`
             @media (max-width: 465px) {
                 position: relative;
                 width: 100%;
+                padding: 0 2rem;
             }
 
             img {
@@ -100,7 +128,7 @@ export const AboutSection = styled.section`
             position: absolute;
             bottom: 0;
             right: 0;
-            
+
             @media (max-width: 465px) {
                 height: 30rem;
             }

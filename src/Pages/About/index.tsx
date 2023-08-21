@@ -1,17 +1,22 @@
 import { useEffect } from "react";
 import { Container } from "@mui/material";
+import { useNavigate } from "react-router";
 
 import { AboutSection } from "./style";
 import { scrollToTop } from "../../global";
 
+import logo from "../../Assets/mainLogo.webp";
+import aboutBackground from "../../Assets/adminBackground.webp";
+import makeYourMark from "../../Assets/AboutUs/MakeYourMark.svg";
 import aboutUsSmoke from "../../Assets/AboutUs/aboutUsSmoke.webp";
-import aboutBackground from "../../Assets/AboutUs/aboutBackground.webp";
 import aboutSecondContent1 from "../../Assets/AboutUs/aboutSecondContent1.svg";
 import aboutSecondContent2 from "../../Assets/AboutUs/aboutSecondContent2.svg";
 import aboutSecondContent3 from "../../Assets/AboutUs/aboutSecondContent3.svg";
 import aboutBackgroundAbove from "../../Assets/AboutUs/aboutBackgroundAbove.webp";
 
 function About() {
+    const navigate = useNavigate();
+
     useEffect(() => {
         scrollToTop();
     }, []);
@@ -19,15 +24,21 @@ function About() {
     return (
         <AboutSection>
             <section id="first-half-content">
-                <Container sx={{ padding: 0 }}>
-                    <h1>SportZentric</h1>
+                <header>
+                    <img alt="logo" src={logo} onClick={() => navigate("/")} />
+                    <h1>
+                        SportZentric{" "}
+                        <img alt="Make Your Mark" src={makeYourMark} />
+                    </h1>
+                </header>
 
+                <Container sx={{ padding: 0 }}>
                     <p>
                         At SportZentric we are providing a marketplace for all
                         the sports enthusiast and people who want to take extra
                         steps for sports development. We aim to motivate,
                         encourage, inspire, promote sports by providing omni
-                        platform for all the sport’s needs. One stop shop for
+                        platform for all the sport's needs. One stop shop for
                         all your sports needs from scratch from finding the
                         right person for your training, to court booking, to
                         overall player development, to being on the field to
@@ -44,6 +55,7 @@ function About() {
                             sports training and development. The rate of the
                             grassroot participation is low, but the scale and
                             potential is immense.
+                            <br />
                             <br />
                             <br />
                             We want to integrate sports science in business

@@ -135,7 +135,7 @@ function Navbar() {
                                   )
                                 : null}
 
-                            {!homePage && (
+                            {!homePage && !aboutPage && (
                                 <img
                                     alt="logo"
                                     className="mr-1"
