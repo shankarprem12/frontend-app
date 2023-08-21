@@ -1,4 +1,4 @@
-import { ChangeEvent, useState, useEffect } from "react";
+import { ChangeEvent, KeyboardEvent, useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { ClickAwayListener } from "@mui/base";
 import CloseIcon from "@mui/icons-material/Close";
@@ -135,7 +135,13 @@ function SearchBar({ top, mobileSearch }: SearchBarPropsInterface) {
     }, [searchValue]);
 
     return (
-        <StyledSearchBar mobileSearch={mobileSearch} top={top}>
+        <StyledSearchBar
+            mobileSearch={mobileSearch}
+            top={top}
+            padding={
+                searchValue ? "5px 1.6rem 5px 1.7rem" : "5px 1rem 5px 1.7rem"
+            }
+        >
             <div>
                 <form>
                     <input
@@ -157,7 +163,7 @@ function SearchBar({ top, mobileSearch }: SearchBarPropsInterface) {
                         onChange={(e: ChangeEvent<HTMLInputElement>) => {
                             setSearchValue(e.target.value);
                         }}
-                        onKeyDown={(e: any) => {
+                        onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
                             handleKeyDown(e);
                         }}
                         onClick={() => setShow(true)}

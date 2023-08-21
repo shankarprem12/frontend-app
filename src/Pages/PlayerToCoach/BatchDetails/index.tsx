@@ -26,6 +26,7 @@ const razorpayCheckoutUrl = "https://checkout.razorpay.com/v1/checkout.js";
 function BatchDetails({ batchObject }: any) {
     useEffect(() => {
         scrollToTop();
+        calculateDaysDifference();
     }, []);
 
     const monthlyFeesPlan = {
@@ -61,10 +62,6 @@ function BatchDetails({ batchObject }: any) {
 
     // const [sendOrderResponse] = useSendOrderResponseMutation();
     const [createOrderForRazorpay] = useCreateOrderForRazorpayMutation();
-
-    useEffect(() => {
-        calculateDaysDifference();
-    }, []);
 
     const calculateDaysDifference = () => {
         const today = new Date();

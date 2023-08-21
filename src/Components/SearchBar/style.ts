@@ -1,8 +1,8 @@
 import styled from "styled-components";
 import searchIcon from "../../Assets/searchIcon.svg";
-import { SearchBarPropsInterface } from "./SearchBar";
+import { SearchBarPropsStyledInterface } from "./SearchBar";
 
-export const StyledSearchBar = styled.div<SearchBarPropsInterface>`
+export const StyledSearchBar = styled.div<SearchBarPropsStyledInterface>`
     width: 90%;
     position: relative;
     display: flex;
@@ -113,7 +113,7 @@ export const StyledSearchBar = styled.div<SearchBarPropsInterface>`
         > div:first-child {
             input[type="search"] {
                 height: 40px;
-                padding: 5px 1.3rem 5px 1.7rem;
+                padding: ${({ padding }) => padding};
                 background: url(${searchIcon}) 5px center no-repeat white;
                 font-size: 0.8rem;
                 background-size: 1rem;

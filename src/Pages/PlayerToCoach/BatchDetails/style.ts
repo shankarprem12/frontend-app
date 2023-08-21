@@ -25,6 +25,7 @@ export const BatchDetailsDiv = styled.div`
 
                 article {
                     cursor: pointer;
+                    width: auto;
 
                     h6 {
                         background-color: white;

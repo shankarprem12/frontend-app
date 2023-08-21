@@ -133,7 +133,7 @@ function TermsOfServices() {
                 open={showDrawer}
                 setOpen={closeDrawer}
                 direction="left"
-                width={250}
+                width={275}
             >
                 <Box
                     sx={{
