@@ -64,7 +64,7 @@ export default function BasicTabs({ searchNameSetterFunc }: any) {
                     <Tab label="Coaches" sx={userTabsStyle} id="coach-tab" />
                 </Tabs>
                 <SearchBar
-                    userRole={userRole}
+                    userRole={userRole || ""}
                     searchNameSetterFunc={searchNameSetterFunc}
                 />
             </Box>

@@ -18,6 +18,7 @@ import skating_icon from "../../Assets/SportsIcons/skating_icon.svg";
 import swimming_icon from "../../Assets/SportsIcons/swimming_icon.svg";
 import taekwondo_icon from "../../Assets/SportsIcons/taekwondo_icon.svg";
 import wrestling_icon from "../../Assets/SportsIcons/wrestling_icon.svg";
+import yoga_icon from "../../Assets/SportsIcons/yoga_icon.svg";
 
 function BatchDetailsComponent({ batch, children }: any) {
     const { pathname } = useLocation();
@@ -38,6 +39,7 @@ function BatchDetailsComponent({ batch, children }: any) {
         chess: chess_icon,
         boxing: boxing_icon,
         hockey: hockey_icon,
+        yoga: yoga_icon,
     };
 
     const image = title === "basket ball" ? basketball_icon : imageData[title];
