@@ -183,7 +183,7 @@ function SignUpOtp({ setIsNumberEntered }: any) {
                         ? setIsNumberEntered(false)
                         : navigate(Paths.WELCOME);
                 } else {
-                    openSnackbarFunction(dispatch, String(error), "error");
+                    openSnackbarFunction(dispatch, error?.code, "error");
                 }
                 setOtpError(true);
                 setIsSubmitting(false);

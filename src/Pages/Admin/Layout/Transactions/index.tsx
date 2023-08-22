@@ -22,15 +22,14 @@ import FirstPageIcon from "@mui/icons-material/FirstPage";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
-import Loader from "../../../../Components/Loader";
-import { SortingComponent } from "../../../../Components/MyStudentsTable";
-
 import Urls from "../../../../utils/Urls";
 import { AllTransactionsDiv } from "./style";
 import { SelectorInterface } from "../../../..";
 import { scrollToTop } from "../../../../global";
+import Loader from "../../../../Components/Loader";
 import up_arrow_sort from "../../../../Assets/up_arrow_sort.svg";
 import { useGetAdminTransactionsQuery } from "../../../../Redux/Api/api";
+import { SortingComponent } from "../../../../Components/MyStudentsTable";
 
 const recordsPerPage = 10;
 
@@ -173,6 +172,7 @@ function Transactions() {
                                                         setShowSortPlayerName(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     <img
@@ -190,6 +190,7 @@ function Transactions() {
                                                         setShowSortPlayerName(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     <img
@@ -232,6 +233,7 @@ function Transactions() {
                                                         setShowSortCoachName(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     <img
@@ -249,6 +251,7 @@ function Transactions() {
                                                         setShowSortCoachName(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     <img
@@ -291,6 +294,7 @@ function Transactions() {
                                                         setShowSortBatchName(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     <img
@@ -308,6 +312,7 @@ function Transactions() {
                                                         setShowSortBatchName(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     <img
@@ -349,6 +354,7 @@ function Transactions() {
                                                         setShowSortPlanType(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     Monthly
@@ -361,6 +367,7 @@ function Transactions() {
                                                         setShowSortPlanType(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     Quarterly
@@ -373,6 +380,7 @@ function Transactions() {
                                                         setShowSortPlanType(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     Half Yearly
@@ -385,6 +393,7 @@ function Transactions() {
                                                         setShowSortPlanType(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     All
@@ -419,6 +428,7 @@ function Transactions() {
                                                         setShowSortPaymentDate(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     <img
@@ -436,6 +446,7 @@ function Transactions() {
                                                         setShowSortPaymentDate(
                                                             false
                                                         );
+                                                        setCurrentPage(1);
                                                     }}
                                                 >
                                                     <img
